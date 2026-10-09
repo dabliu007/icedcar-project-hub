@@ -106,6 +106,7 @@ export function ProductPurchase() {
   const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
   const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')
+  const [carView, setCarView] = useState('')
   const [color, setColor] = useState('')
   const [plateName, setPlateName] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -132,6 +133,7 @@ export function ProductPurchase() {
     else if (!manual && !car.brand) message = 'Escolha a marca do seu carro.'
     else if (!manual && !car.model) message = 'Escolha o modelo do seu carro.'
     else if (!manual && !car.year) message = 'Escolha o ano do seu carro.'
+    else if (!carView) message = 'Escolha se deseja a parte frontal ou traseira do carro.'
     else if (!color) message = 'Escolha a cor do seu carro.'
     if (message) {
       setError(message)
@@ -143,6 +145,7 @@ export function ProductPurchase() {
       title: PRODUCT_TITLE,
       description: [
         manual ? `${customLabel} (sob medida)` : model,
+        `Parte do carro: ${carView}`,
         `Cor: ${color}`,
         plateName.trim() && `Placa: ${plateName.trim().toUpperCase()}`,
       ]
@@ -198,7 +201,7 @@ export function ProductPurchase() {
       >
         <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
           <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
-          <span className="text-xs text-neutral-500">3 passos rápidos</span>
+          <span className="text-xs text-neutral-500">4 passos rápidos</span>
         </div>
         {!manual ? (
           <fieldset>
@@ -289,7 +292,29 @@ export function ProductPurchase() {
 
         <fieldset className="mt-5">
           <legend>
-            <StepTitle n={2} done={!!color}>
+            <StepTitle n={2} done={!!carView}>
+              Parte do carro {carView && <span className="font-normal text-neutral-500">· {carView}</span>}
+            </StepTitle>
+          </legend>
+          <div className="grid grid-cols-2 gap-2">
+            {['Frontal', 'Traseira'].map((view) => (
+              <OptionButton
+                key={view}
+                selected={carView === view}
+                onClick={() => {
+                  setCarView(view)
+                  if (error) setError(null)
+                }}
+              >
+                {view}
+              </OptionButton>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mt-5">
+          <legend>
+            <StepTitle n={3} done={!!color}>
               Cor do carro {color && <span className="font-normal text-neutral-500">· {color}</span>}
             </StepTitle>
           </legend>
@@ -336,7 +361,7 @@ export function ProductPurchase() {
 
         <div className="mt-5">
           <label htmlFor="plate-name">
-            <StepTitle n={3} done={!!plateName.trim()}>
+            <StepTitle n={4} done={!!plateName.trim()}>
               Nome na placa <span className="font-normal text-neutral-400">(opcional)</span>
             </StepTitle>
           </label>
