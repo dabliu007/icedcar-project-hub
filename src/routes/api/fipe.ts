@@ -1,14 +1,36 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 const BASE = 'https://parallelum.com.br/fipe/api/v1/carros/marcas'
+const BASE_V2 = 'https://fipe.parallelum.com.br/api/v2/cars/brands'
 const CODE = /^\d{1,6}$/
 
 type FipeItem = { codigo: string | number; nome: string }
 
-async function fipe<T>(path: string): Promise<T> {
-  const res = await fetch(`${BASE}${path}`)
+const HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
+  Accept: 'application/json',
+}
+
+async function getJson(url: string) {
+  const res = await fetch(url, { headers: HEADERS })
   if (!res.ok) throw new Error(`FIPE ${res.status}`)
-  return res.json() as Promise<T>
+  return res.json()
+}
+
+// v2 path equivalent of a v1 path, converting the response to v1 shape.
+async function fipeV2(path: string): Promise<unknown> {
+  const v2Path = path.replace('/modelos', '/models').replace('/anos', '/years')
+  const data = (await getJson(`${BASE_V2}${v2Path}`)) as { code: string; name: string }[]
+  const items = data.map((d) => ({ codigo: d.code, nome: d.name }))
+  return path.endsWith('/modelos') ? { modelos: items } : items
+}
+
+async function fipe<T>(path: string): Promise<T> {
+  try {
+    return (await getJson(`${BASE}${path}`)) as T
+  } catch {
+    return (await fipeV2(path)) as T
+  }
 }
 
 // FIPE brand name -> display name. Only the most popular brands in Brazil.
