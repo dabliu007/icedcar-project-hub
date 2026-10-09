@@ -11,7 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ApiFipeRouteImport } from './routes/api/fipe'
+import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
+import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
+import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
+import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +28,109 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFipeRoute = ApiFipeRouteImport.update({
+  id: '/api/fipe',
+  path: '/api/fipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPixRoute = ApiPixRouteImport.update({
+  id: '/api/pix',
+  path: '/api/pix',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
   id: '/politicas/$slug',
   path: '/politicas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPixIdRoute = ApiPixIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPixRoute,
+} as any)
+const ApiWebhooksCodefyRoute = ApiWebhooksCodefyRouteImport.update({
+  id: '/api/webhooks/codefy',
+  path: '/api/webhooks/codefy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
+  id: '/api/webhooks/umbrella',
+  path: '/api/webhooks/umbrella',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/fipe': typeof ApiFipeRoute
+  '/api/pix': typeof ApiPixRouteWithChildren
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/fipe': typeof ApiFipeRoute
+  '/api/pix': typeof ApiPixRouteWithChildren
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/fipe': typeof ApiFipeRoute
+  '/api/pix': typeof ApiPixRouteWithChildren
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checkout' | '/politicas/$slug'
+  fullPaths:
+    | '/'
+    | '/checkout'
+    | '/api/fipe'
+    | '/api/pix'
+    | '/politicas/$slug'
+    | '/api/pix/$id'
+    | '/api/webhooks/codefy'
+    | '/api/webhooks/umbrella'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checkout' | '/politicas/$slug'
-  id: '__root__' | '/' | '/checkout' | '/politicas/$slug'
+  to:
+    | '/'
+    | '/checkout'
+    | '/api/fipe'
+    | '/api/pix'
+    | '/politicas/$slug'
+    | '/api/pix/$id'
+    | '/api/webhooks/codefy'
+    | '/api/webhooks/umbrella'
+  id:
+    | '__root__'
+    | '/'
+    | '/checkout'
+    | '/api/fipe'
+    | '/api/pix'
+    | '/politicas/$slug'
+    | '/api/pix/$id'
+    | '/api/webhooks/codefy'
+    | '/api/webhooks/umbrella'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckoutRoute: typeof CheckoutRoute
+  ApiFipeRoute: typeof ApiFipeRoute
+  ApiPixRoute: typeof ApiPixRouteWithChildren
   PoliticasSlugRoute: typeof PoliticasSlugRoute
+  ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
+  ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,6 +149,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/fipe': {
+      id: '/api/fipe'
+      path: '/api/fipe'
+      fullPath: '/api/fipe'
+      preLoaderRoute: typeof ApiFipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pix': {
+      id: '/api/pix'
+      path: '/api/pix'
+      fullPath: '/api/pix'
+      preLoaderRoute: typeof ApiPixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/politicas/$slug': {
       id: '/politicas/$slug'
       path: '/politicas/$slug'
@@ -82,13 +170,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PoliticasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pix/$id': {
+      id: '/api/pix/$id'
+      path: '/$id'
+      fullPath: '/api/pix/$id'
+      preLoaderRoute: typeof ApiPixIdRouteImport
+      parentRoute: typeof ApiPixRoute
+    }
+    '/api/webhooks/codefy': {
+      id: '/api/webhooks/codefy'
+      path: '/api/webhooks/codefy'
+      fullPath: '/api/webhooks/codefy'
+      preLoaderRoute: typeof ApiWebhooksCodefyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/webhooks/umbrella': {
+      id: '/api/webhooks/umbrella'
+      path: '/api/webhooks/umbrella'
+      fullPath: '/api/webhooks/umbrella'
+      preLoaderRoute: typeof ApiWebhooksUmbrellaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface ApiPixRouteChildren {
+  ApiPixIdRoute: typeof ApiPixIdRoute
+}
+
+const ApiPixRouteChildren: ApiPixRouteChildren = {
+  ApiPixIdRoute: ApiPixIdRoute,
+}
+
+const ApiPixRouteWithChildren =
+  ApiPixRoute._addFileChildren(ApiPixRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckoutRoute: CheckoutRoute,
+  ApiFipeRoute: ApiFipeRoute,
+  ApiPixRoute: ApiPixRouteWithChildren,
   PoliticasSlugRoute: PoliticasSlugRoute,
+  ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
+  ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
