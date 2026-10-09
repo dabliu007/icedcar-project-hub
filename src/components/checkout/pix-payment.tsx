@@ -99,6 +99,16 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
             A Pagar Me é a empresa intermediadora de pagamentos, responsável pelos pagamentos online desta loja.
           </p>
         </div>
+
+        <div className="flex w-full justify-center">
+          <Image
+            src={pagarMeSeal.url}
+            alt="Checkout seguro processado pela Pagar.me"
+            width={1200}
+            height={483}
+            className="h-16 w-auto"
+          />
+        </div>
       </div>
 
       <div className="rounded-lg bg-neutral-50 p-5">

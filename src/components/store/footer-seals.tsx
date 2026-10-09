@@ -91,6 +91,13 @@ export function FooterSeals() {
               />
             </div>
           </div>
+          <Image
+            src={pagarMeSeal.url}
+            alt="Checkout seguro processado pela Pagar.me"
+            width={1200}
+            height={483}
+            className="mt-3 h-16 w-auto"
+          />
         </div>
       </div>
     </section>
