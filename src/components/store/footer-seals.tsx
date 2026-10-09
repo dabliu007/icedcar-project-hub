@@ -1,5 +1,6 @@
 import Image from '@/lib/shims/image'
 import { BadgeCheck, Lock, ShieldCheck, Truck } from 'lucide-react'
+import pagarMeSeal from '@/assets/pagar-me-checkout-seguro.png.asset.json'
 
 const RECLAME_AQUI_URL = 'https://www.reclameaqui.com.br/'
 
