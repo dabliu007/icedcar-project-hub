@@ -98,14 +98,14 @@ export function TechSpecs() {
       <h2 id="ficha-tecnica-title" className="sr-only">
         Ficha técnica
       </h2>
-      <div className="mx-auto max-w-xl">
+      <div className="mx-auto max-w-xl px-5 sm:px-0">
         <Image
           src="/media/ficha-tecnica.webp"
           alt="Ficha técnica do IcedCar: capacidade de 45 litros, até 60 latas, conserva o gelo por até 12 horas, dimensões 65 × 40 × 38 cm, estrutura rígida e personalização com carro e placa com seu nome"
           width={1141}
           height={1378}
           sizes="(min-width: 640px) 576px, 100vw"
-          className="h-auto w-full"
+          className="h-auto w-full rounded-3xl sm:rounded-none"
         />
         <div className="px-5">
           <a
