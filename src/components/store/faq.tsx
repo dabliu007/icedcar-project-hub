@@ -1,0 +1,60 @@
+import { Plus } from 'lucide-react'
+
+const faqs = [
+  {
+    q: 'Qual o prazo de entrega?',
+    a: 'Frete Grátis em cerca de 7 dias úteis ou Expresso (R$ 28,19) em até 3 dias úteis. Calcule pelo seu CEP na página do produto.',
+  },
+  {
+    q: 'Vocês entregam em todo o Brasil?',
+    a: 'Sim! Enviamos para todo o Brasil. As opções de frete e os prazos aparecem no checkout.',
+  },
+  {
+    q: 'E se meu carro não estiver na lista?',
+    a: 'Sem problema. Clique em "Não encontrou seu carro? Digite aqui" e informe marca, modelo e cor. A gente personaliza para você.',
+  },
+  {
+    q: 'Como acompanho meu pedido?',
+    a: 'Assim que o pedido é despachado, enviamos o código de rastreio no seu e-mail.',
+  },
+  { q: 'Quais formas de pagamento são aceitas?', a: 'Aceitamos Pix, com aprovação imediata, e cartão de crédito à vista ou em até 3x (parcelado com juros de 10%).' },
+  {
+    q: 'A compra é segura?',
+    a: 'Sim. Os pagamentos por Pix e cartão são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago.',
+  },
+  {
+    q: 'Posso trocar ou devolver?',
+    a: 'Pode. Você tem até 7 dias corridos após o recebimento para solicitar troca ou devolução, conforme o Código de Defesa do Consumidor.',
+  },
+  { q: 'Como falo com o atendimento?', a: 'Nosso atendimento responde de segunda a sábado, das 10h às 19h.' },
+]
+
+export function Faq() {
+  return (
+    <section id="faq" className="scroll-mt-20 border-y border-black/5 bg-cream px-5 py-12">
+      <div className="mx-auto max-w-2xl">
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Tire suas dúvidas</p>
+          <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">Perguntas frequentes</h2>
+        </div>
+
+        <div className="mt-6 divide-y divide-neutral-100 overflow-hidden rounded-2xl bg-white px-4 shadow-sm ring-1 ring-black/5">
+          {faqs.map((item) => (
+            <details key={item.q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left [&::-webkit-details-marker]:hidden">
+                <span className="text-sm font-semibold text-ink">{item.q}</span>
+                <span
+                  aria-hidden="true"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-cream text-ink transition-transform group-open:rotate-45 group-open:bg-cta group-open:text-white"
+                >
+                  <Plus className="size-3.5" />
+                </span>
+              </summary>
+              <p className="pb-4 text-sm leading-relaxed text-neutral-600">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

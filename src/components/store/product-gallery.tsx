@@ -1,0 +1,119 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Image from '@/lib/shims/image'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+const images = [
+  { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
+  { src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
+  { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
+  { src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
+  { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
+]
+
+export function ProductGallery() {
+  const [active, setActive] = useState(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const thumbsRef = useRef<HTMLDivElement>(null)
+
+  function handleScroll() {
+    const el = trackRef.current
+    if (!el || el.clientWidth === 0) return
+    const index = Math.round(el.scrollLeft / el.clientWidth)
+    if (index !== active) setActive(Math.min(Math.max(index, 0), images.length - 1))
+  }
+
+  function goTo(index: number) {
+    const el = trackRef.current
+    if (!el) return
+    const next = (index + images.length) % images.length
+    el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' })
+    setActive(next)
+  }
+
+  useEffect(() => {
+    const thumb = thumbsRef.current?.children[active] as HTMLElement | undefined
+    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+  }, [active])
+
+  return (
+    <div className="md:sticky md:top-24">
+      <div className="relative overflow-hidden bg-neutral-100 md:rounded-2xl">
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          aria-roledescription="carrossel"
+          aria-label="Fotos do produto"
+          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((img, i) => (
+            <div
+              key={img.src}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} de ${images.length}`}
+              className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always"
+            >
+              <Image
+                src={img.src || '/placeholder.svg'}
+                alt={img.alt}
+                fill
+                priority={i === 0}
+                loading={i === 0 ? undefined : 'lazy'}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
+          {'Até 34% OFF'}
+        </span>
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
+          {active + 1} / {images.length}
+        </span>
+
+        <button
+          type="button"
+          aria-label="Imagem anterior"
+          onClick={() => goTo(active - 1)}
+          className="absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+        >
+          <ChevronLeft className="size-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Próxima imagem"
+          onClick={() => goTo(active + 1)}
+          className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+        >
+          <ChevronRight className="size-4" />
+        </button>
+      </div>
+
+      <div
+        ref={thumbsRef}
+        className="flex gap-2 overflow-x-auto px-5 pt-3 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((img, i) => (
+          <button
+            key={img.src}
+            type="button"
+            aria-label={`Ver imagem ${i + 1}`}
+            aria-current={active === i}
+            onClick={() => goTo(i)}
+            className={cn(
+              'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg ring-2 ring-offset-2 transition md:w-16',
+              active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
+            )}
+          >
+            <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}

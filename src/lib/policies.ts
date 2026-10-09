@@ -1,0 +1,287 @@
+export const STORE_INFO = {
+  name: 'IcedCar',
+  email: 'atendimento@icedcar.com.br',
+  hours: 'Segunda a sexta, das 9h às 18h (exceto feriados)',
+  legalName: 'ICE CAR LTDA',
+  cnpj: '53.588.833/0001-81',
+  address: {
+    street: 'Av. V 8, s/n, Quadra 010, Lote 0001',
+    district: 'Ilda',
+    city: 'Aparecida de Goiânia',
+    state: 'GO',
+    zip: '74935-840',
+  },
+  updatedAt: '06 de outubro de 2026',
+}
+
+export const STORE_ADDRESS_LINE = `${STORE_INFO.address.street} - ${STORE_INFO.address.district}, ${STORE_INFO.address.city} - ${STORE_INFO.address.state}, CEP ${STORE_INFO.address.zip}`
+
+export type PolicySection = {
+  heading: string
+  paragraphs?: string[]
+  items?: string[]
+}
+
+export type Policy = {
+  slug: string
+  title: string
+  shortTitle: string
+  description: string
+  summary: string[]
+  sections: PolicySection[]
+}
+
+export const policies: Policy[] = [
+  {
+    slug: 'privacidade',
+    title: 'Política de Privacidade',
+    shortTitle: 'Privacidade',
+    description:
+      'Como a IcedCar coleta, usa e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).',
+    summary: [
+      'Usamos seus dados apenas para processar e entregar seu pedido.',
+      'Não vendemos nem alugamos seus dados para ninguém.',
+      'Pagamentos são processados por parceiros certificados: não armazenamos dados de cartão.',
+    ],
+    sections: [
+      {
+        heading: 'Quem é o responsável pelos seus dados',
+        paragraphs: [
+          'O controlador dos dados pessoais tratados neste site é a ICE CAR LTDA, inscrita no CNPJ 53.588.833/0001-81, com sede na Av. V 8, s/n, Quadra 010, Lote 0001, Bairro Ilda, Aparecida de Goiânia - GO, CEP 74935-840.',
+        ],
+      },
+      {
+        heading: 'Quais dados coletamos',
+        paragraphs: ['Coletamos somente o necessário para concluir sua compra e oferecer um bom atendimento:'],
+        items: [
+          'Dados de identificação: nome completo e CPF (exigido para emissão de nota fiscal).',
+          'Dados de contato: e-mail e telefone/WhatsApp.',
+          'Endereço de entrega.',
+          'Informações de personalização do produto, como modelo do carro e nome da placa.',
+          'Dados de navegação, como páginas visitadas e tipo de dispositivo, coletados por cookies.',
+        ],
+      },
+      {
+        heading: 'Para que usamos seus dados',
+        items: [
+          'Processar, produzir e entregar o seu pedido.',
+          'Enviar confirmações, atualizações de status e código de rastreio.',
+          'Prestar atendimento e resolver solicitações de troca ou devolução.',
+          'Emitir nota fiscal e cumprir obrigações legais.',
+          'Enviar novidades e ofertas, somente se você autorizar. Você pode cancelar a qualquer momento.',
+        ],
+      },
+      {
+        heading: 'Pagamentos e segurança',
+        paragraphs: [
+          'Todo o site é protegido por certificado SSL, que criptografa os dados trocados entre o seu navegador e nossos servidores.',
+          'Os pagamentos via Pix e cartão de crédito são processados por intermediadores certificados no padrão PCI-DSS. A IcedCar não tem acesso nem armazena o número completo do seu cartão.',
+        ],
+      },
+      {
+        heading: 'Compartilhamento de dados',
+        paragraphs: ['Compartilhamos dados apenas com parceiros essenciais para a operação, na medida do necessário:'],
+        items: [
+          'Transportadoras e Correios, para realizar a entrega.',
+          'Intermediadores de pagamento, para processar a cobrança.',
+          'Autoridades públicas, quando exigido por lei ou ordem judicial.',
+        ],
+      },
+      {
+        heading: 'Cookies',
+        paragraphs: [
+          'Utilizamos cookies para manter seu carrinho, entender como o site é usado e melhorar sua experiência. Você pode desativá-los nas configurações do seu navegador, mas algumas funções podem deixar de funcionar.',
+        ],
+      },
+      {
+        heading: 'Seus direitos (LGPD)',
+        paragraphs: ['De acordo com a Lei nº 13.709/2018, você pode, a qualquer momento:'],
+        items: [
+          'Confirmar se tratamos seus dados e solicitar acesso a eles.',
+          'Corrigir dados incompletos, inexatos ou desatualizados.',
+          'Solicitar a exclusão dos dados, exceto quando a guarda for exigida por lei.',
+          'Revogar o consentimento para o recebimento de comunicações.',
+        ],
+      },
+      {
+        heading: 'Por quanto tempo guardamos',
+        paragraphs: [
+          'Mantemos os dados pelo tempo necessário para cumprir as finalidades descritas e as obrigações legais, como as fiscais. Após esse período, eles são excluídos ou anonimizados.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'reembolso',
+    title: 'Política de Troca, Devolução e Reembolso',
+    shortTitle: 'Reembolso',
+    description:
+      'Prazos e etapas para solicitar troca, devolução ou reembolso de compras feitas na IcedCar, conforme o Código de Defesa do Consumidor.',
+    summary: [
+      '7 dias corridos após o recebimento para desistir da compra.',
+      'Produto com defeito? Trocamos ou devolvemos 100% do valor.',
+      'Reembolso no Pix em até 5 dias úteis ou estorno no cartão.',
+    ],
+    sections: [
+      {
+        heading: 'Direito de arrependimento',
+        paragraphs: [
+          'Conforme o artigo 49 do Código de Defesa do Consumidor, você pode desistir da compra em até 7 dias corridos, contados a partir da data de recebimento do produto.',
+          'Para isso, o produto deve estar sem sinais de uso, com todos os acessórios e, de preferência, na embalagem original. O frete de devolução nesse caso é por nossa conta.',
+        ],
+      },
+      {
+        heading: 'Produto com defeito ou avariado',
+        paragraphs: [
+          'Se o seu IcedCar chegar com defeito de fabricação ou avaria no transporte, entre em contato em até 7 dias após o recebimento, enviando fotos ou um vídeo do problema.',
+          'Após a análise, você escolhe: troca por um produto novo ou reembolso integral. Todo o custo do envio fica por nossa conta.',
+        ],
+      },
+      {
+        heading: 'Garantia',
+        paragraphs: [
+          'Nossos produtos possuem garantia contra defeitos de fabricação. A garantia não cobre danos causados por mau uso, quedas, exposição a fontes de calor ou desgaste natural.',
+        ],
+      },
+      {
+        heading: 'Produtos personalizados',
+        paragraphs: [
+          'Como cada IcedCar é personalizado com o modelo do seu carro e o nome da sua placa, pedimos que revise as informações com atenção antes de finalizar a compra. Erros de digitação informados pelo cliente não caracterizam defeito, mas você ainda pode exercer o direito de arrependimento dentro do prazo legal.',
+        ],
+      },
+      {
+        heading: 'Como solicitar',
+        items: [
+          'Envie um e-mail para o nosso atendimento com o número do pedido e o motivo da solicitação.',
+          'Nossa equipe responde em até 2 dias úteis com as instruções e o código de postagem.',
+          'Leve o produto embalado a uma agência dos Correios e informe o código recebido.',
+          'Assim que o produto chegar e for conferido, liberamos a troca ou o reembolso.',
+        ],
+      },
+      {
+        heading: 'Prazos de reembolso',
+        items: [
+          'Pix: devolução na mesma chave de origem em até 5 dias úteis após o recebimento do produto.',
+          'Cartão de crédito: solicitamos o estorno à operadora em até 5 dias úteis. O valor aparece em até 2 faturas, conforme o seu banco.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'termos',
+    title: 'Termos de Uso',
+    shortTitle: 'Termos de uso',
+    description: 'Regras e condições para utilização do site e compra de produtos da IcedCar.',
+    summary: [
+      'Ao comprar, você concorda com estes termos e com nossas políticas.',
+      'Preços e promoções podem mudar sem aviso, mas o valor do seu pedido é garantido.',
+      'Todo o conteúdo do site pertence à IcedCar.',
+    ],
+    sections: [
+      {
+        heading: 'Aceitação',
+        paragraphs: [
+          'Ao acessar este site ou realizar uma compra, você declara que leu e concorda com estes Termos de Uso, com a Política de Privacidade e com as demais políticas da loja.',
+        ],
+      },
+      {
+        heading: 'Cadastro e informações',
+        paragraphs: [
+          'Você é responsável pela veracidade dos dados informados no checkout, incluindo endereço de entrega e dados de personalização. Informações incorretas podem atrasar ou impedir a entrega.',
+        ],
+      },
+      {
+        heading: 'Preços, promoções e pagamento',
+        items: [
+          'Os preços são exibidos em reais (R$) e podem ser alterados sem aviso prévio. O valor confirmado no momento da compra é o que vale para o seu pedido.',
+          'Promoções e cupons têm prazo de validade e não são cumulativos, salvo indicação contrária.',
+          'Aceitamos Pix à vista e cartão de crédito em até 3 parcelas, com os acréscimos informados no checkout.',
+          'O pedido só entra em produção após a confirmação do pagamento.',
+        ],
+      },
+      {
+        heading: 'Imagens dos produtos',
+        paragraphs: [
+          'As imagens são ilustrativas e buscamos representar o produto com a maior fidelidade possível. Pequenas variações de cor podem ocorrer em função da tela do seu dispositivo.',
+        ],
+      },
+      {
+        heading: 'Propriedade intelectual',
+        paragraphs: [
+          'Marca, logotipo, textos, fotos, vídeos e o design deste site são de propriedade da IcedCar e não podem ser copiados ou reproduzidos sem autorização prévia por escrito.',
+        ],
+      },
+      {
+        heading: 'Uso adequado',
+        paragraphs: [
+          'É proibido utilizar o site para fins ilícitos, tentar acessar áreas restritas ou realizar compras fraudulentas. Pedidos suspeitos podem ser cancelados e o valor integralmente devolvido.',
+        ],
+      },
+      {
+        heading: 'Alterações e foro',
+        paragraphs: [
+          'Estes termos podem ser atualizados a qualquer momento, e a versão vigente estará sempre disponível nesta página. Eventuais conflitos serão resolvidos conforme a legislação brasileira, no foro do domicílio do consumidor.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'entrega',
+    title: 'Política de Entrega',
+    shortTitle: 'Entrega',
+    description: 'Prazos, formas de envio e rastreamento dos pedidos da IcedCar para todo o Brasil.',
+    summary: [
+      'Enviamos para todo o Brasil com código de rastreio.',
+      'Frete Grátis: cerca de 7 dias úteis. Expresso: até 3 dias úteis.',
+      'O prazo começa a contar após a confirmação do pagamento.',
+    ],
+    sections: [
+      {
+        heading: 'Formas de envio',
+        items: [
+          'Frete Grátis: sem custo, com prazo de cerca de 7 dias úteis.',
+          'Expresso: R$ 28,19, com prazo de até 3 dias úteis.',
+        ],
+        paragraphs: ['Você escolhe a forma de envio no checkout, onde também aparece o prazo calculado para o seu CEP.'],
+      },
+      {
+        heading: 'Quando o prazo começa',
+        paragraphs: [
+          'O prazo de entrega começa a contar a partir da confirmação do pagamento. No Pix, a confirmação é praticamente imediata. No cartão de crédito, pode levar até 2 dias úteis para a aprovação da operadora.',
+          'Como cada peça é personalizada, o pedido passa por produção e conferência antes de ser postado, etapa já incluída no prazo informado.',
+        ],
+      },
+      {
+        heading: 'Rastreamento',
+        paragraphs: [
+          'Assim que o pedido for postado, você recebe o código de rastreio por e-mail e pode acompanhar a entrega pelo site dos Correios.',
+        ],
+      },
+      {
+        heading: 'Endereço e recebimento',
+        items: [
+          'Confira o endereço com atenção no checkout. Alterações só são possíveis antes da postagem.',
+          'Qualquer pessoa no endereço pode receber o pedido.',
+          'Se não houver ninguém para receber, os Correios fazem novas tentativas ou deixam o pedido disponível para retirada na agência mais próxima.',
+          'Pedidos devolvidos ao remetente por endereço incorreto ou não retirados podem ser reenviados mediante novo pagamento do frete.',
+        ],
+      },
+      {
+        heading: 'Atrasos e extravios',
+        paragraphs: [
+          'Em períodos de alta demanda, greves ou eventos climáticos, os prazos dos Correios podem sofrer alterações. Se o seu pedido estiver atrasado ou o rastreio parar de atualizar, fale com a gente: acompanhamos o caso até a solução e, em caso de extravio, enviamos um novo produto sem custo.',
+        ],
+      },
+      {
+        heading: 'Recebeu com avaria?',
+        paragraphs: [
+          'Se a embalagem chegar violada ou danificada, registre fotos antes de abrir e entre em contato em até 7 dias. Resolvemos com troca ou reembolso, sem custo para você.',
+        ],
+      },
+    ],
+  },
+]
+
+export function getPolicy(slug: string) {
+  return policies.find((p) => p.slug === slug)
+}
