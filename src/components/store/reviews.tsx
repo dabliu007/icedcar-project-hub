@@ -30,7 +30,7 @@ const reviews = [
   {
     name: 'Lucas Ferreira',
     car: 'Honda Civic',
-    image: '/media/testimonials/lucas-ferreira-civic.png',
+    image: '/media/testimonials/lucas-ferreira-civic.webp',
     text: 'Sou apaixonado no meu Civic e quando vi esse cooler já quis fazer um igual kkk. Chegou muito bem embalado e gela demais.',
   },
   {
