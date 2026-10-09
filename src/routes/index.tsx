@@ -54,7 +54,7 @@ export const Route = createFileRoute('/')({
                 '@type': 'Offer',
                 url: `${SITE}/`,
                 priceCurrency: 'BRL',
-                price: '147.90',
+                price: '249.90',
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 shippingDetails: {
