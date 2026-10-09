@@ -2,7 +2,7 @@
 
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
-import { useRouter } from 'next/navigation'
+import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { ChevronDown, ChevronRight, ShoppingBag } from 'lucide-react'
@@ -27,7 +27,7 @@ import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
 
 export function CheckoutFlow() {
-  const router = useRouter()
+  const navigate = useNavigate()
   const { items, subtotal, shipping, extraDays, setShipping, setCep, setOpen, clear } = useCart()
   const [step, setStep] = useState<CheckoutStep>('informacoes')
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
@@ -53,7 +53,7 @@ export function CheckoutFlow() {
   }
 
   const backToCart = () => {
-    router.push('/')
+    navigate({ to: '/' })
     setOpen(true)
   }
 
