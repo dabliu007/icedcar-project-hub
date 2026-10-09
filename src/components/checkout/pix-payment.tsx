@@ -19,7 +19,7 @@ const PIX_STEPS = [
   'Toque em "Copiar código Pix" acima.',
   'Abra o app do seu banco e entre na área Pix.',
   'Escolha "Pix Copia e Cola" e cole o código. Se preferir, escaneie o QR Code.',
-  'Confira o valor e o recebedor ICE CAR LTDA e confirme o pagamento.',
+  'Confira o valor e o recebedor Pagar Me e confirme o pagamento.',
   'Pronto! Esta página confirma seu pedido automaticamente em poucos segundos.',
 ]
 
@@ -91,6 +91,13 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
           {copied ? 'Código copiado' : 'Copiar código Pix'}
         </button>
+
+        <div className="w-full rounded-lg border border-success/25 bg-success/5 p-3">
+          <p className="text-sm font-semibold text-ink">Beneficiário: Pagar Me</p>
+          <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
+            A Pagar Me é a empresa intermediadora de pagamentos, responsável pelos pagamentos online desta loja.
+          </p>
+        </div>
       </div>
 
       <div className="rounded-lg bg-neutral-50 p-5">
