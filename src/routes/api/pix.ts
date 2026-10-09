@@ -6,7 +6,7 @@ import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbre
 
 const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
 
-const ALLOWED_UNIT_PRICES = [147.9]
+const ALLOWED_UNIT_PRICES = [197]
 const MAX_TOTAL_QUANTITY = 10
 
 const toCents = (value: number) => Math.round(value * 100)
