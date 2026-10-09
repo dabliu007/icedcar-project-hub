@@ -66,7 +66,7 @@ export function FooterSeals() {
 
         <div>
           <h3 className="text-xs font-bold tracking-widest text-white/60 uppercase">Segurança e reputação</h3>
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3 flex flex-wrap items-center gap-3">
             <a
               href={RECLAME_AQUI_URL}
               target="_blank"
@@ -90,14 +90,14 @@ export function FooterSeals() {
                 className="h-10 w-auto"
               />
             </div>
+            <Image
+              src={pagarMeSeal.url}
+              alt="Checkout seguro processado pela Pagar.me"
+              width={1200}
+              height={483}
+              className="h-11 w-auto shrink-0"
+            />
           </div>
-          <Image
-            src={pagarMeSeal.url}
-            alt="Checkout seguro processado pela Pagar.me"
-            width={1200}
-            height={483}
-            className="mt-3 h-16 w-auto"
-          />
         </div>
       </div>
     </section>
