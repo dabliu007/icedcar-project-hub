@@ -28,8 +28,8 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
-const PRICE = 147.9
-const COMPARE_AT = 184.9
+const PRICE = 197
+const COMPARE_AT = 262.9
 
 const highlights = [
   'Mantém gelado por até 12 horas',
