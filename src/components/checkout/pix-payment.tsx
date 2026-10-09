@@ -5,6 +5,8 @@ import useSWR from 'swr'
 import QRCode from 'qrcode'
 import { Check, Copy, Loader2 } from 'lucide-react'
 import { formatBRL } from '@/components/store/cart-context'
+import Image from '@/lib/shims/image'
+import pagarMeSeal from '@/assets/pagar-me-checkout-seguro.png.asset.json'
 
 export type PixCharge = {
   transactionId: string
@@ -97,6 +99,16 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
             A Pagar Me é a empresa intermediadora de pagamentos, responsável pelos pagamentos online desta loja.
           </p>
+        </div>
+
+        <div className="flex w-full justify-center">
+          <Image
+            src={pagarMeSeal.url}
+            alt="Checkout seguro processado pela Pagar.me"
+            width={1200}
+            height={483}
+            className="h-16 w-auto"
+          />
         </div>
       </div>
 
