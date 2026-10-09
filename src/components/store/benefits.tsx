@@ -1,38 +1,20 @@
 import Image from '@/lib/shims/image'
 import { ShieldCheck, Truck, Undo2 } from 'lucide-react'
 
-const marqueeItems = [
-  'Frete grátis para todo o Brasil',
-  'Garantia de 2 anos',
-  'Personalizado com seu carro',
-  'Gelado por até 12 horas',
-  '7 dias para troca',
-  'Pix ou cartão em até 3x',
-]
-
 export function TrustMarquee() {
-  const items = [...marqueeItems, ...marqueeItems]
   return (
-    <div className="overflow-hidden bg-ink py-3" aria-label="Vantagens IcedCar">
-      <ul className="flex w-max animate-marquee gap-8 motion-reduce:animate-none">
-        {items.map((item, i) => (
-          <li
-            key={`${item}-${i}`}
-            aria-hidden={i >= marqueeItems.length}
-            className="flex items-center gap-8 text-xs font-bold uppercase tracking-wider whitespace-nowrap text-white"
-          >
-            {item}
-            <span className="size-1.5 rounded-full bg-cta" aria-hidden="true" />
-          </li>
-        ))}
-      </ul>
+    <div className="bg-ink px-5 py-3.5">
+      <p className="mx-auto flex max-w-6xl items-center justify-center gap-2 text-center text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
+        <Truck className="size-4 shrink-0 text-cta" aria-hidden="true" />
+        Frete grátis para todo o Brasil
+      </p>
     </div>
   )
 }
 
 export function Benefits() {
   return (
-    <section className="bg-ink" aria-labelledby="beneficios-title">
+    <section className="bg-white py-10" aria-labelledby="beneficios-title">
       <h2 id="beneficios-title" className="sr-only">
         Muito mais que um cooler
       </h2>
@@ -43,7 +25,7 @@ export function Benefits() {
           width={1150}
           height={1367}
           sizes="(min-width: 640px) 576px, 100vw"
-          className="h-auto w-full rounded-3xl sm:rounded-none"
+          className="h-auto w-full rounded-3xl"
         />
       </div>
     </section>
