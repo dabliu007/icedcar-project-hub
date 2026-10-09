@@ -10,19 +10,63 @@ import { Reviews } from '@/components/store/reviews'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 
-const title = 'IcedCar – O cooler personalizado com a cara do seu carro'
+const SITE = 'https://icedcar.shop'
+const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
 const description =
-  'Do primeiro gelo à última gelada: personalize seu IcedCar com seu carro e seu nome na placa.'
+  'Cooler térmico personalizado com o seu carro e seu nome na placa. Presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'
+const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       { title },
       { name: 'description', content: description },
+      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome, presente para quem ama carros, cooler térmico personalizado, IcedCar' },
+      { name: 'robots', content: 'index, follow, max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
-      { property: 'og:type', content: 'website' },
+      { property: 'og:type', content: 'product' },
+      { property: 'og:url', content: `${SITE}/` },
+      { property: 'og:site_name', content: 'IcedCar' },
+      { property: 'og:locale', content: 'pt_BR' },
+      { property: 'og:image', content: image },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: image },
+    ],
+    links: [{ rel: 'canonical', href: `${SITE}/` }],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            { '@type': 'Organization', name: 'IcedCar', url: SITE, logo: `${SITE}/brand/icedcar-logo.svg` },
+            { '@type': 'WebSite', name: 'IcedCar', url: SITE, inLanguage: 'pt-BR' },
+            {
+              '@type': 'Product',
+              name: 'IcedCar – Cooler personalizado com seu carro e nome na placa',
+              description,
+              image: [image],
+              brand: { '@type': 'Brand', name: 'IcedCar' },
+              offers: {
+                '@type': 'Offer',
+                url: `${SITE}/`,
+                priceCurrency: 'BRL',
+                price: '197.00',
+                availability: 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+                shippingDetails: {
+                  '@type': 'OfferShippingDetails',
+                  shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'BRL' },
+                  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BR' },
+                },
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Page,
