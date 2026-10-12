@@ -22,7 +22,7 @@ export const Route = createFileRoute('/')({
     meta: [
       { title },
       { name: 'description', content: description },
-      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome, presente para quem ama carros, cooler térmico personalizado, IcedCar' },
+      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome na placa, cooler caminhonete, cooler RAM, cooler Hilux, presente para quem ama carros, presente criativo, cooler térmico personalizado, IcedCar, Ice Car' },
       { name: 'robots', content: 'index, follow, max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
