@@ -9,6 +9,7 @@ import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
+import { FraudAlertModal } from '@/components/store/fraud-alert-modal'
 
 const SITE = 'https://icedcar.shop'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -75,6 +76,7 @@ export const Route = createFileRoute('/')({
 function Page() {
   return (
     <>
+      <FraudAlertModal />
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-12 md:px-6 md:py-10">
