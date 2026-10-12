@@ -28,8 +28,8 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
-const PRICE = 249.9
-const COMPARE_AT = 357
+const PRICE = 147.9
+const COMPARE_AT = 211.29
 
 const highlights = [
   'Mantém gelado por até 12 horas',
@@ -158,7 +158,8 @@ export function ProductPurchase() {
       ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
       content_name: PRODUCT_TITLE,
     })
-    if (openCart) setOpen(true)
+    void openCart; void setOpen
+    window.location.href = "https://checkout.icecar.com.br/VCCL1O8SDA04"
   }
 
   return (
