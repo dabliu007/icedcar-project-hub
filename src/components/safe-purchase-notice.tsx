@@ -13,6 +13,9 @@ export function SafePurchaseNotice({ className }: { className?: string }) {
           <span className="font-semibold text-ink">Seu dinheiro protegido:</span> o valor fica retido pela Pagar Me
           (intermediadora) e só é repassado ao lojista depois que você recebe e confirma o recebimento do pedido.
         </p>
+        <p className="text-pretty text-[13px] leading-relaxed text-neutral-600">
+          Além de utilizarmos a plataforma de pagamentos do Mercado Livre para a sua compra ser 100% segura.
+        </p>
       </div>
     </div>
   )
