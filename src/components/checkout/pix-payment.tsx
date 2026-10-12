@@ -99,6 +99,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
             A Pagar Me é a empresa intermediadora de pagamentos, responsável pelos pagamentos online desta loja.
           </p>
+          <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
+            Além de utilizarmos a plataforma de pagamentos do Mercado Livre para a sua compra ser 100% segura.
+          </p>
         </div>
 
         <div className="flex w-full justify-center">

@@ -13,6 +13,7 @@ import { MAX_INSTALLMENTS, installmentTotal, installmentValue } from '@/lib/pric
 
 
 import { CarPicker, type CarSelection } from './car-picker'
+import { SecureRedirectOverlay } from './secure-redirect-overlay'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -30,6 +31,8 @@ import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 const PRODUCT_TITLE = 'IcedCar personalizado'
 const PRICE = 147.9
 const COMPARE_AT = 211.29
+const CHECKOUT_URL = 'https://checkout.icecar.com.br/VCCL1O8SDA04'
+const REDIRECT_DELAY_MS = 5000
 
 const highlights = [
   'Mantém gelado por até 12 horas',
@@ -110,6 +113,7 @@ export function ProductPurchase() {
   const [color, setColor] = useState('')
   const [plateName, setPlateName] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [redirecting, setRedirecting] = useState(false)
 
   const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
@@ -159,11 +163,15 @@ export function ProductPurchase() {
       content_name: PRODUCT_TITLE,
     })
     void openCart; void setOpen
-    window.location.href = "https://checkout.icecar.com.br/VCCL1O8SDA04"
+    setRedirecting(true)
+    window.setTimeout(() => {
+      window.location.href = CHECKOUT_URL
+    }, REDIRECT_DELAY_MS)
   }
 
   return (
     <div id="comprar" className="flex scroll-mt-20 flex-col">
+      {redirecting && <SecureRedirectOverlay />}
       <a href="#avaliacoes" className="flex items-center gap-1.5 text-sm">
         <Stars className="size-3.5" />
         <span className="font-semibold text-ink">4,9</span>
@@ -389,15 +397,19 @@ export function ProductPurchase() {
       <button
         id="comprar-cta"
         type="button"
+        disabled={redirecting}
+        aria-busy={redirecting}
         onClick={() => handleAdd(true)}
-        className="mt-5 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99]"
+        className="mt-5 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
       >
         Comprar agora
       </button>
       <button
         type="button"
+        disabled={redirecting}
+        aria-busy={redirecting}
         onClick={() => handleAdd(false)}
-        className="mt-2 h-11 rounded-xl border border-neutral-200 text-sm font-semibold text-ink transition-colors hover:border-ink"
+        className="mt-2 h-11 rounded-xl border border-neutral-200 text-sm font-semibold text-ink transition-colors hover:border-ink disabled:cursor-wait disabled:opacity-70"
       >
         Adicionar ao carrinho
       </button>
