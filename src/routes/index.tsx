@@ -11,7 +11,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { FraudAlertModal } from '@/components/store/fraud-alert-modal'
 
-const SITE = 'https://icedcar.shop'
+const SITE = 'https://icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
 const description =
   'Cooler térmico personalizado com o seu carro e seu nome na placa. Presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/')({
     meta: [
       { title },
       { name: 'description', content: description },
-      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome, presente para quem ama carros, cooler térmico personalizado, IcedCar' },
+      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome na placa, cooler caminhonete, cooler RAM, cooler Hilux, presente para quem ama carros, presente criativo, cooler térmico personalizado, IcedCar, Ice Car' },
       { name: 'robots', content: 'index, follow, max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },

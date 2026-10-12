@@ -3,4 +3,4 @@ Allow: /
 Disallow: /checkout
 Disallow: /api/
 
-Sitemap: https://icedcar.shop/sitemap.xml
+Sitemap: https://icecar.com.br/sitemap.xml
