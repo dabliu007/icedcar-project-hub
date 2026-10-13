@@ -70,7 +70,7 @@ export function ProductGallery() {
         </div>
 
         <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
-          {'Até 34% OFF'}
+          {'Até 30% OFF'}
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
           {active + 1} / {images.length}
