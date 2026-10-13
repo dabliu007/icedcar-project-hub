@@ -67,6 +67,16 @@ export function CarPicker({
   const models = useSWRImmutable(brand ? `/api/fipe?brand=${brand.code}` : null, fetcher)
   const years = useSWRImmutable(brand && model ? `/api/fipe?brand=${brand.code}&model=${model.code}` : null, fetcher)
 
+  // If the FIPE lookup fails, fall back to a generic year list so the purchase never blocks.
+  const yearOptions: Option[] | undefined =
+    years.data ??
+    (years.error
+      ? Array.from({ length: new Date().getFullYear() + 2 - 1980 }, (_, i) => {
+          const y = String(new Date().getFullYear() + 1 - i)
+          return { code: y, name: y }
+        })
+      : undefined)
+
   const filtered = useMemo(() => {
     const list = models.data ?? []
     const terms = normalize(query).split(/\s+/).filter(Boolean)
@@ -197,10 +207,10 @@ export function CarPicker({
       {brand && model && (
         <div>
           <SubLabel step="3.">Ano</SubLabel>
-          <Status loading={years.isLoading} error={years.error} onRetry={() => years.mutate()} />
-          {years.data && (
+          <Status loading={years.isLoading} error={null} onRetry={() => years.mutate()} />
+          {yearOptions && (
             <div className="grid grid-cols-4 gap-2" role="group" aria-label="Ano do carro">
-              {years.data.map((y) => (
+              {yearOptions.map((y) => (
                 <button
                   key={y.code}
                   type="button"
