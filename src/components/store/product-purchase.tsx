@@ -30,8 +30,8 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
-const PRICE = 269.9
-const COMPARE_AT = 385.57
+const PRICE = 197
+const COMPARE_AT = 281.43
 const REDIRECT_DELAY_MS = 5000
 
 const highlights = [
@@ -105,7 +105,8 @@ export function ProductPurchase() {
   const { addItem, setOpen } = useCart()
   const navigate = useNavigate()
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
-  const model = car.brand && car.model && car.year ? `${car.brand.name} ${car.model.name} ${car.year}` : ''
+  const model =
+    car.brand && car.model && car.year.length === 4 ? `${car.brand.name} ${car.model.name} ${car.year}` : ''
   const [manual, setManual] = useState(false)
   const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
@@ -137,7 +138,7 @@ export function ProductPurchase() {
     if (manual && !customComplete) message = 'Preencha a marca, o modelo e o ano do seu carro.'
     else if (!manual && !car.brand) message = 'Escolha a marca do seu carro.'
     else if (!manual && !car.model) message = 'Escolha o modelo do seu carro.'
-    else if (!manual && !car.year) message = 'Escolha o ano do seu carro.'
+    else if (!manual && (!car.year || car.year.length !== 4)) message = 'Digite o ano do seu carro (4 números).'
     else if (!carView) message = 'Escolha se deseja a parte frontal ou traseira do carro.'
     else if (!color) message = 'Escolha a cor do seu carro.'
     if (message) {
@@ -226,7 +227,7 @@ export function ProductPurchase() {
               onChange={(next) => {
                 setCar(next)
                 if (error) setError(null)
-                if (next.brand && next.model && next.year) {
+                if (next.brand && next.model && next.year.length === 4) {
                   trackCustomize(`${next.brand.name} ${next.model.name} ${next.year}`)
                 }
               }}

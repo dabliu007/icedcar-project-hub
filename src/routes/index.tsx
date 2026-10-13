@@ -9,7 +9,6 @@ import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
-import { FraudAlertModal } from '@/components/store/fraud-alert-modal'
 
 const SITE = 'https://icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -55,7 +54,7 @@ export const Route = createFileRoute('/')({
                 '@type': 'Offer',
                 url: `${SITE}/`,
                 priceCurrency: 'BRL',
-                price: '269.90',
+                price: '197.00',
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 shippingDetails: {
@@ -76,7 +75,6 @@ export const Route = createFileRoute('/')({
 function Page() {
   return (
     <>
-      <FraudAlertModal />
       <SiteHeader />
       <main>
         <section className="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-12 md:px-6 md:py-10">

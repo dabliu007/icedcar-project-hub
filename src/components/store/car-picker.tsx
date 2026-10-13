@@ -65,17 +65,6 @@ export function CarPicker({
 
   const brands = useSWRImmutable('/api/fipe?list=popular', fetcher)
   const models = useSWRImmutable(brand ? `/api/fipe?brand=${brand.code}` : null, fetcher)
-  const years = useSWRImmutable(brand && model ? `/api/fipe?brand=${brand.code}&model=${model.code}` : null, fetcher)
-
-  // If the FIPE lookup fails, fall back to a generic year list so the purchase never blocks.
-  const yearOptions: Option[] | undefined =
-    years.data ??
-    (years.error
-      ? Array.from({ length: new Date().getFullYear() + 2 - 1980 }, (_, i) => {
-          const y = String(new Date().getFullYear() + 1 - i)
-          return { code: y, name: y }
-        })
-      : undefined)
 
   const filtered = useMemo(() => {
     const list = models.data ?? []
@@ -206,27 +195,25 @@ export function CarPicker({
 
       {brand && model && (
         <div>
-          <SubLabel step="3.">Ano</SubLabel>
-          <Status loading={years.isLoading} error={null} onRetry={() => years.mutate()} />
-          {yearOptions && (
-            <div className="grid grid-cols-4 gap-2" role="group" aria-label="Ano do carro">
-              {yearOptions.map((y) => (
-                <button
-                  key={y.code}
-                  type="button"
-                  aria-pressed={year === y.code}
-                  onClick={() => onChange({ brand, model, year: y.code })}
-                  className={cn(
-                    'flex h-10 items-center justify-center rounded-lg border text-sm transition-colors',
-                    year === y.code
-                      ? 'border-cta bg-cta/5 font-semibold text-cta'
-                      : 'border-neutral-200 bg-white font-medium text-ink hover:border-neutral-400',
-                  )}
-                >
-                  {y.name}
-                </button>
-              ))}
-            </div>
+          <label htmlFor="car-year">
+            <SubLabel step="3.">Ano</SubLabel>
+          </label>
+          <input
+            id="car-year"
+            type="text"
+            inputMode="numeric"
+            maxLength={4}
+            value={year}
+            onChange={(e) => {
+              const onlyNums = e.target.value.replace(/\D/g, '').slice(0, 4)
+              onChange({ brand, model, year: onlyNums })
+            }}
+            placeholder="Digite o ano (ex.: 2022)"
+            autoComplete="off"
+            className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm"
+          />
+          {year.length > 0 && year.length < 4 && (
+            <p className="mt-1 text-xs text-neutral-400">Digite os 4 números do ano (ex.: 2022)</p>
           )}
         </div>
       )}
