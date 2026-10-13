@@ -14,6 +14,7 @@ import { MAX_INSTALLMENTS, installmentTotal, installmentValue } from '@/lib/pric
 
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
+import { useNavigate } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -31,7 +32,6 @@ import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 const PRODUCT_TITLE = 'IcedCar personalizado'
 const PRICE = 147.9
 const COMPARE_AT = 211.29
-const CHECKOUT_URL = 'https://checkout.icecar.com.br/VCCL1O8SDA04'
 const REDIRECT_DELAY_MS = 5000
 
 const highlights = [
@@ -103,6 +103,7 @@ function OptionButton({
 
 export function ProductPurchase() {
   const { addItem, setOpen } = useCart()
+  const navigate = useNavigate()
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
   const model = car.brand && car.model && car.year ? `${car.brand.name} ${car.model.name} ${car.year}` : ''
   const [manual, setManual] = useState(false)
@@ -165,7 +166,8 @@ export function ProductPurchase() {
     void openCart; void setOpen
     setRedirecting(true)
     window.setTimeout(() => {
-      window.location.href = CHECKOUT_URL
+      setRedirecting(false)
+      void navigate({ to: '/checkout' })
     }, REDIRECT_DELAY_MS)
   }
 
