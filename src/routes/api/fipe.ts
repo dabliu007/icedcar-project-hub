@@ -12,9 +12,17 @@ const HEADERS = {
 }
 
 async function getJson(url: string) {
-  const res = await fetch(url, { headers: HEADERS })
-  if (!res.ok) throw new Error(`FIPE ${res.status}`)
-  return res.json()
+  let lastErr: unknown
+  for (let i = 0; i < 2; i++) {
+    try {
+      const res = await fetch(url, { headers: HEADERS, cf: { cacheTtl: 86400, cacheEverything: true } } as RequestInit)
+      if (res.ok) return res.json()
+      lastErr = new Error(`FIPE ${res.status}`)
+    } catch (e) {
+      lastErr = e
+    }
+  }
+  throw lastErr
 }
 
 // v2 path equivalent of a v1 path, converting the response to v1 shape.
