@@ -10,7 +10,7 @@ import { PlatePreview } from './plate-preview'
 import { AiCoolerPreview } from './ai-cooler-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { COMPARE_AT, PRICE, pixDiscount } from '@/lib/pricing'
+import { COMPARE_AT, PRICE } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -187,9 +187,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               <span className="text-xs font-semibold text-success">{discount}% OFF</span>
             </div>
             <div className="text-3xl font-bold tracking-tight text-ink">{formatBRL(PRICE)}</div>
-            <p className="mt-1 text-sm font-medium text-success">
-              {formatBRL(PRICE - pixDiscount(PRICE))} no Pix (10% de desconto)
-            </p>
           </div>
 
           <ul className="mt-5 flex flex-wrap gap-2">
