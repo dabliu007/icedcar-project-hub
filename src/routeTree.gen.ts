@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
@@ -38,6 +39,12 @@ const ApiPixRoute = ApiPixRouteImport.update({
   path: '/api/pix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoolerPersonalizadoModeloRoute =
+  CoolerPersonalizadoModeloRouteImport.update({
+    id: '/cooler-personalizado/$modelo',
+    path: '/cooler-personalizado/$modelo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
   id: '/politicas/$slug',
   path: '/politicas/$slug',
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
@@ -85,6 +94,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/api/fipe'
     | '/api/pix'
+    | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
     | '/api/webhooks/codefy'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/api/fipe'
     | '/api/pix'
+    | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
     | '/api/webhooks/codefy'
@@ -117,6 +129,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/api/fipe'
     | '/api/pix'
+    | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
     | '/api/webhooks/codefy'
@@ -128,6 +141,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
@@ -161,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pix'
       fullPath: '/api/pix'
       preLoaderRoute: typeof ApiPixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cooler-personalizado/$modelo': {
+      id: '/cooler-personalizado/$modelo'
+      path: '/cooler-personalizado/$modelo'
+      fullPath: '/cooler-personalizado/$modelo'
+      preLoaderRoute: typeof CoolerPersonalizadoModeloRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politicas/$slug': {
@@ -210,6 +231,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
