@@ -5,7 +5,7 @@ import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
-import { ChevronDown, LockKeyhole, ShoppingBag } from 'lucide-react'
+import { ChevronDown, Headphones, LockKeyhole, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
@@ -123,50 +123,23 @@ export function CheckoutFlow() {
 
   const submitCheckout = () => handlePay('pix')
 
-  const stepSubtitle: Record<1 | 2 | 3, string> = {
-    1: 'Preencha seus dados para continuar.',
-    2: 'Escolha o endereço e o frete.',
-    3: 'Escolha a forma de pagamento.',
-  }
-
   return (
     <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
+          <span className="size-5" aria-hidden="true" />
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
             <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={120} height={40} priority />
           </Link>
-          <ol aria-label="Etapas do checkout" className="hidden items-center gap-2 text-sm md:flex">
-            {CHECKOUT_STEPS.map((s, i) => (
-              <li key={s.id} className="flex items-center gap-2">
-                {i > 0 && <span aria-hidden="true" className="h-px w-8 bg-border" />}
-                <button
-                  type="button"
-                  disabled={i + 1 >= step}
-                  onClick={() => goToStep((i + 1) as 1 | 2 | 3)}
-                  aria-label={i + 1 < step ? `Voltar para ${STEP_LABELS[i]}` : undefined}
-                  className={cn(
-                    'flex size-7 items-center justify-center rounded-full border text-xs font-bold',
-                    i + 1 <= step ? 'border-primary bg-primary text-primary-foreground' : 'border-foreground/40 text-foreground',
-                    i + 1 < step && 'cursor-pointer',
-                  )}
-                >
-                  {i + 1}
-                </button>
-                <span className={i + 1 === step ? 'font-semibold' : 'text-muted-foreground'}>{STEP_LABELS[i]}</span>
-              </li>
-            ))}
-          </ol>
-          <span className="flex items-center gap-2 text-right">
-            <LockKeyhole className="size-5 shrink-0" aria-hidden="true" />
-            <span className="leading-tight">
-              <span className="block text-xs font-semibold sm:text-sm">Ambiente 100% seguro</span>
-              <span className="hidden text-xs text-muted-foreground sm:block">Seus dados estão protegidos</span>
-            </span>
-          </span>
+          <LockKeyhole className="size-5 shrink-0" aria-label="Ambiente 100% seguro" />
         </div>
       </header>
-
+      {!order && !pixCharge && items.length > 0 && (
+        <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
+          <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
+          <p className="text-xs opacity-80">Finalize seu pedido em poucos passos, com ambiente 100% seguro.</p>
+        </div>
+      )}
       {order ? (
         <OrderConfirmed order={order} />
       ) : pixCharge ? (
@@ -183,75 +156,114 @@ export function CheckoutFlow() {
         </div>
       ) : (
         <>
-          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-8 lg:py-8">
-            <main className="flex min-w-0 flex-col gap-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-primary md:hidden">Etapa {step} de 3</p>
-                <h1 className="text-2xl font-bold leading-tight sm:text-3xl">Finalizar pedido</h1>
-                <p className="text-sm text-muted-foreground">{stepSubtitle[step]}</p>
-              </div>
+          <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-5">
+            <ol aria-label="Etapas do checkout" className="relative grid grid-cols-3 px-2">
+              <span aria-hidden="true" className="absolute left-[16.6%] right-[16.6%] top-4 h-0.5 bg-border" />
+              <span
+                aria-hidden="true"
+                className="absolute left-[16.6%] top-4 h-0.5 bg-checkout-dark transition-all"
+                style={{ width: `${(step - 1) * 33.3}%` }}
+              />
+              {CHECKOUT_STEPS.map((s, i) => {
+                const n = (i + 1) as 1 | 2 | 3
+                const done = n <= step
+                return (
+                  <li key={s.id} className="relative flex flex-col items-center gap-1.5 text-center">
+                    <button
+                      type="button"
+                      disabled={n >= step}
+                      onClick={() => goToStep(n)}
+                      aria-label={n < step ? `Voltar para ${STEP_LABELS[i]}` : undefined}
+                      className={cn(
+                        'flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold',
+                        done ? 'border-checkout-dark bg-checkout-dark text-checkout-dark-foreground' : 'border-border bg-checkout-page text-muted-foreground',
+                      )}
+                    >
+                      {n}
+                    </button>
+                    <span className={cn('text-[11px]', n === step ? 'font-semibold text-foreground' : 'text-muted-foreground')}>{STEP_LABELS[i]}</span>
+                  </li>
+                )
+              })}
+            </ol>
 
-              <div className="rounded-xl border border-border bg-card shadow-sm lg:hidden">
-                <button
-                  type="button"
-                  onClick={() => setSummaryOpen((o) => !o)}
-                  aria-expanded={summaryOpen}
-                  aria-controls="mobile-summary"
-                  className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
-                >
-                  <span className="flex items-center gap-2 text-sm font-semibold text-primary">
-                    <ShoppingBag className="size-4" aria-hidden="true" />
-                    {summaryOpen ? 'Ocultar' : 'Ver'} resumo do pedido
-                    <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
-                  </span>
-                  <span className="shrink-0 text-base font-bold">{formatBRL(displayTotal)}</span>
-                </button>
-                {summaryOpen && (
-                  <div id="mobile-summary" className="border-t border-border p-4">
-                    <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
-                  </div>
-                )}
-              </div>
-
-              {step > 1 && (
-                <button
-                  type="button"
-                  onClick={() => goToStep((step - 1) as 1 | 2)}
-                  className="flex items-center gap-1 self-start text-sm font-semibold text-primary"
-                >
-                  ← Voltar para {step === 2 ? 'identificação' : 'entrega'}
-                </button>
+            <section aria-label="Resumo do pedido" className="rounded-xl border border-border bg-card shadow-sm">
+              <button
+                type="button"
+                onClick={() => setSummaryOpen((o) => !o)}
+                aria-expanded={summaryOpen}
+                aria-controls="order-summary"
+                className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
+              >
+                <span className="text-xs font-bold uppercase tracking-wide text-foreground">
+                  Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
+                </span>
+                <span className="flex items-center gap-2">
+                  {!summaryOpen && <span className="text-sm font-bold">{formatBRL(displayTotal)}</span>}
+                  <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
+                </span>
+              </button>
+              {summaryOpen && (
+                <div id="order-summary" className="border-t border-border p-4">
+                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
+                </div>
               )}
+            </section>
 
-              {step === 1 && <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />}
-              {step === 2 && (
-                <StepDelivery
-                  info={info}
-                  onChange={setInfo}
-                  onValid={submitDelivery}
-                  shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
-                />
-              )}
-              {step === 3 && (
-                <StepPayment
-                  total={displayTotal}
-                  onCardAttempted={() => setCardAttempted(true)}
-                  onSubmit={submitCheckout}
-                  loading={paying}
-                  error={payError}
-                />
-              )}
-            </main>
+            {step === 1 && <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />}
+            {step === 2 && (
+              <StepDelivery
+                info={info}
+                onChange={setInfo}
+                onValid={submitDelivery}
+                onBack={() => goToStep(1)}
+                shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
+              />
+            )}
+            {step === 3 && (
+              <StepPayment
+                total={displayTotal}
+                onCardAttempted={() => setCardAttempted(true)}
+                onSubmit={submitCheckout}
+                onBack={() => goToStep(2)}
+                loading={paying}
+                error={payError}
+              />
+            )}
 
-            <aside aria-label="Resumo do pedido" className="hidden lg:block">
-              <div className="sticky top-24 rounded-xl border border-border bg-card p-5 shadow-sm">
-                <OrderSummary items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
-              </div>
-            </aside>
+            <TrustCard />
           </div>
         </>
       )}
       <CheckoutFooter />
     </div>
+  )
+}
+
+const TRUST_ITEMS = [
+  { icon: ShieldCheck, title: 'Compra 100% Segura', text: 'Seus dados são protegidos com criptografia e ambiente seguro do início ao fim.' },
+  { icon: Truck, title: 'Entrega Garantida', text: 'Acompanhe seu pedido até a sua casa, com frete grátis para todo o Brasil.' },
+  { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria em Aparecida de Goiânia (GO).' },
+  { icon: Headphones, title: 'Atendimento Humanizado', text: 'Nossa equipe está pronta para te atender antes, durante e depois da compra.' },
+]
+
+function TrustCard() {
+  return (
+    <section aria-label="Garantias" className="rounded-xl border border-border bg-card px-4 shadow-sm">
+      {TRUST_ITEMS.map(({ icon: Icon, title, text }) => (
+        <div key={title} className="flex gap-3 border-b border-border py-4 last:border-b-0">
+          <Icon className="mt-5 size-6 shrink-0 text-foreground" aria-hidden="true" />
+          <div className="min-w-0">
+            <div className="flex gap-0.5" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-3.5 fill-checkout-star text-checkout-star" />
+              ))}
+            </div>
+            <p className="mt-1 text-sm font-bold text-foreground">{title}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">{text}</p>
+          </div>
+        </div>
+      ))}
+    </section>
   )
 }

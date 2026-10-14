@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, CheckCircle2, CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
+import { CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
-import { formatBRL } from '@/components/store/cart-context'
 import { SectionCard } from './section-card'
+import { BackButton } from './step-information'
 
 type StepPaymentProps = {
   total: number
@@ -13,9 +13,10 @@ type StepPaymentProps = {
   onSubmit: () => void
   loading?: boolean
   error?: string | null
+  onBack?: () => void
 }
 
-export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }: StepPaymentProps) {
+export function StepPayment({ total, onCardAttempted, onSubmit, loading, error, onBack }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
 
   return (
@@ -30,12 +31,15 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
     >
       <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
       <div className="flex flex-col gap-3">
-        <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-primary bg-primary/5 px-3 py-3">
-          <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Pix</span>
-            <span className="block text-xs text-muted-foreground">{cardNotice ? '5% de desconto' : 'Aprovação imediata'}</span>
+        <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-foreground bg-card px-3 py-3.5">
+          <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-foreground">
+            <span className="size-2.5 rounded-full bg-foreground" />
           </span>
+          <Image src="/payments/pix.svg" alt="" width={24} height={24} className="size-6 shrink-0" />
+          <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
+            Pix {cardNotice && <span className="ml-1 text-xs font-bold text-success">5% OFF</span>}
+          </span>
+          <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
         </div>
         <button
           type="button"
@@ -44,13 +48,11 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
             onCardAttempted()
           }}
           aria-expanded={cardNotice}
-          className="flex min-w-0 items-center gap-3 rounded-lg border border-border px-3 py-3 text-left"
+          className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-3 py-3.5 text-left"
         >
-          <CreditCard className="size-7 shrink-0 text-foreground" aria-hidden="true" />
-          <span className="min-w-0">
-            <span className="block text-sm font-bold text-foreground">Cartão de crédito</span>
-            <span className="block text-xs text-muted-foreground">Clique para ver</span>
-          </span>
+          <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-input" />
+          <CreditCard className="size-6 shrink-0 text-foreground" aria-hidden="true" />
+          <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">Cartão de crédito</span>
         </button>
       </div>
 
@@ -60,24 +62,16 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted px-4 py-3">
-        <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-foreground">Pague com Pix</p>
-          <p className="text-xs text-muted-foreground">Após finalizar o pedido, você receberá o código Pix para pagamento no seu banco.</p>
-        </div>
-        <span className="hidden items-center gap-1 rounded-md bg-success/10 sm:flex px-2 py-1 text-xs font-medium text-success">
-          <CheckCircle2 className="size-3.5" aria-hidden="true" /> Aprovação imediata
-        </span>
-      </div>
-
       {error && (
         <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           {error}
         </p>
       )}
 
-      <SubmitButton total={total} loading={loading} className="flex" />
+      <div className="flex gap-3">
+        {onBack && <BackButton onClick={onBack} />}
+        <SubmitButton total={total} loading={loading} className="flex" />
+      </div>
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
         Seus dados pessoais e de pagamento são processados com segurança e não são armazenados.
@@ -105,13 +99,13 @@ export function SubmitButton({
       disabled={loading}
       aria-busy={loading}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold uppercase tracking-wide text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
+        'h-14 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-2 text-[13px] font-bold uppercase text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
         className,
       )}
     >
       {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
-      {loading ? 'Gerando Pix...' : `Efetuar pagamento · ${formatBRL(total)}`}
-      {!loading && <ArrowRight className="size-5" aria-hidden="true" />}
+      {loading ? 'Gerando Pix...' : 'Efetuar pagamento'}
+      
     </button>
   )
 }
