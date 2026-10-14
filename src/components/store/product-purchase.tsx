@@ -429,10 +429,13 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       >
         Comprar agora
       </button>
-      </>
+        </>
       )}
 
-      <ShippingCalculator extraDays={manual ? CUSTOM_MODEL_EXTRA_DAYS : 0} />
+      {mode === 'home' && (
+        <>
+          <ShippingCalculator extraDays={manual ? CUSTOM_MODEL_EXTRA_DAYS : 0} />
+
 
       <ul className="mt-5 flex justify-between gap-2 text-[11px] text-neutral-500">
         {[
@@ -460,7 +463,10 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
             <p className="pb-4 pl-7 text-sm leading-relaxed text-neutral-500">{item.content}</p>
           </details>
         ))}
-      </div>
+        </div>
+        </>
+      )}
     </div>
+
   )
 }
