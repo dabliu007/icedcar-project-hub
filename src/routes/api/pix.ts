@@ -7,7 +7,7 @@ import { PIX_DISCOUNT } from '@/lib/pricing'
 
 const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
 
-const ALLOWED_UNIT_PRICES = [247]
+const ALLOWED_UNIT_PRICES = [149.9]
 const MAX_TOTAL_QUANTITY = 10
 
 const toCents = (value: number) => Math.round(value * 100)
