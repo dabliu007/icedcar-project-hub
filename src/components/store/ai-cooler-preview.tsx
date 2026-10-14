@@ -74,8 +74,8 @@ export function AiCoolerPreview({ car, color, view, plate }: Props) {
         </div>
       )}
       {image && final && (
-        <p className="mt-1.5 text-center text-[11px] text-neutral-400">
-          Imagem gerada por inteligência artificial, só para ilustrar. A arte final é feita com o seu carro real.
+        <p className="mt-1.5 text-center text-[11px] leading-snug text-neutral-400">
+          IMAGEM FICTÍCIA GERADA POR INTELIGÊNCIA ARTIFICIAL APENAS PARA FINS ESTÉTICOS E VISUAIS DO CLIENTE.
         </p>
       )}
     </div>
