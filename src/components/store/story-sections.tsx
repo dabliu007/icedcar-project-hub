@@ -3,6 +3,7 @@ import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } fro
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import techSpecsImage from '@/assets/ficha-tecnica-ram.png.asset.json'
+import centroResenhaImage from '@/assets/centro-da-resenha.webp.asset.json'
 
 function StoryBlock({
   eyebrow,
@@ -38,7 +39,7 @@ export function StorySections() {
           title="Feito para quem leva a resenha a sério"
           media={
             <Image
-              src="/media/99f14358-90d0-4699-b697-419cdfd5d67b.webp"
+              src={centroResenhaImage.url}
               alt="Amigos reunidos no churrasco em volta do IcedCar"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
