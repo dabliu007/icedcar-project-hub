@@ -8,6 +8,7 @@ import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { WhoWeAre } from '@/components/store/who-we-are'
+import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 
@@ -100,6 +101,7 @@ function Page() {
         </section>
         <TrustMarquee />
         <Benefits />
+        <HowItWorks />
         <StorySections />
         <TechSpecs />
         <Reviews />
