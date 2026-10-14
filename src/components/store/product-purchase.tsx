@@ -14,6 +14,7 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
+import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
 import { Link, useNavigate } from '@tanstack/react-router'
 
 const carColors = [
@@ -235,15 +236,15 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
           <h1 className="sr-only">Personalize o seu cooler IcedCar</h1>
 
           {/* Topo com foto e progresso */}
-          <div className="relative -mx-5 -mt-6 overflow-hidden md:mx-0 md:mt-0 md:rounded-2xl">
+          <div className="relative -mx-5 -mt-6 overflow-hidden bg-ink md:mx-0 md:mt-0 md:rounded-2xl">
             <img
-              src="/media/icedcar-personalizacao.webp"
-              alt="IcedCar personalizado com o carro e o nome do cliente"
-              className="h-56 w-full object-cover md:hidden"
+              src={heroBg.url}
+              alt="IcedCar personalizado em formato de caminhonete, aberto e cheio de gelo e bebidas"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden" />
-            <div className="absolute inset-x-0 bottom-0 p-5 text-white md:static md:bg-ink md:p-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cta px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20" />
+            <div className="relative flex min-h-56 flex-col justify-end p-5 text-white md:min-h-72 md:p-6">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cta px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
                 <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
               </span>
               <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">Monte o seu IcedCar</p>
