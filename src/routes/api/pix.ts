@@ -3,7 +3,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { PIX_DISCOUNT, PRICE } from '@/lib/pricing'
+import { CARD_PIX_DISCOUNT, PRICE } from '@/lib/pricing'
 
 const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
 
@@ -64,7 +64,9 @@ async function POST(request: Request) {
   }
 
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
-  const itemsCents = Math.round(fullItemsCents * (1 - PIX_DISCOUNT))
+  // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
+  const cardAttempted = body.cardAttempted === true
+  const itemsCents = cardAttempted ? Math.round(fullItemsCents * (1 - CARD_PIX_DISCOUNT)) : fullItemsCents
   const shippingFeeCents = toCents(shipping.price)
   const orderRef = `IC${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
@@ -137,7 +139,9 @@ async function POST(request: Request) {
       },
       items: items.map((i) => ({
         title: i.title,
-        unitPriceCents: Math.round(toCents(i.price) * (1 - PIX_DISCOUNT)),
+        unitPriceCents: cardAttempted
+          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
+          : toCents(i.price),
         quantity: i.quantity,
         externalRef: i.externalRef,
       })),

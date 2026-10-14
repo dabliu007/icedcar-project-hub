@@ -9,11 +9,12 @@ export function installmentTotal(price: number, installments = MAX_INSTALLMENTS)
   return Math.round(installmentValue(price, installments) * installments * 100) / 100
 }
 
-/** Desconto aplicado aos produtos quando o pagamento é feito via Pix. */
-export const PIX_DISCOUNT = 0.1
+/** Desconto aplicado aos produtos SOMENTE quando o cliente tenta pagar no cartão e migra para o Pix. Pix direto = valor cheio. */
+export const CARD_PIX_DISCOUNT = 0.05
 
-export function pixDiscount(subtotal: number) {
-  return Math.round(subtotal * PIX_DISCOUNT * 100) / 100
+export function pixDiscount(subtotal: number, cardAttempted = false) {
+  if (!cardAttempted) return 0
+  return Math.round(subtotal * CARD_PIX_DISCOUNT * 100) / 100
 }
 
 /** Preço de venda do IcedCar e preço de referência riscado na vitrine. */

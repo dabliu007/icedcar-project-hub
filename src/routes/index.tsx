@@ -11,7 +11,7 @@ import { WhoWeAre } from '@/components/store/who-we-are'
 import { OurStore } from '@/components/store/our-store'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
-import { PRICE, pixDiscount } from '@/lib/pricing'
+import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
 
@@ -73,7 +73,7 @@ export const Route = createFileRoute('/')({
                 '@type': 'Offer',
                 url: `${SITE}/`,
                 priceCurrency: 'BRL',
-                price: (PRICE - pixDiscount(PRICE)).toFixed(2),
+                price: PRICE.toFixed(2),
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 shippingDetails: {
