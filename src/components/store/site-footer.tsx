@@ -11,6 +11,7 @@ const mainLinks = [
   { label: 'Comprar agora', href: '/#comprar' },
   { label: 'Nossos produtos', href: '/#produto' },
   { label: 'Avaliações', href: '/#avaliacoes' },
+  { label: 'Quem somos', href: '/#quem-somos' },
   { label: 'Perguntas frequentes', href: '/#faq' },
 ]
 const helpLinks = [

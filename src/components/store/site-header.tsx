@@ -10,6 +10,7 @@ const navLinks = [
   { label: 'Comprar agora', href: '#comprar' },
   { label: 'Conheça o IcedCar', href: '#produto' },
   { label: 'Avaliações', href: '#avaliacoes' },
+  { label: 'Quem somos', href: '#quem-somos' },
   { label: 'Perguntas frequentes', href: '#faq' },
 ]
 

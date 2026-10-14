@@ -7,6 +7,7 @@ import { StorySections, TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
+import { WhoWeAre } from '@/components/store/who-we-are'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 
@@ -42,7 +43,21 @@ export const Route = createFileRoute('/')({
         children: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', name: 'IcedCar', url: SITE, logo: `${SITE}/brand/icedcar-logo.svg` },
+            {
+              '@type': 'Organization',
+              name: 'IcedCar',
+              url: SITE,
+              logo: `${SITE}/brand/icedcar-logo.svg`,
+              foundingDate: '2022',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'Av. V 8, s/n, Quadra 010, Lote 0001, Bairro Ilda',
+                addressLocality: 'Aparecida de Goiânia',
+                addressRegion: 'GO',
+                postalCode: '74935-840',
+                addressCountry: 'BR',
+              },
+            },
             { '@type': 'WebSite', name: 'IcedCar', url: SITE, inLanguage: 'pt-BR' },
             {
               '@type': 'Product',
@@ -88,6 +103,7 @@ function Page() {
         <StorySections />
         <TechSpecs />
         <Reviews />
+        <WhoWeAre />
         <Comparison />
         <Faq />
         <FinalCta />
