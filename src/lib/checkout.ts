@@ -95,6 +95,24 @@ export function validateCustomer(info: CustomerInfo): CustomerErrors {
   return errors
 }
 
+export function validateIdentification(info: CustomerInfo): CustomerErrors {
+  const all = validateCustomer(info)
+  const errors: CustomerErrors = {}
+  for (const key of ['email', 'name', 'phone', 'cpf'] as const) {
+    if (all[key]) errors[key] = all[key]
+  }
+  return errors
+}
+
+export function validateDelivery(info: CustomerInfo): CustomerErrors {
+  const all = validateCustomer(info)
+  const errors: CustomerErrors = {}
+  for (const key of ['cep', 'street', 'number', 'district', 'city', 'state'] as const) {
+    if (all[key]) errors[key] = all[key]
+  }
+  return errors
+}
+
 export function formatAddress(info: CustomerInfo) {
   const line = [info.street, info.number, info.complement].filter((p) => p.trim()).join(', ')
   return `${line} – ${info.district}, ${info.city}/${info.state.toUpperCase()} · ${info.cep}`
