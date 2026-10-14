@@ -6,24 +6,20 @@ import Link from '@/lib/shims/link'
 import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
-import { ChevronDown, ChevronRight, LockKeyhole, ShoppingBag } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ChevronDown, LockKeyhole, ShoppingBag } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
   CHECKOUT_STEPS,
   EMPTY_CUSTOMER,
-  formatAddress,
-  type CheckoutStep,
+  validateCustomer,
   type CustomerInfo,
   type PaymentMethod,
 } from '@/lib/checkout'
-import { formatEta } from '@/lib/shipping'
 import { OrderSummary } from './order-summary'
-import { ReviewBox } from './review-box'
 import { StepInformation } from './step-information'
 import { StepShipping } from './step-shipping'
-import { StepPayment } from './step-payment'
+import { StepPayment, SubmitButton } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
@@ -31,7 +27,6 @@ import { CheckoutFooter } from './checkout-footer'
 export function CheckoutFlow() {
   const navigate = useNavigate()
   const { items, subtotal, shipping, extraDays, setShipping, setCep, setOpen, clear } = useCart()
-  const [step, setStep] = useState<CheckoutStep>('informacoes')
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [order, setOrder] = useState<ConfirmedOrder | null>(null)
@@ -50,16 +45,6 @@ export function CheckoutFlow() {
     trackEvent('InitiateCheckout', productParams(pixelItems(), subtotal))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items.length])
-
-  const goTo = (next: CheckoutStep) => {
-    setStep(next)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const backToCart = () => {
-    navigate({ to: '/' })
-    setOpen(true)
-  }
 
   const confirmOrder = (number: string, method: PaymentMethod) => {
     if (method === 'pix') {
@@ -119,20 +104,43 @@ export function CheckoutFlow() {
     }
   }
 
-  const summaryShipping = step === 'informacoes' ? null : shipping
-  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + (summaryShipping?.price ?? 0)
-  const currentIndex = CHECKOUT_STEPS.findIndex((s) => s.id === step)
+  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
+  const errs = validateCustomer(info)
+  const personalOk = !['name', 'email', 'cpf', 'phone'].some((k) => k in errs)
+  const stage = !personalOk ? 1 : Object.keys(errs).length > 0 ? 2 : 3
+
+  const submitCheckout = () => {
+    setCep(info.cep)
+    setUserData({ email: info.email, phone: info.phone, name: info.name, cep: info.cep, city: info.city, state: info.state })
+    trackEvent('Lead', { value: Number(subtotal.toFixed(2)), currency: 'BRL' })
+    trackCustomEvent('AddShippingInfo', { ...productParams(pixelItems(), subtotal + shipping.price), shipping_tier: shipping.name })
+    handlePay('pix')
+  }
 
   return (
-    <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
-      <header className="bg-checkout-header">
-        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
-          <Link href="/" aria-label="IcedCar - voltar para a loja">
-            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={112} height={37} priority />
+    <div className="checkout-theme min-h-dvh bg-checkout-page pb-24 text-foreground sm:pb-0">
+      <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 lg:px-8">
+          <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
+            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={120} height={40} priority />
           </Link>
-          <span className="flex items-center gap-2 text-xs text-foreground sm:text-sm">
-            <LockKeyhole className="size-4" aria-hidden="true" />
-            Compra 100% segura
+          <ol aria-label="Etapas do checkout" className="hidden items-center gap-2 text-sm md:flex">
+            {CHECKOUT_STEPS.map((s, i) => (
+              <li key={s.id} className="flex items-center gap-2">
+                {i > 0 && <span aria-hidden="true" className="h-px w-8 bg-border" />}
+                <span className={cn('flex size-7 items-center justify-center rounded-full border text-xs font-bold', i + 1 <= stage ? 'border-primary bg-primary text-primary-foreground' : 'border-foreground/40 text-foreground')}>
+                  {i + 1}
+                </span>
+                <span className={i + 1 === stage ? 'font-semibold' : 'text-muted-foreground'}>{['Identificação', 'Entrega', 'Pagamento'][i]}</span>
+              </li>
+            ))}
+          </ol>
+          <span className="flex items-center gap-2 text-right">
+            <LockKeyhole className="size-5 shrink-0" aria-hidden="true" />
+            <span className="leading-tight">
+              <span className="block text-xs font-semibold sm:text-sm">Ambiente 100% seguro</span>
+              <span className="hidden text-xs text-muted-foreground sm:block">Seus dados estão protegidos</span>
+            </span>
           </span>
         </div>
       </header>
@@ -145,147 +153,63 @@ export function CheckoutFlow() {
         </div>
       ) : items.length === 0 ? (
         <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-5 py-20 text-center">
-          <ShoppingBag className="size-9 text-neutral-300" aria-hidden="true" />
-          <p className="text-sm text-neutral-500">Seu carrinho está vazio.</p>
-          <Link href="/personalizar" className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white">
+          <ShoppingBag className="size-9 text-muted-foreground" aria-hidden="true" />
+          <p className="text-sm text-muted-foreground">Seu carrinho está vazio.</p>
+          <Link href="/personalizar" className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
             Montar meu IcedCar
           </Link>
         </div>
       ) : (
         <>
-          <div className="border-b border-border bg-checkout-sidebar lg:hidden">
-            <Button
-              variant="ghost"
-              type="button"
-              onClick={() => setSummaryOpen((o) => !o)}
-              aria-expanded={summaryOpen}
-              aria-controls="mobile-summary"
-              className="mx-auto flex h-auto w-full max-w-xl items-center justify-between gap-2 whitespace-normal rounded-none px-5 py-4 text-left"
-            >
-              <span className="flex items-center gap-2 text-xs text-primary sm:text-sm">
-                <ShoppingBag className="size-4" aria-hidden="true" />
-                {summaryOpen ? 'Ocultar' : 'Mostrar'} resumo do pedido
-                <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
-              </span>
-              <span className="shrink-0 text-base font-semibold text-foreground">{formatBRL(displayTotal)}</span>
-            </Button>
-            {summaryOpen && (
-              <div id="mobile-summary" className="mx-auto max-w-xl border-t border-neutral-200 px-5 py-5">
-                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} cardAttempted={cardAttempted} />
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-8 lg:py-8">
+            <main className="flex min-w-0 flex-col gap-4">
+              <div>
+                <h1 className="text-2xl font-bold leading-tight sm:text-3xl">Finalizar pedido</h1>
+                <p className="text-sm text-muted-foreground">Preencha seus dados abaixo para concluir sua compra com segurança.</p>
               </div>
-            )}
-          </div>
 
-          <div className="mx-auto flex min-h-[calc(100dvh-68px)] max-w-6xl flex-col lg:flex-row">
-            <main className="w-full px-5 py-7 lg:w-[65%] lg:px-8 lg:py-10 lg:pr-12">
-              <div className="mx-auto flex max-w-xl flex-col gap-6">
-                <nav aria-label="Etapas do checkout">
-                  <ol className="flex flex-wrap items-center gap-1.5 text-xs">
-                    <li>
-                      <Button variant="link" type="button" onClick={backToCart} className="h-auto p-0 text-xs font-normal text-primary hover:no-underline">
-                        Carrinho
-                      </Button>
-                    </li>
-                    {CHECKOUT_STEPS.map((s, index) => (
-                      <li key={s.id} className="flex items-center gap-1.5">
-                        <ChevronRight className="size-3.5 text-neutral-400" aria-hidden="true" />
-                        {index < currentIndex ? (
-                          <Button
-                            variant="link"
-                            type="button"
-                            onClick={() => goTo(s.id)}
-                            className="h-auto p-0 text-xs font-normal text-primary hover:no-underline"
-                          >
-                            {s.label}
-                          </Button>
-                        ) : (
-                          <span
-                            aria-current={index === currentIndex ? 'step' : undefined}
-                            className={index === currentIndex ? 'font-semibold text-foreground' : 'text-neutral-400'}
-                          >
-                            {s.label}
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </nav>
-
-                <h1 className="text-2xl font-semibold leading-tight">
-                  {step === 'informacoes' ? 'Adicione seus dados e endereço' : step === 'envio' ? 'Escolha quando seu IcedCar chegará' : 'Detalhes do pagamento'}
-                </h1>
-
-                {step !== 'informacoes' && (
-                  <ReviewBox
-                    rows={[
-                      { label: 'Contato', value: info.email, onEdit: () => goTo('informacoes') },
-                      { label: 'Entregar em', value: formatAddress(info), onEdit: () => goTo('informacoes') },
-                      ...(step === 'pagamento'
-                        ? [
-                            {
-                              label: 'Envio',
-                              value: `${shipping.name} · ${shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)} · ${formatEta(shipping, extraDays)}`,
-                              onEdit: () => goTo('envio'),
-                            },
-                          ]
-                        : []),
-                    ]}
-                  />
-                )}
-
-                {step === 'informacoes' && (
-                  <StepInformation
-                    info={info}
-                    onChange={setInfo}
-                    onBack={backToCart}
-                    onNext={() => {
-                      setCep(info.cep)
-                      setUserData({
-                        email: info.email,
-                        phone: info.phone,
-                        name: info.name,
-                        cep: info.cep,
-                        city: info.city,
-                        state: info.state,
-                      })
-                      trackEvent('Lead', { value: Number(subtotal.toFixed(2)), currency: 'BRL' })
-                      goTo('envio')
-                    }}
-                  />
-                )}
-                {step === 'envio' && (
-                  <StepShipping
-                    selectedId={shipping.id}
-                    extraDays={extraDays}
-                    onSelect={setShipping}
-                    onBack={() => goTo('informacoes')}
-                    onNext={() => {
-                      trackCustomEvent('AddShippingInfo', {
-                        ...productParams(pixelItems(), subtotal + shipping.price),
-                        shipping_tier: shipping.name,
-                      })
-                      goTo('pagamento')
-                    }}
-                  />
-                )}
-                {step === 'pagamento' && (
-                  <StepPayment
-                    total={displayTotal}
-                    onBack={() => goTo('envio')}
-                    onSubmit={handlePay}
-                    onCardAttempted={() => setCardAttempted(true)}
-                    loading={paying}
-                    error={payError}
-                  />
+              <div className="rounded-xl border border-border bg-card shadow-sm lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setSummaryOpen((o) => !o)}
+                  aria-expanded={summaryOpen}
+                  aria-controls="mobile-summary"
+                  className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
+                >
+                  <span className="flex items-center gap-2 text-sm font-semibold text-primary">
+                    <ShoppingBag className="size-4" aria-hidden="true" />
+                    {summaryOpen ? 'Ocultar' : 'Ver'} resumo do pedido
+                    <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
+                  </span>
+                  <span className="shrink-0 text-base font-bold">{formatBRL(displayTotal)}</span>
+                </button>
+                {summaryOpen && (
+                  <div id="mobile-summary" className="border-t border-border p-4">
+                    <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
+                  </div>
                 )}
               </div>
+
+              <StepInformation
+                info={info}
+                onChange={setInfo}
+                onSubmit={submitCheckout}
+                shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
+                payment={
+                  <StepPayment total={displayTotal} onCardAttempted={() => setCardAttempted(true)} loading={paying} error={payError} />
+                }
+              />
             </main>
 
-            <aside aria-label="Resumo do pedido" className="hidden bg-checkout-sidebar lg:block lg:w-[35%] lg:px-8 lg:py-12">
-              <div className="sticky top-10">
-                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} cardAttempted={cardAttempted} />
+            <aside aria-label="Resumo do pedido" className="hidden lg:block">
+              <div className="sticky top-24 rounded-xl border border-border bg-card p-5 shadow-sm">
+                <OrderSummary items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
               </div>
             </aside>
+          </div>
+
+          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] sm:hidden">
+            <SubmitButton total={displayTotal} loading={paying} className="flex" />
           </div>
         </>
       )}
