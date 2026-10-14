@@ -21,7 +21,7 @@ import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
 import { PixPayment, type PixCharge } from './pix-payment'
-import { CheckoutFooter } from './checkout-footer'
+import { SiteFooter } from '@/components/store/site-footer'
 
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
@@ -237,7 +237,7 @@ export function CheckoutFlow() {
           </div>
         </>
       )}
-      <CheckoutFooter />
+      <SiteFooter />
     </div>
   )
 }
