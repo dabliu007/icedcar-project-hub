@@ -203,12 +203,23 @@ export function ProductPurchase() {
 
       <div
         id="personalizar"
-        className="mt-6 scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
+        className="mt-6 scroll-mt-24 border-t border-neutral-200 pt-5"
       >
-        <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
-          <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
-          <span className="text-xs text-neutral-500">4 passos rápidos</span>
+        <div className="mb-5 flex items-center gap-4 bg-neutral-900 p-4 text-white">
+          <div className="w-28 shrink-0">
+            <PlatePreview text={plateName} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-white/60">Seu IcedCar</p>
+            <p className="truncate text-sm font-bold">
+              {(manual ? customLabel : model) || 'Escolha o seu carro'}
+            </p>
+            <p className="truncate text-xs text-white/70">
+              {[carView, color].filter(Boolean).join(' · ') || 'Frente ou traseira · cor'}
+            </p>
+          </div>
         </div>
+        <h2 className="mb-4 text-lg font-bold text-ink">Monte o seu em 4 passos</h2>
         {!manual ? (
           <fieldset>
             <legend>
@@ -303,16 +314,21 @@ export function ProductPurchase() {
             </StepTitle>
           </legend>
           <div className="grid grid-cols-2 gap-2">
-            {['Frontal', 'Traseira'].map((view) => (
+            {[
+              { v: 'Frontal', d: 'Faróis e grade do seu carro' },
+              { v: 'Traseira', d: 'Lanternas e placa com seu nome' },
+            ].map(({ v: view, d }) => (
               <OptionButton
                 key={view}
                 selected={carView === view}
+                className="min-h-20 flex-col gap-1 text-base"
                 onClick={() => {
                   setCarView(view)
                   if (error) setError(null)
                 }}
               >
                 {view}
+                <span className="text-xs font-normal text-neutral-500">{d}</span>
               </OptionButton>
             ))}
           </div>
@@ -345,7 +361,7 @@ export function ProductPurchase() {
                 >
                   <span
                     className={cn(
-                      'flex size-7 items-center justify-center rounded-full border border-neutral-300',
+                      'flex size-9 items-center justify-center rounded-full border border-neutral-300',
                       selected && 'ring-2 ring-cta ring-offset-1',
                     )}
                     style={{ backgroundColor: c.hex }}
@@ -379,9 +395,6 @@ export function ProductPurchase() {
             placeholder="Digite até 7 letras"
             className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-center text-sm font-semibold tracking-[0.2em] text-ink uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-neutral-400 focus:border-cta focus:outline-none"
           />
-          <div className="mx-auto mt-3 w-full max-w-[240px]">
-            <PlatePreview text={plateName} />
-          </div>
         </div>
       </div>
 
