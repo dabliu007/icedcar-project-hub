@@ -13,10 +13,37 @@ export type CarSelection = {
   year: string
 }
 
-const fetcher = async (url: string): Promise<Option[]> => {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error('fetch failed')
-  return res.json()
+// Built-in brand list: never depends on the network.
+const BRANDS: Option[] = [
+  ['6', 'Audi'], ['7', 'BMW'], ['238', 'BYD'], ['245', 'Caoa Chery'], ['23', 'Chevrolet'],
+  ['13', 'Citroën'], ['21', 'Fiat'], ['22', 'Ford'], ['240', 'GWM'], ['25', 'Honda'],
+  ['26', 'Hyundai'], ['29', 'Jeep'], ['31', 'Kia'], ['33', 'Land Rover'], ['39', 'Mercedes-Benz'],
+  ['41', 'Mitsubishi'], ['43', 'Nissan'], ['44', 'Peugeot'], ['47', 'Porsche'], ['185', 'RAM'],
+  ['48', 'Renault'], ['56', 'Toyota'], ['59', 'Volkswagen'], ['58', 'Volvo'],
+].map(([code, name]) => ({ code, name }))
+
+async function getList(url: string): Promise<Option[]> {
+  const ctrl = new AbortController()
+  const t = setTimeout(() => ctrl.abort(), 12000)
+  try {
+    const res = await fetch(url, { signal: ctrl.signal })
+    if (!res.ok) throw new Error('fetch failed')
+    const data = await res.json()
+    if (!Array.isArray(data) || !data.length) throw new Error('empty')
+    return data
+  } finally {
+    clearTimeout(t)
+  }
+}
+
+// Models: static snapshot served with the site first, live FIPE as backup.
+const fetcher = async (key: string): Promise<Option[]> => {
+  const code = key.replace('models:', '')
+  try {
+    return await getList(`/fipe/${code}.json`)
+  } catch {
+    return await getList(`/api/fipe?brand=${code}`)
+  }
 }
 
 const MAX_RESULTS = 40
@@ -103,8 +130,12 @@ export function CarPicker({
   const { brand, model, year } = value
   const [query, setQuery] = useState('')
 
-  const brands = useSWRImmutable('/api/fipe?list=popular', fetcher)
-  const models = useSWRImmutable(brand ? `/api/fipe?brand=${brand.code}` : null, fetcher)
+  const brands = { data: BRANDS, error: null as unknown, mutate: () => {} }
+  const models = useSWRImmutable(brand ? `models:${brand.code}` : null, fetcher, {
+    errorRetryCount: 4,
+    errorRetryInterval: 1500,
+    shouldRetryOnError: true,
+  })
 
   const deduped = useMemo(() => dedupeModels(models.data ?? []), [models.data])
 
