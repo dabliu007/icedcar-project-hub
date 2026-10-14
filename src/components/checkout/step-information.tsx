@@ -20,13 +20,21 @@ type StepProps = {
   onChange: (info: CustomerInfo) => void
 }
 
+export function BackButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="h-14 w-[38%] shrink-0 rounded-lg border border-border bg-card text-base font-semibold text-foreground">
+      Voltar
+    </button>
+  )
+}
+
 export function ContinueButton({ formId, label, className }: { formId: string; label: string; className?: string }) {
   return (
     <button
       type="submit"
       form={formId}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold uppercase tracking-wide text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover',
+        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover',
         className,
       )}
     >
@@ -70,7 +78,7 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
           <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
-        <ContinueButton formId="checkout-form-step1" label="Continuar para a entrega" className="flex" />
+        <ContinueButton formId="checkout-form-step1" label="Ir para Entrega" className="flex" />
       </SectionCard>
     </form>
   )
@@ -151,7 +159,10 @@ export function StepDelivery({
           <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
         </div>
         {shipping}
-        <ContinueButton formId="checkout-form-step2" label="Continuar para o pagamento" className="flex" />
+        <div className="flex gap-3">
+          {onBack && <BackButton onClick={onBack} />}
+          <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex" />
+        </div>
       </SectionCard>
     </form>
   )
