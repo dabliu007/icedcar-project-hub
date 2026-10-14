@@ -1,28 +1,23 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2 } from 'lucide-react'
+import { Loader2, Search } from 'lucide-react'
 import { Field } from './field'
-import { StepActions } from './step-actions'
-import {
-  maskCpf,
-  maskPhone,
-  validateCustomer,
-  type CustomerErrors,
-  type CustomerInfo,
-} from '@/lib/checkout'
+import { SectionCard } from './section-card'
+import { maskCpf, maskPhone, validateCustomer, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import { formatCep } from '@/lib/shipping'
 
 type StepInformationProps = {
   info: CustomerInfo
   onChange: (info: CustomerInfo) => void
-  onBack: () => void
-  onNext: () => void
+  onSubmit: () => void
+  shipping: React.ReactNode
+  payment: React.ReactNode
 }
 
 type ViaCepResponse = { erro?: boolean; logradouro: string; bairro: string; localidade: string; uf: string }
 
-export function StepInformation({ info, onChange, onBack, onNext }: StepInformationProps) {
+export function StepInformation({ info, onChange, onSubmit, shipping, payment }: StepInformationProps) {
   const [errors, setErrors] = useState<CustomerErrors>({})
   const [loadingCep, setLoadingCep] = useState(false)
 
@@ -54,6 +49,7 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
         state: data.uf || next.state,
       })
       setErrors((prev) => ({ ...prev, cep: undefined, street: undefined, district: undefined, city: undefined, state: undefined }))
+      document.getElementById('number')?.focus()
     } catch {
       // Lookup is a convenience; the customer can still type the address manually.
     } finally {
@@ -67,134 +63,46 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
     setErrors(found)
     const firstInvalid = Object.keys(found)[0]
     if (firstInvalid) {
-      document.getElementById(firstInvalid)?.focus()
+      const el = document.getElementById(firstInvalid)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el?.focus({ preventScroll: true })
       return
     }
-    onNext()
+    onSubmit()
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
-      <section aria-labelledby="contato-title" className="flex flex-col gap-4 rounded-md bg-card p-5 sm:p-7">
-        <h2 id="contato-title" className="text-base font-semibold text-foreground">
-          Contato
-        </h2>
-        <Field
-          id="email"
-          label="E-mail"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          placeholder="voce@email.com"
-          value={info.email}
-          onChange={(e) => update('email', e.target.value)}
-          error={errors.email}
-        />
+    <form id="checkout-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <SectionCard number={1} id="identificacao-title" title="Identificação" subtitle="Seus dados pessoais para emissão do pedido.">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field
-            id="phone"
-            label="Celular (WhatsApp)"
-            type="tel"
-            autoComplete="tel-national"
-            inputMode="tel"
-            placeholder="(00) 00000-0000"
-            value={info.phone}
-            onChange={(e) => update('phone', maskPhone(e.target.value))}
-            error={errors.phone}
-          />
-          <Field
-            id="cpf"
-            label="CPF"
-            inputMode="numeric"
-            placeholder="000.000.000-00"
-            value={info.cpf}
-            onChange={(e) => update('cpf', maskCpf(e.target.value))}
-            error={errors.cpf}
-          />
+          <Field id="name" label="Nome completo" autoComplete="name" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
+          <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
+          <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
+          <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
-      </section>
+      </SectionCard>
 
-      <section aria-labelledby="entrega-title" className="flex flex-col gap-4 rounded-md bg-card p-5 sm:p-7">
-        <h2 id="entrega-title" className="text-base font-semibold text-foreground">
-          Endereço de entrega
-        </h2>
-        <Field
-          id="name"
-          label="Nome completo"
-          autoComplete="name"
-          value={info.name}
-          onChange={(e) => update('name', e.target.value)}
-          error={errors.name}
-        />
-        <div className="relative">
-          <Field
-            id="cep"
-            label="CEP"
-            inputMode="numeric"
-            autoComplete="postal-code"
-            placeholder="00000-000"
-            value={info.cep}
-            onChange={(e) => handleCep(e.target.value)}
-            error={errors.cep}
-          />
-          {loadingCep && (
-            <Loader2 className="absolute right-3.5 top-[34px] size-4 animate-spin text-neutral-400" aria-label="Buscando endereço" />
-          )}
+      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle="Informe o endereço de entrega.">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[150px_minmax(0,1fr)_90px_minmax(0,1fr)]">
+          <div className="relative col-span-2 sm:col-span-1">
+            <Field id="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={info.cep} onChange={(e) => handleCep(e.target.value)} error={errors.cep} />
+            <span className="pointer-events-none absolute right-3 top-[38px] text-primary">
+              {loadingCep ? <Loader2 className="size-4 animate-spin" aria-label="Buscando endereço" /> : <Search className="size-4" aria-hidden="true" />}
+            </span>
+          </div>
+          <Field id="street" label="Endereço" autoComplete="address-line1" placeholder="Rua, Avenida, etc." className="col-span-2 sm:col-span-1" value={info.street} onChange={(e) => update('street', e.target.value)} error={errors.street} />
+          <Field id="number" label="Número" inputMode="numeric" placeholder="123" value={info.number} onChange={(e) => update('number', e.target.value)} error={errors.number} />
+          <Field id="complement" label="Complemento (opcional)" autoComplete="address-line2" placeholder="Apto, bloco, etc." value={info.complement} onChange={(e) => update('complement', e.target.value)} />
         </div>
-        <Field
-          id="street"
-          label="Rua / Avenida"
-          autoComplete="address-line1"
-          value={info.street}
-          onChange={(e) => update('street', e.target.value)}
-          error={errors.street}
-        />
-        <div className="grid grid-cols-[2fr_3fr] gap-3">
-          <Field
-            id="number"
-            label="Número"
-            inputMode="numeric"
-            value={info.number}
-            onChange={(e) => update('number', e.target.value)}
-            error={errors.number}
-          />
-          <Field
-            id="complement"
-            label="Complemento (opcional)"
-            autoComplete="address-line2"
-            value={info.complement}
-            onChange={(e) => update('complement', e.target.value)}
-          />
+        <div className="grid grid-cols-[minmax(0,1fr)_88px] gap-x-3 gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_160px]">
+          <Field id="district" label="Bairro" placeholder="Seu bairro" className="col-span-2 sm:col-span-1" value={info.district} onChange={(e) => update('district', e.target.value)} error={errors.district} />
+          <Field id="city" label="Cidade" autoComplete="address-level2" placeholder="Sua cidade" value={info.city} onChange={(e) => update('city', e.target.value)} error={errors.city} />
+          <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
         </div>
-        <Field
-          id="district"
-          label="Bairro"
-          value={info.district}
-          onChange={(e) => update('district', e.target.value)}
-          error={errors.district}
-        />
-        <div className="grid grid-cols-[3fr_1fr] gap-3">
-          <Field
-            id="city"
-            label="Cidade"
-            autoComplete="address-level2"
-            value={info.city}
-            onChange={(e) => update('city', e.target.value)}
-            error={errors.city}
-          />
-          <Field
-            id="state"
-            label="UF"
-            autoComplete="address-level1"
-            maxLength={2}
-            value={info.state}
-            onChange={(e) => update('state', e.target.value.toUpperCase())}
-            error={errors.state}
-          />
-        </div>
-      </section>
+        {shipping}
+      </SectionCard>
 
-      <StepActions submitLabel="Continuar para o envio" backLabel="Voltar ao carrinho" onBack={onBack} />
+      {payment}
     </form>
   )
 }

@@ -1,96 +1,98 @@
 'use client'
 
 import { useState } from 'react'
-
+import { ArrowRight, CheckCircle2, CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
+import { cn } from '@/lib/utils'
 import { formatBRL } from '@/components/store/cart-context'
-import type { PaymentMethod } from '@/lib/checkout'
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
-import { StepActions } from './step-actions'
+import { SectionCard } from './section-card'
 
 type StepPaymentProps = {
   total: number
-  onBack: () => void
-  onSubmit: (method: PaymentMethod) => void
   onCardAttempted: () => void
   loading?: boolean
   error?: string | null
 }
 
-const CARD_BRANDS = ['visa', 'mastercard', 'american-express']
-
-export function StepPayment({ total, onBack, onSubmit, onCardAttempted, loading, error }: StepPaymentProps) {
+export function StepPayment({ total, onCardAttempted, loading, error }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault()
-    onSubmit('pix')
-  }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
-      <fieldset>
-        <legend className="mb-1 text-base font-semibold text-foreground">Forma de pagamento</legend>
-        <p className="mb-4 text-sm text-muted-foreground">Todas as transações são seguras e criptografadas.</p>
-
-        <div className="overflow-hidden rounded-md bg-card">
-          <label className="flex cursor-pointer items-center gap-3 bg-primary/5 px-4 py-4">
-            <input
-              type="radio"
-              name="payment"
-              checked
-              readOnly
-              className="size-4 shrink-0 accent-primary"
-            />
-            <span className="flex-1 text-sm font-medium text-foreground">Pix{cardNotice && <span className="text-success"> · 5% de desconto</span>}</span>
-            <span className="rounded bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Aprovação imediata</span>
-            <Image src="/payments/pix.svg" alt="" width={36} height={24} className="h-6 w-auto" />
-          </label>
-          <div className="border-t border-border bg-card px-4 py-4 text-sm leading-relaxed text-muted-foreground">
-            Ao finalizar, você recebe o QR Code e o código Pix copia e cola. O pedido entra em produção assim que o pagamento é confirmado.
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setCardNotice(true)
-              onCardAttempted()
-            }}
-            aria-expanded={cardNotice}
-            className="flex w-full items-center gap-3 border-t border-border px-4 py-4 text-left"
-          >
-            <span aria-hidden="true" className="size-4 shrink-0 rounded-full border border-border" />
-            <span className="flex flex-1 flex-col">
-              <span className="text-sm font-medium text-foreground">Cartão de crédito</span>
-            </span>
-            <span className="flex items-center gap-1">
-              {CARD_BRANDS.map((brand) => (
-                <Image key={brand} src={`/payments/${brand}.svg`} alt="" width={34} height={22} className="h-5 w-auto" />
-              ))}
-            </span>
-          </button>
-          {cardNotice && (
-            <p role="alert" className="border-t border-border bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-              Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 5% de desconto.
-            </p>
-          )}
+    <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
+      <div className="grid grid-cols-2 gap-3">
+        <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-primary bg-primary/5 px-3 py-3">
+          <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
+          <span className="min-w-0">
+            <span className="block text-sm font-bold text-foreground">Pix</span>
+            <span className="block text-xs text-muted-foreground">{cardNotice ? '5% de desconto' : 'Aprovação imediata'}</span>
+          </span>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            setCardNotice(true)
+            onCardAttempted()
+          }}
+          aria-expanded={cardNotice}
+          className="flex min-w-0 items-center gap-3 rounded-lg border border-border px-3 py-3 text-left"
+        >
+          <CreditCard className="size-7 shrink-0 text-foreground" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="block text-sm font-bold text-foreground">Cartão de crédito</span>
+            <span className="block text-xs text-muted-foreground">Clique para ver</span>
+          </span>
+        </button>
+      </div>
 
-        <SafePurchaseNotice className="mt-4" />
-      </fieldset>
+      {cardNotice && (
+        <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
+          Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 5% de desconto.
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-muted px-4 py-3">
+        <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-semibold text-foreground">Pague com Pix</p>
+          <p className="text-xs text-muted-foreground">Após finalizar o pedido, você receberá o código Pix para pagamento no seu banco.</p>
+        </div>
+        <span className="flex items-center gap-1 rounded-md bg-success/10 px-2 py-1 text-xs font-medium text-success">
+          <CheckCircle2 className="size-3.5" aria-hidden="true" /> Aprovação imediata
+        </span>
+      </div>
 
       {error && (
-        <p role="alert" className="rounded-md border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+        <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
           {error}
         </p>
       )}
 
-      <StepActions
-        submitLabel={`Pagar ${formatBRL(total)} com Pix`}
-        backLabel="Voltar ao envio"
-        onBack={onBack}
-        secure
-        loading={loading}
-      />
-    </form>
+      <SubmitButton total={total} loading={loading} className="hidden sm:flex" />
+      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
+        <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
+        Seus dados pessoais e de pagamento são processados com segurança e não são armazenados.
+      </p>
+      <SafePurchaseNotice />
+    </SectionCard>
+  )
+}
+
+export function SubmitButton({ total, loading, className }: { total: number; loading?: boolean; className?: string }) {
+  return (
+    <button
+      type="submit"
+      form="checkout-form"
+      disabled={loading}
+      aria-busy={loading}
+      className={cn(
+        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold uppercase tracking-wide text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
+        className,
+      )}
+    >
+      {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
+      {loading ? 'Gerando Pix...' : `Finalizar compra · ${formatBRL(total)}`}
+      {!loading && <ArrowRight className="size-5" aria-hidden="true" />}
+    </button>
   )
 }
