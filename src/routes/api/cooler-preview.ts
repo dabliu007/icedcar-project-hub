@@ -33,6 +33,30 @@ export const Route = createFileRoute('/api/cooler-preview')({
           'The whole cooler silhouette follows the car body: no rectangular box sides, no cooler handles, no trolley wheels; the car tires stick out at the bottom corners exactly like the reference. Keep the same outdoor wooden table scene with natural sunlight. Do not copy the RAM from the reference; use the requested car. No extra text, no logos, no watermarks.',
         ].join(' ')
 
+        // Primeiro tenta a API Apinex (Nano Banana 2 grátis, sem foto de referência); se falhar, usa o Lovable AI.
+        const apinexKey = process.env['APINEX_API_KEY']
+        if (apinexKey) {
+          try {
+            const res = await fetch('https://api.apinex.bond/v1/images/generations', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${apinexKey}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                model: 'free/nano-banana-2',
+                prompt: prompt.replace('in the same style as this reference: ', '').replace(' exactly like the reference', '').replace(' Do not copy the RAM from the reference; use the requested car.', ''),
+              }),
+            })
+            const json = res.ok ? ((await res.json()) as { data?: { b64_json?: string }[] }) : null
+            const b64 = json?.data?.[0]?.b64_json
+            if (b64) {
+              if (body.stream === false) return Response.json({ data: [{ b64_json: b64 }] })
+              const event = `event: image_generation.completed\ndata: ${JSON.stringify({ type: 'image_generation.completed', b64_json: b64 })}\n\n`
+              return new Response(event, { headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' } })
+            }
+          } catch {
+            // cai no Lovable AI abaixo
+          }
+        }
+
         const form = new FormData()
         form.append('image', file)
         form.append('prompt', prompt)
