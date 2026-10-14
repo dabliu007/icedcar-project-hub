@@ -12,13 +12,14 @@ type StepPaymentProps = {
   total: number
   onBack: () => void
   onSubmit: (method: PaymentMethod) => void
+  onCardAttempted: () => void
   loading?: boolean
   error?: string | null
 }
 
 const CARD_BRANDS = ['visa', 'mastercard', 'american-express']
 
-export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPaymentProps) {
+export function StepPayment({ total, onBack, onSubmit, onCardAttempted, loading, error }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
@@ -40,7 +41,7 @@ export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPay
               readOnly
               className="size-4 shrink-0 accent-primary"
             />
-            <span className="flex-1 text-sm font-medium text-foreground">Pix <span className="text-success">· 10% de desconto</span></span>
+            <span className="flex-1 text-sm font-medium text-foreground">Pix{cardNotice && <span className="text-success"> · 5% de desconto</span>}</span>
             <span className="rounded bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Aprovação imediata</span>
             <Image src="/payments/pix.svg" alt="" width={36} height={24} className="h-6 w-auto" />
           </label>
@@ -50,7 +51,10 @@ export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPay
 
           <button
             type="button"
-            onClick={() => setCardNotice(true)}
+            onClick={() => {
+              setCardNotice(true)
+              onCardAttempted()
+            }}
             aria-expanded={cardNotice}
             className="flex w-full items-center gap-3 border-t border-border px-4 py-4 text-left"
           >
@@ -66,7 +70,7 @@ export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPay
           </button>
           {cardNotice && (
             <p role="alert" className="border-t border-border bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-              Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 10% de desconto.
+              Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 5% de desconto.
             </p>
           )}
         </div>
