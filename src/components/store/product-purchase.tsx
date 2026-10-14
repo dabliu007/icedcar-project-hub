@@ -8,6 +8,7 @@ import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
 import { CoolerMockup } from './cooler-mockup'
+import { AiCoolerPreview } from './ai-cooler-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { COMPARE_AT, PRICE, pixDiscount } from '@/lib/pricing'
@@ -387,6 +388,12 @@ export function ProductPurchase() {
             carLabel={manual ? customLabel : car.brand && car.model ? `${car.brand.name} ${car.model.name}` : ''}
             view={carView}
             colorHex={carColors.find((c) => c.name === color)?.hex ?? ''}
+            plate={plateName}
+          />
+          <AiCoolerPreview
+            car={manual ? customLabel : car.brand && car.model ? `${car.brand.name} ${car.model.name}` : ''}
+            color={color}
+            view={carView}
             plate={plateName}
           />
         </div>

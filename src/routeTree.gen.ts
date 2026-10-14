@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
+  id: '/api/cooler-preview',
+  path: '/api/cooler-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFipeRoute = ApiFipeRouteImport.update({
@@ -69,6 +75,7 @@ const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
+  '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -105,6 +114,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/checkout'
+    | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/checkout'
+    | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/checkout'
+    | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
@@ -139,6 +151,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckoutRoute: typeof CheckoutRoute
+  ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cooler-preview': {
+      id: '/api/cooler-preview'
+      path: '/api/cooler-preview'
+      fullPath: '/api/cooler-preview'
+      preLoaderRoute: typeof ApiCoolerPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/fipe': {
@@ -229,6 +249,7 @@ const ApiPixRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckoutRoute: CheckoutRoute,
+  ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
