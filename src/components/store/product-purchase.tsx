@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
-import { Check, ChevronDown, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Lock, Package, RotateCcw, ShieldCheck, Sparkles, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
-import { AiCoolerPreview } from './ai-cooler-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { COMPARE_AT, PRICE } from '@/lib/pricing'
@@ -67,6 +66,24 @@ function StepTitle({ n, done, children }: { n: number; done: boolean; children: 
   )
 }
 
+const inputCls =
+  'h-11 w-full min-w-0 rounded-lg border border-neutral-200 bg-white px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm'
+
+function StepCard({ n, done, title, aside, children }: { n: number; done: boolean; title: string; aside?: string; children: React.ReactNode }) {
+  return (
+    <section className={cn('rounded-2xl border bg-white p-4 shadow-sm transition-colors', done ? 'border-success/40' : 'border-neutral-200')}>
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors', done ? 'bg-success text-white' : 'bg-ink text-white')} aria-hidden="true">
+          {done ? <Check className="size-4" strokeWidth={3} /> : n}
+        </span>
+        <h2 className="flex-1 text-base font-bold text-ink">{title}</h2>
+        {aside && <span className="text-xs font-medium text-neutral-500">{aside}</span>}
+      </div>
+      {children}
+    </section>
+  )
+}
+
 function OptionButton({
   selected,
   onClick,
@@ -111,6 +128,10 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const [plateName, setPlateName] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [redirecting, setRedirecting] = useState(false)
+
+  const carDone = manual ? customComplete : !!model
+  const carLabel = manual ? (customComplete ? customLabel : '') : model
+  const doneCount = [carDone, !!carView, !!color, !!plateName.trim()].filter(Boolean).length
 
   const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
@@ -212,213 +233,254 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       ) : (
         <>
           <h1 className="sr-only">Personalize o seu cooler IcedCar</h1>
-          <div
-            id="personalizar"
-            className="scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
-          >
 
-        <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
-          <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
-          <span className="text-xs text-neutral-500">4 passos rápidos</span>
-        </div>
-        {!manual ? (
-          <fieldset>
-            <legend>
-              <StepTitle n={1} done={!!model}>
-                Seu carro
-              </StepTitle>
-            </legend>
-            <CarPicker
-              value={car}
-              onChange={(next) => {
-                setCar(next)
-                if (error) setError(null)
-                if (next.brand && next.model && next.year.length === 4) {
-                  trackCustomize(`${next.brand.name} ${next.model.name} ${next.year}`)
-                }
-              }}
+          {/* Topo com foto e progresso */}
+          <div className="relative -mx-5 -mt-6 overflow-hidden md:mx-0 md:mt-0 md:rounded-2xl">
+            <img
+              src="/media/icedcar-personalizacao.webp"
+              alt="IcedCar personalizado com o carro e o nome do cliente"
+              className="h-56 w-full object-cover md:hidden"
             />
-          </fieldset>
-        ) : (
-          <fieldset className="mt-5">
-            <legend>
-              <StepTitle n={1} done={customComplete}>
-                Informe seu carro
-              </StepTitle>
-            </legend>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="col-span-2">
-                <label htmlFor="custom-brand" className="mb-1 block text-xs text-neutral-500">
-                  Marca
-                </label>
-                <input
-                  id="custom-brand"
-                  value={custom.brand}
-                  onChange={(e) => setCustom((c) => ({ ...c, brand: e.target.value }))}
-                  placeholder="Ex.: Jeep"
-                  autoComplete="off"
-                  className="h-11 w-full rounded-lg border border-neutral-200 px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="custom-model" className="mb-1 block text-xs text-neutral-500">
-                  Modelo
-                </label>
-                <input
-                  id="custom-model"
-                  value={custom.model}
-                  onChange={(e) => setCustom((c) => ({ ...c, model: e.target.value }))}
-                  placeholder="Ex.: Compass"
-                  autoComplete="off"
-                  className="h-11 w-full min-w-0 rounded-lg border border-neutral-200 px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="custom-year" className="mb-1 block text-xs text-neutral-500">
-                  Ano
-                </label>
-                <input
-                  id="custom-year"
-                  value={custom.year}
-                  inputMode="numeric"
-                  maxLength={4}
-                  onChange={(e) => setCustom((c) => ({ ...c, year: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
-                  onBlur={() => customComplete && trackCustomize(`${customLabel} (sob medida)`)}
-                  placeholder="Ex.: 2023"
-                  autoComplete="off"
-                  className="h-11 w-full min-w-0 rounded-lg border border-neutral-200 px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm"
-                />
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white md:static md:bg-ink md:p-6">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-cta px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
+                <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
+              </span>
+              <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">Monte o seu IcedCar</p>
+              <p className="mt-1 text-sm text-white/80">Seu carro, sua cor e seu nome na placa.</p>
             </div>
-            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
-              Modelos fora da lista são produzidos sob medida: acrescente 7 dias úteis ao prazo de entrega.
-            </p>
-          </fieldset>
-        )}
-
-        <button
-          type="button"
-          onClick={() => {
-            setManual((v) => !v)
-            setCar({ brand: null, model: null, year: '' })
-            setCustom({ brand: '', model: '', year: '' })
-          }}
-          className="mt-2 text-left text-xs text-neutral-500 underline underline-offset-2 hover:text-ink"
-        >
-          {manual ? 'Voltar para a lista de modelos' : 'Não encontrou seu carro? Digite aqui'}
-        </button>
-
-        <fieldset className="mt-5">
-          <legend>
-            <StepTitle n={2} done={!!carView}>
-              Parte do carro {carView && <span className="font-normal text-neutral-500">· {carView}</span>}
-            </StepTitle>
-          </legend>
-          <div className="grid grid-cols-2 gap-2">
-            {['Frontal', 'Traseira'].map((view) => (
-              <OptionButton
-                key={view}
-                selected={carView === view}
-                onClick={() => {
-                  setCarView(view)
-                  if (error) setError(null)
-                }}
-              >
-                {view}
-              </OptionButton>
-            ))}
           </div>
-        </fieldset>
 
-        <fieldset className="mt-5">
-          <legend>
-            <StepTitle n={3} done={!!color}>
-              Cor do carro {color && <span className="font-normal text-neutral-500">· {color}</span>}
-            </StepTitle>
-          </legend>
-          <div className="grid grid-cols-4 gap-2">
-            {carColors.map((c) => {
-              const selected = color === c.name
-              return (
-                <button
-                  key={c.name}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => {
-                    setColor(c.name)
+          <div className="mt-5">
+            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
+              <span className="text-ink">
+                {doneCount === 4 ? 'Tudo pronto!' : `Passo ${Math.min(doneCount + 1, 4)} de 4`}
+              </span>
+              <span className="text-neutral-500">{Math.round((doneCount / 4) * 100)}%</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-neutral-100">
+              <div
+                className="h-full rounded-full bg-cta transition-all duration-500"
+                style={{ width: `${(doneCount / 4) * 100}%` }}
+              />
+            </div>
+          </div>
+
+          <div id="personalizar" className="mt-5 flex scroll-mt-24 flex-col gap-4">
+            <StepCard n={1} done={carDone} title={manual ? 'Informe seu carro' : 'Qual é o seu carro?'}>
+              {!manual ? (
+                <CarPicker
+                  value={car}
+                  onChange={(next) => {
+                    setCar(next)
                     if (error) setError(null)
+                    if (next.brand && next.model && next.year.length === 4) {
+                      trackCustomize(`${next.brand.name} ${next.model.name} ${next.year}`)
+                    }
                   }}
-                  className={cn(
-                    'flex flex-col items-center gap-1.5 rounded-lg border bg-white px-1 py-2 text-xs transition-colors',
-                    selected
-                      ? 'border-cta bg-cta/5 font-semibold text-cta'
-                      : 'border-neutral-200 font-medium text-ink hover:border-neutral-400',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'flex size-7 items-center justify-center rounded-full border border-neutral-300',
-                      selected && 'ring-2 ring-cta ring-offset-1',
-                    )}
-                    style={{ backgroundColor: c.hex }}
-                    aria-hidden="true"
-                  >
-                    {selected && (
-                      <Check
-                        className={cn('size-3.5', ['Branco', 'Prata', 'Bege'].includes(c.name) ? 'text-ink' : 'text-white')}
-                        strokeWidth={3}
+                />
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="col-span-2">
+                      <label htmlFor="custom-brand" className="mb-1 block text-xs text-neutral-500">Marca</label>
+                      <input
+                        id="custom-brand"
+                        value={custom.brand}
+                        onChange={(e) => setCustom((c) => ({ ...c, brand: e.target.value }))}
+                        placeholder="Ex.: Jeep"
+                        autoComplete="off"
+                        className={inputCls}
                       />
-                    )}
+                    </div>
+                    <div>
+                      <label htmlFor="custom-model" className="mb-1 block text-xs text-neutral-500">Modelo</label>
+                      <input
+                        id="custom-model"
+                        value={custom.model}
+                        onChange={(e) => setCustom((c) => ({ ...c, model: e.target.value }))}
+                        placeholder="Ex.: Compass"
+                        autoComplete="off"
+                        className={inputCls}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="custom-year" className="mb-1 block text-xs text-neutral-500">Ano</label>
+                      <input
+                        id="custom-year"
+                        value={custom.year}
+                        inputMode="numeric"
+                        maxLength={4}
+                        onChange={(e) => setCustom((c) => ({ ...c, year: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
+                        onBlur={() => customComplete && trackCustomize(`${customLabel} (sob medida)`)}
+                        placeholder="Ex.: 2023"
+                        autoComplete="off"
+                        className={inputCls}
+                      />
+                    </div>
+                  </div>
+                  <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
+                    Modelos fora da lista são produzidos sob medida: acrescente 7 dias úteis ao prazo de entrega.
+                  </p>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setManual((v) => !v)
+                  setCar({ brand: null, model: null, year: '' })
+                  setCustom({ brand: '', model: '', year: '' })
+                }}
+                className="mt-3 text-left text-xs font-medium text-cta underline underline-offset-2"
+              >
+                {manual ? 'Voltar para a lista de modelos' : 'Não encontrou seu carro? Digite aqui'}
+              </button>
+            </StepCard>
+
+            <StepCard n={2} done={!!carView} title="Qual parte do carro?">
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { v: 'Frontal', d: 'Faróis e grade' },
+                  { v: 'Traseira', d: 'Lanternas e placa' },
+                ].map((o) => {
+                  const selected = carView === o.v
+                  return (
+                    <button
+                      key={o.v}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setCarView(o.v)
+                        if (error) setError(null)
+                      }}
+                      className={cn(
+                        'relative flex flex-col items-start rounded-xl border-2 p-4 text-left transition-all',
+                        selected ? 'border-cta bg-cta/5 shadow-md shadow-cta/10' : 'border-neutral-200 bg-white hover:border-neutral-400',
+                      )}
+                    >
+                      {selected && (
+                        <span className="absolute right-2.5 top-2.5 flex size-5 items-center justify-center rounded-full bg-cta text-white">
+                          <Check className="size-3" strokeWidth={3} />
+                        </span>
+                      )}
+                      <span className={cn('text-base font-bold', selected ? 'text-cta' : 'text-ink')}>{o.v}</span>
+                      <span className="mt-0.5 text-xs text-neutral-500">{o.d}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </StepCard>
+
+            <StepCard n={3} done={!!color} title="Qual a cor dele?" aside={color}>
+              <div className="grid grid-cols-4 gap-x-2 gap-y-3">
+                {carColors.map((c) => {
+                  const selected = color === c.name
+                  return (
+                    <button
+                      key={c.name}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        setColor(c.name)
+                        if (error) setError(null)
+                      }}
+                      className="flex flex-col items-center gap-1.5 text-xs"
+                    >
+                      <span
+                        className={cn(
+                          'flex size-12 items-center justify-center rounded-full border border-neutral-300 shadow-inner transition-transform',
+                          selected ? 'scale-110 ring-[3px] ring-cta ring-offset-2' : 'hover:scale-105',
+                        )}
+                        style={{ backgroundColor: c.hex }}
+                        aria-hidden="true"
+                      >
+                        {selected && (
+                          <Check
+                            className={cn('size-5', ['Branco', 'Prata', 'Bege'].includes(c.name) ? 'text-ink' : 'text-white')}
+                            strokeWidth={3}
+                          />
+                        )}
+                      </span>
+                      <span className={cn(selected ? 'font-bold text-cta' : 'font-medium text-ink')}>{c.name}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </StepCard>
+
+            <StepCard n={4} done={!!plateName.trim()} title="Nome na placa" aside="opcional">
+              <input
+                id="plate-name"
+                value={plateName}
+                maxLength={7}
+                onChange={(e) => setPlateName(e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, ''))}
+                placeholder="Digite até 7 letras"
+                className="h-12 w-full rounded-lg border border-neutral-200 bg-white px-3 text-center text-base font-bold tracking-[0.25em] text-ink uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-neutral-400 focus:border-cta focus:outline-none"
+              />
+              <p className="mt-1 text-right text-[11px] text-neutral-400">{plateName.length}/7</p>
+              <div className="mx-auto mt-2 w-full max-w-[260px]">
+                <PlatePreview text={plateName} />
+              </div>
+            </StepCard>
+          </div>
+
+          {/* Resumo */}
+          <div className="mt-5 rounded-2xl bg-ink p-5 text-white">
+            <p className="text-xs font-bold uppercase tracking-wider text-white/60">Seu IcedCar</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {[
+                ['Carro', carLabel],
+                ['Parte', carView],
+                ['Cor', color],
+                ['Placa', plateName.trim().toUpperCase()],
+              ].map(([k, v]) => (
+                <li key={k} className="flex items-center justify-between gap-3">
+                  <span className="text-white/60">{k}</span>
+                  <span className={cn('truncate text-right font-semibold', !v && 'font-normal text-white/40')}>
+                    {v || '—'}
                   </span>
-                  {c.name}
-                </button>
-              )
-            })}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 flex items-end justify-between border-t border-white/15 pt-4">
+              <div>
+                <span className="text-xs text-white/50 line-through">{formatBRL(COMPARE_AT)}</span>
+                <p className="text-2xl font-extrabold leading-none">{formatBRL(PRICE)}</p>
+              </div>
+              <span className="flex items-center gap-1 rounded-full bg-success px-2.5 py-1 text-[11px] font-bold uppercase">
+                <Truck className="size-3.5" aria-hidden="true" /> Frete grátis
+              </span>
+            </div>
           </div>
-        </fieldset>
 
-        <div className="mt-5">
-          <label htmlFor="plate-name">
-            <StepTitle n={4} done={!!plateName.trim()}>
-              Nome na placa <span className="font-normal text-neutral-400">(opcional)</span>
-            </StepTitle>
-          </label>
-          <input
-            id="plate-name"
-            value={plateName}
-            maxLength={7}
-            onChange={(e) => setPlateName(e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, ''))}
-            placeholder="Digite até 7 letras"
-            className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-center text-sm font-semibold tracking-[0.2em] text-ink uppercase placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-neutral-400 focus:border-cta focus:outline-none"
-          />
-          <div className="mx-auto mt-3 w-full max-w-[240px]">
-            <PlatePreview text={plateName} />
-          </div>
-          <AiCoolerPreview
-            car={manual ? customLabel : car.brand && car.model ? `${car.brand.name} ${car.model.name}` : ''}
-            color={color}
-            view={carView}
-            plate={plateName}
-          />
-        </div>
-      </div>
+          {error && (
+            <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
+              {error}
+            </p>
+          )}
 
-      {error && (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
-          {error}
-        </p>
-      )}
-
-      <button
-        id="comprar-cta"
-        type="button"
-        disabled={redirecting}
-        aria-busy={redirecting}
-        onClick={() => handleAdd(true)}
-        className="mt-5 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
-      >
-        Comprar agora
-      </button>
+          <button
+            id="comprar-cta"
+            type="button"
+            disabled={redirecting}
+            aria-busy={redirecting}
+            onClick={() => handleAdd(true)}
+            className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+          >
+            Comprar agora <ArrowRight className="size-5" aria-hidden="true" />
+          </button>
+          <ul className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] text-neutral-500">
+            {[
+              { icon: Lock, label: 'Compra segura' },
+              { icon: ShieldCheck, label: 'Garantia de 2 anos' },
+              { icon: RotateCcw, label: '7 dias para troca' },
+            ].map((t) => (
+              <li key={t.label} className="flex flex-col items-center gap-1">
+                <t.icon className="size-4 text-neutral-400" aria-hidden="true" />
+                {t.label}
+              </li>
+            ))}
+          </ul>
         </>
       )}
 
