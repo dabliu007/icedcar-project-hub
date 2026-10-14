@@ -74,9 +74,9 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
-      <section aria-labelledby="contato-title" className="flex flex-col gap-3">
-        <h2 id="contato-title" className="text-lg font-semibold text-ink">
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+      <section aria-labelledby="contato-title" className="flex flex-col gap-4 rounded-md bg-card p-5 sm:p-7">
+        <h2 id="contato-title" className="text-base font-semibold text-foreground">
           Contato
         </h2>
         <Field
@@ -90,7 +90,7 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
           onChange={(e) => update('email', e.target.value)}
           error={errors.email}
         />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field
             id="phone"
             label="Celular (WhatsApp)"
@@ -114,9 +114,9 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
         </div>
       </section>
 
-      <section aria-labelledby="entrega-title" className="flex flex-col gap-3">
-        <h2 id="entrega-title" className="text-lg font-semibold text-ink">
-          Entrega
+      <section aria-labelledby="entrega-title" className="flex flex-col gap-4 rounded-md bg-card p-5 sm:p-7">
+        <h2 id="entrega-title" className="text-base font-semibold text-foreground">
+          Endereço de entrega
         </h2>
         <Field
           id="name"
@@ -143,7 +143,7 @@ export function StepInformation({ info, onChange, onBack, onNext }: StepInformat
         </div>
         <Field
           id="street"
-          label="Endereço"
+          label="Rua / Avenida"
           autoComplete="address-line1"
           value={info.street}
           onChange={(e) => update('street', e.target.value)}
