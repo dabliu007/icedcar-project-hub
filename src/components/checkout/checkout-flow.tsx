@@ -1,5 +1,6 @@
 'use client'
 
+import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useNavigate } from '@tanstack/react-router'
@@ -116,7 +117,7 @@ export function CheckoutFlow() {
   }
 
   const summaryShipping = step === 'informacoes' ? null : shipping
-  const displayTotal = subtotal + (summaryShipping?.price ?? 0)
+  const displayTotal = subtotal - pixDiscount(subtotal) + (summaryShipping?.price ?? 0)
   const currentIndex = CHECKOUT_STEPS.findIndex((s) => s.id === step)
 
   return (

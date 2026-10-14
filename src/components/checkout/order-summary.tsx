@@ -1,6 +1,7 @@
 import Image from '@/lib/shims/image'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
+import { pixDiscount } from '@/lib/pricing'
 
 type OrderSummaryProps = {
   items: CartItem[]
@@ -9,7 +10,8 @@ type OrderSummaryProps = {
 }
 
 export function OrderSummary({ items, subtotal, shipping }: OrderSummaryProps) {
-  const total = subtotal + (shipping?.price ?? 0)
+  const discount = pixDiscount(subtotal)
+  const total = subtotal - discount + (shipping?.price ?? 0)
 
   return (
     <div className="flex flex-col gap-5">
@@ -38,6 +40,10 @@ export function OrderSummary({ items, subtotal, shipping }: OrderSummaryProps) {
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Produto</dt>
           <dd className="font-medium text-foreground">{formatBRL(subtotal)}</dd>
+        </div>
+        <div className="flex justify-between">
+          <dt className="text-muted-foreground">Desconto Pix (10%)</dt>
+          <dd className="font-medium text-success">-{formatBRL(discount)}</dd>
         </div>
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Frete{shipping && ` (${shipping.name})`}</dt>

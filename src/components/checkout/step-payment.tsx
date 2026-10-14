@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+
 import Image from '@/lib/shims/image'
 import { formatBRL } from '@/components/store/cart-context'
 import type { PaymentMethod } from '@/lib/checkout'
@@ -17,6 +19,7 @@ type StepPaymentProps = {
 const CARD_BRANDS = ['visa', 'mastercard', 'american-express']
 
 export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPaymentProps) {
+  const [cardNotice, setCardNotice] = useState(false)
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
     onSubmit('pix')
@@ -37,7 +40,7 @@ export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPay
               readOnly
               className="size-4 shrink-0 accent-primary"
             />
-            <span className="flex-1 text-sm font-medium text-foreground">Pix</span>
+            <span className="flex-1 text-sm font-medium text-foreground">Pix <span className="text-success">· 10% de desconto</span></span>
             <span className="rounded bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">Aprovação imediata</span>
             <Image src="/payments/pix.svg" alt="" width={36} height={24} className="h-6 w-auto" />
           </label>
@@ -45,26 +48,27 @@ export function StepPayment({ total, onBack, onSubmit, loading, error }: StepPay
             Ao finalizar, você recebe o QR Code e o código Pix copia e cola. O pedido entra em produção assim que o pagamento é confirmado.
           </div>
 
-          <label
-            aria-disabled="true"
-            className="flex cursor-not-allowed items-center gap-3 border-t border-border px-4 py-4 opacity-50"
+          <button
+            type="button"
+            onClick={() => setCardNotice(true)}
+            aria-expanded={cardNotice}
+            className="flex w-full items-center gap-3 border-t border-border px-4 py-4 text-left"
           >
-            <input
-              type="radio"
-              name="payment"
-              disabled
-              className="size-4 shrink-0"
-            />
+            <span aria-hidden="true" className="size-4 shrink-0 rounded-full border border-border" />
             <span className="flex flex-1 flex-col">
               <span className="text-sm font-medium text-foreground">Cartão de crédito</span>
-              <span className="text-xs text-muted-foreground">Indisponível no momento</span>
             </span>
-            <span className="flex items-center gap-1 grayscale">
+            <span className="flex items-center gap-1">
               {CARD_BRANDS.map((brand) => (
                 <Image key={brand} src={`/payments/${brand}.svg`} alt="" width={34} height={22} className="h-5 w-auto" />
               ))}
             </span>
-          </label>
+          </button>
+          {cardNotice && (
+            <p role="alert" className="border-t border-border bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
+              Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 10% de desconto.
+            </p>
+          )}
         </div>
 
         <SafePurchaseNotice className="mt-4" />
