@@ -83,14 +83,16 @@ async function POST(request: Request) {
   const neighborhood = text(info.district)
   const city = text(info.city)
 
+  const rawTracking = body.tracking && typeof body.tracking === 'object' ? body.tracking : {}
+  const trackingParameters = Object.fromEntries(
+    TRACKING_KEYS.filter((key) => typeof rawTracking[key] === 'string' && rawTracking[key]).map(
+      (key) => [key, text(rawTracking[key], 200)],
+    ),
+  )
+  console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
+
   if (isCodefyConfigured()) {
     try {
-      const rawTracking = body.tracking && typeof body.tracking === 'object' ? body.tracking : {}
-      const trackingParameters = Object.fromEntries(
-        TRACKING_KEYS.filter((key) => typeof rawTracking[key] === 'string' && rawTracking[key]).map(
-          (key) => [key, text(rawTracking[key], 200)],
-        ),
-      )
       const tx = await createCodefyPix({
         amount,
         description: items.map((i) => `${i.quantity}x ${i.title}`).join(', ').slice(0, 250),
@@ -152,6 +154,7 @@ async function POST(request: Request) {
       postbackUrl: `${origin}/api/webhooks/umbrella`,
       ip,
       orderRef,
+      tracking: trackingParameters,
     })
 
     const pixCode = extractPixCode(tx)
