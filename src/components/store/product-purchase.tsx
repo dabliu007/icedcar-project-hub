@@ -16,7 +16,7 @@ import { COMPARE_AT, PRICE, pixDiscount } from '@/lib/pricing'
 
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -97,7 +97,7 @@ function OptionButton({
   )
 }
 
-export function ProductPurchase() {
+export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize' }) {
   const { addItem, setOpen } = useCart()
   const navigate = useNavigate()
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
