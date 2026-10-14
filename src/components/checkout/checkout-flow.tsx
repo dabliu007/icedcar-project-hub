@@ -137,7 +137,7 @@ export function CheckoutFlow() {
       {!order && !pixCharge && items.length > 0 && (
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
-          <p className="text-xs opacity-80">Finalize seu pedido em poucos passos, com ambiente 100% seguro.</p>
+          <p className="text-xs opacity-80">Você ganhou Frete Grátis!</p>
         </div>
       )}
       {order ? (
