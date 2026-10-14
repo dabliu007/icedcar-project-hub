@@ -5,7 +5,6 @@ import { ArrowRight, CheckCircle2, CreditCard, Loader2, Lock, ShieldCheck } from
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
 import { formatBRL } from '@/components/store/cart-context'
-import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 import { SectionCard } from './section-card'
 
 type StepPaymentProps = {
@@ -30,7 +29,7 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
       className="flex flex-col gap-4"
     >
       <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="flex flex-col gap-3">
         <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-primary bg-primary/5 px-3 py-3">
           <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
           <span className="min-w-0">
@@ -78,12 +77,11 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
         </p>
       )}
 
-      <SubmitButton total={total} loading={loading} className="hidden sm:flex" />
+      <SubmitButton total={total} loading={loading} className="flex" />
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
         Seus dados pessoais e de pagamento são processados com segurança e não são armazenados.
       </p>
-      <SafePurchaseNotice />
       </SectionCard>
     </form>
   )
@@ -112,7 +110,7 @@ export function SubmitButton({
       )}
     >
       {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
-      {loading ? 'Gerando Pix...' : `Finalizar compra · ${formatBRL(total)}`}
+      {loading ? 'Gerando Pix...' : `Efetuar pagamento · ${formatBRL(total)}`}
       {!loading && <ArrowRight className="size-5" aria-hidden="true" />}
     </button>
   )

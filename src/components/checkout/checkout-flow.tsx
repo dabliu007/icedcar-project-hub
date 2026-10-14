@@ -15,9 +15,9 @@ import {
   type PaymentMethod,
 } from '@/lib/checkout'
 import { OrderSummary } from './order-summary'
-import { ContinueButton, StepDelivery, StepIdentification } from './step-information'
+import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
-import { StepPayment, SubmitButton } from './step-payment'
+import { StepPayment } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
@@ -130,7 +130,7 @@ export function CheckoutFlow() {
   }
 
   return (
-    <div className="checkout-theme min-h-dvh bg-checkout-page pb-24 text-foreground sm:pb-0">
+    <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 lg:px-8">
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
@@ -248,18 +248,6 @@ export function CheckoutFlow() {
                 <OrderSummary items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
               </div>
             </aside>
-          </div>
-
-          <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] sm:hidden">
-            {step === 3 ? (
-              <SubmitButton total={displayTotal} loading={paying} className="flex" />
-            ) : (
-              <ContinueButton
-                formId={step === 1 ? 'checkout-form-step1' : 'checkout-form-step2'}
-                label={step === 1 ? 'Continuar para a entrega' : 'Continuar para o pagamento'}
-                className="flex"
-              />
-            )}
           </div>
         </>
       )}
