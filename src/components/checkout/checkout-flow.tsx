@@ -233,7 +233,13 @@ export function CheckoutFlow() {
                 />
               )}
               {step === 3 && (
-                <StepPayment total={displayTotal} onCardAttempted={() => setCardAttempted(true)} loading={paying} error={payError} />
+                <StepPayment
+                  total={displayTotal}
+                  onCardAttempted={() => setCardAttempted(true)}
+                  onSubmit={submitCheckout}
+                  loading={paying}
+                  error={payError}
+                />
               )}
             </main>
 

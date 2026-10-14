@@ -11,15 +11,25 @@ import { SectionCard } from './section-card'
 type StepPaymentProps = {
   total: number
   onCardAttempted: () => void
+  onSubmit: () => void
   loading?: boolean
   error?: string | null
 }
 
-export function StepPayment({ total, onCardAttempted, loading, error }: StepPaymentProps) {
+export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
 
   return (
-    <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
+    <form
+      id="checkout-form-step3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        onSubmit()
+      }}
+      noValidate
+      className="flex flex-col gap-4"
+    >
+      <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
       <div className="grid grid-cols-2 gap-3">
         <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-primary bg-primary/5 px-3 py-3">
           <Image src="/payments/pix.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
@@ -74,7 +84,8 @@ export function StepPayment({ total, onCardAttempted, loading, error }: StepPaym
         Seus dados pessoais e de pagamento são processados com segurança e não são armazenados.
       </p>
       <SafePurchaseNotice />
-    </SectionCard>
+      </SectionCard>
+    </form>
   )
 }
 
