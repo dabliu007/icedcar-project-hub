@@ -70,7 +70,7 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
           <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
-        <ContinueButton formId="checkout-form-step1" label="Continuar para a entrega" className="hidden sm:flex" />
+        <ContinueButton formId="checkout-form-step1" label="Continuar para a entrega" className="flex" />
       </SectionCard>
     </form>
   )
@@ -151,7 +151,7 @@ export function StepDelivery({
           <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
         </div>
         {shipping}
-        <ContinueButton formId="checkout-form-step2" label="Continuar para o pagamento" className="hidden sm:flex" />
+        <ContinueButton formId="checkout-form-step2" label="Continuar para o pagamento" className="flex" />
       </SectionCard>
     </form>
   )
