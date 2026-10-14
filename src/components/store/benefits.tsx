@@ -1,4 +1,3 @@
-import Image from '@/lib/shims/image'
 import { ShieldCheck, Truck, Undo2 } from 'lucide-react'
 
 export function TrustMarquee() {
@@ -9,26 +8,6 @@ export function TrustMarquee() {
         Frete grátis para todo o Brasil
       </p>
     </div>
-  )
-}
-
-export function Benefits() {
-  return (
-    <section className="bg-white py-10" aria-labelledby="beneficios-title">
-      <h2 id="beneficios-title" className="sr-only">
-        Muito mais que um cooler
-      </h2>
-      <div className="mx-auto max-w-xl px-5 sm:px-0">
-        <Image
-          src="/media/muito-mais-que-um-cooler.webp"
-          alt="Muito mais que um cooler: gelado por até 12 horas, até 60 latas em 45 litros, seu modelo de carro com seu nome na placa e 2 anos de garantia"
-          width={1150}
-          height={1367}
-          sizes="(min-width: 640px) 576px, 100vw"
-          className="h-auto w-full rounded-3xl"
-        />
-      </div>
-    </section>
   )
 }
 
