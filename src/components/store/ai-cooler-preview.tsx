@@ -64,7 +64,7 @@ export function AiCoolerPreview({ car, color, view, plate }: Props) {
             <img
               src={image}
               alt={`Prévia do IcedCar com ${car} ${color.toLowerCase()}`}
-              className={cn('aspect-square w-full object-cover transition-[filter] duration-500', final ? 'blur-0' : 'blur-2xl')}
+              className={cn('h-auto w-full transition-[filter] duration-500', final ? 'blur-0' : 'blur-2xl')}
             />
           ) : (
             <div className="flex aspect-square w-full animate-pulse items-center justify-center text-xs text-neutral-400">
