@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/store/site-header'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { ProductPurchase } from '@/components/store/product-purchase'
-import { Benefits, TrustMarquee } from '@/components/store/benefits'
+import { TrustMarquee } from '@/components/store/benefits'
 import { StorySections, TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
@@ -101,7 +101,6 @@ function Page() {
           </div>
         </section>
         <TrustMarquee />
-        <Benefits />
         <HowItWorks />
         <StorySections />
         <TechSpecs />
