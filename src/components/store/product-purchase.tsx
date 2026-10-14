@@ -15,7 +15,7 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
 import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -117,6 +117,10 @@ function OptionButton({
 export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize' }) {
   const { addItem, setOpen } = useCart()
   const navigate = useNavigate()
+  const router = useRouter()
+  useEffect(() => {
+    void router.preloadRoute({ to: '/checkout' }).catch(() => {})
+  }, [router])
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
   const model =
     car.brand && car.model && car.year.length === 4 ? `${car.brand.name} ${car.model.name} ${car.year}` : ''
@@ -183,8 +187,9 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
     })
     void openCart; void setOpen
     setRedirecting(true)
+    void router.preloadRoute({ to: '/checkout' }).catch(() => {})
     window.setTimeout(() => {
-      setRedirecting(false)
+      // Keep the overlay up until the checkout is actually on screen.
       void navigate({ to: '/checkout' })
     }, REDIRECT_DELAY_MS)
   }
