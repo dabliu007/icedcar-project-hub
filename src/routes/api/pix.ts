@@ -3,11 +3,11 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { PIX_DISCOUNT } from '@/lib/pricing'
+import { PIX_DISCOUNT, PRICE } from '@/lib/pricing'
 
 const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
 
-const ALLOWED_UNIT_PRICES = [149.9]
+const ALLOWED_UNIT_PRICES = [PRICE]
 const MAX_TOTAL_QUANTITY = 10
 
 const toCents = (value: number) => Math.round(value * 100)

@@ -11,6 +11,7 @@ import { WhoWeAre } from '@/components/store/who-we-are'
 import { OurStore } from '@/components/store/our-store'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
+import { PRICE, pixDiscount } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 
 const SITE = 'https://icecar.com.br'
@@ -71,7 +72,7 @@ export const Route = createFileRoute('/')({
                 '@type': 'Offer',
                 url: `${SITE}/`,
                 priceCurrency: 'BRL',
-                price: '134.91',
+                price: (PRICE - pixDiscount(PRICE)).toFixed(2),
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 shippingDetails: {

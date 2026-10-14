@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { DISCOUNT_PERCENT } from '@/lib/pricing'
 
 const images = [
   { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
@@ -70,7 +71,7 @@ export function ProductGallery() {
         </div>
 
         <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
-          {'Até 30% OFF'}
+          {'Até ' + DISCOUNT_PERCENT + '% OFF'}
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
           {active + 1} / {images.length}
