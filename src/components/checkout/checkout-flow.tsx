@@ -38,6 +38,8 @@ export function CheckoutFlow() {
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
+  // Desconto de 5% no Pix só depois de o cliente tentar pagar no cartão.
+  const [cardAttempted, setCardAttempted] = useState(false)
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
 
@@ -97,6 +99,7 @@ export function CheckoutFlow() {
         body: JSON.stringify({
           info,
           shippingId: shipping.id,
+          cardAttempted,
           items: items.map(({ title, description, price, quantity }) => ({
             title: `${title} – ${description}`,
             price,
@@ -117,7 +120,7 @@ export function CheckoutFlow() {
   }
 
   const summaryShipping = step === 'informacoes' ? null : shipping
-  const displayTotal = subtotal - pixDiscount(subtotal) + (summaryShipping?.price ?? 0)
+  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + (summaryShipping?.price ?? 0)
   const currentIndex = CHECKOUT_STEPS.findIndex((s) => s.id === step)
 
   return (
@@ -168,7 +171,7 @@ export function CheckoutFlow() {
             </Button>
             {summaryOpen && (
               <div id="mobile-summary" className="mx-auto max-w-xl border-t border-neutral-200 px-5 py-5">
-                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} />
+                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} cardAttempted={cardAttempted} />
               </div>
             )}
           </div>
@@ -270,6 +273,7 @@ export function CheckoutFlow() {
                     total={displayTotal}
                     onBack={() => goTo('envio')}
                     onSubmit={handlePay}
+                    onCardAttempted={() => setCardAttempted(true)}
                     loading={paying}
                     error={payError}
                   />
@@ -279,7 +283,7 @@ export function CheckoutFlow() {
 
             <aside aria-label="Resumo do pedido" className="hidden bg-checkout-sidebar lg:block lg:w-[35%] lg:px-8 lg:py-12">
               <div className="sticky top-10">
-                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} />
+                <OrderSummary items={items} subtotal={subtotal} shipping={summaryShipping} cardAttempted={cardAttempted} />
               </div>
             </aside>
           </div>

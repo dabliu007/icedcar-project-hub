@@ -7,10 +7,12 @@ type OrderSummaryProps = {
   items: CartItem[]
   subtotal: number
   shipping: ShippingOption | null
+  /** 5% de desconto no Pix só depois de o cliente tentar pagar no cartão. */
+  cardAttempted?: boolean
 }
 
-export function OrderSummary({ items, subtotal, shipping }: OrderSummaryProps) {
-  const discount = pixDiscount(subtotal)
+export function OrderSummary({ items, subtotal, shipping, cardAttempted }: OrderSummaryProps) {
+  const discount = pixDiscount(subtotal, cardAttempted)
   const total = subtotal - discount + (shipping?.price ?? 0)
 
   return (
@@ -41,10 +43,12 @@ export function OrderSummary({ items, subtotal, shipping }: OrderSummaryProps) {
           <dt className="text-muted-foreground">Produto</dt>
           <dd className="font-medium text-foreground">{formatBRL(subtotal)}</dd>
         </div>
-        <div className="flex justify-between">
-          <dt className="text-muted-foreground">Desconto Pix (10%)</dt>
-          <dd className="font-medium text-success">-{formatBRL(discount)}</dd>
-        </div>
+        {discount > 0 && (
+          <div className="flex justify-between">
+            <dt className="text-muted-foreground">Desconto Pix (5%)</dt>
+            <dd className="font-medium text-success">-{formatBRL(discount)}</dd>
+          </div>
+        )}
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Frete{shipping && ` (${shipping.name})`}</dt>
           <dd className={shipping?.price === 0 ? 'font-medium text-success' : 'font-medium text-foreground'}>
