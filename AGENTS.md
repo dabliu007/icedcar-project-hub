@@ -14,5 +14,5 @@
 - tsconfig relaxes exactOptionalPropertyTypes / noUncheckedIndexedAccess / noPropertyAccessFromIndexSignature — imported code was written without them.
 - Checkout styling uses a scoped `.checkout-theme` and semantic tokens so checkout presentation can change without recoloring the storefront or changing payment behavior.
 - Sale price, reference (struck-through) price, discount label and the amount the Pix endpoint accepts all derive from `PRICE` / `COMPARE_AT` in `src/lib/pricing.ts` — so a price change is one edit and no screen, payment guard or Product JSON-LD can keep showing a stale number.
-- `/personalizar` is a pure configurator: `ProductPurchase mode="customize"` renders only the picker, the live mockup/AI preview and the buy button — title, star rating, price, highlights, shipping calculator and the info accordions stay in `mode="home"` (the storefront) so the customization page can't quietly pick up marketing clutter again.
+- `/personalizar` is a pure configurator: `ProductPurchase mode="customize"` renders only the picker, the plate preview, the realistic AI preview and the buy button — title, star rating, price, highlights, shipping calculator and the info accordions stay in `mode="home"` (the storefront) so the customization page can't quietly pick up marketing clutter again.
 
