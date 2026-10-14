@@ -6,7 +6,7 @@ import QRCode from 'qrcode'
 import { Check, Copy, Loader2 } from 'lucide-react'
 import { formatBRL } from '@/components/store/cart-context'
 import Image from '@/lib/shims/image'
-import pagarMeSeal from '@/assets/pagar-me-checkout-seguro.png.asset.json'
+import pagarMeSeal from '@/assets/pagar-me-checkout-seguro.webp.asset.json'
 
 export type PixCharge = {
   transactionId: string
