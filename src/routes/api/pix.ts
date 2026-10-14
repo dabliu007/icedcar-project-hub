@@ -3,10 +3,11 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
+import { PIX_DISCOUNT } from '@/lib/pricing'
 
 const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
 
-const ALLOWED_UNIT_PRICES = [197, 269.9]
+const ALLOWED_UNIT_PRICES = [247]
 const MAX_TOTAL_QUANTITY = 10
 
 const toCents = (value: number) => Math.round(value * 100)
@@ -62,7 +63,8 @@ async function POST(request: Request) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
 
-  const itemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
+  const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
+  const itemsCents = Math.round(fullItemsCents * (1 - PIX_DISCOUNT))
   const shippingFeeCents = toCents(shipping.price)
   const orderRef = `IC${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
@@ -135,7 +137,7 @@ async function POST(request: Request) {
       },
       items: items.map((i) => ({
         title: i.title,
-        unitPriceCents: toCents(i.price),
+        unitPriceCents: Math.round(toCents(i.price) * (1 - PIX_DISCOUNT)),
         quantity: i.quantity,
         externalRef: i.externalRef,
       })),

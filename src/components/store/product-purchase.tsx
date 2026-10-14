@@ -30,8 +30,8 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
-const PRICE = 197
-const COMPARE_AT = 281.43
+const PRICE = 247
+const COMPARE_AT = 327.43
 const REDIRECT_DELAY_MS = 5000
 
 const highlights = [
