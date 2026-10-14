@@ -18,17 +18,19 @@ export const Route = createFileRoute('/api/cooler-preview')({
         const plate = clean(body.plate, 7).toUpperCase()
         if (!car || !color) return new Response('Escolha o carro e a cor primeiro.', { status: 400 })
 
-        const photo = await fetch(new URL('/media/icedcar-main.webp', request.url))
+        const photo = await fetch(new URL('/media/cooler-reference.webp', request.url))
         if (!photo.ok) return new Response('Prévia indisponível no momento.', { status: 500 })
         const file = new File([await photo.arrayBuffer()], 'icedcar.webp', { type: 'image/webp' })
+        const part = view === 'rear' ? 'rear (tailgate, tail lights, rear bumper, exhaust tips)' : 'front (grille, headlights, front bumper, logo)'
 
         const prompt = [
-          'Realistic product photo of this exact IcedCar cooler box: keep the same cooler shape, lid, handle, proportions and materials.',
-          `Replace the printed artwork on the front of the cooler with a ${view} view of a ${color.toLowerCase()} ${car}, printed as a high-quality full-color wrap.`,
+          'Realistic lifestyle product photo in the same style as this reference: a cooler box that is physically SCULPTED in the 3D shape of a car, open lid on top full of ice and beer bottles, sitting on a wooden table outdoors.',
+          `The cooler body must be the real 3D ${part} of a ${color.toLowerCase()} ${car}, with molded relief, real lights, real bumper and wheels — like a miniature of the car. NOT a flat printed picture or sticker on a box.`,
+          `Brand badge of the ${car} in relief on the body.`,
           plate
-            ? `The car's license plate is a Brazilian Mercosul plate (blue top band with "BRASIL") reading exactly "${plate}" in bold black letters, nothing else on the plate.`
-            : 'The car has a Brazilian Mercosul license plate.',
-          'Clean studio lighting, soft shadow, neutral light background, e-commerce style. No extra text, no watermarks.',
+            ? `A LARGE, physical, separate metal Brazilian Mercosul license plate mounted on the bumper (raised, with real thickness and screws, casting shadow), clearly visible and big, blue top band with "BRASIL" and the Brazilian flag, reading exactly "${plate}" in bold black letters, nothing else on the plate.`
+            : 'A large physical Brazilian Mercosul license plate mounted on the bumper.',
+          'The whole cooler silhouette follows the car body: no rectangular box sides, no cooler handles, no trolley wheels; the car tires stick out at the bottom corners exactly like the reference. Keep the same outdoor wooden table scene with natural sunlight. Do not copy the RAM from the reference; use the requested car. No extra text, no logos, no watermarks.',
         ].join(' ')
 
         const form = new FormData()
