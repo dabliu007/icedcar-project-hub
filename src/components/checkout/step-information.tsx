@@ -1,23 +1,89 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, Search } from 'lucide-react'
+import { ArrowRight, Loader2, Search } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { Field } from './field'
 import { SectionCard } from './section-card'
-import { maskCpf, maskPhone, validateCustomer, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
+import {
+  maskCpf,
+  maskPhone,
+  validateDelivery,
+  validateIdentification,
+  type CustomerErrors,
+  type CustomerInfo,
+} from '@/lib/checkout'
 import { formatCep } from '@/lib/shipping'
 
-type StepInformationProps = {
+type StepProps = {
   info: CustomerInfo
   onChange: (info: CustomerInfo) => void
-  onSubmit: () => void
-  shipping: React.ReactNode
-  payment: React.ReactNode
+}
+
+export function ContinueButton({ formId, label, className }: { formId: string; label: string; className?: string }) {
+  return (
+    <button
+      type="submit"
+      form={formId}
+      className={cn(
+        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold uppercase tracking-wide text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover',
+        className,
+      )}
+    >
+      {label}
+      <ArrowRight className="size-5" aria-hidden="true" />
+    </button>
+  )
+}
+
+function focusFirstError(errors: CustomerErrors) {
+  const firstInvalid = Object.keys(errors)[0]
+  if (!firstInvalid) return false
+  const el = document.getElementById(firstInvalid)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  el?.focus({ preventScroll: true })
+  return true
+}
+
+export function StepIdentification({ info, onChange, onValid }: StepProps & { onValid: () => void }) {
+  const [errors, setErrors] = useState<CustomerErrors>({})
+
+  const update = (field: keyof CustomerInfo, value: string) => {
+    onChange({ ...info, [field]: value })
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: undefined }))
+  }
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const found = validateIdentification(info)
+    setErrors(found)
+    if (focusFirstError(found)) return
+    onValid()
+  }
+
+  return (
+    <form id="checkout-form-step1" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+      <SectionCard number={1} id="identificacao-title" title="Identificação" subtitle="Seus dados pessoais para emissão do pedido.">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Field id="name" label="Nome completo" autoComplete="name" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
+          <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
+          <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
+          <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
+        </div>
+        <ContinueButton formId="checkout-form-step1" label="Continuar para a entrega" className="hidden sm:flex" />
+      </SectionCard>
+    </form>
+  )
 }
 
 type ViaCepResponse = { erro?: boolean; logradouro: string; bairro: string; localidade: string; uf: string }
 
-export function StepInformation({ info, onChange, onSubmit, shipping, payment }: StepInformationProps) {
+export function StepDelivery({
+  info,
+  onChange,
+  onValid,
+  shipping,
+}: StepProps & { onValid: () => void; shipping: React.ReactNode }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
   const [loadingCep, setLoadingCep] = useState(false)
 
@@ -59,29 +125,14 @@ export function StepInformation({ info, onChange, onSubmit, shipping, payment }:
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
-    const found = validateCustomer(info)
+    const found = validateDelivery(info)
     setErrors(found)
-    const firstInvalid = Object.keys(found)[0]
-    if (firstInvalid) {
-      const el = document.getElementById(firstInvalid)
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      el?.focus({ preventScroll: true })
-      return
-    }
-    onSubmit()
+    if (focusFirstError(found)) return
+    onValid()
   }
 
   return (
-    <form id="checkout-form" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={1} id="identificacao-title" title="Identificação" subtitle="Seus dados pessoais para emissão do pedido.">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field id="name" label="Nome completo" autoComplete="name" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
-          <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
-          <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
-          <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
-        </div>
-      </SectionCard>
-
+    <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <SectionCard number={2} id="entrega-title" title="Entrega" subtitle="Informe o endereço de entrega.">
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[150px_minmax(0,1fr)_90px_minmax(0,1fr)]">
           <div className="relative col-span-2 sm:col-span-1">
@@ -100,9 +151,8 @@ export function StepInformation({ info, onChange, onSubmit, shipping, payment }:
           <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
         </div>
         {shipping}
+        <ContinueButton formId="checkout-form-step2" label="Continuar para o pagamento" className="hidden sm:flex" />
       </SectionCard>
-
-      {payment}
     </form>
   )
 }

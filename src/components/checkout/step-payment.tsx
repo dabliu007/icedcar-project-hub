@@ -78,11 +78,21 @@ export function StepPayment({ total, onCardAttempted, loading, error }: StepPaym
   )
 }
 
-export function SubmitButton({ total, loading, className }: { total: number; loading?: boolean; className?: string }) {
+export function SubmitButton({
+  total,
+  loading,
+  className,
+  formId = 'checkout-form-step3',
+}: {
+  total: number
+  loading?: boolean
+  className?: string
+  formId?: string
+}) {
   return (
     <button
       type="submit"
-      form="checkout-form"
+      form={formId}
       disabled={loading}
       aria-busy={loading}
       className={cn(
