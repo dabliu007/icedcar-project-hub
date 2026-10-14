@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
-import { formatBRL } from '@/components/store/cart-context'
 import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
 
