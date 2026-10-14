@@ -107,6 +107,7 @@ function Page() {
         <TechSpecs />
         <Reviews />
         <WhoWeAre />
+        <OurStore />
         <Comparison />
         <Faq />
         <FinalCta />
