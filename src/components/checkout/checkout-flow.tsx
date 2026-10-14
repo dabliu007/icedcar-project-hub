@@ -5,7 +5,7 @@ import Link from '@/lib/shims/link'
 import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
-import { Check, ChevronDown, ChevronRight, LockKeyhole, ShoppingBag } from 'lucide-react'
+import { ChevronDown, ChevronRight, LockKeyhole, ShoppingBag } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from '@/components/store/cart-context'
@@ -128,7 +128,7 @@ export function CheckoutFlow() {
           </Link>
           <span className="flex items-center gap-2 text-xs text-foreground sm:text-sm">
             <LockKeyhole className="size-4" aria-hidden="true" />
-            Compra segura
+            Compra 100% segura
           </span>
         </div>
       </header>
@@ -176,24 +176,28 @@ export function CheckoutFlow() {
             <main className="w-full px-5 py-7 lg:w-[65%] lg:px-8 lg:py-10 lg:pr-12">
               <div className="mx-auto flex max-w-xl flex-col gap-6">
                 <nav aria-label="Etapas do checkout">
-                  <ol className="flex flex-wrap items-center gap-2 text-xs">
+                  <ol className="flex flex-wrap items-center gap-1.5 text-xs">
                     <li>
-                      <Button variant="link" type="button" onClick={backToCart} className="h-auto p-0 text-xs">
+                      <Button variant="link" type="button" onClick={backToCart} className="h-auto p-0 text-xs font-normal text-primary hover:no-underline">
                         Carrinho
                       </Button>
                     </li>
                     {CHECKOUT_STEPS.map((s, index) => (
                       <li key={s.id} className="flex items-center gap-1.5">
-                        <ChevronRight className="size-3 text-neutral-400" aria-hidden="true" />
+                        <ChevronRight className="size-3.5 text-neutral-400" aria-hidden="true" />
                         {index < currentIndex ? (
-                          <Button variant="link" type="button" onClick={() => goTo(s.id)} className="h-auto gap-1 p-0 text-xs">
-                            <Check className="size-3" aria-hidden="true" />
+                          <Button
+                            variant="link"
+                            type="button"
+                            onClick={() => goTo(s.id)}
+                            className="h-auto p-0 text-xs font-normal text-primary hover:no-underline"
+                          >
                             {s.label}
                           </Button>
                         ) : (
                           <span
                             aria-current={index === currentIndex ? 'step' : undefined}
-                            className={index === currentIndex ? 'font-semibold text-ink' : 'text-neutral-400'}
+                            className={index === currentIndex ? 'font-semibold text-foreground' : 'text-neutral-400'}
                           >
                             {s.label}
                           </span>
