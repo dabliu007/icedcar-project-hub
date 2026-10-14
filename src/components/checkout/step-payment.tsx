@@ -57,7 +57,7 @@ export function StepPayment({ total, onCardAttempted, loading, error }: StepPaym
           <p className="text-sm font-semibold text-foreground">Pague com Pix</p>
           <p className="text-xs text-muted-foreground">Após finalizar o pedido, você receberá o código Pix para pagamento no seu banco.</p>
         </div>
-        <span className="flex items-center gap-1 rounded-md bg-success/10 px-2 py-1 text-xs font-medium text-success">
+        <span className="hidden items-center gap-1 rounded-md bg-success/10 sm:flex px-2 py-1 text-xs font-medium text-success">
           <CheckCircle2 className="size-3.5" aria-hidden="true" /> Aprovação imediata
         </span>
       </div>
