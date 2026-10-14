@@ -3,7 +3,6 @@
 import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
-import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { ChevronDown, LockKeyhole, ShoppingBag } from 'lucide-react'
@@ -25,8 +24,7 @@ import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
 
 export function CheckoutFlow() {
-  const navigate = useNavigate()
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, setOpen, clear } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear } = useCart()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [order, setOrder] = useState<ConfirmedOrder | null>(null)
