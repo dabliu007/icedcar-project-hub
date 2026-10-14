@@ -1,4 +1,5 @@
 import { ChevronLeft, Loader2, Lock } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 type StepActionsProps = {
   submitLabel: string
@@ -12,19 +13,19 @@ export function StepActions({ submitLabel, backLabel, onBack, secure, loading }:
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
-        <button
+        <Button variant="link"
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1 py-2 text-sm text-neutral-600 hover:text-ink"
+          className="h-auto gap-1 px-0 py-2 text-sm"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
           {backLabel}
-        </button>
-        <button
+        </Button>
+        <Button
           type="submit"
           disabled={loading}
           aria-busy={loading}
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-cta px-6 text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover disabled:opacity-70 sm:w-auto"
+          className="h-12 w-full gap-2 whitespace-normal rounded-md px-6 text-sm font-semibold hover:bg-checkout-blue-hover sm:w-auto sm:min-w-40"
         >
           {loading ? (
             <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -32,7 +33,7 @@ export function StepActions({ submitLabel, backLabel, onBack, secure, loading }:
             secure && <Lock className="size-4" aria-hidden="true" />
           )}
           {loading ? 'Gerando Pix...' : submitLabel}
-        </button>
+        </Button>
       </div>
       {secure && (
         <p className="text-center text-xs text-neutral-500 sm:text-right">Pagamento criptografado e processado com segurança.</p>

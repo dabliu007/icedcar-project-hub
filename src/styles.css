@@ -14,6 +14,11 @@
   --color-star: #f5a623;
   --color-success: #15803d;
   --color-cream: #f4eee6;
+  --color-checkout-header: var(--checkout-header);
+  --color-checkout-page: var(--checkout-page);
+  --color-checkout-sidebar: var(--checkout-sidebar);
+  --color-checkout-blue: var(--checkout-blue);
+  --color-checkout-blue-hover: var(--checkout-blue-hover);
   --animate-marquee: marquee 28s linear infinite;
   @keyframes marquee {
     from {
@@ -64,6 +69,11 @@
 }
 
 :root {
+  --checkout-header: #ffe600;
+  --checkout-page: #ededed;
+  --checkout-sidebar: #f7f7f7;
+  --checkout-blue: #3483fa;
+  --checkout-blue-hover: #2968c8;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -141,4 +151,19 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.checkout-theme {
+  --background: #ffffff;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --primary: var(--checkout-blue);
+  --primary-foreground: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --border: #e2e2e2;
+  --input: #bfbfbf;
+  --ring: var(--checkout-blue);
+  color-scheme: light;
 }
