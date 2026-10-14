@@ -243,7 +243,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20" />
-            <div className="relative flex min-h-56 flex-col justify-end p-5 text-white md:min-h-48 md:p-6">
+            <div className="relative flex min-h-56 flex-col justify-end p-5 text-white md:min-h-72 md:p-6">
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-cta px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
                 <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
               </span>
