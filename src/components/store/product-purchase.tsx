@@ -171,52 +171,56 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   return (
     <div id="comprar" className="flex scroll-mt-20 flex-col">
       {redirecting && <SecureRedirectOverlay />}
-      <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
-        O cooler que tem a cara do seu carro
-      </h1>
-      <a href="#avaliacoes" className="mt-2 flex w-fit items-center gap-1.5 text-sm">
-        <Stars className="size-3.5" />
-        <span className="font-semibold text-ink">4,9</span>
-        <span className="text-neutral-500 underline-offset-2 hover:underline">· 661 avaliações</span>
-      </a>
-
-      <div className="mt-5">
-        <div className="flex items-baseline gap-2">
-          <span className="text-sm text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
-          <span className="text-xs font-semibold text-success">{discount}% OFF</span>
-        </div>
-        <div className="text-3xl font-bold tracking-tight text-ink">{formatBRL(PRICE)}</div>
-        <p className="mt-1 text-sm font-medium text-success">
-          {formatBRL(PRICE - pixDiscount(PRICE))} no Pix (10% de desconto)
-        </p>
-      </div>
-
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {highlights.map((h) => (
-          <li
-            key={h}
-            className="flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600"
-          >
-            <Check className="size-3.5 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
-            {h}
-          </li>
-        ))}
-      </ul>
-
       {mode === 'home' ? (
-        <Link
-          id="comprar-cta"
-          to="/personalizar"
-          className="mt-6 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99]"
-        >
-          Fazer personalização
-        </Link>
+        <>
+          <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
+            O cooler que tem a cara do seu carro
+          </h1>
+          <a href="#avaliacoes" className="mt-2 flex w-fit items-center gap-1.5 text-sm">
+            <Stars className="size-3.5" />
+            <span className="font-semibold text-ink">4,9</span>
+            <span className="text-neutral-500 underline-offset-2 hover:underline">· 661 avaliações</span>
+          </a>
+
+          <div className="mt-5">
+            <div className="flex items-baseline gap-2">
+              <span className="text-sm text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
+              <span className="text-xs font-semibold text-success">{discount}% OFF</span>
+            </div>
+            <div className="text-3xl font-bold tracking-tight text-ink">{formatBRL(PRICE)}</div>
+            <p className="mt-1 text-sm font-medium text-success">
+              {formatBRL(PRICE - pixDiscount(PRICE))} no Pix (10% de desconto)
+            </p>
+          </div>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {highlights.map((h) => (
+              <li
+                key={h}
+                className="flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600"
+              >
+                <Check className="size-3.5 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
+                {h}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            id="comprar-cta"
+            to="/personalizar"
+            className="mt-6 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99]"
+          >
+            Fazer personalização
+          </Link>
+        </>
       ) : (
-      <>
-      <div
-        id="personalizar"
-        className="mt-6 scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
-      >
+        <>
+          <h1 className="sr-only">Personalize o seu cooler IcedCar</h1>
+          <div
+            id="personalizar"
+            className="scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
+          >
+
         <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
           <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
           <span className="text-xs text-neutral-500">4 passos rápidos</span>
