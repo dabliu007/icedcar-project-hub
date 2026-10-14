@@ -63,7 +63,7 @@ export function ProductGallery() {
                 fill
                 priority={i === 0}
                 loading={i === 0 ? undefined : 'lazy'}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 768px) 58vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -72,6 +72,9 @@ export function ProductGallery() {
 
         <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
           {'Até ' + DISCOUNT_PERCENT + '% OFF'}
+        </span>
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+          65 × 40 × 38 cm · cabe 60 latas
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
           {active + 1} / {images.length}

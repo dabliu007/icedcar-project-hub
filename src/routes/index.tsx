@@ -13,6 +13,7 @@ import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE, pixDiscount } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
+import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
 
 const SITE = 'https://icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -95,7 +96,7 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-6xl md:grid md:grid-cols-2 md:gap-12 md:px-6 md:py-10">
+        <section className="mx-auto max-w-7xl md:grid md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 md:py-8">
           <ProductGallery />
           <div className="bg-white px-5 pt-6 pb-10 md:px-0 md:pt-0">
             <ProductPurchase />
@@ -114,6 +115,7 @@ function Page() {
       </main>
       <SiteFooter />
       <CartDrawer />
+      <MobileStickyCta />
     </>
   )
 }
