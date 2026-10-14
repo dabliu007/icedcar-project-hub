@@ -77,12 +77,11 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error }
         </p>
       )}
 
-      <SubmitButton total={total} loading={loading} className="hidden sm:flex" />
+      <SubmitButton total={total} loading={loading} className="flex" />
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />
         Seus dados pessoais e de pagamento são processados com segurança e não são armazenados.
       </p>
-      <SafePurchaseNotice />
       </SectionCard>
     </form>
   )
@@ -111,7 +110,7 @@ export function SubmitButton({
       )}
     >
       {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
-      {loading ? 'Gerando Pix...' : `Finalizar compra · ${formatBRL(total)}`}
+      {loading ? 'Gerando Pix...' : `Efetuar pagamento · ${formatBRL(total)}`}
       {!loading && <ArrowRight className="size-5" aria-hidden="true" />}
     </button>
   )
