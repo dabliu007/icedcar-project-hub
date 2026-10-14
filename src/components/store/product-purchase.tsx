@@ -9,7 +9,7 @@ import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { pixDiscount } from '@/lib/pricing'
+import { COMPARE_AT, PRICE, pixDiscount } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -30,8 +30,6 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
-const PRICE = 149.9
-const COMPARE_AT = 199.9
 const REDIRECT_DELAY_MS = 5000
 
 const highlights = ['Gelado por 12h', '60 latas · 45 L']
