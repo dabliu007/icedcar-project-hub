@@ -1,5 +1,6 @@
 import Image from '@/lib/shims/image'
 import { ArrowRight, Car, PenLine, PackageCheck, Truck } from 'lucide-react'
+import passoAPasso from '@/assets/passo-a-passo.png.asset.json'
 
 const steps = [
   {
@@ -39,10 +40,10 @@ export function HowItWorks() {
 
         <div className="mx-auto mt-8 max-w-xl sm:px-0">
           <Image
-            src="/media/icedcar-personalizacao.webp"
-            alt="Passo a passo da personalização do IcedCar: escolha o tipo do veículo, a marca, o modelo, o ano e personalize a placa com o seu nome; escolha entre a parte traseira ou frontal do carro"
-            width={1080}
-            height={1350}
+            src={passoAPasso.url}
+            alt="Infográfico IcedCar: como é feito o seu cooler personalizado, do seu pedido até a entrega na sua casa — compra no site, confirmação do pedido, produção personalizada, controle de qualidade, embalagem segura, envio e entrega na sua casa"
+            width={1024}
+            height={1536}
             sizes="(min-width: 640px) 576px, 100vw"
             className="h-auto w-full rounded-3xl"
           />
