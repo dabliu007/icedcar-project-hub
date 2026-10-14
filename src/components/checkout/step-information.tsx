@@ -91,7 +91,8 @@ export function StepDelivery({
   onChange,
   onValid,
   shipping,
-}: StepProps & { onValid: () => void; shipping: React.ReactNode }) {
+  onBack,
+}: StepProps & { onValid: () => void; shipping: React.ReactNode; onBack?: () => void }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
   const [loadingCep, setLoadingCep] = useState(false)
 
