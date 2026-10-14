@@ -94,16 +94,6 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           {copied ? 'Código copiado' : 'Copiar código Pix'}
         </button>
 
-        <div className="w-full rounded-lg border border-success/25 bg-success/5 p-3">
-          <p className="text-sm font-semibold text-ink">Beneficiário: Pagar Me</p>
-          <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
-            A Pagar Me é a empresa intermediadora de pagamentos, responsável pelos pagamentos online desta loja.
-          </p>
-          <p className="mt-1 text-pretty text-[13px] leading-relaxed text-neutral-600">
-            Além de utilizarmos a plataforma de pagamentos do Mercado Livre para a sua compra ser 100% segura.
-          </p>
-        </div>
-
         <div className="flex w-full justify-center">
           <Image
             src={pagarMeSeal.url}

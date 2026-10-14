@@ -32,6 +32,7 @@ import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 const PRODUCT_TITLE = 'IcedCar personalizado'
 const REDIRECT_DELAY_MS = 5000
+const EXTERNAL_CHECKOUT_URL = 'https://checkout.icecar.com.br/VCCL1O8SDA04'
 
 const highlights = ['Gelado por 12h', '60 latas · 45 L']
 
@@ -187,11 +188,11 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
     })
     void openCart; void setOpen
     setRedirecting(true)
-    void router.preloadRoute({ to: '/checkout' }).catch(() => {})
     window.setTimeout(() => {
-      // Keep the overlay up until the checkout is actually on screen.
-      void navigate({ to: '/checkout' })
+      // External checkout test: same tab.
+      window.location.href = EXTERNAL_CHECKOUT_URL
     }, REDIRECT_DELAY_MS)
+    void navigate
   }
 
   return (

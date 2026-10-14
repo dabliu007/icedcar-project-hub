@@ -86,7 +86,7 @@ export function CartDrawer() {
               </div>
               <p className="mt-0.5 text-xs text-neutral-500">Frete grátis em cerca de 7 dias úteis. Expresso no checkout.</p>
               <Link
-                href="/checkout"
+                href="https://checkout.icecar.com.br/VCCL1O8SDA04"
                 onClick={() => setOpen(false)}
                 className="mt-4 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
               >
