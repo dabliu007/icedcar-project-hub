@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { ChevronDown, Headphones, LockKeyhole, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getTracking } from '@/lib/utm'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
   CHECKOUT_STEPS,
@@ -85,6 +86,7 @@ export function CheckoutFlow() {
           info,
           shippingId: shipping.id,
           cardAttempted,
+          tracking: getTracking(),
           items: items.map(({ title, description, price, quantity }) => ({
             title: `${title} – ${description}`,
             price,

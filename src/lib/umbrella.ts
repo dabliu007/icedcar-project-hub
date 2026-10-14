@@ -65,6 +65,7 @@ export type PixTransactionInput = {
   postbackUrl: string
   ip: string
   orderRef: string
+  tracking?: Record<string, string>
 }
 
 export function createPixTransaction(input: PixTransactionInput) {
@@ -94,7 +95,7 @@ export function createPixTransaction(input: PixTransactionInput) {
       })),
       pix: { expiresInDays: 1 },
       postbackUrl: input.postbackUrl,
-      metadata: JSON.stringify({ orderRef: input.orderRef }),
+      metadata: JSON.stringify({ orderRef: input.orderRef, ...(input.tracking ?? {}) }),
       traceable: true,
       ip: input.ip,
     }),
