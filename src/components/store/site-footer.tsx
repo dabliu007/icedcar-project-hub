@@ -111,7 +111,7 @@ export function SiteFooter() {
             {CAR_PAGES.map((c) => (
               <li key={c.slug}>
                 <a href={`/cooler-personalizado/${c.slug}`} className="hover:text-white">
-                  {c.brand} {c.name}
+                  {c.brand === c.name ? c.name : `${c.brand} ${c.name}`}
                 </a>
               </li>
             ))}
