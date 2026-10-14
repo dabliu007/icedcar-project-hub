@@ -123,12 +123,6 @@ export function CheckoutFlow() {
 
   const submitCheckout = () => handlePay('pix')
 
-  const stepSubtitle: Record<1 | 2 | 3, string> = {
-    1: 'Preencha seus dados para continuar.',
-    2: 'Escolha o endereço e o frete.',
-    3: 'Escolha a forma de pagamento.',
-  }
-
   return (
     <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
@@ -262,7 +256,7 @@ function TrustCard() {
           <div className="min-w-0">
             <div className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-3.5 fill-warning text-warning" />
+                <Star key={i} className="size-3.5 fill-checkout-star text-checkout-star" />
               ))}
             </div>
             <p className="mt-1 text-sm font-bold text-foreground">{title}</p>

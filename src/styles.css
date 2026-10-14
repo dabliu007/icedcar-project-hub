@@ -19,6 +19,7 @@
   --color-checkout-sidebar: var(--checkout-sidebar);
   --color-checkout-accent: var(--checkout-accent);
   --color-checkout-dark: var(--checkout-dark);
+  --color-checkout-star: var(--checkout-star);
   --color-checkout-dark-foreground: var(--checkout-dark-foreground);
   --color-checkout-accent-hover: var(--checkout-accent-hover);
   --animate-marquee: marquee 28s linear infinite;
@@ -169,6 +170,7 @@
   --input: #d4d4d4;
   --ring: var(--checkout-accent);
   --checkout-dark: #111111;
+  --checkout-star: #f5b301;
   --checkout-dark-foreground: #ffffff;
   color-scheme: light;
 }
