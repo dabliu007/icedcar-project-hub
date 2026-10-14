@@ -17,7 +17,7 @@ import {
 import { OrderSummary } from './order-summary'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
-import { StepPayment, SubmitButton } from './step-payment'
+import { StepPayment } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
