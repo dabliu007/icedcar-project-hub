@@ -5,6 +5,7 @@ import Image from '@/lib/shims/image'
 import { ArrowRight } from 'lucide-react'
 import { FooterSeals } from '@/components/store/footer-seals'
 import { STORE_ADDRESS_LINE, STORE_INFO } from '@/lib/policies'
+import { CAR_PAGES } from '@/lib/car-pages'
 
 const mainLinks = [
   { label: 'Comprar agora', href: '/#comprar' },
@@ -101,6 +102,19 @@ export function SiteFooter() {
             </p>
           </div>
         </div>
+
+        <nav aria-label="Cooler por modelo" className="mt-10">
+          <h3 className="font-bold">Cooler personalizado por modelo</h3>
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-white/80">
+            {CAR_PAGES.map((c) => (
+              <li key={c.slug}>
+                <a href={`/cooler-personalizado/${c.slug}`} className="hover:text-white">
+                  {c.brand} {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <FooterSeals />
 
