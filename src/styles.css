@@ -154,6 +154,7 @@
 }
 
 .checkout-theme {
+  --radius: 0.625rem;
   --background: #ffffff;
   --foreground: #333333;
   --card: #ffffff;
