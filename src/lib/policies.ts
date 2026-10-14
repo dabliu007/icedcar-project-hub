@@ -11,7 +11,7 @@ export const STORE_INFO = {
     state: 'GO',
     zip: '74935-840',
   },
-  updatedAt: '06 de outubro de 2026',
+  updatedAt: '14 de outubro de 2026',
 }
 
 export const STORE_ADDRESS_LINE = `${STORE_INFO.address.street} - ${STORE_INFO.address.district}, ${STORE_INFO.address.city} - ${STORE_INFO.address.state}, CEP ${STORE_INFO.address.zip}`
@@ -123,6 +123,13 @@ export const policies: Policy[] = [
       'Reembolso no Pix em até 5 dias úteis ou estorno no cartão.',
     ],
     sections: [
+      {
+        heading: 'Atenção: golpistas estão copiando a IcedCar',
+        paragraphs: [
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Disputa), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
+        ],
+      },
       {
         heading: 'Direito de arrependimento',
         paragraphs: [
@@ -236,6 +243,13 @@ export const policies: Policy[] = [
       'O prazo começa a contar após a confirmação do pagamento.',
     ],
     sections: [
+      {
+        heading: 'Atenção: golpistas estão copiando a IcedCar',
+        paragraphs: [
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Disputa), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
+        ],
+      },
       {
         heading: 'Formas de envio',
         items: [
