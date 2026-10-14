@@ -32,7 +32,7 @@ function PersonalizarPage() {
       <main>
         <section className="mx-auto max-w-7xl md:grid md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 md:py-8">
           <div className="hidden md:block">
-            <ProductGallery />
+            <ProductGallery showDiscount={false} />
           </div>
           <div className="bg-white px-5 pt-6 pb-10 md:px-0 md:pt-0">
             <ProductPurchase mode="customize" />
