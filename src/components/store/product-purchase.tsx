@@ -34,7 +34,7 @@ const PRICE = 149.9
 const COMPARE_AT = 199.9
 const REDIRECT_DELAY_MS = 5000
 
-const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome']
+const highlights = ['Gelado por 12h', '60 latas · 45 L']
 
 const infoItems = [
   {
