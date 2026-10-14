@@ -14,7 +14,7 @@ const images = [
   { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
 ]
 
-export function ProductGallery() {
+export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
@@ -70,9 +70,12 @@ export function ProductGallery() {
           ))}
         </div>
 
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
-          {'Até ' + DISCOUNT_PERCENT + '% OFF'}
-        </span>
+        {showDiscount && (
+          <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
+            {'Até ' + DISCOUNT_PERCENT + '% OFF'}
+          </span>
+        )}
+
         <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
           65 × 40 × 38 cm · cabe 60 latas
         </span>
