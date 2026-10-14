@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
+import { captureUtms } from "@/lib/utm";
 
 function NotFoundComponent() {
   return (
@@ -115,6 +116,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    captureUtms();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

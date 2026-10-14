@@ -5,7 +5,11 @@ import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { CARD_PIX_DISCOUNT, PRICE } from '@/lib/pricing'
 
-const TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck']
+const TRACKING_KEYS = [
+  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+  'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',
+  'landing_page', 'referrer', 'origem',
+]
 
 const ALLOWED_UNIT_PRICES = [PRICE]
 const MAX_TOTAL_QUANTITY = 10
