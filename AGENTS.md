@@ -12,3 +12,4 @@
 - Store imported from a Next.js app: `next/image` and `next/link` are replaced by shims in `src/lib/shims/` — keeps imported components unchanged.
 - Payment/FIPE endpoints live as server routes at their original `/api/*` paths — external gateways (Codefy, Umbrella) post webhooks to those URLs.
 - tsconfig relaxes exactOptionalPropertyTypes / noUncheckedIndexedAccess / noPropertyAccessFromIndexSignature — imported code was written without them.
+- Checkout styling uses a scoped `.checkout-theme` and semantic tokens so checkout presentation can change without recoloring the storefront or changing payment behavior.

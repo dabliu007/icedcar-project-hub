@@ -9,7 +9,7 @@ type FieldProps = React.InputHTMLAttributes<HTMLInputElement> & {
 export function Field({ id, label, error, className, ...props }: FieldProps) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-xs font-medium text-neutral-600">
+      <label htmlFor={id} className="text-xs font-medium text-foreground">
         {label}
       </label>
       <input
@@ -17,11 +17,11 @@ export function Field({ id, label, error, className, ...props }: FieldProps) {
         name={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="h-12 w-full rounded-lg border border-neutral-300 bg-white px-3.5 text-base text-ink outline-none transition placeholder:text-neutral-400 focus:border-ink focus:ring-1 focus:ring-ink aria-invalid:border-red-500 aria-invalid:ring-red-500"
+        className="h-12 w-full rounded-md border border-input bg-background px-3.5 text-base text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-1 focus:ring-primary aria-invalid:border-destructive aria-invalid:ring-destructive"
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="text-xs text-red-600">
+        <p id={`${id}-error`} className="text-xs text-destructive">
           {error}
         </p>
       )}
