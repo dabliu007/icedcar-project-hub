@@ -32,7 +32,7 @@ export function CartDrawer() {
             <ShoppingBag className="size-9 text-neutral-300" aria-hidden="true" />
             <p className="text-sm text-neutral-500">Seu carrinho está vazio.</p>
             <a
-              href="#personalizar"
+              href="/personalizar"
               onClick={() => setOpen(false)}
               className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white"
             >
