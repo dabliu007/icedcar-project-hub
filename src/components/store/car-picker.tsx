@@ -25,6 +25,46 @@ function normalize(s: string) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 }
 
+const ENGINE_DISPLACEMENT = /^\d(\.\d)?$/
+const BODY_PATTERNS: [RegExp, string][] = [
+  [/\bsed(?:an|\.|ã|ãn)?\b/i, 'Sedan'],
+  [/\bhatch(?:back)?\b/i, 'Hatch'],
+]
+
+function splitModel(name: string): { base: string; body: string | null } {
+  const tokens = name.split(/\s+/).filter(Boolean)
+  let cut = tokens.length
+  for (let i = 0; i < tokens.length; i++) {
+    if (ENGINE_DISPLACEMENT.test(tokens[i])) {
+      cut = i
+      break
+    }
+  }
+  let body: string | null = null
+  const base: string[] = []
+  for (const token of tokens.slice(0, cut)) {
+    const match = BODY_PATTERNS.find(([re]) => re.test(token))
+    if (match) {
+      body = body ?? match[1]
+      continue
+    }
+    base.push(token)
+  }
+  return { base: base.join(' '), body }
+}
+
+function dedupeModels(models: Option[]): Option[] {
+  const seen = new Map<string, Option>()
+  for (const m of models) {
+    const { base, body } = splitModel(m.name)
+    if (!base) continue
+    const label = body ? `${base} ${body}` : base
+    const key = normalize(label)
+    if (!seen.has(key)) seen.set(key, { code: m.code, name: label })
+  }
+  return [...seen.values()]
+}
+
 function Status({ loading, error, onRetry }: { loading: boolean; error: unknown; onRetry: () => void }) {
   if (loading)
     return (
@@ -66,15 +106,16 @@ export function CarPicker({
   const brands = useSWRImmutable('/api/fipe?list=popular', fetcher)
   const models = useSWRImmutable(brand ? `/api/fipe?brand=${brand.code}` : null, fetcher)
 
+  const deduped = useMemo(() => dedupeModels(models.data ?? []), [models.data])
+
   const filtered = useMemo(() => {
-    const list = models.data ?? []
     const terms = normalize(query).split(/\s+/).filter(Boolean)
-    if (!terms.length) return list
-    return list.filter((m) => {
+    if (!terms.length) return deduped
+    return deduped.filter((m) => {
       const n = normalize(m.name)
       return terms.every((t) => n.includes(t))
     })
-  }, [models.data, query])
+  }, [deduped, query])
 
   return (
     <div className="flex flex-col gap-3">
