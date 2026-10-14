@@ -17,8 +17,8 @@
   --color-checkout-header: var(--checkout-header);
   --color-checkout-page: var(--checkout-page);
   --color-checkout-sidebar: var(--checkout-sidebar);
-  --color-checkout-blue: var(--checkout-blue);
-  --color-checkout-blue-hover: var(--checkout-blue-hover);
+  --color-checkout-accent: var(--checkout-accent);
+  --color-checkout-accent-hover: var(--checkout-accent-hover);
   --animate-marquee: marquee 28s linear infinite;
   @keyframes marquee {
     from {
@@ -69,11 +69,11 @@
 }
 
 :root {
-  --checkout-header: #ffe600;
-  --checkout-page: #ededed;
-  --checkout-sidebar: #f7f7f7;
-  --checkout-blue: #3483fa;
-  --checkout-blue-hover: #2968c8;
+  --checkout-header: #ffffff;
+  --checkout-page: #f6f6f6;
+  --checkout-sidebar: #ffffff;
+  --checkout-accent: #ff5a0a;
+  --checkout-accent-hover: #e64d00;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -159,12 +159,12 @@
   --foreground: #333333;
   --card: #ffffff;
   --card-foreground: #333333;
-  --primary: var(--checkout-blue);
+  --primary: var(--checkout-accent);
   --primary-foreground: #ffffff;
   --muted: #f5f5f5;
   --muted-foreground: #737373;
-  --border: #e2e2e2;
-  --input: #bfbfbf;
-  --ring: var(--checkout-blue);
+  --border: #e6e6e6;
+  --input: #d4d4d4;
+  --ring: var(--checkout-accent);
   color-scheme: light;
 }
