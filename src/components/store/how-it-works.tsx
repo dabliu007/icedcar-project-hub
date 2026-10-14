@@ -1,6 +1,6 @@
 import Image from '@/lib/shims/image'
 import { ArrowRight, Car, PenLine, PackageCheck, Truck } from 'lucide-react'
-import passoAPasso from '@/assets/passo-a-passo.png.asset.json'
+import passoAPasso from '@/assets/passo-a-passo.webp.asset.json'
 
 const steps = [
   {

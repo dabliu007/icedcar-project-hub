@@ -2,7 +2,7 @@ import Image from '@/lib/shims/image'
 import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import techSpecsImage from '@/assets/ficha-tecnica-ram.png.asset.json'
+import techSpecsImage from '@/assets/ficha-tecnica-ram.webp.asset.json'
 import centroResenhaImage from '@/assets/centro-da-resenha.webp.asset.json'
 import praiaImage from '@/assets/praia-chandon.webp.asset.json'
 

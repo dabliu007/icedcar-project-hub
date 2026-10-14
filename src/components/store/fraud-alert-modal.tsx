@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Image from '@/lib/shims/image'
-import avisoAsset from '@/assets/aviso-icedcar.png.asset.json'
+import avisoAsset from '@/assets/aviso-icedcar.webp.asset.json'
 
 const STORAGE_KEY = 'icedcar-aviso-visto'
 
