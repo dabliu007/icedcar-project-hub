@@ -11,21 +11,23 @@ import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
   CHECKOUT_STEPS,
   EMPTY_CUSTOMER,
-  validateCustomer,
   type CustomerInfo,
   type PaymentMethod,
 } from '@/lib/checkout'
 import { OrderSummary } from './order-summary'
-import { StepInformation } from './step-information'
+import { ContinueButton, StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment, SubmitButton } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { CheckoutFooter } from './checkout-footer'
 
+const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
+
 export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear } = useCart()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
+  const [step, setStep] = useState<1 | 2 | 3>(1)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [order, setOrder] = useState<ConfirmedOrder | null>(null)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
@@ -103,16 +105,28 @@ export function CheckoutFlow() {
   }
 
   const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
-  const errs = validateCustomer(info)
-  const personalOk = !['name', 'email', 'cpf', 'phone'].some((k) => k in errs)
-  const stage = !personalOk ? 1 : Object.keys(errs).length > 0 ? 2 : 3
 
-  const submitCheckout = () => {
+  const goToStep = (next: 1 | 2 | 3) => {
+    setStep(next)
+    window.scrollTo({ top: 0 })
+  }
+
+  const submitIdentification = () => goToStep(2)
+
+  const submitDelivery = () => {
     setCep(info.cep)
     setUserData({ email: info.email, phone: info.phone, name: info.name, cep: info.cep, city: info.city, state: info.state })
     trackEvent('Lead', { value: Number(subtotal.toFixed(2)), currency: 'BRL' })
     trackCustomEvent('AddShippingInfo', { ...productParams(pixelItems(), subtotal + shipping.price), shipping_tier: shipping.name })
-    handlePay('pix')
+    goToStep(3)
+  }
+
+  const submitCheckout = () => handlePay('pix')
+
+  const stepSubtitle: Record<1 | 2 | 3, string> = {
+    1: 'Preencha seus dados para continuar.',
+    2: 'Escolha o endereço e o frete.',
+    3: 'Escolha a forma de pagamento.',
   }
 
   return (
@@ -126,10 +140,20 @@ export function CheckoutFlow() {
             {CHECKOUT_STEPS.map((s, i) => (
               <li key={s.id} className="flex items-center gap-2">
                 {i > 0 && <span aria-hidden="true" className="h-px w-8 bg-border" />}
-                <span className={cn('flex size-7 items-center justify-center rounded-full border text-xs font-bold', i + 1 <= stage ? 'border-primary bg-primary text-primary-foreground' : 'border-foreground/40 text-foreground')}>
+                <button
+                  type="button"
+                  disabled={i + 1 >= step}
+                  onClick={() => goToStep((i + 1) as 1 | 2 | 3)}
+                  aria-label={i + 1 < step ? `Voltar para ${STEP_LABELS[i]}` : undefined}
+                  className={cn(
+                    'flex size-7 items-center justify-center rounded-full border text-xs font-bold',
+                    i + 1 <= step ? 'border-primary bg-primary text-primary-foreground' : 'border-foreground/40 text-foreground',
+                    i + 1 < step && 'cursor-pointer',
+                  )}
+                >
                   {i + 1}
-                </span>
-                <span className={i + 1 === stage ? 'font-semibold' : 'text-muted-foreground'}>{['Identificação', 'Entrega', 'Pagamento'][i]}</span>
+                </button>
+                <span className={i + 1 === step ? 'font-semibold' : 'text-muted-foreground'}>{STEP_LABELS[i]}</span>
               </li>
             ))}
           </ol>
@@ -162,8 +186,9 @@ export function CheckoutFlow() {
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:px-8 lg:py-8">
             <main className="flex min-w-0 flex-col gap-4">
               <div>
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary md:hidden">Etapa {step} de 3</p>
                 <h1 className="text-2xl font-bold leading-tight sm:text-3xl">Finalizar pedido</h1>
-                <p className="text-sm text-muted-foreground">Preencha seus dados abaixo para concluir sua compra com segurança.</p>
+                <p className="text-sm text-muted-foreground">{stepSubtitle[step]}</p>
               </div>
 
               <div className="rounded-xl border border-border bg-card shadow-sm lg:hidden">
@@ -188,15 +213,28 @@ export function CheckoutFlow() {
                 )}
               </div>
 
-              <StepInformation
-                info={info}
-                onChange={setInfo}
-                onSubmit={submitCheckout}
-                shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
-                payment={
-                  <StepPayment total={displayTotal} onCardAttempted={() => setCardAttempted(true)} loading={paying} error={payError} />
-                }
-              />
+              {step > 1 && (
+                <button
+                  type="button"
+                  onClick={() => goToStep((step - 1) as 1 | 2)}
+                  className="flex items-center gap-1 self-start text-sm font-semibold text-primary"
+                >
+                  ← Voltar para {step === 2 ? 'identificação' : 'entrega'}
+                </button>
+              )}
+
+              {step === 1 && <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />}
+              {step === 2 && (
+                <StepDelivery
+                  info={info}
+                  onChange={setInfo}
+                  onValid={submitDelivery}
+                  shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
+                />
+              )}
+              {step === 3 && (
+                <StepPayment total={displayTotal} onCardAttempted={() => setCardAttempted(true)} loading={paying} error={payError} />
+              )}
             </main>
 
             <aside aria-label="Resumo do pedido" className="hidden lg:block">
@@ -207,7 +245,15 @@ export function CheckoutFlow() {
           </div>
 
           <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] sm:hidden">
-            <SubmitButton total={displayTotal} loading={paying} className="flex" />
+            {step === 3 ? (
+              <SubmitButton total={displayTotal} loading={paying} className="flex" />
+            ) : (
+              <ContinueButton
+                formId={step === 1 ? 'checkout-form-step1' : 'checkout-form-step2'}
+                label={step === 1 ? 'Continuar para a entrega' : 'Continuar para o pagamento'}
+                className="flex"
+              />
+            )}
           </div>
         </>
       )}
