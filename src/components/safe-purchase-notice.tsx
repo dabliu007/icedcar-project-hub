@@ -8,13 +8,10 @@ export function SafePurchaseNotice({ className }: { className?: string }) {
         <ShieldCheck className="size-5" aria-hidden="true" />
       </span>
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-semibold text-ink">Compra 100% segura — Pagar Me</p>
+        <p className="text-sm font-semibold text-ink">Compra 100% Segura</p>
         <p className="text-pretty text-[13px] leading-relaxed text-neutral-600">
-          <span className="font-semibold text-ink">Seu dinheiro protegido:</span> o valor fica retido pela Pagar Me
-          (intermediadora) e só é repassado ao lojista depois que você recebe e confirma o recebimento do pedido.
-        </p>
-        <p className="text-pretty text-[13px] leading-relaxed text-neutral-600">
-          Além de utilizarmos a plataforma de pagamentos do Mercado Livre para a sua compra ser 100% segura.
+          <span className="font-semibold text-ink">Seu Dinheiro Protegido:</span> o valor pago fica protegido pela
+          plataforma de pagamentos do Mercado Livre e a loja só recebe o pagamento quando o produto é entregue.
         </p>
       </div>
     </div>
