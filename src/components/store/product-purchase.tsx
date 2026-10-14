@@ -9,7 +9,7 @@ import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { MAX_INSTALLMENTS, installmentTotal, installmentValue } from '@/lib/pricing'
+import { pixDiscount } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -34,11 +34,7 @@ const PRICE = 149.9
 const COMPARE_AT = 199.9
 const REDIRECT_DELAY_MS = 5000
 
-const highlights = [
-  'Mantém gelado por até 12 horas',
-  'Cabe até 60 latas (45 litros)',
-  'Personalizado com seu carro e nome',
-]
+const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome']
 
 const infoItems = [
   {
@@ -175,33 +171,33 @@ export function ProductPurchase() {
   return (
     <div id="comprar" className="flex scroll-mt-20 flex-col">
       {redirecting && <SecureRedirectOverlay />}
-      <a href="#avaliacoes" className="flex items-center gap-1.5 text-sm">
-        <Stars className="size-3.5" />
-        <span className="font-semibold text-ink">4,9</span>
-        <span className="text-neutral-500 underline-offset-2 hover:underline">(661 avaliações)</span>
-      </a>
-
-      <h1 className="mt-2 text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
+      <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
         O cooler que tem a cara do seu carro
       </h1>
-      <p className="mt-2 text-pretty text-[15px] leading-relaxed text-neutral-500">
-        Mini Cooler IcedCar personalizado com o seu modelo e o seu nome na placa.
-      </p>
+      <a href="#avaliacoes" className="mt-2 flex w-fit items-center gap-1.5 text-sm">
+        <Stars className="size-3.5" />
+        <span className="font-semibold text-ink">4,9</span>
+        <span className="text-neutral-500 underline-offset-2 hover:underline">· 661 avaliações</span>
+      </a>
 
-      <div className="mt-4 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-        <span className="text-3xl font-bold tracking-tight text-ink">{formatBRL(PRICE)}</span>
-        <span className="text-base text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
-        <span className="rounded bg-success/10 px-1.5 py-0.5 text-xs font-semibold text-success">-{discount}%</span>
+      <div className="mt-5">
+        <div className="flex items-baseline gap-2">
+          <span className="text-sm text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
+          <span className="text-xs font-semibold text-success">{discount}% OFF</span>
+        </div>
+        <div className="text-3xl font-bold tracking-tight text-ink">{formatBRL(PRICE)}</div>
+        <p className="mt-1 text-sm font-medium text-success">
+          {formatBRL(PRICE - pixDiscount(PRICE))} no Pix (10% de desconto)
+        </p>
       </div>
-      <p className="mt-1 text-sm text-neutral-500">
-        ou {MAX_INSTALLMENTS}x de {formatBRL(installmentValue(PRICE))}{' '}
-        <span className="text-xs text-neutral-400">(total {formatBRL(installmentTotal(PRICE))})</span>
-      </p>
 
-      <ul className="mt-4 flex flex-col gap-1.5">
+      <ul className="mt-5 flex flex-wrap gap-2">
         {highlights.map((h) => (
-          <li key={h} className="flex items-center gap-2 text-sm text-neutral-600">
-            <Check className="size-4 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
+          <li
+            key={h}
+            className="flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600"
+          >
+            <Check className="size-3.5 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
             {h}
           </li>
         ))}
