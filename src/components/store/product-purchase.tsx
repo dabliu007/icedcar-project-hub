@@ -16,7 +16,7 @@ import { COMPARE_AT, PRICE, pixDiscount } from '@/lib/pricing'
 
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
-import { useNavigate } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -97,7 +97,7 @@ function OptionButton({
   )
 }
 
-export function ProductPurchase() {
+export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize' }) {
   const { addItem, setOpen } = useCart()
   const navigate = useNavigate()
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
@@ -203,6 +203,16 @@ export function ProductPurchase() {
         ))}
       </ul>
 
+      {mode === 'home' ? (
+        <Link
+          id="comprar-cta"
+          to="/personalizar"
+          className="mt-6 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99]"
+        >
+          Fazer personalização
+        </Link>
+      ) : (
+      <>
       <div
         id="personalizar"
         className="mt-6 scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
@@ -415,15 +425,8 @@ export function ProductPurchase() {
       >
         Comprar agora
       </button>
-      <button
-        type="button"
-        disabled={redirecting}
-        aria-busy={redirecting}
-        onClick={() => handleAdd(false)}
-        className="mt-2 h-11 rounded-xl border border-neutral-200 text-sm font-semibold text-ink transition-colors hover:border-ink disabled:cursor-wait disabled:opacity-70"
-      >
-        Adicionar ao carrinho
-      </button>
+      </>
+      )}
 
       <ShippingCalculator extraDays={manual ? CUSTOM_MODEL_EXTRA_DAYS : 0} />
 
