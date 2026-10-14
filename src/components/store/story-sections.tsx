@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import techSpecsImage from '@/assets/ficha-tecnica-ram.png.asset.json'
 import centroResenhaImage from '@/assets/centro-da-resenha.webp.asset.json'
+import praiaImage from '@/assets/praia-chandon.webp.asset.json'
 
 function StoryBlock({
   eyebrow,
@@ -79,8 +80,8 @@ export function StorySections() {
           title={'Todo mundo vai perguntar: “Onde você comprou isso?”'}
           media={
             <Image
-              src="/media/4e4785a5-d1e9-4474-88cc-da2e5ef7a655.webp"
-              alt="IcedCar cheio de bebidas geladas"
+              src={praiaImage.url}
+              alt="IcedCar personalizado na praia, cheio de espumante gelado, com duas taças"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
