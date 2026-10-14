@@ -30,7 +30,7 @@ export const Route = createFileRoute('/api/cooler-preview')({
           plate
             ? `A LARGE, physical, separate metal Brazilian Mercosul license plate mounted on the bumper (raised, with real thickness and screws, casting shadow), clearly visible and big, blue top band with "BRASIL" and the Brazilian flag, reading exactly "${plate}" in bold black letters, nothing else on the plate.`
             : 'A large physical Brazilian Mercosul license plate mounted on the bumper.',
-          'Do not copy the RAM from the reference; use the requested car. No extra text, no logos, no watermarks.',
+          'The whole cooler silhouette follows the car body: no rectangular box sides, no cooler handles, no trolley wheels; the car tires stick out at the bottom corners exactly like the reference. Keep the same outdoor wooden table scene with natural sunlight. Do not copy the RAM from the reference; use the requested car. No extra text, no logos, no watermarks.',
         ].join(' ')
 
         const form = new FormData()
