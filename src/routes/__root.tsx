@@ -128,6 +128,7 @@ function RootComponent() {
         <Outlet />
       </CartProvider>
       <MetaPixel />
+      <GoogleAdsTag />
     </QueryClientProvider>
   );
 }
