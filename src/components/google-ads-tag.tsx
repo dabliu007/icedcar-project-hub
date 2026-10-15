@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+
 const GOOGLE_ADS_ID = 'AW-18514126903'
 
 type GtagFn = (...args: unknown[]) => void
@@ -29,5 +31,3 @@ export function GoogleAdsTag() {
 
   return null
 }
-
-import { useEffect } from 'react'
