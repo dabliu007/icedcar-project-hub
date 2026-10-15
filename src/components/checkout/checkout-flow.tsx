@@ -153,7 +153,7 @@ export function CheckoutFlow() {
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
           <p className="text-xs opacity-80">
-            {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Entrega ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
