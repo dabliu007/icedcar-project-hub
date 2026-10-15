@@ -16,4 +16,5 @@
 - Sale price, reference (struck-through) price, discount label and the amount the Pix endpoint accepts all derive from `PRICE` / `COMPARE_AT` in `src/lib/pricing.ts` — so a price change is one edit and no screen, payment guard or Product JSON-LD can keep showing a stale number.
 - Optional payment products use the shared `src/lib/order-bumps.ts` catalog and cart product IDs; the Pix endpoint validates each catalog price and requires a main product, so selected offers stay consistent with the charged total.
 - `/personalizar` is a pure configurator: `ProductPurchase mode="customize"` renders only the picker, the plate preview, the realistic AI preview and the buy button — title, star rating, price, highlights, shipping calculator and the info accordions stay in `mode="home"` (the storefront) so the customization page can't quietly pick up marketing clutter again.
+- Model-specific product routes use dedicated gallery and purchase components, adding the route's vehicle and selected artwork directly to the shared cart before internal checkout; this keeps model purchases self-contained without altering the homepage or generic configurator.
 
