@@ -186,7 +186,7 @@ export function CheckoutFlow() {
         <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-5 py-20 text-center">
           <ShoppingBag className="size-9 text-muted-foreground" aria-hidden="true" />
           <p className="text-sm text-muted-foreground">Seu carrinho está vazio.</p>
-          <Link href="/personalizar" className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
+          <Link href="/#comprar" className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">
             Montar meu IcedCar
           </Link>
         </div>
