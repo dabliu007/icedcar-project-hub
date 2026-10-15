@@ -2,11 +2,11 @@
 
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
-import { ShoppingBag, X } from 'lucide-react'
+import { Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { formatBRL, useCart } from './cart-context'
 
 export function CartDrawer() {
-  const { items, isOpen, setOpen, removeItem, subtotal, count } = useCart()
+  const { items, isOpen, setOpen, removeItem, incrementItem, decrementItem, subtotal, count } = useCart()
   if (!isOpen) return null
 
   return (
@@ -57,14 +57,24 @@ export function CartDrawer() {
               {items.map((item) => (
                 <li key={item.id} className="flex gap-4 py-5">
                   <div className="relative size-20 shrink-0 overflow-hidden rounded-lg border border-neutral-100 bg-neutral-50">
-                    <Image src="/media/icedcar-main.webp" alt="" fill sizes="80px" className="object-cover" />
+                    <Image src={item.image ?? "/media/icedcar-main.webp"} alt="" fill sizes="80px" className="object-cover" />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <p className="text-sm font-medium leading-snug text-ink">{item.title}</p>
-                      <p className="shrink-0 text-sm font-semibold text-ink">{formatBRL(item.price)}</p>
+                      <p className="shrink-0 text-sm font-semibold text-ink">{formatBRL(item.price * item.quantity)}</p>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-neutral-500">{item.description}</p>
+                    {!item.productId && (
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <div className="flex items-center rounded-lg border border-neutral-200">
+                          <button type="button" aria-label="Diminuir quantidade" onClick={() => decrementItem(item.id)} disabled={item.quantity <= 1} className="flex size-9 items-center justify-center text-ink disabled:opacity-30"><Minus className="size-4" /></button>
+                          <span className="w-8 text-center text-sm font-semibold tabular-nums text-ink">{item.quantity}</span>
+                          <button type="button" aria-label="Aumentar quantidade" onClick={() => incrementItem(item.id)} className="flex size-9 items-center justify-center text-ink"><Plus className="size-4" /></button>
+                        </div>
+                        <button type="button" onClick={() => incrementItem(item.id)} className="text-xs font-semibold text-cta underline underline-offset-2">+ Adicionar mais uma unidade</button>
+                      </div>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}

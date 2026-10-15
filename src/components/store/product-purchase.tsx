@@ -184,8 +184,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
       content_name: PRODUCT_TITLE,
     })
-    void openCart; void setOpen
-    void navigate({ to: '/checkout' })
+    void openCart; void navigate
+    setOpen(true)
   }
 
   return (
