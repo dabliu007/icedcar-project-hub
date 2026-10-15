@@ -2,6 +2,8 @@
 // so the visitor's origin survives navigation, reloads and coming back later.
 const KEY = 'icedcar-utm'
 const TTL = 30 * 24 * 60 * 60 * 1000
+let memory: { at: number; data: Tracking } | null = null
+let capturedUrl = ''
 
 export const UTM_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
@@ -24,17 +26,22 @@ function detectOrigin(t: Tracking): string {
 function read(): { at: number; data: Tracking } | null {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw)
-    if (Date.now() - parsed.at > TTL) return null
-    return parsed
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (typeof parsed.at === 'number' && parsed.data && typeof parsed.data === 'object' && Date.now() - parsed.at <= TTL && (!memory || parsed.at > memory.at)) {
+        memory = parsed
+      }
+    }
   } catch {
-    return null
+    // Keep attribution during this visit even when browser storage is blocked.
   }
+  return memory && Date.now() - memory.at <= TTL ? memory : null
 }
 
 export function captureUtms() {
   if (typeof window === 'undefined') return
+  if (capturedUrl === window.location.href) return
+  capturedUrl = window.location.href
   try {
     const params = new URLSearchParams(window.location.search)
     const fresh: Tracking = {}
@@ -42,20 +49,23 @@ export function captureUtms() {
       const v = params.get(k)
       if (v) fresh[k] = v.slice(0, 300)
     }
-    const ref = document.referrer && !document.referrer.startsWith(window.location.origin) ? document.referrer : ''
+    const ref = document.referrer && new URL(document.referrer).origin !== window.location.origin ? document.referrer : ''
     const saved = read()
-    // New campaign params replace old ones (last click wins); otherwise keep what we have.
+    // Explicit campaigns replace older campaigns; click IDs alone must not erase UTMs.
     if (Object.keys(fresh).length > 0) {
-      const data: Tracking = { ...fresh, landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
+      const hasCampaign = Object.keys(fresh).some((key) => key.startsWith('utm_'))
+      const data: Tracking = { ...(!hasCampaign ? saved?.data : {}), ...fresh, landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
       data.origem = detectOrigin(data)
-      localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data }))
-    } else if (!saved && ref) {
+      memory = { at: Date.now(), data }
+      localStorage.setItem(KEY, JSON.stringify(memory))
+    } else if (!saved) {
       const data: Tracking = { landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
       data.origem = detectOrigin(data)
-      localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data }))
+      memory = { at: Date.now(), data }
+      localStorage.setItem(KEY, JSON.stringify(memory))
     }
   } catch {
-    /* storage blocked: getTracking falls back to the current URL */
+    /* Attribution remains in memory when storage is blocked. */
   }
 }
 

@@ -84,9 +84,14 @@ export function createCodefyPix(input: CodefyPixInput) {
       external_id: input.externalId,
       callbackUrl: input.callbackUrl,
       customer: input.customer,
-      ...(input.trackingParameters && Object.keys(input.trackingParameters).length > 0
-        ? { trackingParameters: input.trackingParameters }
-        : {}),
+      // Codefy's official /docs accepts attribution as top-level fields too.
+      ...Object.fromEntries(
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+          'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',
+          'landing_page', 'referrer', 'origem']
+          .filter((key) => typeof input.trackingParameters?.[key] === 'string' && input.trackingParameters[key].trim())
+          .map((key) => [key, input.trackingParameters?.[key]?.trim().slice(0, 200)]),
+      ),
     }),
   })
 }
