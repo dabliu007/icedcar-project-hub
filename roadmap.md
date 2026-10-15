@@ -4,8 +4,8 @@
 - [x] Verify the internal checkout flow and layout on desktop and mobile without creating a real payment.
 
 # Model product pages
-- [ ] Replace model landing layouts with product galleries, customization, direct checkout, delivery calculation and product details.
-- [ ] Verify model-specific customization reaches checkout on mobile and desktop; preserve the main storefront.
+- [x] Replace model landing layouts with product galleries, customization, direct checkout, delivery calculation and product details.
+- [x] Verify model-specific customization reaches checkout on mobile and desktop; preserve the main storefront.
 
 # Quem Somos
 - [x] Add a "Quem Somos" section (team photo, 4+ years story, location) linked from the header menu and the footer.
