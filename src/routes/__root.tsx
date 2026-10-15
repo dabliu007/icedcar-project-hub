@@ -96,8 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" },
     ],
     scripts: [
-      { children: 'window.pixelId = "6ad12e069cd6b4c48d96a855";' },
-      { src: "https://cdn.utmify.com.br/scripts/pixel/pixel.js", async: true, defer: true },
+      {
+        children:
+          'window.pixelId="6ad12e069cd6b4c48d96a855";(function(){var s=document.createElement("script");s.src="https://cdn.utmify.com.br/scripts/pixel/pixel.js";s.async=true;s.defer=true;document.head.appendChild(s);})();',
+      },
       {
         src: "https://cdn.utmify.com.br/scripts/utms/latest.js",
         async: true,
