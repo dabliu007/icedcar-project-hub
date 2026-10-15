@@ -2,11 +2,21 @@
 
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
-import { Minus, Plus, ShoppingBag, X } from 'lucide-react'
+import { Plus, ShoppingBag, X } from 'lucide-react'
+import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
 
 export function CartDrawer() {
-  const { items, isOpen, setOpen, removeItem, incrementItem, decrementItem, subtotal, count } = useCart()
+  const { items, isOpen, setOpen, removeItem, subtotal, count } = useCart()
+  const navigate = useNavigate()
+  const pathname = useRouterState({ select: (st) => st.location.pathname })
+
+  function addAnother() {
+    setOpen(false)
+    const scroll = () => document.getElementById('comprar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (pathname === '/personalizar' || pathname.startsWith('/cooler-personalizado/')) scroll()
+    else void navigate({ to: '/personalizar' }).then(() => setTimeout(scroll, 100))
+  }
   if (!isOpen) return null
 
   return (
@@ -65,16 +75,6 @@ export function CartDrawer() {
                       <p className="shrink-0 text-sm font-semibold text-ink">{formatBRL(item.price * item.quantity)}</p>
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-neutral-500">{item.description}</p>
-                    {!item.productId && (
-                      <div className="mt-3 flex flex-wrap items-center gap-3">
-                        <div className="flex items-center rounded-lg border border-neutral-200">
-                          <button type="button" aria-label="Diminuir quantidade" onClick={() => decrementItem(item.id)} disabled={item.quantity <= 1} className="flex size-9 items-center justify-center text-ink disabled:opacity-30"><Minus className="size-4" /></button>
-                          <span className="w-8 text-center text-sm font-semibold tabular-nums text-ink">{item.quantity}</span>
-                          <button type="button" aria-label="Aumentar quantidade" onClick={() => incrementItem(item.id)} className="flex size-9 items-center justify-center text-ink"><Plus className="size-4" /></button>
-                        </div>
-                        <button type="button" onClick={() => incrementItem(item.id)} className="text-xs font-semibold text-cta underline underline-offset-2">+ Adicionar mais uma unidade</button>
-                      </div>
-                    )}
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
@@ -95,10 +95,17 @@ export function CartDrawer() {
                 <span className="text-lg font-semibold text-ink">{formatBRL(subtotal)}</span>
               </div>
               <p className="mt-0.5 text-xs text-neutral-500">Frete grátis em cerca de 7 dias úteis. Expresso no checkout.</p>
+              <button
+                type="button"
+                onClick={addAnother}
+                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-cta text-[15px] font-semibold text-cta"
+              >
+                <Plus className="size-4" /> Adicionar mais uma unidade
+              </button>
               <Link
                 href="/checkout"
                 onClick={() => setOpen(false)}
-                className="mt-4 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
+                className="mt-2 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
               >
                 Finalizar compra
               </Link>
