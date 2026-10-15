@@ -16,6 +16,7 @@ const mainLinks = [
   { label: 'Perguntas frequentes', href: '/#faq' },
 ]
 const helpLinks = [
+  { label: 'Rastrear pedido', href: '/rastreio' },
   { label: 'Trocas e devoluções', href: '/politicas/reembolso' },
   { label: 'Prazos de entrega', href: '/politicas/entrega' },
   { label: 'Privacidade e dados', href: '/politicas/privacidade' },

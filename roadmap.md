@@ -8,6 +8,9 @@
 - [x] Replace model landing layouts with product galleries, customization, direct checkout, delivery calculation and product details.
 - [x] Verify model-specific customization reaches checkout on mobile and desktop; preserve the main storefront.
 
+# Tracking page
+- [ ] Add the supplied tracking widget with fallback, mobile layout, store links and verify a real lookup response.
+
 # Quem Somos
 - [x] Add a "Quem Somos" section (team photo, 4+ years story, location) linked from the header menu and the footer.
 - [x] Verify the section renders on desktop and mobile and that the photo loads.

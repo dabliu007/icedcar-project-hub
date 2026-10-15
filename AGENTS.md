@@ -18,4 +18,5 @@
 - `/personalizar` is a pure configurator: `ProductPurchase mode="customize"` renders only the picker, the plate preview, the realistic AI preview and the buy button — title, star rating, price, highlights, shipping calculator and the info accordions stay in `mode="home"` (the storefront) so the customization page can't quietly pick up marketing clutter again.
 - Model-specific product routes use dedicated gallery and purchase components, adding the route's vehicle and selected artwork directly to the shared cart before internal checkout; this keeps model purchases self-contained without altering the homepage or generic configurator.
 - Model-product grids use zero-minimum tracks and min-width-zero children/fieldsets; intrinsic input and button widths must not expand the product column beyond the viewport.
+- The tracking page loads the supplied DiaLOG script only after hydration, retains its fallback URL, and scopes widget CSS overrides to avoid affecting store pages.
 

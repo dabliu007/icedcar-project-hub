@@ -13,6 +13,7 @@ const navLinks = [
   { label: 'Quem somos', href: '#quem-somos' },
   { label: 'Nossa loja', href: '#nossa-loja' },
   { label: 'Perguntas frequentes', href: '#faq' },
+  { label: 'Rastrear pedido', href: '/rastreio' },
 ]
 
 export function SiteHeader() {
