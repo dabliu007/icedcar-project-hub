@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
 import { captureUtms } from "@/lib/utm";
+import { GoogleAdsTag } from "@/components/google-ads-tag";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +128,7 @@ function RootComponent() {
         <Outlet />
       </CartProvider>
       <MetaPixel />
+      <GoogleAdsTag />
     </QueryClientProvider>
   );
 }
