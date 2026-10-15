@@ -190,10 +190,9 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
     void openCart; void setOpen
     setRedirecting(true)
     window.setTimeout(() => {
-      // External checkout test: same tab.
-      window.location.href = EXTERNAL_CHECKOUT_URL
+      void navigate({ to: '/checkout' })
     }, REDIRECT_DELAY_MS)
-    void navigate
+    void EXTERNAL_CHECKOUT_URL
   }
 
   return (
