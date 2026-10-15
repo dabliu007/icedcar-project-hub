@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
+import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
@@ -40,6 +41,11 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
 const PersonalizarRoute = PersonalizarRouteImport.update({
   id: '/personalizar',
   path: '/personalizar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RastreioRoute = RastreioRouteImport.update({
+  id: '/rastreio',
+  path: '/rastreio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
+  '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
+  '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
+  '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
+    | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
+    | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
+    | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/pix'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
+  RastreioRoute: typeof RastreioRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/personalizar'
       fullPath: '/personalizar'
       preLoaderRoute: typeof PersonalizarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rastreio': {
+      id: '/rastreio'
+      path: '/rastreio'
+      fullPath: '/rastreio'
+      preLoaderRoute: typeof RastreioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cooler-preview': {
@@ -291,6 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
+  RastreioRoute: RastreioRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
