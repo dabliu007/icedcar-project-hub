@@ -4,12 +4,16 @@ import { useState } from 'react'
 import { CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
+import { Field } from './field'
 import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
 import { OrderBumps } from './order-bumps'
+import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
 
 type StepPaymentProps = {
+  info: CustomerInfo
+  onChange: (info: CustomerInfo) => void
   total: number
   onCardAttempted: () => void
   onSubmit: () => void
@@ -20,20 +24,43 @@ type StepPaymentProps = {
   onToggleBump: (id: OrderBumpId) => void
 }
 
-export function StepPayment({ total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump }: StepPaymentProps) {
+export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
+  const [errors, setErrors] = useState<CustomerErrors>({})
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const found = validatePayment(info)
+    if (found.cpf) {
+      setErrors(found)
+      document.getElementById('cpf')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      document.getElementById('cpf')?.focus({ preventScroll: true })
+      return
+    }
+    onSubmit()
+  }
 
   return (
     <form
       id="checkout-form-step3"
-      onSubmit={(e) => {
-        e.preventDefault()
-        onSubmit()
-      }}
+      onSubmit={handleSubmit}
       noValidate
       className="flex flex-col gap-4"
     >
-      <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Escolha a forma de pagamento.">
+      <SectionCard number={3} id="pagamento-title" title="Pagamento" subtitle="Confirme seu CPF e escolha a forma de pagamento.">
+      <Field
+        id="cpf"
+        label="CPF"
+        inputMode="numeric"
+        autoComplete="cpf"
+        placeholder="000.000.000-00"
+        value={info.cpf}
+        onChange={(e) => {
+          onChange({ ...info, cpf: maskCpf(e.target.value) })
+          if (errors.cpf) setErrors((prev) => ({ ...prev, cpf: undefined }))
+        }}
+        error={errors.cpf}
+      />
       <div className="flex flex-col gap-3">
         <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-foreground bg-card px-3 py-3.5">
           <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-foreground">

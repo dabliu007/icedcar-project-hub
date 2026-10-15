@@ -98,9 +98,16 @@ export function validateCustomer(info: CustomerInfo): CustomerErrors {
 export function validateIdentification(info: CustomerInfo): CustomerErrors {
   const all = validateCustomer(info)
   const errors: CustomerErrors = {}
-  for (const key of ['email', 'name', 'phone', 'cpf'] as const) {
+  for (const key of ['email', 'name', 'phone'] as const) {
     if (all[key]) errors[key] = all[key]
   }
+  return errors
+}
+
+export function validatePayment(info: CustomerInfo): CustomerErrors {
+  const all = validateCustomer(info)
+  const errors: CustomerErrors = {}
+  if (all.cpf) errors.cpf = all.cpf
   return errors
 }
 

@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils'
 import { Field } from './field'
 import { SectionCard } from './section-card'
 import {
-  maskCpf,
   maskPhone,
   validateDelivery,
   validateIdentification,
@@ -75,7 +74,6 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field id="name" label="Nome completo" autoComplete="name" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
-          <Field id="cpf" label="CPF" inputMode="numeric" placeholder="000.000.000-00" value={info.cpf} onChange={(e) => update('cpf', maskCpf(e.target.value))} error={errors.cpf} />
           <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
         <ContinueButton formId="checkout-form-step1" label="Ir para Entrega" className="flex" />
