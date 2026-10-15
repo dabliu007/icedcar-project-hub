@@ -123,7 +123,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   }, [router])
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
   const model =
-    car.brand && car.model && car.year.length === 4 ? `${car.brand.name} ${car.model.name} ${car.year}` : ''
+    car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
   const [manual, setManual] = useState(false)
   const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
