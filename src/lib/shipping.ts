@@ -3,6 +3,7 @@ export type ShippingOptionId = 'gratis' | 'expresso'
 export type ShippingOption = {
   id: ShippingOptionId
   name: string
+  carrier: string
   price: number
   businessDays: number
   highlight?: string
@@ -11,8 +12,8 @@ export type ShippingOption = {
 export const CUSTOM_MODEL_EXTRA_DAYS = 7
 
 export const SHIPPING_OPTIONS: ShippingOption[] = [
-  { id: 'gratis', name: 'Frete Grátis', price: 0, businessDays: 7 },
-  { id: 'expresso', name: 'Expresso', price: 28.19, businessDays: 3, highlight: 'Mais rápido' },
+  { id: 'gratis', name: 'Frete Grátis', carrier: 'Jadlog', price: 0, businessDays: 7 },
+  { id: 'expresso', name: 'Expresso', carrier: 'Sedex', price: 28.19, businessDays: 3, highlight: 'Mais rápido' },
 ]
 
 export const DEFAULT_SHIPPING_ID: ShippingOptionId = 'expresso'

@@ -29,7 +29,12 @@ export function StepShipping({ selectedId, extraDays, onSelect }: StepShippingPr
           >
             <input type="radio" name="shipping" value={option.id} checked={checked} onChange={() => onSelect(option.id)} className="size-5 shrink-0 accent-primary" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold text-foreground">{option.name}</span>
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-foreground">{option.name}</span>
+                <span className="inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+                  {option.carrier}
+                </span>
+              </span>
               <span className="block text-xs text-muted-foreground">{formatEta(option, extraDays)}</span>
             </span>
             <span className={cn('shrink-0 text-base font-bold', option.price === 0 ? 'text-success' : 'text-foreground')}>

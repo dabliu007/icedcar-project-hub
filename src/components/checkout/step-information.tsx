@@ -157,7 +157,13 @@ export function StepDelivery({
           <Field id="city" label="Cidade" autoComplete="address-level2" placeholder="Sua cidade" value={info.city} onChange={(e) => update('city', e.target.value)} error={errors.city} />
           <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
         </div>
-        {shipping}
+        {info.cep.replace(/\D/g, '').length === 8 ? (
+          shipping
+        ) : (
+          <p className="rounded-lg border border-border bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+            Digite seu CEP acima para ver as opções de frete.
+          </p>
+        )}
         <div className="flex gap-3">
           {onBack && <BackButton onClick={onBack} />}
           <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex" />
