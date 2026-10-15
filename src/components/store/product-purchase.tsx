@@ -31,6 +31,7 @@ const carColors = [
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 
+const PRODUCT_TITLE = 'IcedCar personalizado'
 const highlights = ['Gelado por 12h', '60 latas · 45 L']
 
 const infoItems = [
