@@ -2,8 +2,8 @@
 
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
-import { Plus, ShoppingBag, X }
-import { useNavigate, useRouterState } from '@tanstack/react-router' from 'lucide-react'
+import { Plus, ShoppingBag, X } from 'lucide-react'
+import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
 
 export function CartDrawer() {
