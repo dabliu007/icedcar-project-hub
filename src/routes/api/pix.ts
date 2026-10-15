@@ -95,8 +95,8 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  // Codefy é o gateway Pix ativo; Umbrella Pag fica como reserva.
-  const USE_CODEFY = true
+  // Umbrella é o gateway Pix ativo; Codefy fica como reserva.
+  const USE_CODEFY = false
   if (USE_CODEFY && isCodefyConfigured()) {
     try {
       const tx = await createCodefyPix({
