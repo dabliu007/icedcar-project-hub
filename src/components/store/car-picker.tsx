@@ -1,115 +1,25 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import useSWRImmutable from 'swr/immutable'
-import { Check, ChevronDown, Loader2, Search, X } from 'lucide-react'
+import { Check, ChevronDown, Search, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { CAR_CATALOG } from '@/lib/car-catalog'
 
 type Option = { code: string; name: string }
 
 export type CarSelection = {
+  category?: string
   brand: Option | null
   model: Option | null
   year: string
 }
 
-// Built-in brand list: never depends on the network.
-const BRANDS: Option[] = [
-  ['6', 'Audi'], ['7', 'BMW'], ['238', 'BYD'], ['245', 'Caoa Chery'], ['23', 'Chevrolet'],
-  ['13', 'Citroën'], ['21', 'Fiat'], ['22', 'Ford'], ['240', 'GWM'], ['25', 'Honda'],
-  ['26', 'Hyundai'], ['29', 'Jeep'], ['31', 'Kia'], ['33', 'Land Rover'], ['39', 'Mercedes-Benz'],
-  ['41', 'Mitsubishi'], ['43', 'Nissan'], ['44', 'Peugeot'], ['47', 'Porsche'], ['185', 'RAM'],
-  ['48', 'Renault'], ['56', 'Toyota'], ['59', 'Volkswagen'], ['58', 'Volvo'],
-].map(([code, name]) => ({ code, name }))
-
-async function getList(url: string): Promise<Option[]> {
-  const ctrl = new AbortController()
-  const t = setTimeout(() => ctrl.abort(), 12000)
-  try {
-    const res = await fetch(url, { signal: ctrl.signal })
-    if (!res.ok) throw new Error('fetch failed')
-    const data = await res.json()
-    if (!Array.isArray(data) || !data.length) throw new Error('empty')
-    return data
-  } finally {
-    clearTimeout(t)
-  }
-}
-
-// Models: static snapshot served with the site first, live FIPE as backup.
-const fetcher = async (key: string): Promise<Option[]> => {
-  const code = key.replace('models:', '')
-  try {
-    return await getList(`/fipe/${code}.json`)
-  } catch {
-    return await getList(`/api/fipe?brand=${code}`)
-  }
-}
+const CATEGORIES = Object.keys(CAR_CATALOG)
 
 const MAX_RESULTS = 40
 
 function normalize(s: string) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-}
-
-const ENGINE_DISPLACEMENT = /^\d(\.\d)?$/
-const BODY_PATTERNS: [RegExp, string][] = [
-  [/\bsed(?:an|\.|ã|ãn)?\b/i, 'Sedan'],
-  [/\bhatch(?:back)?\b/i, 'Hatch'],
-]
-
-function splitModel(name: string): { base: string; body: string | null } {
-  const tokens = name.split(/\s+/).filter(Boolean)
-  let cut = tokens.length
-  for (let i = 0; i < tokens.length; i++) {
-    if (ENGINE_DISPLACEMENT.test(tokens[i])) {
-      cut = i
-      break
-    }
-  }
-  let body: string | null = null
-  const base: string[] = []
-  for (const token of tokens.slice(0, cut)) {
-    const match = BODY_PATTERNS.find(([re]) => re.test(token))
-    if (match) {
-      body = body ?? match[1]
-      continue
-    }
-    base.push(token)
-  }
-  return { base: base.join(' '), body }
-}
-
-function dedupeModels(models: Option[]): Option[] {
-  const seen = new Map<string, Option>()
-  for (const m of models) {
-    const { base, body } = splitModel(m.name)
-    if (!base) continue
-    const label = body ? `${base} ${body}` : base
-    const key = normalize(label)
-    if (!seen.has(key)) seen.set(key, { code: m.code, name: label })
-  }
-  return [...seen.values()]
-}
-
-function Status({ loading, error, onRetry }: { loading: boolean; error: unknown; onRetry: () => void }) {
-  if (loading)
-    return (
-      <p className="flex items-center gap-2 py-2 text-xs text-neutral-500">
-        <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-        Carregando...
-      </p>
-    )
-  if (error)
-    return (
-      <p className="py-2 text-xs text-red-700">
-        Não foi possível carregar.{' '}
-        <button type="button" onClick={onRetry} className="font-semibold underline underline-offset-2">
-          Tentar novamente
-        </button>
-      </p>
-    )
-  return null
 }
 
 function SubLabel({ step, children }: { step: string; children: React.ReactNode }) {
@@ -127,17 +37,18 @@ export function CarPicker({
   value: CarSelection
   onChange: (next: CarSelection) => void
 }) {
-  const { brand, model, year } = value
+  const { category = '', brand, model, year } = value
   const [query, setQuery] = useState('')
 
-  const brands = { data: BRANDS, error: null as unknown, mutate: () => {} }
-  const models = useSWRImmutable(brand ? `models:${brand.code}` : null, fetcher, {
-    errorRetryCount: 4,
-    errorRetryInterval: 1500,
-    shouldRetryOnError: true,
-  })
-
-  const deduped = useMemo(() => dedupeModels(models.data ?? []), [models.data])
+  const brands = useMemo<Option[]>(
+    () => Object.keys(CAR_CATALOG[category] ?? {}).sort((x, y) => (x === 'Outra' ? 1 : y === 'Outra' ? -1 : x.localeCompare(y, 'pt-BR'))).map((n) => ({ code: n, name: n })),
+    [category],
+  )
+  const deduped = useMemo<Option[]>(
+    () => (brand ? (CAR_CATALOG[category]?.[brand.code] ?? []).map((n) => ({ code: n, name: n })) : []),
+    [category, brand],
+  )
+  const models = { data: deduped }
 
   const filtered = useMemo(() => {
     const terms = normalize(query).split(/\s+/).filter(Boolean)
@@ -151,18 +62,41 @@ export function CarPicker({
   return (
     <div className="flex flex-col gap-3">
       <div>
+        <label htmlFor="car-category">
+          <SubLabel step="1.">Categoria</SubLabel>
+        </label>
+        <div className="grid grid-cols-3 gap-2" id="car-category" role="radiogroup" aria-label="Categoria do carro">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="radio"
+              aria-checked={category === c}
+              onClick={() => { setQuery(''); onChange({ category: c, brand: null, model: null, year: '' }) }}
+              className={cn(
+                'min-h-11 min-w-0 rounded-lg border px-1 py-2 text-xs font-semibold leading-tight',
+                category === c ? 'border-cta bg-cta/5 text-cta' : 'border-neutral-200 bg-white text-ink',
+              )}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {category && (
+      <div>
         <label htmlFor="car-brand">
-          <SubLabel step="1.">Marca</SubLabel>
+          <SubLabel step="2.">Marca</SubLabel>
         </label>
         <div className="relative">
           <select
             id="car-brand"
             value={brand?.code ?? ''}
-            disabled={!brands.data}
             onChange={(e) => {
-              const b = brands.data?.find((x) => x.code === e.target.value) ?? null
+              const b = brands.find((x) => x.code === e.target.value) ?? null
               setQuery('')
-              onChange({ brand: b, model: null, year: '' })
+              onChange({ category, brand: b, model: null, year: '' })
             }}
             className={cn(
               'h-11 w-full appearance-none rounded-lg border border-neutral-200 bg-white pl-3 pr-10 text-base focus:border-cta focus:outline-none disabled:opacity-60 sm:text-sm',
@@ -170,9 +104,9 @@ export function CarPicker({
             )}
           >
             <option value="" disabled>
-              {brands.data ? `Selecione a marca (${brands.data.length})` : 'Carregando marcas...'}
+              Selecione a marca ({brands.length})
             </option>
-            {brands.data?.map((b) => (
+            {brands.map((b) => (
               <option key={b.code} value={b.code} className="text-ink">
                 {b.name}
               </option>
@@ -183,13 +117,13 @@ export function CarPicker({
             aria-hidden="true"
           />
         </div>
-        <Status loading={false} error={brands.error} onRetry={() => brands.mutate()} />
       </div>
+      )}
 
       {brand && (
         <div>
           <label htmlFor="car-model-search">
-            <SubLabel step="2.">Modelo {brand.name}</SubLabel>
+            <SubLabel step="3.">Modelo {brand.name}</SubLabel>
           </label>
           {model ? (
             <div className="flex min-h-11 items-center gap-2 rounded-lg border border-cta bg-cta/5 px-3 py-2">
@@ -197,7 +131,7 @@ export function CarPicker({
               <span className="min-w-0 flex-1 text-sm font-semibold leading-tight text-cta">{model.name}</span>
               <button
                 type="button"
-                onClick={() => onChange({ brand, model: null, year: '' })}
+                onClick={() => onChange({ category, brand, model: null, year: '' })}
                 className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-neutral-500 underline underline-offset-2 hover:text-ink"
               >
                 Trocar
@@ -215,7 +149,7 @@ export function CarPicker({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Busque o modelo. Ex.: Hilux SRX"
+                  placeholder="Busque o modelo"
                   autoComplete="off"
                   className="h-11 w-full rounded-lg border border-neutral-200 bg-white pl-9 pr-9 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
                 />
@@ -230,7 +164,6 @@ export function CarPicker({
                   </button>
                 )}
               </div>
-              <Status loading={models.isLoading} error={models.error} onRetry={() => models.mutate()} />
               {models.data && (
                 <>
                   <ul
@@ -242,7 +175,7 @@ export function CarPicker({
                       <li key={m.code} role="option" aria-selected={false}>
                         <button
                           type="button"
-                          onClick={() => onChange({ brand, model: m, year: '' })}
+                          onClick={() => onChange({ category, brand, model: m, year: '' })}
                           className="w-full border-b border-neutral-100 px-3 py-2.5 text-left text-sm leading-tight text-ink last:border-b-0 hover:bg-neutral-50"
                         >
                           {m.name}
@@ -268,7 +201,7 @@ export function CarPicker({
       {brand && model && (
         <div>
           <label htmlFor="car-year">
-            <SubLabel step="3.">Ano</SubLabel>
+            <SubLabel step="4.">Ano</SubLabel>
           </label>
           <input
             id="car-year"
@@ -278,7 +211,7 @@ export function CarPicker({
             value={year}
             onChange={(e) => {
               const onlyNums = e.target.value.replace(/\D/g, '').slice(0, 4)
-              onChange({ brand, model, year: onlyNums })
+              onChange({ category, brand, model, year: onlyNums })
             }}
             placeholder="Digite o ano (ex.: 2022)"
             autoComplete="off"
