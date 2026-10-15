@@ -258,6 +258,8 @@ export function CheckoutFlow() {
             )}
             {step === 3 && (
               <StepPayment
+                info={info}
+                onChange={setInfo}
                 total={displayTotal}
                 selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
                 onToggleBump={toggleBump}
