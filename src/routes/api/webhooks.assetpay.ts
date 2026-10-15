@@ -18,7 +18,7 @@ async function POST(request: Request) {
       await fetch(PUSHCUT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: 'Venda aprovada! 💰', text: `Pix de ${valor} aprovado na IcedCar` }),
+        body: JSON.stringify({ title: 'Venda Aprovada! 🔥', text: `Valor: ${valor}` }),
       }).catch(() => console.error('[assetpay] pushcut failed', tx.id))
     }
   } catch {
