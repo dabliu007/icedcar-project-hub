@@ -84,7 +84,7 @@ export function createCodefyPix(input: CodefyPixInput) {
       external_id: input.externalId,
       callbackUrl: input.callbackUrl,
       customer: input.customer,
-      // Codefy reads attribution from top-level fields, not trackingParameters.
+      // Codefy's official /docs accepts attribution as top-level fields too.
       ...Object.fromEntries(
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
           'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',

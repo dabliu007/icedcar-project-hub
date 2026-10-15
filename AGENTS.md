@@ -19,5 +19,5 @@
 - Model-specific product routes use dedicated gallery and purchase components, adding the route's vehicle and selected artwork directly to the shared cart before internal checkout; this keeps model purchases self-contained without altering the homepage or generic configurator.
 - Model-product grids use zero-minimum tracks and min-width-zero children/fieldsets; intrinsic input and button widths must not expand the product column beyond the viewport.
 - The tracking page loads the supplied DiaLOG script only after hydration, retains its fallback URL, and scopes widget CSS overrides to avoid affecting store pages.
-- Capture attribution on every router location change and retain it through checkout even when browser storage is blocked; map validated attribution to Codefy's top-level fields, never a nested trackingParameters object, so the gateway can record campaign data.
+- Capture attribution on every router location change and retain it through checkout even when browser storage is blocked; map only allowlisted attribution to Codefy's documented top-level fields so campaign data cannot override payment fields.
 

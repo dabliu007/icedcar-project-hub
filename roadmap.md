@@ -4,7 +4,8 @@
 - [x] Verify the internal checkout flow and layout on desktop and mobile without creating a real payment.
 
 # Codefy attribution
-- [ ] Correct UTM capture and gateway field mapping; verify campaign data survives checkout and is returned by Codefy.
+- [x] Correct UTM capture and use Codefy's documented top-level field mapping; six tests passed and real checkout generated a Codefy Pix with all five UTMs submitted.
+- [ ] Confirm all five UTMs appear in Codefy's sales dashboard (blocked: transaction lookup omits attribution fields and no dashboard session is available).
 
 # Model product pages
 - [x] Correct customization framing and verify narrow mobile, desktop and direct purchase.

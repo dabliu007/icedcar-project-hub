@@ -28,7 +28,7 @@ function read(): { at: number; data: Tracking } | null {
     const raw = localStorage.getItem(KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      if (typeof parsed.at === 'number' && parsed.data && typeof parsed.data === 'object' && Date.now() - parsed.at <= TTL) {
+      if (typeof parsed.at === 'number' && parsed.data && typeof parsed.data === 'object' && Date.now() - parsed.at <= TTL && (!memory || parsed.at > memory.at)) {
         memory = parsed
       }
     }
