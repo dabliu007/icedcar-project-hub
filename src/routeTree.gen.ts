@@ -16,6 +16,7 @@ import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
+import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
@@ -57,6 +58,11 @@ const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
 const ApiFipeRoute = ApiFipeRouteImport.update({
   id: '/api/fipe',
   path: '/api/fipe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMetaCapiRoute = ApiMetaCapiRouteImport.update({
+  id: '/api/meta-capi',
+  path: '/api/meta-capi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPixRoute = ApiPixRouteImport.update({
@@ -104,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
+  '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -120,6 +127,7 @@ export interface FileRoutesByTo {
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
+  '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -137,6 +145,7 @@ export interface FileRoutesById {
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
+  '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -155,6 +164,7 @@ export interface FileRouteTypes {
     | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
+    | '/api/meta-capi'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -171,6 +181,7 @@ export interface FileRouteTypes {
     | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
+    | '/api/meta-capi'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -187,6 +198,7 @@ export interface FileRouteTypes {
     | '/rastreio'
     | '/api/cooler-preview'
     | '/api/fipe'
+    | '/api/meta-capi'
     | '/api/pix'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -204,6 +216,7 @@ export interface RootRouteChildren {
   RastreioRoute: typeof RastreioRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiFipeRoute: typeof ApiFipeRoute
+  ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: '/api/fipe'
       fullPath: '/api/fipe'
       preLoaderRoute: typeof ApiFipeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/meta-capi': {
+      id: '/api/meta-capi'
+      path: '/api/meta-capi'
+      fullPath: '/api/meta-capi'
+      preLoaderRoute: typeof ApiMetaCapiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/pix': {
@@ -334,6 +354,7 @@ const rootRouteChildren: RootRouteChildren = {
   RastreioRoute: RastreioRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiFipeRoute: ApiFipeRoute,
+  ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
