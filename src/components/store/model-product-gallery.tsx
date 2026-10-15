@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -35,14 +36,14 @@ export function ModelProductGallery() {
         ))}
       </div>
       <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">Fotos ilustrativas da linha IcedCar. A arte será feita com o modelo, a cor e a placa escolhidos.</p>
-      {zoom && (
+      {zoom && createPortal(
         <div role="dialog" aria-modal="true" aria-label="Foto ampliada do produto" className="fixed inset-0 z-50 flex items-center justify-center bg-background p-5" onKeyDown={(event) => { if (event.key === 'Escape') setZoom(false) }}>
           <Button autoFocus variant="outline" size="icon" className="absolute right-5 top-5" onClick={() => setZoom(false)} aria-label="Fechar foto ampliada"><X /></Button>
           <img src={image.src} alt={image.alt} className="max-h-[85dvh] max-w-full object-contain" />
           <Button variant="outline" size="icon" className="absolute left-3 top-1/2" onClick={() => change(-1)} aria-label="Foto anterior ampliada"><ChevronLeft /></Button>
           <Button variant="outline" size="icon" className="absolute right-3 top-1/2" onClick={() => change(1)} aria-label="Próxima foto ampliada"><ChevronRight /></Button>
         </div>
-      )}
+      , document.body)}
     </div>
   )
 }

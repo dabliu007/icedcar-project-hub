@@ -12,7 +12,7 @@ import { Stars } from '@/components/store/stars'
 import { Button } from '@/components/ui/button'
 
 const SITE = 'https://www.icecar.com.br'
-const image = `${SITE}/media/icedcar-personalizacao.webp`
+const image = `${SITE}/media/icedcar-product-share.webp`
 
 export const Route = createFileRoute('/cooler-personalizado/$modelo')({
   loader: ({ params }) => {
@@ -78,7 +78,7 @@ function CarPageView() {
             <div className="mt-6 border-t border-border pt-5"><ShippingCalculator compact extraDays={0} /></div>
             <ul className="mt-5 space-y-3 text-xs text-muted-foreground">
               <li className="flex gap-2"><ShieldCheck className="size-4 shrink-0 text-success" /><span><strong className="text-foreground">Produto original.</strong> Produzido pela IcedCar.</span></li>
-              <li className="flex gap-2"><RotateCcw className="size-4 shrink-0" /><span><Link to="/politicas/$slug" params={{ slug: 'trocas-e-devolucoes' }} className="underline underline-offset-2">Trocas e devoluções</Link> em até 7 dias após o recebimento.</span></li>
+              <li className="flex gap-2"><RotateCcw className="size-4 shrink-0" /><span><Link to="/politicas/$slug" params={{ slug: 'reembolso' }} className="underline underline-offset-2">Trocas e devoluções</Link> em até 7 dias após o recebimento.</span></li>
               <li className="flex gap-2"><Package className="size-4 shrink-0" /><span>Código de rastreio em até 48h por WhatsApp ou e-mail após a confirmação do pagamento.</span></li>
             </ul>
           </div>
