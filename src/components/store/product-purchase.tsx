@@ -15,6 +15,7 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 import { CarPicker, type CarSelection } from './car-picker'
 import { SecureRedirectOverlay } from './secure-redirect-overlay'
 import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
+import socialProof from '@/assets/clientes-icedcar.webp.asset.json'
 import { Link, useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
@@ -488,6 +489,18 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </li>
             ))}
           </ul>
+
+          <div className="mt-7">
+            <p className="text-center text-lg font-extrabold tracking-tight text-ink">
+              +600 pessoas confiaram na IcedCar
+            </p>
+            <img
+              src={socialProof.url}
+              alt="Clientes da IcedCar ao lado dos seus coolers personalizados"
+              loading="lazy"
+              className="mt-3 w-full rounded-xl border border-neutral-200"
+            />
+          </div>
         </>
       )}
 
