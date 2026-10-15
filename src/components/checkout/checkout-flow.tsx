@@ -59,10 +59,19 @@ export function CheckoutFlow() {
       )
       trackGoogleAdsPurchase(pixCharge?.amount ?? subtotal + shipping.price, number)
     }
-    setOrder({ number, method, info, items, subtotal, shipping, extraDays })
+    setConfirmed(true)
     setPixCharge(null)
     clear()
-    window.scrollTo({ top: 0 })
+    void navigate({
+      to: '/obrigado',
+      search: {
+        pedido: number,
+        nome: info.name,
+        email: info.email,
+        valor: (pixCharge?.amount ?? subtotal + shipping.price).toFixed(2),
+        entrega: formatEta(shipping, extraDays),
+      },
+    })
   }
 
   const handlePixPaid = useCallback(() => {
@@ -140,15 +149,13 @@ export function CheckoutFlow() {
           <LockKeyhole className="size-5 shrink-0" aria-label="Ambiente 100% seguro" />
         </div>
       </header>
-      {!order && !pixCharge && items.length > 0 && (
+      {!confirmed && !pixCharge && items.length > 0 && (
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
           <p className="text-xs opacity-80">Você ganhou Frete Grátis!</p>
         </div>
       )}
-      {order ? (
-        <OrderConfirmed order={order} />
-      ) : pixCharge ? (
+      {confirmed ? null : pixCharge ? (
         <div className="mx-auto w-full max-w-lg px-5 py-10">
           <PixPayment charge={pixCharge} onPaid={handlePixPaid} />
         </div>
