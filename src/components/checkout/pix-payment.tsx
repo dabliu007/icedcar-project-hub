@@ -21,7 +21,7 @@ const PIX_STEPS = [
   'Toque em "Copiar código Pix" acima.',
   'Abra o app do seu banco e entre na área Pix.',
   'Escolha "Pix Copia e Cola" e cole o código. Se preferir, escaneie o QR Code.',
-  'Confira o valor e o beneficiário PAGMAIS SOLUTIONS LTDA e confirme o pagamento.',
+  'Confira o valor e confirme o pagamento.',
   'Pronto! Esta página confirma seu pedido automaticamente em poucos segundos.',
 ]
 
@@ -94,9 +94,6 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           {copied ? 'Código copiado' : 'Copiar código Pix'}
         </button>
 
-        <div className="w-full rounded-lg bg-neutral-50 px-3 py-2.5 text-center text-sm text-neutral-600">
-          Beneficiário: <span className="font-semibold text-ink">PAGMAIS SOLUTIONS LTDA</span>
-        </div>
 
 
         <div className="flex w-full justify-center">
