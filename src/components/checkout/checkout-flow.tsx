@@ -1,5 +1,6 @@
 'use client'
 
+import { useNavigate } from '@tanstack/react-router'
 import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
@@ -19,7 +20,7 @@ import { OrderSummary } from './order-summary'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
-import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
+import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { SiteFooter } from '@/components/store/site-footer'
@@ -28,10 +29,11 @@ const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear } = useCart()
+  const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [summaryOpen, setSummaryOpen] = useState(false)
-  const [order, setOrder] = useState<ConfirmedOrder | null>(null)
+  const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
@@ -57,10 +59,19 @@ export function CheckoutFlow() {
       )
       trackGoogleAdsPurchase(pixCharge?.amount ?? subtotal + shipping.price, number)
     }
-    setOrder({ number, method, info, items, subtotal, shipping, extraDays })
+    setConfirmed(true)
     setPixCharge(null)
     clear()
-    window.scrollTo({ top: 0 })
+    void navigate({
+      to: '/obrigado',
+      search: {
+        pedido: number,
+        nome: info.name,
+        email: info.email,
+        valor: (pixCharge?.amount ?? subtotal + shipping.price).toFixed(2),
+        entrega: formatEta(shipping, extraDays),
+      },
+    })
   }
 
   const handlePixPaid = useCallback(() => {
@@ -138,15 +149,13 @@ export function CheckoutFlow() {
           <LockKeyhole className="size-5 shrink-0" aria-label="Ambiente 100% seguro" />
         </div>
       </header>
-      {!order && !pixCharge && items.length > 0 && (
+      {!confirmed && !pixCharge && items.length > 0 && (
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
           <p className="text-xs opacity-80">Você ganhou Frete Grátis!</p>
         </div>
       )}
-      {order ? (
-        <OrderConfirmed order={order} />
-      ) : pixCharge ? (
+      {confirmed ? null : pixCharge ? (
         <div className="mx-auto w-full max-w-lg px-5 py-10">
           <PixPayment charge={pixCharge} onPaid={handlePixPaid} />
         </div>
