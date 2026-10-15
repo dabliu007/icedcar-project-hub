@@ -1,12 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getCodefyTransaction } from '@/lib/codefy'
 import { getTransaction, isPaidStatus } from '@/lib/umbrella'
+import { getAssetPayTransaction, isAssetPayPaid } from '@/lib/assetpay'
 
 async function GET(_request: Request, params: { id: string }) {
   const { id } = params
   if (!/^[\w-]{6,90}$/.test(id)) return Response.json({ error: 'ID inválido' }, { status: 400 })
 
   try {
+    if (id.startsWith('asp_')) {
+      const tx = await getAssetPayTransaction(id.slice(4))
+      return Response.json({ status: tx.status, paid: isAssetPayPaid(tx.status), paidAt: null })
+    }
     if (id.startsWith('umb_')) {
       const tx = await getTransaction(id.slice(4))
       return Response.json({ status: tx.status, paid: isPaidStatus(tx.status), paidAt: tx.paidAt })
