@@ -4,6 +4,7 @@ import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { CARD_PIX_DISCOUNT, PRICE } from '@/lib/pricing'
+import { ORDER_BUMPS } from '@/lib/order-bumps'
 
 const TRACKING_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
@@ -11,14 +12,13 @@ const TRACKING_KEYS = [
   'landing_page', 'referrer', 'origem',
 ]
 
-const ALLOWED_UNIT_PRICES = [PRICE]
 const MAX_TOTAL_QUANTITY = 10
 
 const toCents = (value: number) => Math.round(value * 100)
 const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '')
 const text = (value: unknown, max = 120) => String(value ?? '').trim().slice(0, max)
 
-type IncomingItem = { title?: unknown; price?: unknown; quantity?: unknown }
+type IncomingItem = { title?: unknown; price?: unknown; quantity?: unknown; productId?: unknown }
 
 async function POST(request: Request) {
   const body = await request.json().catch(() => null)
@@ -31,12 +31,14 @@ async function POST(request: Request) {
   const items = rawItems.map((item, index) => {
     const price = Number(item.price)
     const quantity = Number(item.quantity)
+    const bump = ORDER_BUMPS.find((product) => product.id === item.productId)
+    const validProduct = item.productId == null ? price === PRICE : Boolean(bump && price === bump.price && quantity === 1)
     return {
       title: text(item.title, 200) || 'IcedCar personalizado',
       price,
       quantity,
       externalRef: `item-${index + 1}`,
-      valid: ALLOWED_UNIT_PRICES.includes(price) && Number.isInteger(quantity) && quantity > 0,
+      valid: validProduct && Number.isInteger(quantity) && quantity > 0,
     }
   })
   const totalQuantity = items.reduce((sum, i) => sum + (i.valid ? i.quantity : 0), 0)
@@ -45,6 +47,8 @@ async function POST(request: Request) {
     !shipping ||
     items.length === 0 ||
     items.some((i) => !i.valid) ||
+    !rawItems.some((item) => item.productId == null) ||
+    ORDER_BUMPS.some((bump) => rawItems.filter((item) => item.productId === bump.id).length > 1) ||
     totalQuantity > MAX_TOTAL_QUANTITY
   ) {
     return Response.json({ error: 'Itens ou frete inválidos' }, { status: 400 })
