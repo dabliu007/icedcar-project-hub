@@ -29,13 +29,13 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
         <div key={item.id} className="flex flex-col gap-3">
           {!compact && (
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
-              <Image src="/media/icedcar-main.webp" alt="" fill sizes="400px" className="object-cover" />
+              <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="400px" className="object-cover" />
             </div>
           )}
           <div className="flex items-start gap-3">
             {compact && (
               <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                <Image src="/media/icedcar-main.webp" alt="" fill sizes="64px" className="object-cover" />
+                <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
               </div>
             )}
             <div className="min-w-0 flex-1">

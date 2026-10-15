@@ -13,6 +13,8 @@ export type CartItem = {
   price: number
   quantity: number
   customModel?: boolean
+  productId?: string
+  image?: string
 }
 
 type CartContextValue = {

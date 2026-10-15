@@ -24,11 +24,13 @@ import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { SiteFooter } from '@/components/store/site-footer'
+import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
+import { ORDER_BUMP_IMAGES } from './order-bumps'
 
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [step, setStep] = useState<1 | 2 | 3>(1)
@@ -41,6 +43,24 @@ export function CheckoutFlow() {
   const [cardAttempted, setCardAttempted] = useState(false)
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
+
+  const toggleBump = (id: OrderBumpId) => {
+    const existing = items.find((item) => item.productId === id)
+    if (existing) {
+      removeItem(existing.id)
+      return
+    }
+    const product = ORDER_BUMPS.find((bump) => bump.id === id)
+    if (!product) return
+    const cooler = items.find((item) => !item.productId)
+    addItem({
+      productId: product.id,
+      title: product.title,
+      price: product.price,
+      description: cooler?.description ?? '',
+      image: ORDER_BUMP_IMAGES[id],
+    })
+  }
 
   const initiatedRef = useRef(false)
   useEffect(() => {
@@ -100,7 +120,8 @@ export function CheckoutFlow() {
           shippingId: shipping.id,
           cardAttempted,
           tracking: getTracking(),
-          items: items.map(({ title, description, price, quantity }) => ({
+          items: items.map(({ title, description, price, quantity, productId }) => ({
+            productId,
             title: `${title} – ${description}`,
             price,
             quantity,
@@ -238,6 +259,8 @@ export function CheckoutFlow() {
             {step === 3 && (
               <StepPayment
                 total={displayTotal}
+                selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
+                onToggleBump={toggleBump}
                 onCardAttempted={() => setCardAttempted(true)}
                 onSubmit={submitCheckout}
                 onBack={() => goToStep(2)}

@@ -6,6 +6,8 @@ import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
 import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
+import { OrderBumps } from './order-bumps'
+import type { OrderBumpId } from '@/lib/order-bumps'
 
 type StepPaymentProps = {
   total: number
@@ -14,9 +16,11 @@ type StepPaymentProps = {
   loading?: boolean
   error?: string | null
   onBack?: () => void
+  selectedBumps: string[]
+  onToggleBump: (id: OrderBumpId) => void
 }
 
-export function StepPayment({ total, onCardAttempted, onSubmit, loading, error, onBack }: StepPaymentProps) {
+export function StepPayment({ total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
 
   return (
@@ -67,6 +71,8 @@ export function StepPayment({ total, onCardAttempted, onSubmit, loading, error, 
           {error}
         </p>
       )}
+
+      <OrderBumps selected={selectedBumps} onToggle={onToggleBump} disabled={loading} />
 
       <div className="flex gap-3">
         {onBack && <BackButton onClick={onBack} />}
