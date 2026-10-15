@@ -460,10 +460,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
           <button
             id="comprar-cta"
             type="button"
-            disabled={redirecting}
-            aria-busy={redirecting}
             onClick={() => handleAdd(true)}
-            className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+            className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99]"
           >
             Comprar agora <ArrowRight className="size-5" aria-hidden="true" />
           </button>
