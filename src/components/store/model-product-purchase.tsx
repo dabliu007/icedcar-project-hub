@@ -18,7 +18,7 @@ const COLORS = [
 const inputClass = 'h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-cta focus:outline-none focus:ring-1 focus:ring-cta'
 
 export function ModelProductPurchase({ car }: { car: CarPage }) {
-  const { addItem } = useCart()
+  const { addItem, setOpen } = useCart()
   const navigate = useNavigate()
   const router = useRouter()
   const [year, setYear] = useState('')
@@ -59,7 +59,9 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
     })
     trackEvent('CustomizeProduct', { content_name: vehicle })
     trackEvent('AddToCart', { ...productParams([{ price: PRICE, quantity: 1 }], PRICE), content_name: `IcedCar personalizado ${label}` })
-    void navigate({ to: '/checkout' }).catch(() => { setAdding(false); setError('Não foi possível abrir o pagamento. Tente novamente.') })
+    void navigate
+    setOpen(true)
+    setAdding(false)
   }
 
   return (
@@ -83,7 +85,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
         <fieldset className="min-w-0"><legend className="mb-3 text-sm font-semibold">Cor do veículo <span className="text-cta">*</span>{color && <span className="ml-2 font-normal text-muted-foreground">{color}</span>}</legend><div className="grid grid-cols-4 gap-x-2 gap-y-3 sm:grid-cols-8 lg:grid-cols-4">{COLORS.map((option) => <Button key={option.name} type="button" variant="ghost" aria-label={`Cor ${option.name}`} aria-pressed={color === option.name} onClick={() => { setColor(option.name); setError('') }} className="h-16 min-w-0 flex-col gap-2 px-0 py-1 text-[11px]"><span className={cn('size-9 shrink-0 rounded-full border border-border', option.token, color === option.name && 'ring-2 ring-cta ring-offset-2 ring-offset-background')} /><span className={cn(color === option.name && 'font-bold text-cta')}>{option.name}</span></Button>)}</div></fieldset>
         <div className="min-w-0"><label htmlFor="model-plate" className="mb-1.5 block text-sm font-semibold">Nome na placa <span className="font-normal text-muted-foreground">(opcional)</span></label><input id="model-plate" value={plate} onChange={(event) => setPlate(event.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7))} placeholder="Seu nome ou apelido" maxLength={7} className={cn(inputClass, 'uppercase placeholder:normal-case')} /><span className="mt-1.5 block text-right text-xs text-muted-foreground">{plate.length}/7 caracteres</span><div className="mx-auto mt-3 w-full max-w-[260px]"><PlatePreview text={plate} /></div></div>
         {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-        <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Abrindo pagamento…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
+        <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
         <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /><span>Compra segura · Vendido e enviado por IcedCar</span></p>
         <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-border bg-background px-4 py-3 lg:hidden">
           <div className="min-w-0"><span className="block text-[10px] text-muted-foreground">Seu IcedCar</span><strong className="text-xl">{formatBRL(PRICE)}</strong></div>
