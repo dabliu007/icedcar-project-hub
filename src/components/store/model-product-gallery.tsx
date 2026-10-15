@@ -18,7 +18,7 @@ export function ModelProductGallery() {
   const change = (direction: number) => setActive((current) => (current + direction + MODEL_PRODUCT_IMAGES.length) % MODEL_PRODUCT_IMAGES.length)
 
   return (
-    <div className="lg:sticky lg:top-24">
+    <div className="min-w-0 lg:sticky lg:top-24">
       <div className="relative flex aspect-square max-h-[580px] items-center justify-center overflow-hidden rounded-lg bg-muted">
         <Button variant="ghost" onClick={() => setZoom(true)} aria-label="Ampliar foto do produto" className="h-full w-full rounded-none p-0">
           <img src={image.src} alt={image.alt} className="h-full w-full object-contain" fetchPriority="high" />
@@ -28,9 +28,9 @@ export function ModelProductGallery() {
         <Button variant="outline" size="icon" className="absolute left-3 top-1/2 -translate-y-1/2" onClick={() => change(-1)} aria-label="Foto anterior"><ChevronLeft /></Button>
         <Button variant="outline" size="icon" className="absolute right-3 top-1/2 -translate-y-1/2" onClick={() => change(1)} aria-label="Próxima foto"><ChevronRight /></Button>
       </div>
-      <div className="mt-3 flex justify-center gap-3">
+      <div className="mx-auto mt-3 grid max-w-72 grid-cols-4 gap-3">
         {MODEL_PRODUCT_IMAGES.map((item, index) => (
-          <Button key={item.src} variant="outline" onClick={() => setActive(index)} aria-label={`Ver foto ${index + 1}`} aria-pressed={index === active} className={cn('size-16 overflow-hidden p-1', index === active && 'border-cta ring-1 ring-cta')}>
+          <Button key={item.src} variant="outline" onClick={() => setActive(index)} aria-label={`Ver foto ${index + 1}`} aria-pressed={index === active} className={cn('aspect-square h-auto w-full min-w-0 overflow-hidden p-1', index === active && 'border-cta ring-1 ring-cta')}>
             <img src={item.src} alt="" className="h-full w-full rounded object-cover" loading="lazy" />
           </Button>
         ))}
