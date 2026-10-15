@@ -124,8 +124,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {/* TESTE-TEMPORARIO: provider removido de propósito */}
-      <Outlet />
+      <CartProvider>
+        <Outlet />
+      </CartProvider>
       <MetaPixel />
       <GoogleAdsTag />
     </QueryClientProvider>
