@@ -52,6 +52,8 @@ export const Route = createFileRoute('/api/meta-capi')({
         if (ip) userData.client_ip_address = ip
         if (typeof body.fbp === 'string' && body.fbp) userData.fbp = body.fbp.slice(0, 200)
         if (typeof body.fbc === 'string' && body.fbc) userData.fbc = body.fbc.slice(0, 300)
+        // Sem IP e sem cookie do Facebook a Meta recusa o evento; não há o que enviar.
+        if (!userData.client_ip_address || !userData.client_user_agent) return Response.json({ skipped: true })
 
         const event = {
           event_name: eventName,
@@ -71,7 +73,8 @@ export const Route = createFileRoute('/api/meta-capi')({
         const text = await res.text()
         if (!res.ok) {
           console.error(`Meta CAPI failed [${res.status}]: ${text}`)
-          return Response.json({ error: `Meta CAPI ${res.status}`, details: text }, { status: 502 })
+          // Falha da Meta não deve quebrar a navegação do cliente: registra e responde sem erro.
+          return Response.json({ ok: false, error: `Meta CAPI ${res.status}`, details: text })
         }
         return new Response(text, { headers: { 'Content-Type': 'application/json' } })
       },
