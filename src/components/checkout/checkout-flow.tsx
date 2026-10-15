@@ -20,6 +20,7 @@ import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
 import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
+import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { SiteFooter } from '@/components/store/site-footer'
 
@@ -54,6 +55,7 @@ export function CheckoutFlow() {
         { ...productParams(pixelItems(), subtotal + shipping.price), order_id: number, payment_method: method },
         number,
       )
+      trackGoogleAdsPurchase(pixCharge?.amount ?? subtotal + shipping.price, number)
     }
     setOrder({ number, method, info, items, subtotal, shipping, extraDays })
     setPixCharge(null)
