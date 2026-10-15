@@ -13,7 +13,6 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import { SecureRedirectOverlay } from './secure-redirect-overlay'
 import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
 import socialProof from '@/assets/clientes-icedcar.webp.asset.json'
 import { Link, useNavigate, useRouter } from '@tanstack/react-router'
@@ -31,10 +30,8 @@ const carColors = [
 
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
-const PRODUCT_TITLE = 'IcedCar personalizado'
-const REDIRECT_DELAY_MS = 5000
-const EXTERNAL_CHECKOUT_URL = 'https://checkout.icecar.com.br/VCCL1O8SDA04'
 
+const PRODUCT_TITLE = 'IcedCar personalizado'
 const highlights = ['Gelado por 12h', '60 latas · 45 L']
 
 const infoItems = [
@@ -134,7 +131,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const [color, setColor] = useState('')
   const [plateName, setPlateName] = useState('')
   const [error, setError] = useState<string | null>(null)
-  const [redirecting, setRedirecting] = useState(false)
+
 
   const carDone = manual ? customComplete : !!model
   const carLabel = manual ? (customComplete ? customLabel : '') : model
@@ -188,16 +185,11 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       content_name: PRODUCT_TITLE,
     })
     void openCart; void setOpen
-    setRedirecting(true)
-    window.setTimeout(() => {
-      void navigate({ to: '/checkout' })
-    }, REDIRECT_DELAY_MS)
-    void EXTERNAL_CHECKOUT_URL
+    void navigate({ to: '/checkout' })
   }
 
   return (
     <div id="comprar" className="flex scroll-mt-20 flex-col">
-      {redirecting && <SecureRedirectOverlay />}
       {mode === 'home' ? (
         <>
           <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
@@ -469,10 +461,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
           <button
             id="comprar-cta"
             type="button"
-            disabled={redirecting}
-            aria-busy={redirecting}
             onClick={() => handleAdd(true)}
-            className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+            className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99]"
           >
             Comprar agora <ArrowRight className="size-5" aria-hidden="true" />
           </button>
