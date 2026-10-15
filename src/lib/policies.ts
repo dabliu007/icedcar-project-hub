@@ -124,6 +124,14 @@ export const policies: Policy[] = [
     ],
     sections: [
       {
+        heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
+        paragraphs: [
+          'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
+          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
+        ],
+      },
+      {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
           'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
@@ -186,6 +194,14 @@ export const policies: Policy[] = [
     ],
     sections: [
       {
+        heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
+        paragraphs: [
+          'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
+          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
+        ],
+      },
+      {
         heading: 'Aceitação',
         paragraphs: [
           'Ao acessar este site ou realizar uma compra, você declara que leu e concorda com estes Termos de Uso, com a Política de Privacidade e com as demais políticas da loja.',
@@ -243,6 +259,14 @@ export const policies: Policy[] = [
       'O prazo começa a contar após a confirmação do pagamento.',
     ],
     sections: [
+      {
+        heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
+        paragraphs: [
+          'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
+          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
+        ],
+      },
       {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
