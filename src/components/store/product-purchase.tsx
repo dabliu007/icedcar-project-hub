@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
+import { AiCoolerPreview } from './ai-cooler-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { COMPARE_AT, PRICE } from '@/lib/pricing'
@@ -421,6 +422,10 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                 <PlatePreview text={plateName} />
               </div>
             </StepCard>
+          </div>
+
+          <div className="mt-5">
+            <AiCoolerPreview car={carLabel} color={color} view={carView} plate={plateName} />
           </div>
 
           {/* Resumo */}
