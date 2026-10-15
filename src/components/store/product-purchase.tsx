@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
-import { ArrowRight, Check, ChevronDown, Lock, Package, RotateCcw, ShieldCheck, Sparkles, Truck, Undo2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
@@ -14,8 +14,6 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
-import socialProof from '@/assets/clientes-icedcar.webp.asset.json'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
@@ -136,7 +134,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   const carDone = manual ? customComplete : !!model
   const carLabel = manual ? (customComplete ? customLabel : '') : model
-  const doneCount = [carDone, !!carView, !!color, !!plateName.trim()].filter(Boolean).length
 
   const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
