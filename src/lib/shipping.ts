@@ -15,7 +15,7 @@ export const SHIPPING_OPTIONS: ShippingOption[] = [
   { id: 'expresso', name: 'Expresso', price: 28.19, businessDays: 3, highlight: 'Mais rápido' },
 ]
 
-export const DEFAULT_SHIPPING_ID: ShippingOptionId = 'gratis'
+export const DEFAULT_SHIPPING_ID: ShippingOptionId = 'expresso'
 
 export function getShippingOption(id: ShippingOptionId) {
   return SHIPPING_OPTIONS.find((o) => o.id === id) ?? SHIPPING_OPTIONS[0]
