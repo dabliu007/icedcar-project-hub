@@ -1,5 +1,6 @@
 'use client'
 
+import { useNavigate } from '@tanstack/react-router'
 import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
@@ -19,7 +20,7 @@ import { OrderSummary } from './order-summary'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
-import { OrderConfirmed, type ConfirmedOrder } from './order-confirmed'
+import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { SiteFooter } from '@/components/store/site-footer'
@@ -28,10 +29,11 @@ const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear } = useCart()
+  const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [summaryOpen, setSummaryOpen] = useState(false)
-  const [order, setOrder] = useState<ConfirmedOrder | null>(null)
+  const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
