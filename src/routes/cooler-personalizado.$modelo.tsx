@@ -66,14 +66,14 @@ function CarPageView() {
         <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-1.5 py-4 text-xs text-muted-foreground">
           <Link to="/" className="hover:text-cta">Início</Link><ChevronRight className="size-3" /><span>Coolers personalizados</span><ChevronRight className="size-3" /><span className="font-medium text-foreground">{label}</span>
         </nav>
-        <section className="grid gap-x-12 gap-y-5 pb-8 lg:grid-cols-[1.15fr_1fr]">
-          <div className="lg:col-start-2 lg:row-start-1">
+        <section className="grid min-w-0 grid-cols-1 gap-x-12 gap-y-5 pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
             <p className="text-xs text-muted-foreground">IcedCar · Personalizado para você</p>
             <h1 className="mt-2 text-2xl font-bold leading-snug lg:text-3xl">Cooler personalizado {label} 45L com seu nome na placa</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><span className="font-medium">4,9</span><Stars className="size-3.5" /><span className="text-muted-foreground">Avaliações da loja IcedCar</span></div>
           </div>
-          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1"><ModelProductGallery /></div>
-          <div className="lg:col-start-2 lg:row-start-2">
+          <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1"><ModelProductGallery /></div>
+          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
             <ModelProductPurchase key={car.slug} car={car} />
             <div className="mt-6 border-t border-border pt-5"><ShippingCalculator compact extraDays={0} /></div>
             <ul className="mt-5 space-y-3 text-xs text-muted-foreground">
