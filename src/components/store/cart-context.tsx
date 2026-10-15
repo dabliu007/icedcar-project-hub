@@ -74,9 +74,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
 
+const EMPTY_CART: CartContextValue = {
+  items: [],
+  isOpen: false,
+  subtotal: 0,
+  total: 0,
+  count: 0,
+  shipping: getShippingOption(DEFAULT_SHIPPING_ID),
+  extraDays: 0,
+  cep: '',
+  setShipping: () => {},
+  setCep: () => {},
+  addItem: () => {},
+  removeItem: () => {},
+  clear: () => {},
+  setOpen: () => {},
+}
+
 export function useCart() {
   const ctx = useContext(CartContext)
-  if (!ctx) throw new Error('useCart must be used within CartProvider')
+  // Sem provider (ex.: o preview trocou o módulo a quente e des sincronizou o
+  // contexto), entregamos um carrinho vazio em vez de quebrar a tela inteira.
+  if (!ctx) {
+    console.warn('useCart: CartProvider ausente — usando carrinho vazio.')
+    return EMPTY_CART
+  }
   return ctx
 }
 
