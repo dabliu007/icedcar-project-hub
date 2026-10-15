@@ -9,7 +9,7 @@
 - [x] Verify model-specific customization reaches checkout on mobile and desktop; preserve the main storefront.
 
 # Tracking page
-- [ ] Add the supplied tracking widget with fallback, mobile layout, store links and verify a real lookup response.
+- [x] Add the supplied tracking widget with fallback, mobile layout, store links and verify a real lookup response (invalid-code response verified; no customer tracking code supplied).
 
 # Quem Somos
 - [x] Add a "Quem Somos" section (team photo, 4+ years story, location) linked from the header menu and the footer.
