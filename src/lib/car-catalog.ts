@@ -1,6 +1,6 @@
 /** Lista de carros por categoria usada na personalização. */
 export const CAR_CATALOG: Record<string, Record<string, string[]>> = {
-    'Picape': {
+    'Caminhonete': {
       Toyota:['Hilux','Hilux SW4'], Ford:['Ranger','Ranger Raptor','Maverick','F-150','F-250','F-350','Courier'],
       Chevrolet:['S10','Montana','Silverado','D20','C10'], Fiat:['Toro','Strada','Titano','Fiorino'],
       Volkswagen:['Amarok','Saveiro'], Ram:['Rampage','1500','2500','3500'], Nissan:['Frontier','NP300'],
