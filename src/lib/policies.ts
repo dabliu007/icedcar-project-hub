@@ -59,6 +59,7 @@ export const policies: Policy[] = [
           'Endereço de entrega.',
           'Informações de personalização do produto, como modelo do carro e nome da placa.',
           'Dados de navegação, como páginas visitadas e tipo de dispositivo, coletados por cookies.',
+          'Eventos de navegação e compra (páginas vistas, itens no carrinho, início de checkout e valor do pedido), endereço IP, navegador e identificadores de cookie da Meta (_fbp/_fbc), compartilhados com a Meta Platforms (Facebook/Instagram) pelo Pixel e pela API de Conversões para medir e otimizar nossos anúncios. Você pode se opor a esse uso a qualquer momento pelo nosso atendimento ou bloqueando cookies de terceiros no navegador.',
         ],
       },
       {

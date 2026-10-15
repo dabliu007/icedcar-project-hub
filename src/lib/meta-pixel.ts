@@ -1,4 +1,6 @@
 export const META_PIXEL_ID = '2188923898708414'
+/** Segundo pixel, com API de Conversões (CAPI) via /api/meta-capi. */
+export const META_CAPI_PIXEL_ID = '1056002727497708'
 
 export const CONTENT_ID = 'icedcar-personalizado'
 
@@ -14,6 +16,27 @@ type PixelParams = Record<string, unknown>
 
 export type PixelItem = { price: number; quantity: number }
 
+// Regiões que exigem consentimento prévio para anúncios: o pixel CAPI não roda nelas.
+const CONSENT_REGIONS = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'])
+let capiAllowed: Promise<boolean> | null = null
+export function capiRegionAllowed(): Promise<boolean> {
+  if (capiAllowed) return capiAllowed
+  capiAllowed = (async () => {
+    try {
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 2000)
+      const res = await fetch('/cdn-cgi/trace', { signal: ctrl.signal })
+      clearTimeout(timer)
+      if (!res.ok) return false
+      const loc = (await res.text()).match(/^loc=(\w+)$/m)?.[1] ?? 'XX'
+      return loc !== 'XX' && loc !== 'T1' && !CONSENT_REGIONS.has(loc)
+    } catch {
+      return false
+    }
+  })()
+  return capiAllowed
+}
+
 export function productParams(items: PixelItem[], value: number): PixelParams {
   return {
     content_ids: [CONTENT_ID],
@@ -25,19 +48,47 @@ export function productParams(items: PixelItem[], value: number): PixelParams {
   }
 }
 
+const newEventId = () =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`
+
+const readCookie = (name: string) => document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1]
+
+function sendCapi(event: string, params: PixelParams, eventId: string) {
+  void capiRegionAllowed().then((ok) => {
+    if (!ok) return
+    void fetch('/api/meta-capi', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        event_name: event,
+        event_id: eventId,
+        event_source_url: window.location.href,
+        custom_data: params,
+        fbp: readCookie('_fbp'),
+        fbc: readCookie('_fbc'),
+      }),
+    }).catch(() => {})
+  })
+}
+
 export function trackEvent(event: string, params?: PixelParams, eventId?: string) {
-  if (typeof window === 'undefined' || !window.fbq) return
-  window.fbq('track', event, params ?? {}, eventId ? { eventID: eventId } : undefined)
+  if (typeof window === 'undefined') return
+  const id = eventId ?? newEventId()
+  window.fbq?.('track', event, params ?? {}, { eventID: id })
+  sendCapi(event, params ?? {}, id)
 }
 
 export function trackCustomEvent(event: string, params?: PixelParams) {
-  if (typeof window === 'undefined' || !window.fbq) return
-  window.fbq('trackCustom', event, params ?? {})
+  if (typeof window === 'undefined') return
+  const id = newEventId()
+  window.fbq?.('trackCustom', event, params ?? {}, { eventID: id })
+  sendCapi(event, params ?? {}, id)
 }
 
 type MatchingData = { email?: string; phone?: string; name?: string; cep?: string; city?: string; state?: string }
 
-/** Advanced Matching: o Pixel faz o hash SHA-256 dos dados antes de enviar. */
+/** Advanced Matching (pixel original): o Pixel faz o hash SHA-256 dos dados antes de enviar. */
 export function setUserData(data: MatchingData) {
   if (typeof window === 'undefined' || !window.fbq) return
   const [firstName, ...rest] = (data.name ?? '').trim().toLowerCase().split(/\s+/)
