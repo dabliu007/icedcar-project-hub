@@ -14,8 +14,8 @@ export function CartDrawer() {
   function addAnother() {
     setOpen(false)
     const scroll = () => document.getElementById('comprar')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    if (pathname === '/personalizar' || pathname.startsWith('/cooler-personalizado/')) scroll()
-    else void navigate({ to: '/personalizar' }).then(() => setTimeout(scroll, 100))
+    if (pathname === '/' || pathname.startsWith('/cooler-personalizado/')) scroll()
+    else void navigate({ to: '/' }).then(() => setTimeout(scroll, 100))
   }
   if (!isOpen) return null
 
@@ -42,7 +42,7 @@ export function CartDrawer() {
             <ShoppingBag className="size-9 text-neutral-300" aria-hidden="true" />
             <p className="text-sm text-neutral-500">Seu carrinho está vazio.</p>
             <a
-              href="/personalizar"
+              href="/#comprar"
               onClick={() => setOpen(false)}
               className="rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white"
             >
