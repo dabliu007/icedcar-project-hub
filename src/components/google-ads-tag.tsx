@@ -1,32 +1,53 @@
 import { useEffect } from 'react'
 
 const GOOGLE_ADS_ID = 'AW-18514126903'
+const PURCHASE_CONVERSION = 'AW-18514126903/IS-FCPSYr50dELfQnPxE'
 
 type GtagFn = (...args: unknown[]) => void
+type GtagWindow = { dataLayer?: unknown[]; gtag?: GtagFn }
+
+function ensureGtag(): GtagFn {
+  const w = window as unknown as GtagWindow
+  w.dataLayer = w.dataLayer || []
+  if (!w.gtag) {
+    // gtag.js only processes `arguments` objects, exactly like the official snippet.
+    w.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer!.push(arguments)
+    } as GtagFn
+  }
+  return w.gtag
+}
+
+/** Dispara a conversão "Compra" do Google Ads uma única vez por pedido. */
+export function trackGoogleAdsPurchase(value: number, transactionId: string) {
+  if (typeof window === 'undefined') return
+  const key = `icedcar-gads-${transactionId}`
+  try {
+    if (localStorage.getItem(key)) return
+    localStorage.setItem(key, '1')
+  } catch {
+    /* ignore */
+  }
+  ensureGtag()('event', 'conversion', {
+    send_to: PURCHASE_CONVERSION,
+    value: Math.round(value * 100) / 100,
+    currency: 'BRL',
+    transaction_id: transactionId,
+  })
+}
 
 export function GoogleAdsTag() {
   useEffect(() => {
-    const w = window as unknown as {
-      dataLayer?: unknown[]
-      gtag?: GtagFn
-    }
-
-    w.dataLayer = w.dataLayer || []
-    if (!w.gtag) {
-      w.gtag = function gtag(...args: unknown[]) {
-        w.dataLayer!.push(args)
-      } as GtagFn
-    }
-
+    const gtag = ensureGtag()
     if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}"]`)) {
       const script = document.createElement('script')
       script.async = true
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`
       document.head.appendChild(script)
     }
-
-    w.gtag('js', new Date())
-    w.gtag('config', GOOGLE_ADS_ID)
+    gtag('js', new Date())
+    gtag('config', GOOGLE_ADS_ID)
   }, [])
 
   return null
