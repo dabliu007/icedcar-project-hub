@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -117,9 +118,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const locationHref = useRouterState({ select: (state) => state.location.href });
   useEffect(() => {
     captureUtms();
-  }, []);
+  }, [locationHref]);
 
   return (
     <QueryClientProvider client={queryClient}>
