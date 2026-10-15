@@ -20,6 +20,7 @@ import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
+import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 
@@ -79,6 +80,11 @@ const ApiPixIdRoute = ApiPixIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPixRoute,
 } as any)
+const ApiWebhooksAssetpayRoute = ApiWebhooksAssetpayRouteImport.update({
+  id: '/api/webhooks/assetpay',
+  path: '/api/webhooks/assetpay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksCodefyRoute = ApiWebhooksCodefyRouteImport.update({
   id: '/api/webhooks/codefy',
   path: '/api/webhooks/codefy',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
 }
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
+    | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
   fileRoutesByTo: FileRoutesByTo
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
+    | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
   id:
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
+    | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
   fileRoutesById: FileRoutesById
@@ -195,6 +207,7 @@ export interface RootRouteChildren {
   ApiPixRoute: typeof ApiPixRouteWithChildren
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
+  ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
 }
@@ -278,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixIdRouteImport
       parentRoute: typeof ApiPixRoute
     }
+    '/api/webhooks/assetpay': {
+      id: '/api/webhooks/assetpay'
+      path: '/api/webhooks/assetpay'
+      fullPath: '/api/webhooks/assetpay'
+      preLoaderRoute: typeof ApiWebhooksAssetpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/codefy': {
       id: '/api/webhooks/codefy'
       path: '/api/webhooks/codefy'
@@ -317,6 +337,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPixRoute: ApiPixRouteWithChildren,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
+  ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
 }
