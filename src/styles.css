@@ -13,6 +13,14 @@
   --color-cta-hover: #d2440c;
   --color-star: #f5a623;
   --color-success: #15803d;
+  --color-car-white: #f5f5f5;
+  --color-car-black: #111111;
+  --color-car-silver: #c0c4c8;
+  --color-car-gray: #6b7076;
+  --color-car-red: #c62828;
+  --color-car-blue: #1e4fa3;
+  --color-car-green: #2e6b3f;
+  --color-car-beige: #d8c3a0;
   --color-cream: #f4eee6;
   --color-checkout-header: var(--checkout-header);
   --color-checkout-page: var(--checkout-page);
