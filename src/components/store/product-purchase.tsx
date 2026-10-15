@@ -16,7 +16,7 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 import { CarPicker, type CarSelection } from './car-picker'
 import heroBg from '@/assets/icedcar-amarok-hero.webp.asset.json'
 import socialProof from '@/assets/clientes-icedcar.webp.asset.json'
-import { Link, useNavigate, useRouter } from '@tanstack/react-router'
+import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -191,7 +191,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   return (
     <div id="comprar" className="flex scroll-mt-20 flex-col">
-      {mode === 'home' ? (
+      {mode === 'home' && (
         <>
           <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
             O cooler que tem a cara do seu carro
@@ -222,20 +222,13 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
             ))}
           </ul>
 
-          <Link
-            id="comprar-cta"
-            to="/personalizar"
-            className="mt-6 flex h-14 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/20 transition-colors hover:bg-cta-hover active:scale-[0.99]"
-          >
-            Fazer personalização
-          </Link>
         </>
-      ) : (
+      )}
         <>
-          <h1 className="sr-only">Personalize o seu cooler IcedCar</h1>
+          <h2 className="sr-only">Personalize o seu cooler IcedCar</h2>
 
           {/* Topo com foto e progresso */}
-          <div className="relative -mx-5 -mt-6 overflow-hidden bg-ink md:mx-0 md:mt-0 md:rounded-2xl">
+          <div className={cn('relative -mx-5 overflow-hidden bg-ink md:mx-0 md:rounded-2xl', mode === 'home' ? 'mt-5 md:mt-6' : '-mt-6 md:mt-0')}>
             <img
               src={heroBg.url}
               alt="IcedCar personalizado em formato de caminhonete, aberto e cheio de gelo e bebidas"
@@ -496,7 +489,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
             />
           </div>
         </>
-      )}
+
 
       {mode === 'home' && (
         <>
