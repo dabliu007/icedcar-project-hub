@@ -41,7 +41,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
   return (
     <div className="md:sticky md:top-24">
-      <div className="relative overflow-hidden bg-neutral-100 md:rounded-2xl">
+      <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 ring-1 ring-neutral-200">
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -87,7 +87,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           type="button"
           aria-label="Imagem anterior"
           onClick={() => goTo(active - 1)}
-          className="absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="absolute top-1/2 left-3 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -95,7 +95,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           type="button"
           aria-label="Próxima imagem"
           onClick={() => goTo(active + 1)}
-          className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="absolute top-1/2 right-3 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
         >
           <ChevronRight className="size-4" />
         </button>
@@ -103,7 +103,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
       <div
         ref={thumbsRef}
-        className="flex gap-2 overflow-x-auto px-5 pt-3 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="flex gap-2 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => (
           <button
@@ -113,7 +113,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
-              'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-lg ring-2 ring-offset-2 transition md:w-16',
+              'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
