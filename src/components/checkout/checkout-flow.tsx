@@ -20,6 +20,7 @@ import { OrderSummary } from './order-summary'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
+import { UnboxingCarousel } from './unboxing-carousel'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
@@ -246,7 +247,12 @@ export function CheckoutFlow() {
               )}
             </section>
 
-            {step === 1 && <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />}
+            {step === 1 && (
+              <>
+                <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />
+                <UnboxingCarousel />
+              </>
+            )}
             {step === 2 && (
               <StepDelivery
                 info={info}
