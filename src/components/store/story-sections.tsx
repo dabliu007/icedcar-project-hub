@@ -2,31 +2,6 @@ import Image from '@/lib/shims/image'
 import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import techSpecsImage from '@/assets/ficha-tecnica-ram.webp.asset.json'
-import centroResenhaImage from '@/assets/centro-da-resenha.webp.asset.json'
-
-export function StorySections() {
-  return (
-    <section id="produto" className="scroll-mt-20 px-5 py-14">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-center md:gap-14">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-neutral-100 md:flex-1">
-          <Image
-            src={centroResenhaImage.url}
-            alt="Amigos reunidos no churrasco em volta do IcedCar"
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="flex flex-col gap-3 md:flex-1">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">O centro da resenha</p>
-          <h2 className="text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">
-            Feito para quem leva a resenha a sério
-          </h2>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export function TechSpecs() {
   const specifications = [
@@ -39,7 +14,7 @@ export function TechSpecs() {
   ]
 
   return (
-    <section className="bg-background px-5 py-12 md:py-16" aria-labelledby="ficha-tecnica-title">
+    <section id="produto" className="scroll-mt-20 bg-background px-5 py-12 md:py-16" aria-labelledby="ficha-tecnica-title">
       <div className="mx-auto max-w-5xl">
         <div className="mb-6 md:mb-8">
           <p className="mb-2 text-xs font-bold uppercase text-cta">Seu IcedCar em detalhes</p>

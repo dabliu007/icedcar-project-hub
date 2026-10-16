@@ -3,14 +3,12 @@ import { SiteHeader } from '@/components/store/site-header'
 import { ProductGallery } from '@/components/store/product-gallery'
 import { HomeHero } from '@/components/store/home-hero'
 import { TrustMarquee } from '@/components/store/benefits'
-import { StorySections, TechSpecs } from '@/components/store/story-sections'
+import { TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
-import { CustomerPhotos } from '@/components/store/customer-photos'
 import { UnboxingSection } from '@/components/store/unboxing-section'
 import { WhoWeAre } from '@/components/store/who-we-are'
-import { OurStore } from '@/components/store/our-store'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE } from '@/lib/pricing'
@@ -104,13 +102,10 @@ function Page() {
         </section>
         <TrustMarquee />
         <HowItWorks />
-        <StorySections />
         <TechSpecs />
-        <CustomerPhotos />
         <UnboxingSection />
         <Reviews />
         <WhoWeAre />
-        <OurStore />
         <Comparison />
         <Faq />
         <FinalCta />
