@@ -1,7 +1,8 @@
 'use client'
 
 import { useNavigate } from '@tanstack/react-router'
-import { pixDiscount } from '@/lib/pricing'
+import { totalDiscount } from '@/lib/pricing'
+import { couponRate } from '@/lib/coupons'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -41,6 +42,8 @@ export function CheckoutFlow() {
   const [payError, setPayError] = useState<string | null>(null)
   // Desconto de 5% no Pix só depois de o cliente tentar pagar no cartão.
   const [cardAttempted, setCardAttempted] = useState(false)
+  const [coupon, setCoupon] = useState<string | null>(null)
+  const rate = couponRate(coupon)
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
 
@@ -121,6 +124,7 @@ export function CheckoutFlow() {
           info,
           shippingId: shipping.id,
           cardAttempted,
+          coupon,
           tracking: getTracking(),
           items: items.map(({ id, title, description, price, quantity, productId }) => ({
             productId,
@@ -142,7 +146,7 @@ export function CheckoutFlow() {
     }
   }
 
-  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
+  const displayTotal = subtotal - totalDiscount(subtotal, cardAttempted, rate) + shipping.price
 
   const goToStep = (next: 1 | 2 | 3) => {
     setStep(next)
@@ -236,7 +240,7 @@ export function CheckoutFlow() {
               </button>
               {summaryOpen && (
                 <div id="order-summary" className="border-t border-border p-4">
-                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
+                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} coupon={coupon} />
                 </div>
               )}
             </section>
@@ -265,6 +269,8 @@ export function CheckoutFlow() {
                 onPlateChange={(id, value) => setPlates((prev) => ({ ...prev, [id]: value }))}
                 selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
                 onToggleBump={toggleBump}
+                coupon={coupon}
+                onCouponChange={setCoupon}
                 onCardAttempted={() => setCardAttempted(true)}
                 onSubmit={submitCheckout}
                 onBack={() => goToStep(2)}
