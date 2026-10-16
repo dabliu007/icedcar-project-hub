@@ -55,7 +55,7 @@ export function ScrollRail({ label, className, children }: ScrollRailProps) {
         ref={trackRef}
         aria-label={label}
         className={cn(
-          'no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 md:gap-5',
+          'no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-1 md:gap-5 md:scroll-px-0 md:px-0',
           className,
         )}
       >
