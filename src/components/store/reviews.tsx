@@ -86,16 +86,15 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
 
 export function Reviews() {
   return (
-    <section id="avaliacoes" className="scroll-mt-20 border-b border-black/5 bg-cream py-12">
+    <section id="avaliacoes" className="scroll-mt-20 border-b border-black/5 bg-white py-8 md:bg-cream md:py-12">
       <div className="mx-auto max-w-5xl">
         <div className="px-5 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Quem comprou, aprovou</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">
-            Mais de 600 apaixonados por carros já têm o seu
+                    <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">
+            Avaliações de clientes
           </h2>
         </div>
 
-        <div className="mx-5 mt-6 flex items-center gap-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 md:mx-auto md:max-w-md">
+        <div className="mx-5 mt-6 flex items-center gap-5 rounded-xl border border-neutral-200 bg-white p-4 md:mx-auto md:max-w-md">
           <div className="flex flex-col items-center gap-1">
             <span className="text-5xl font-bold leading-none text-ink">4,9</span>
             <Stars className="size-3.5" />
@@ -118,7 +117,7 @@ export function Reviews() {
           </ul>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 px-5 md:grid-cols-4">
+        <div className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:grid md:grid-cols-4 [&>*]:w-[70%] [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-auto">
           {reviews.map((r) => (
             <ReviewCard key={r.name} review={r} />
           ))}

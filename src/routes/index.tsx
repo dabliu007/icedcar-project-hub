@@ -15,6 +15,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
+import { MobileDetails } from "@/components/store/mobile-details"
 
 const SITE = 'https://www.icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -97,19 +98,24 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl px-4 pt-3 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
           <ProductGallery />
           <HomeHero />
         </section>
-        <TrustMarquee />
-        <HowItWorks />
-        <TechSpecs />
+        <div className="hidden md:block">
+          <TrustMarquee />
+          <HowItWorks />
+          <TechSpecs />
+        </div>
         <UnboxingSection />
         <Famous />
         <Reviews />
-        <WhoWeAre />
-        <Comparison />
-        <Faq />
+        <MobileDetails />
+        <div className="hidden md:block">
+          <WhoWeAre />
+          <Comparison />
+          <Faq />
+        </div>
       </main>
       <SiteFooter />
       <CartDrawer />

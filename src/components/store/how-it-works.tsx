@@ -1,6 +1,6 @@
 import { ArrowRight, Car, PenLine, PackageCheck, Truck } from 'lucide-react'
 
-const steps = [
+export const steps = [
   {
     icon: Car,
     title: 'Escolha o seu carro',

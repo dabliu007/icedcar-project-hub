@@ -21,7 +21,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="flex items-center justify-center gap-2 bg-ink px-4 py-2 text-[11px] font-semibold text-white sm:text-sm">
+      <div className="hidden md:flex items-center justify-center gap-2 bg-ink px-4 py-2 text-[11px] font-semibold text-white sm:text-sm">
         <Flame className="size-3.5 shrink-0 fill-cta text-cta" aria-hidden="true" />
         <span className="uppercase tracking-wide">Esquenta Black Friday</span>
         <span className="text-white/40" aria-hidden="true">
@@ -31,8 +31,8 @@ export function SiteHeader() {
           Termina em <InlineCountdown className="font-bold text-cta" />
         </span>
       </div>
-      <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <header className="sticky top-0 z-40 border-b border-neutral-100 bg-white">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <button
             type="button"
             aria-label="Abrir menu"

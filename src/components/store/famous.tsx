@@ -24,20 +24,20 @@ const famous = [
 
 export function Famous() {
   return (
-    <section id="famosos" className="scroll-mt-20 border-b border-black/5 bg-white py-12">
+    <section id="famosos" className="scroll-mt-20 border-b border-black/5 bg-white py-8 md:py-12">
       <div className="mx-auto max-w-5xl px-5">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Eles já têm o seu</p>
           <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">
-            Famosos que já Compraram
+            Famosos que já compraram
           </h2>
         </div>
 
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <ul className="relative -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
           {famous.map((f) => (
             <li
               key={f.name}
-              className="overflow-hidden rounded-2xl bg-cream shadow-sm ring-1 ring-black/5"
+              className="w-[70%] shrink-0 snap-start overflow-hidden rounded-xl border border-neutral-200 bg-white sm:w-auto"
             >
               <div className="relative aspect-[4/5] w-full bg-neutral-100">
                 <Image
