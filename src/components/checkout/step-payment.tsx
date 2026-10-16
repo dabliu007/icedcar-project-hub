@@ -78,6 +78,15 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
                   value={p.value}
                   maxLength={7}
                   onChange={(e) => onPlateChange(p.id, e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7))}
+                  onFocus={(e) => {
+                    const el = e.currentTarget
+                    setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300)
+                  }}
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  autoComplete="off"
+                  spellCheck={false}
+                  enterKeyHint="done"
                   placeholder="Seu nome ou apelido (até 7 letras)"
                   className="h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 />
