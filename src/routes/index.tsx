@@ -16,6 +16,7 @@ import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
 import { MobileDetails } from "@/components/store/mobile-details"
+import { TeamMobile } from "@/components/store/team-mobile"
 
 const SITE = 'https://www.icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -111,6 +112,7 @@ function Page() {
         <Famous />
         <Reviews />
         <MobileDetails />
+        <TeamMobile />
         <div className="hidden md:block">
           <WhoWeAre />
           <Comparison />
