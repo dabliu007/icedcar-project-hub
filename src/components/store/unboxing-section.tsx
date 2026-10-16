@@ -3,7 +3,7 @@ import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
 
 export function UnboxingSection() {
   return (
-    <section className="mx-auto w-full max-w-5xl scroll-mt-20 px-5 py-10 md:py-14">
+    <section id="unboxing" className="mx-auto w-full max-w-5xl scroll-mt-20 px-5 py-10 md:py-14">
       <h2 className="text-center text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
         Como você vai receber
       </h2>
