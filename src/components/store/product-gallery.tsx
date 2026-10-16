@@ -5,13 +5,16 @@ import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
+import ramTrx from '@/assets/hero-ram-trx.webp.asset.json'
+import hiluxAlcas from '@/assets/hero-hilux-alcas.webp.asset.json'
+import interior from '@/assets/hero-interior.webp.asset.json'
+import tresModelos from '@/assets/hero-tres-modelos.webp.asset.json'
 
 const images = [
-  { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
-  { src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
-  { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
-  { src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
-  { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
+  { src: ramTrx.url, alt: 'IcedCar RAM TRX preto, aberto e cheio de gelo com latas de cerveja, com placa personalizada' },
+  { src: hiluxAlcas.url, alt: 'IcedCar Toyota Hilux SRX fechado, com alça retrátil e rodinhas, ao lado da piscina' },
+  { src: interior.url, alt: 'Interior do IcedCar Toyota Hilux SRX com a tampa aberta, mostrando o compartimento térmico' },
+  { src: tresModelos.url, alt: 'Três IcedCar personalizados lado a lado: Hilux SRX branca, RAM 4x4 vinho e Silverado LTZ preta' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
