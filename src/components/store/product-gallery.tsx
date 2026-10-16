@@ -117,7 +117,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           65 × 40 × 38 cm · cabe 60 latas
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
-          {active + 1} / {images.length}
+          {active + 1} / {slides.length}
         </span>
 
         <button
@@ -142,9 +142,9 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
         ref={thumbsRef}
         className="flex gap-2 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {images.map((img, i) => (
+        {slides.map((slide, i) => (
           <button
-            key={img.src}
+            key={slide.src}
             type="button"
             aria-label={`Ver imagem ${i + 1}`}
             aria-current={active === i}
@@ -154,7 +154,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
-            <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+            <Image
+              src={(slide.type === 'video' ? slide.poster : slide.src) || '/placeholder.svg'}
+              alt=""
+              fill
+              sizes="64px"
+              className="object-cover"
+            />
           </button>
         ))}
       </div>
