@@ -33,13 +33,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     const el = trackRef.current
     if (!el || el.clientWidth === 0) return
     const index = Math.round(el.scrollLeft / el.clientWidth)
-    if (index !== active) setActive(Math.min(Math.max(index, 0), images.length - 1))
+    if (index !== active) setActive(Math.min(Math.max(index, 0), slides.length - 1))
   }
 
   function goTo(index: number) {
     const el = trackRef.current
     if (!el) return
-    const next = (index + images.length) % images.length
+    const next = (index + slides.length) % slides.length
     el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' })
     setActive(next)
   }
@@ -47,6 +47,19 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
   useEffect(() => {
     const thumb = thumbsRef.current?.children[active] as HTMLElement | undefined
     thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+  }, [active])
+
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    if (active === 0) {
+      video.play().catch(() => {})
+    } else {
+      video.pause()
+      video.currentTime = 0
+    }
   }, [active])
 
   return (
@@ -59,23 +72,37 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           aria-label="Fotos do produto"
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {images.map((img, i) => (
+          {slides.map((slide, i) => (
             <div
-              key={img.src}
+              key={slide.src}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} de ${images.length}`}
+              aria-label={`${i + 1} de ${slides.length}`}
               className="relative aspect-square w-full shrink-0 snap-center snap-always"
             >
-              <Image
-                src={img.src || '/placeholder.svg'}
-                alt={img.alt}
-                fill
-                priority={i === 0}
-                loading={i === 0 ? undefined : 'lazy'}
-                sizes="(min-width: 768px) 58vw, 100vw"
-                className="object-cover"
-              />
+              {slide.type === 'video' ? (
+                <video
+                  ref={videoRef}
+                  src={slide.src}
+                  poster={slide.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-label={slide.alt}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              ) : (
+                <Image
+                  src={slide.src || '/placeholder.svg'}
+                  alt={slide.alt}
+                  fill
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : 'lazy'}
+                  sizes="(min-width: 768px) 58vw, 100vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           ))}
         </div>
