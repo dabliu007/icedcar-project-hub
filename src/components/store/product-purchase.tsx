@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
-import { AiCoolerPreview } from './ai-cooler-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { COMPARE_AT, PRICE } from '@/lib/pricing'
@@ -366,9 +365,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
             </fieldset>
           </div>
 
-          <div className="mt-5">
-            <AiCoolerPreview car={carLabel} color={color} view={carView} plate={plateName} />
-          </div>
 
           {error && (
             <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
