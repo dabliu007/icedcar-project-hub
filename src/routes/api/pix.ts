@@ -164,7 +164,7 @@ async function POST(request: Request) {
       }
       console.error('[codefy] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[codefy] falling back to assetpay', error instanceof CodefyError ? error.message : error)
+      console.error('[codefy] falling back to umbrella', error instanceof CodefyError ? error.message : error)
     }
   }
 
