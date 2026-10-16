@@ -64,7 +64,7 @@ export function ExitOfferModal() {
   const accept = () => {
     activateOffer()
     setOpen(false)
-    navigate({ to: '/', hash: 'comprar' })
+    navigate({ to: '/personalizar' })
     setTimeout(() => document.getElementById('comprar')?.scrollIntoView({ behavior: 'smooth' }), 300)
   }
 

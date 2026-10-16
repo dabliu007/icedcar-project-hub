@@ -21,7 +21,7 @@ export function MobileStickyCta() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden">
       <a
-        href="#comprar"
+        href="/personalizar"
         className="flex h-12 w-full items-center justify-between rounded-md bg-cta px-4 text-sm font-bold uppercase tracking-wide text-white"
       >
         <span>Personalizar o meu</span>

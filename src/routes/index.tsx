@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/store/site-header'
 import { ProductGallery } from '@/components/store/product-gallery'
-import { ProductPurchase } from '@/components/store/product-purchase'
+import { HomeHero } from '@/components/store/home-hero'
 import { TrustMarquee } from '@/components/store/benefits'
 import { StorySections, TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
@@ -100,9 +100,7 @@ function Page() {
       <main>
         <section className="mx-auto max-w-7xl md:grid md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 md:py-8">
           <ProductGallery />
-          <div className="bg-white px-5 pt-6 pb-10 md:px-0 md:pt-0">
-            <ProductPurchase />
-          </div>
+          <HomeHero />
         </section>
         <TrustMarquee />
         <HowItWorks />
