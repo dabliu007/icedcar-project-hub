@@ -3,6 +3,7 @@ import { BadgeCheck } from 'lucide-react'
 import anaCastela from '@/assets/famosos-ana-castela.webp.asset.json'
 import icaroGilmar from '@/assets/famosos-icaro-gilmar.webp.asset.json'
 import luanPereira from '@/assets/famosos-luan-pereira.webp.asset.json'
+import { ScrollRail } from './scroll-rail'
 
 const famous = [
   {
@@ -33,18 +34,21 @@ export function Famous() {
           </h2>
         </div>
 
-        <ul className="relative -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+        <ScrollRail
+          label="Famosos que já compraram"
+          className="mt-5 md:grid md:grid-cols-3 md:overflow-visible md:px-0"
+        >
           {famous.map((f) => (
             <li
               key={f.name}
-              className="w-[70%] shrink-0 snap-start overflow-hidden rounded-xl border border-neutral-200 bg-white sm:w-auto"
+              className="w-full shrink-0 snap-start overflow-hidden rounded-xl border border-neutral-200 bg-white md:w-auto"
             >
               <div className="relative aspect-[4/5] w-full bg-neutral-100">
                 <Image
                   src={f.image}
                   alt={f.alt}
                   fill
-                  sizes="(min-width: 640px) 33vw, 100vw"
+                  sizes="(min-width: 768px) 33vw, 92vw"
                   className="object-cover"
                 />
               </div>
@@ -57,7 +61,7 @@ export function Famous() {
               </div>
             </li>
           ))}
-        </ul>
+        </ScrollRail>
       </div>
     </section>
   )
