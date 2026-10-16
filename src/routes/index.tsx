@@ -4,7 +4,7 @@ import { ProductGallery } from '@/components/store/product-gallery'
 import { HomeHero } from '@/components/store/home-hero'
 import { TrustMarquee } from '@/components/store/benefits'
 import { TechSpecs } from '@/components/store/story-sections'
-import { Comparison, FinalCta } from '@/components/store/comparison-gift'
+import { Comparison } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { UnboxingSection } from '@/components/store/unboxing-section'
@@ -108,7 +108,6 @@ function Page() {
         <WhoWeAre />
         <Comparison />
         <Faq />
-        <FinalCta />
       </main>
       <SiteFooter />
       <CartDrawer />
