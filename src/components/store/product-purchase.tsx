@@ -134,7 +134,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const carLabel = manual ? (customComplete ? customLabel : '') : model
 
   const PRICE = useOfferPrice(BASE_PRICE)
-  console.log('[offer-debug] render PRICE', PRICE)
   const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
   useEffect(() => {
@@ -165,7 +164,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       return
     }
     setError(null)
-    console.log('[offer-debug] add price', PRICE)
     addItem({
       title: PRODUCT_TITLE,
       description: [

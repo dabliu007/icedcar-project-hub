@@ -27,7 +27,7 @@ export function activateOffer() {
 export function useOfferPrice(base: number) {
   const [active, setActive] = useState(false)
   useEffect(() => {
-    const sync = () => { const v = isOfferActive(); console.log('[offer-debug] sync', v); setActive(v) }
+    const sync = () => setActive(isOfferActive())
     sync()
     window.addEventListener(EVENT, sync)
     return () => window.removeEventListener(EVENT, sync)
