@@ -220,13 +220,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
         </>
       )}
       {mode === 'customize' && (
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <h1 className="text-xl font-bold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <div className="text-right">
-            <span className="block text-xs text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
-            <span className="text-xl font-bold text-ink">{formatBRL(PRICE)}</span>
-          </div>
-        </div>
+        <h1 className="mb-4 text-xl font-bold leading-tight text-ink">Personalize seu IcedCar</h1>
       )}
         <>
           <div

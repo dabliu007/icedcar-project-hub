@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/store/site-header'
-import { ProductGallery } from '@/components/store/product-gallery'
 import { ProductPurchase } from '@/components/store/product-purchase'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
@@ -30,11 +29,8 @@ function PersonalizarPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10 md:px-6 md:py-8">
-          <div className="min-w-0"><ProductGallery /></div>
-          <div className="min-w-0 bg-white px-5 pt-6 pb-10 md:px-0 md:pt-0">
-            <ProductPurchase mode="customize" />
-          </div>
+        <section className="mx-auto w-full max-w-2xl px-5 py-8 md:px-6 md:py-10">
+          <ProductPurchase mode="customize" />
         </section>
       </main>
       <SiteFooter />
