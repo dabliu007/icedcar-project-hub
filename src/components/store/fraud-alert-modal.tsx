@@ -1,14 +1,22 @@
 import { useEffect, useState } from 'react'
 import Image from '@/lib/shims/image'
+import { useRouterState } from '@tanstack/react-router'
 import avisoAsset from '@/assets/comunicado-oficial.webp.asset.json'
 
 const STORAGE_KEY = 'icedcar-aviso-visto'
+/** O comunicado de golpe só aparece nestas páginas, para não assustar quem chega pelos anúncios. */
+const ALLOWED_PATHS = ['/rastreio', '/politicas/reembolso', '/politicas/entrega']
 
 export function FraudAlertModal() {
   const [open, setOpen] = useState(false)
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const allowed = ALLOWED_PATHS.includes(pathname.replace(/\/$/, ''))
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || !allowed) {
+      setOpen(false)
+      return
+    }
     if (!window.sessionStorage.getItem(STORAGE_KEY)) {
       setOpen(true)
       document.body.style.overflow = 'hidden'
@@ -16,7 +24,7 @@ export function FraudAlertModal() {
     return () => {
       document.body.style.overflow = ''
     }
-  }, [])
+  }, [allowed])
 
   if (!open) return null
 
