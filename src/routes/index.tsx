@@ -98,7 +98,7 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl md:grid md:grid-cols-[1.35fr_1fr] md:gap-10 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
           <ProductGallery />
           <HomeHero />
         </section>
