@@ -1,96 +1,28 @@
 import Image from '@/lib/shims/image'
 import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } from 'lucide-react'
-import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import techSpecsImage from '@/assets/ficha-tecnica-ram.webp.asset.json'
 import centroResenhaImage from '@/assets/centro-da-resenha.webp.asset.json'
-import praiaImage from '@/assets/praia-chandon.webp.asset.json'
-
-function StoryBlock({
-  eyebrow,
-  title,
-  children,
-  media,
-  reverse = false,
-}: {
-  eyebrow: string
-  title: string
-  children: React.ReactNode
-  media: React.ReactNode
-  reverse?: boolean
-}) {
-  return (
-    <div className={cn('flex flex-col gap-6 md:items-center md:gap-14', reverse ? 'md:flex-row-reverse' : 'md:flex-row')}>
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-neutral-100 md:flex-1">{media}</div>
-      <div className="flex flex-col gap-3 md:flex-1">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">{eyebrow}</p>
-        <h2 className="text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">{title}</h2>
-        <p className="leading-relaxed text-neutral-600">{children}</p>
-      </div>
-    </div>
-  )
-}
 
 export function StorySections() {
   return (
     <section id="produto" className="scroll-mt-20 px-5 py-14">
-      <div className="mx-auto flex max-w-5xl flex-col gap-14">
-        <StoryBlock
-          eyebrow="O centro da resenha"
-          title="Feito para quem leva a resenha a sério"
-          media={
-            <Image
-              src={centroResenhaImage.url}
-              alt="Amigos reunidos no churrasco em volta do IcedCar"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          }
-        >
-          O IcedCar transforma qualquer churrasco ou fim de semana em algo diferente. Além de manter as bebidas
-          geladas, ele vira aquele detalhe que todo mundo quer chegar perto, abrir e comentar.
-        </StoryBlock>
-
-        <StoryBlock
-          reverse
-          eyebrow="100% personalizado"
-          title="O seu carro. Do seu jeito."
-          media={
-            <video
-              src="/media/icedcar-personalizado.mp4"
-              poster="/media/icedcar-video-poster.webp"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-              tabIndex={-1}
-              className="absolute inset-0 size-full object-cover"
-            />
-          }
-        >
-          Escolha o seu modelo e coloque seu nome na placa. Não é só um cooler: é uma peça com a sua cara para a
-          garagem, a área gourmet ou o espaço do churrasco.
-        </StoryBlock>
-
-        <StoryBlock
-          eyebrow="Prepare-se"
-          title={'Todo mundo vai perguntar: “Onde você comprou isso?”'}
-          media={
-            <Image
-              src={praiaImage.url}
-              alt="IcedCar personalizado na praia, cheio de espumante gelado, com duas taças"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          }
-        >
-          Encha de gelo, coloque as bebidas e deixe o resto acontecer. No churrasco com os amigos, no encontro de
-          carros ou no domingo em família, ele é sempre o assunto.
-        </StoryBlock>
+      <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-center md:gap-14">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-neutral-100 md:flex-1">
+          <Image
+            src={centroResenhaImage.url}
+            alt="Amigos reunidos no churrasco em volta do IcedCar"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="flex flex-col gap-3 md:flex-1">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">O centro da resenha</p>
+          <h2 className="text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">
+            Feito para quem leva a resenha a sério
+          </h2>
+        </div>
       </div>
     </section>
   )
