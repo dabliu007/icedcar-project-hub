@@ -11,7 +11,7 @@ export function HomeHero() {
   const price = useOfferPrice(BASE_PRICE)
   const discount = Math.round((1 - price / COMPARE_AT) * 100)
   return (
-    <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white px-5 pt-7 pb-10 md:px-0 md:pt-4">
+    <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white pt-7 pb-10 md:pt-4">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
         <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
       </span>

@@ -41,7 +41,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
   return (
     <div className="md:sticky md:top-24">
-      <div className="relative overflow-hidden bg-neutral-100 md:rounded-2xl">
+      <div className="relative overflow-hidden rounded-3xl bg-neutral-100 ring-1 ring-neutral-200">
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -103,7 +103,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
       <div
         ref={thumbsRef}
-        className="flex gap-2 overflow-x-auto px-5 pt-3 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="flex gap-2 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => (
           <button
