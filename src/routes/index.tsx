@@ -105,8 +105,8 @@ function Page() {
         <div className="hidden md:block">
           <TrustMarquee />
           <HowItWorks />
-          <TechSpecs />
         </div>
+        <TechSpecs />
         <UnboxingSection />
         <Famous />
         <Reviews />
