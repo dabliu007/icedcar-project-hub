@@ -58,7 +58,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${images.length}`}
-              className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always"
+              className="relative aspect-square w-full shrink-0 snap-center snap-always"
             >
               <Image
                 src={img.src || '/placeholder.svg'}
@@ -116,7 +116,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
-              'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
+              'relative aspect-square w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
