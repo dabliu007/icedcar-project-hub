@@ -6,7 +6,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Manrope', sans-serif;
   --color-ink: #202528;
   --color-brand: #ee5b1d;
   --color-cta: #ec5418;
@@ -205,4 +206,11 @@
 @media (max-width: 639px) {
   .tracking-widget .dlg-track-search { grid-template-columns: minmax(0, 1fr); }
   .tracking-widget .dlg-track-btn { width: 100%; }
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }
