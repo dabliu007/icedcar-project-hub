@@ -32,7 +32,6 @@ export function ExitOfferModal() {
       } catch {
         // ignore
       }
-      console.log('EXITSHOW', new Error().stack)
       setOpen(true)
     }
 
