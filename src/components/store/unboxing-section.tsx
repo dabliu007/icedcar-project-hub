@@ -8,7 +8,7 @@ export function UnboxingSection() {
         Como você vai receber
       </h2>
       <p className="mt-2 text-center text-sm text-neutral-500">Unboxing de clientes recentes.</p>
-      <ul className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+      <ul className="relative -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
         {UNBOXING_PHOTOS.map((p) => {
           return (
             <li

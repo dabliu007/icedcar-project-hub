@@ -117,7 +117,7 @@ export function Reviews() {
           </ul>
         </div>
 
-        <div className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:grid md:grid-cols-4 [&>*]:w-[70%] [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-auto">
+        <div className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:grid md:grid-cols-4 [&>*]:w-[70%] [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-auto">
           {reviews.map((r) => (
             <ReviewCard key={r.name} review={r} />
           ))}
