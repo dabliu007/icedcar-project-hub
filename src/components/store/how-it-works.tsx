@@ -1,6 +1,4 @@
-import Image from '@/lib/shims/image'
 import { ArrowRight, Car, PenLine, PackageCheck, Truck } from 'lucide-react'
-import passoAPasso from '@/assets/passo-a-passo.webp.asset.json'
 
 const steps = [
   {
@@ -37,17 +35,6 @@ export function HowItWorks() {
           Do pedido à entrega, tudo acontece aqui dentro. É simples: você escolhe, a gente transforma o seu carro em um
           cooler e envia com frete grátis para todo o Brasil.
         </p>
-
-        <div className="mx-auto mt-8 max-w-xl sm:px-0">
-          <Image
-            src={passoAPasso.url}
-            alt="Infográfico IcedCar: como é feito o seu cooler personalizado, do seu pedido até a entrega na sua casa — compra no site, confirmação do pedido, produção personalizada, controle de qualidade, embalagem segura, envio e entrega na sua casa"
-            width={1024}
-            height={1536}
-            sizes="(min-width: 640px) 576px, 100vw"
-            className="h-auto w-full rounded-3xl"
-          />
-        </div>
 
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
