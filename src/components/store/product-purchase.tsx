@@ -161,6 +161,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
     else if (!color) message = 'Escolha a cor do seu carro.'
     if (message) {
       setError(message)
+      setStep(!carView && !color ? 1 : !carView ? 2 : 3)
+      if (manual ? !customComplete : !car.model || car.year.length !== 4) setStep(1)
       document.getElementById('personalizar')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
