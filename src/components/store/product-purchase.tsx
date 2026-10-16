@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
-import { ArrowRight, Check, ChevronDown, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
-import { PlatePreview } from './plate-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
@@ -128,7 +127,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')
   const [carView, setCarView] = useState('')
   const [color, setColor] = useState('')
-  const [plateName, setPlateName] = useState('')
   const [error, setError] = useState<string | null>(null)
 
 
@@ -172,7 +170,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
         manual ? `${customLabel} (sob medida)` : model,
         `Parte do carro: ${carView}`,
         `Cor: ${color}`,
-        plateName.trim() && `Placa: ${plateName.trim().toUpperCase()}`,
       ]
         .filter(Boolean)
         .join(' • '),
@@ -225,11 +222,12 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
         <>
           <div
             id="personalizar"
-            className="mt-6 scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4"
+            className={cn('scroll-mt-24 rounded-2xl', mode === 'home' && 'mt-6')}
+ border border-neutral-200 bg-neutral-50/60 p-4"
           >
             <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
               <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
-              <span className="text-xs text-neutral-500">4 passos rápidos</span>
+              <span className="text-xs text-neutral-500">3 passos rápidos</span>
             </div>
 
             <fieldset className="min-w-0">
@@ -347,24 +345,12 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </div>
             </fieldset>
 
-            <fieldset className="mt-5 min-w-0">
-              <legend>
-                <StepTitle n={4} done={!!plateName.trim()}>
-                  Nome na placa <span className="font-normal text-neutral-500">(opcional)</span>
-                </StepTitle>
-              </legend>
-              <input
-                id="plate-name"
-                value={plateName}
-                maxLength={7}
-                onChange={(e) => setPlateName(e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, ''))}
-                placeholder="Até 7 letras"
-                className={cn(inputCls, 'uppercase placeholder:normal-case')}
-              />
-              <div className="mx-auto mt-3 w-full max-w-[240px]">
-                <PlatePreview text={plateName} />
-              </div>
-            </fieldset>
+            <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
+              <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
+              <p className="text-sm leading-snug text-ink">
+                <strong>A PLACA É BRINDE!</strong> Você escolhe o nome que vai nela no checkout, antes de pagar.
+              </p>
+            </div>
           </div>
 
 
