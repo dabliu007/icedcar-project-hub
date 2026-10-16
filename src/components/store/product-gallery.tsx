@@ -9,12 +9,19 @@ import ramTrx from '@/assets/hero-ram-trx.webp.asset.json'
 import hiluxAlcas from '@/assets/hero-hilux-alcas.webp.asset.json'
 import interior from '@/assets/hero-interior.webp.asset.json'
 import tresModelos from '@/assets/hero-tres-modelos.webp.asset.json'
+import heroVideo from '@/assets/hero-video.mp4.asset.json'
+import heroVideoPoster from '@/assets/hero-video-poster.webp.asset.json'
 
-const images = [
-  { src: tresModelos.url, alt: 'Três IcedCar personalizados lado a lado: Hilux SRX branca, RAM 4x4 vinho e Silverado LTZ preta' },
-  { src: hiluxAlcas.url, alt: 'IcedCar Toyota Hilux SRX fechado, com alça retrátil e rodinhas, ao lado da piscina' },
-  { src: interior.url, alt: 'Interior do IcedCar Toyota Hilux SRX com a tampa aberta, mostrando o compartimento térmico' },
-  { src: ramTrx.url, alt: 'IcedCar RAM TRX preto, aberto e cheio de gelo com latas de cerveja, com placa personalizada' },
+type Slide =
+  | { type: 'video'; src: string; poster: string; alt: string }
+  | { type: 'image'; src: string; alt: string }
+
+const slides: Slide[] = [
+  { type: 'video', src: heroVideo.url, poster: heroVideoPoster.url, alt: 'IcedCar RAM TRX preto cheio de gelo com latas de Brahma e placa personalizada' },
+  { type: 'image', src: tresModelos.url, alt: 'Três IcedCar personalizados lado a lado: Hilux SRX branca, RAM 4x4 vinho e Silverado LTZ preta' },
+  { type: 'image', src: hiluxAlcas.url, alt: 'IcedCar Toyota Hilux SRX fechado, com alça retrátil e rodinhas, ao lado da piscina' },
+  { type: 'image', src: interior.url, alt: 'Interior do IcedCar Toyota Hilux SRX com a tampa aberta, mostrando o compartimento térmico' },
+  { type: 'image', src: ramTrx.url, alt: 'IcedCar RAM TRX preto, aberto e cheio de gelo com latas de cerveja, com placa personalizada' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
