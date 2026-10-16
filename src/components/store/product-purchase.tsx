@@ -165,6 +165,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       return
     }
     setError(null)
+    console.log('[offer-debug] add price', PRICE)
     addItem({
       title: PRODUCT_TITLE,
       description: [
