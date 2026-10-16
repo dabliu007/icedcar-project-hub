@@ -4,6 +4,7 @@ import { Stars } from './stars'
 import { formatBRL } from './cart-context'
 import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
 import { useOfferPrice } from '@/lib/exit-offer'
+import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
 
 const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa']
 
@@ -33,6 +34,25 @@ export function HomeHero() {
           <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">{discount}% OFF</span>
         </div>
         <div className="font-display text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</div>
+        <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-2.5 ring-1 ring-neutral-200">
+          <div className="flex shrink-0 -space-x-3">
+            {UNBOXING_PHOTOS.slice(0, 3).map((p) => (
+              <img
+                key={p.src}
+                src={p.src}
+                alt={p.alt}
+                width={48}
+                height={48}
+                loading="lazy"
+                className="size-12 rounded-full object-cover ring-2 ring-white"
+              />
+            ))}
+          </div>
+          <p className="text-xs leading-snug text-neutral-600">
+            <span className="font-bold text-ink">+600 clientes</span> já receberam o seu IcedCar.{' '}
+            <a href="#unboxing" className="font-semibold text-brand underline-offset-2 hover:underline">Ver fotos</a>
+          </p>
+        </div>
         <ul className="mt-4 space-y-2">
           {highlights.map((h) => (
             <li key={h} className="flex items-center gap-2 text-sm font-medium text-neutral-700">
@@ -47,6 +67,9 @@ export function HomeHero() {
         >
           Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
         </Link>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-700">
+          <Truck className="size-4 text-success" aria-hidden="true" /> Frete Expresso: receba em até 3 dias úteis após o pagamento
+        </p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-neutral-600">
           <span className="flex items-center gap-1.5"><Truck className="size-4 text-brand" aria-hidden="true" /> Frete grátis Brasil</span>
           <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-brand" aria-hidden="true" /> Compra segura</span>
