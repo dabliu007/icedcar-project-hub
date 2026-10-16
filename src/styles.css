@@ -86,8 +86,8 @@
   --checkout-header: #ffffff;
   --checkout-page: #f6f6f6;
   --checkout-sidebar: #ffffff;
-  --checkout-accent: #21b33b;
-  --checkout-accent-hover: #1a962f;
+  --checkout-accent: #ec5418;
+  --checkout-accent-hover: #d2440c;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

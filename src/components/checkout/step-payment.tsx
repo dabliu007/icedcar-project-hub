@@ -105,7 +105,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
             Pix {cardNotice && <span className="ml-1 text-xs font-bold text-success">5% OFF</span>}
           </span>
-          <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
+          <span className="shrink-0 rounded-md bg-muted px-2 py-1 text-[11px] font-semibold text-foreground">Aprovação imediata</span>
         </div>
         <button
           type="button"
@@ -167,7 +167,7 @@ export function SubmitButton({
       disabled={loading}
       aria-busy={loading}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-2 text-[13px] font-bold uppercase text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
+        'h-14 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-2 text-base font-bold text-primary-foreground transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
         className,
       )}
     >
