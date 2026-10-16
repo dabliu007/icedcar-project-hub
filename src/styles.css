@@ -171,6 +171,15 @@
   }
 }
 
+/* Horizontal tracks move by swipe or arrows, so the scrollbar stays hidden. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .checkout-theme {
   --radius: 0.625rem;
   --background: #ffffff;
