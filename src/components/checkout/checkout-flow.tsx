@@ -100,6 +100,8 @@ export function CheckoutFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pixCharge])
 
+  const [plates, setPlates] = useState<Record<string, string>>({})
+
   const handlePay = async (method: PaymentMethod) => {
     trackEvent('AddPaymentInfo', {
       ...productParams(pixelItems(), subtotal + shipping.price),
@@ -121,9 +123,9 @@ export function CheckoutFlow() {
           shippingId: shipping.id,
           cardAttempted,
           tracking: getTracking(),
-          items: items.map(({ title, description, price, quantity, productId }) => ({
+          items: items.map(({ id, title, description, price, quantity, productId }) => ({
             productId,
-            title: `${title} – ${description}`,
+            title: `${title} – ${description}${!productId && plates[id]?.trim() ? ` • Placa (brinde): ${plates[id].trim().toUpperCase()}` : ''}`,
             price,
             quantity,
           })),
@@ -267,6 +269,8 @@ export function CheckoutFlow() {
                 info={info}
                 onChange={setInfo}
                 total={displayTotal}
+                plates={items.filter((item) => !item.productId).map((item, n, all) => ({ id: item.id, label: all.length > 1 ? `Cooler ${n + 1}: ${item.description.split(' • ')[0]}` : item.description.split(' • ')[0], value: plates[item.id] ?? '' }))}
+                onPlateChange={(id, value) => setPlates((prev) => ({ ...prev, [id]: value }))}
                 selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
                 onToggleBump={toggleBump}
                 onCardAttempted={() => setCardAttempted(true)}
