@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CreditCard, Gift, Loader2, Lock, ShieldCheck } from 'lucide-react'
+import { CreditCard, Gift, Loader2, Lock, ShieldCheck, Ticket } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
 import { Field } from './field'
@@ -11,6 +11,7 @@ import { OrderBumps } from './order-bumps'
 import { PlatePreview } from '@/components/store/plate-preview'
 import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
+import { couponRate, normalizeCoupon } from '@/lib/coupons'
 
 type StepPaymentProps = {
   info: CustomerInfo
@@ -25,9 +26,11 @@ type StepPaymentProps = {
   plates: { id: string; label: string; value: string }[]
   onPlateChange: (id: string, value: string) => void
   onToggleBump: (id: OrderBumpId) => void
+  coupon: string | null
+  onCouponChange: (code: string | null) => void
 }
 
-export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump, plates, onPlateChange }: StepPaymentProps) {
+export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump, plates, onPlateChange, coupon, onCouponChange }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
   const [errors, setErrors] = useState<CustomerErrors>({})
 
@@ -134,6 +137,8 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
         </p>
       )}
 
+      <CouponField coupon={coupon} onChange={onCouponChange} />
+
       <OrderBumps selected={selectedBumps} onToggle={onToggleBump} disabled={loading} />
 
       <div className="flex gap-3">
@@ -175,5 +180,68 @@ export function SubmitButton({
       {loading ? 'Gerando Pix...' : 'Efetuar pagamento'}
       
     </button>
+  )
+}
+
+function CouponField({ coupon, onChange }: { coupon: string | null; onChange: (code: string | null) => void }) {
+  const [code, setCode] = useState('')
+  const [invalid, setInvalid] = useState(false)
+
+  if (coupon) {
+    return (
+      <div className="flex items-center justify-between gap-3 rounded-lg border border-success/30 bg-success/5 px-4 py-3">
+        <p className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
+          <Ticket className="size-4 shrink-0 text-success" aria-hidden="true" />
+          Cupom {coupon} aplicado: {Math.round(couponRate(coupon) * 100)}% OFF
+        </p>
+        <button type="button" onClick={() => onChange(null)} className="shrink-0 text-xs font-medium text-muted-foreground underline underline-offset-2">
+          Remover
+        </button>
+      </div>
+    )
+  }
+
+  const apply = () => {
+    const normalized = normalizeCoupon(code)
+    if (couponRate(normalized) > 0) {
+      onChange(normalized)
+      setInvalid(false)
+    } else {
+      setInvalid(true)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <label htmlFor="coupon" className="text-xs font-medium text-foreground">Cupom de desconto</label>
+      <div className="flex gap-2">
+        <input
+          id="coupon"
+          value={code}
+          onChange={(e) => {
+            setCode(e.target.value.toUpperCase())
+            setInvalid(false)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              apply()
+            }
+          }}
+          maxLength={30}
+          autoCapitalize="characters"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          placeholder="Digite seu cupom"
+          aria-invalid={invalid || undefined}
+          className="h-12 min-w-0 flex-1 rounded-md border border-input bg-background px-3.5 text-base uppercase text-foreground outline-none placeholder:normal-case placeholder:text-muted-foreground/60 focus:border-primary focus:ring-1 focus:ring-primary aria-invalid:border-destructive"
+        />
+        <button type="button" onClick={apply} className="h-12 shrink-0 rounded-md border-2 border-foreground px-4 text-sm font-bold text-foreground">
+          Aplicar
+        </button>
+      </div>
+      {invalid && <p className="text-xs text-destructive">Cupom inválido.</p>}
+    </div>
   )
 }

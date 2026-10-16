@@ -2,7 +2,8 @@ import { Settings } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
-import { pixDiscount } from '@/lib/pricing'
+import { pixDiscount, totalDiscount } from '@/lib/pricing'
+import { couponRate } from '@/lib/coupons'
 
 type OrderSummaryProps = {
   items: CartItem[]
@@ -11,10 +12,14 @@ type OrderSummaryProps = {
   /** 5% de desconto no Pix só depois de o cliente tentar pagar no cartão. */
   cardAttempted?: boolean
   compact?: boolean
+  coupon?: string | null
 }
 
-export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact }: OrderSummaryProps) {
-  const discount = pixDiscount(subtotal, cardAttempted)
+export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact, coupon }: OrderSummaryProps) {
+  const rate = couponRate(coupon)
+  const pixOff = pixDiscount(subtotal, cardAttempted)
+  const discount = totalDiscount(subtotal, cardAttempted, rate)
+  const couponOff = Math.round((discount - pixOff) * 100) / 100
   const total = subtotal - discount + (shipping?.price ?? 0)
 
   return (
@@ -53,10 +58,16 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
           <dt className="text-muted-foreground">Subtotal</dt>
           <dd className="text-foreground">{formatBRL(subtotal)}</dd>
         </div>
-        {discount > 0 && (
+        {couponOff > 0 && (
+          <div className="flex justify-between">
+            <dt className="text-muted-foreground">Cupom {coupon} ({Math.round(rate * 100)}%)</dt>
+            <dd className="font-medium text-success">-{formatBRL(couponOff)}</dd>
+          </div>
+        )}
+        {pixOff > 0 && (
           <div className="flex justify-between">
             <dt className="text-muted-foreground">Desconto Pix (5%)</dt>
-            <dd className="font-medium text-success">-{formatBRL(discount)}</dd>
+            <dd className="font-medium text-success">-{formatBRL(pixOff)}</dd>
           </div>
         )}
         <div className="flex justify-between">
