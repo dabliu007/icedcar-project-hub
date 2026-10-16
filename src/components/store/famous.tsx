@@ -25,36 +25,34 @@ const famous = [
 
 export function Famous() {
   return (
-    <section id="famosos" className="scroll-mt-20 border-b border-black/5 bg-white py-8 md:py-12">
+    <section id="famosos" className="scroll-mt-20 border-b border-black/5 bg-white py-6 md:py-12">
       <div className="mx-auto max-w-5xl px-5">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Eles já têm o seu</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">
-            Famosos que já compraram
-          </h2>
+          <h2 className="mt-1 text-balance text-xl font-bold text-ink md:text-3xl">Famosos que já compraram</h2>
         </div>
 
         <ScrollRail
           label="Famosos que já compraram"
-          className="-mx-5 mt-5 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible"
+          className="-mx-5 mt-4 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:overflow-visible"
         >
           {famous.map((f) => (
             <li
               key={f.name}
-              className="w-full shrink-0 snap-start overflow-hidden rounded-xl border border-neutral-200 bg-white md:w-auto"
+              className="w-[calc(50%-0.5rem)] shrink-0 snap-start overflow-hidden rounded-lg border border-neutral-200 bg-white md:w-auto"
             >
-              <div className="relative aspect-[4/5] w-full bg-neutral-100">
+              <div className="relative aspect-square w-full bg-neutral-100">
                 <Image
                   src={f.image}
                   alt={f.alt}
                   fill
-                  sizes="(min-width: 768px) 33vw, 92vw"
+                  sizes="(min-width: 768px) 33vw, 46vw"
                   className="object-cover"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 px-3 py-3">
-                <h3 className="truncate text-sm font-bold text-ink">{f.name}</h3>
-                <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-success">
+              <div className="px-2 py-1.5">
+                <h3 className="truncate text-xs font-bold text-ink">{f.name}</h3>
+                <span className="mt-0.5 flex items-center gap-1 text-[9px] font-semibold text-success">
                   <BadgeCheck className="size-3" aria-hidden="true" />
                   Compra verificada
                 </span>
