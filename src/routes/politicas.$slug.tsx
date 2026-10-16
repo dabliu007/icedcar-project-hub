@@ -22,10 +22,10 @@ export const Route = createFileRoute('/politicas/$slug')({
         { property: 'og:title', content: title },
         { property: 'og:description', content: description },
         { property: 'og:type', content: 'article' },
-        { property: 'og:url', content: `https://icecar.com.br/politicas/${loaderData?.slug ?? ''}` },
+        { property: 'og:url', content: `https://www.icecar.com.br/politicas/${loaderData?.slug ?? ''}` },
         { name: 'twitter:card', content: 'summary' },
       ],
-      links: [{ rel: 'canonical', href: `https://icecar.com.br/politicas/${loaderData?.slug ?? ''}` }],
+      links: [{ rel: 'canonical', href: `https://www.icecar.com.br/politicas/${loaderData?.slug ?? ''}` }],
     }
   },
   component: PolicyPage,

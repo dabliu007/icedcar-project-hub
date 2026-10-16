@@ -4,4 +4,4 @@ Disallow: /checkout
 Disallow: /obrigado
 Disallow: /api/
 
-Sitemap: https://icecar.com.br/sitemap.xml
+Sitemap: https://www.icecar.com.br/sitemap.xml
