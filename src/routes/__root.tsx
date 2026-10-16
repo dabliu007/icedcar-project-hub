@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
+import { FraudAlertModal } from "@/components/store/fraud-alert-modal";
+import { ExitOfferModal } from "@/components/store/exit-offer-modal";
 import { captureUtms } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 
@@ -143,6 +145,8 @@ function RootComponent() {
         <Outlet />
       </CartProvider>
       <MetaPixel />
+      <FraudAlertModal />
+      <ExitOfferModal />
       <GoogleAdsTag />
     </QueryClientProvider>
   );

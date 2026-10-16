@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Image from '@/lib/shims/image'
-import avisoAsset from '@/assets/aviso-icedcar.webp.asset.json'
+import avisoAsset from '@/assets/comunicado-oficial.webp.asset.json'
 
 const STORAGE_KEY = 'icedcar-aviso-visto'
 
@@ -36,7 +36,7 @@ export function FraudAlertModal() {
       aria-label="Aviso importante sobre golpes"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl bg-ink shadow-2xl">
+      <div className="relative w-full max-w-md max-h-[92vh] overflow-y-auto overflow-hidden rounded-2xl bg-ink shadow-2xl">
         <button
           type="button"
           onClick={close}
@@ -47,10 +47,10 @@ export function FraudAlertModal() {
         </button>
         <Image
           src={avisoAsset.url}
-          alt="Atenção: golpistas estão copiando a marca IcedCar para aplicar golpes. As únicas compras deverão ser feitas no site oficial icecar.com.br. Compras feitas em outro domínio não são de nossa responsabilidade."
+          alt="Comunicado oficial Ice Car Brasil: compras feitas antes de 12/10/2026 ou fora do site oficial www.icecar.com.br devem ser tratadas como suspeitas de fraude."
           className="h-auto w-full"
-          width={1745}
-          height={872}
+          width={720}
+          height={864}
         />
         <div className="flex justify-center p-4">
           <button

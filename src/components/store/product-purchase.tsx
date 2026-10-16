@@ -9,7 +9,8 @@ import { formatBRL, useCart } from './cart-context'
 import { PlatePreview } from './plate-preview'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { COMPARE_AT, PRICE } from '@/lib/pricing'
+import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
+import { useOfferPrice } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -134,6 +135,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const carDone = manual ? customComplete : !!model
   const carLabel = manual ? (customComplete ? customLabel : '') : model
 
+  const PRICE = useOfferPrice(BASE_PRICE)
   const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
   useEffect(() => {

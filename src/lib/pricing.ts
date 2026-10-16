@@ -24,3 +24,6 @@ export const COMPARE_AT = 259.9
 /** Desconto exibido nas etiquetas, calculado a partir dos dois preços acima. */
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
+
+/** Preço especial oferecido quando o visitante tenta sair do site. */
+export const OFFER_PRICE = 117.9
