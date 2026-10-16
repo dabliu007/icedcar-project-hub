@@ -24,7 +24,6 @@ import { UnboxingCarousel } from './unboxing-carousel'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
-import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
 import { ORDER_BUMP_IMAGES } from './order-bumps'
 
@@ -278,7 +277,14 @@ export function CheckoutFlow() {
           </div>
         </>
       )}
-      <SiteFooter />
+      <footer className="border-t border-border bg-card px-4 py-5 text-center text-xs text-muted-foreground">
+        <p>IcedCar · Aparecida de Goiânia (GO)</p>
+        <p className="mt-1">
+          <Link href="/politicas/reembolso" className="underline underline-offset-2">Trocas</Link>{' · '}
+          <Link href="/politicas/entrega" className="underline underline-offset-2">Entrega</Link>{' · '}
+          <Link href="/politicas/privacidade" className="underline underline-offset-2">Privacidade</Link>
+        </p>
+      </footer>
     </div>
   )
 }
