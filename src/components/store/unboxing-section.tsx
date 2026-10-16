@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import amarok from '@/assets/amarok.webp.asset.json'
 import bmwX1 from '@/assets/bmw-x1.webp.asset.json'
 import fusca from '@/assets/fusca.webp.asset.json'
@@ -28,20 +29,29 @@ export function UnboxingSection() {
       </h2>
       <p className="mt-2 text-center text-sm text-neutral-500">Unboxing de clientes recentes.</p>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {photos.map((p) => (
-          <li key={p.src} className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50">
-            <img
-              src={p.src}
-              alt={p.alt}
-              loading="lazy"
-              decoding="async"
-              width={540}
-              height={540}
-              className="aspect-square w-full object-cover"
-            />
-            <p className="px-3 py-2 text-xs font-medium text-neutral-500">{p.caption}</p>
-          </li>
-        ))}
+        {photos.map((p, i) => {
+          const last = i === photos.length - 1 && photos.length % 2 === 1
+          return (
+            <li
+              key={p.src}
+              className={cn(
+                'overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50',
+                last && 'col-span-2 sm:col-span-1',
+              )}
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                loading="lazy"
+                decoding="async"
+                width={540}
+                height={540}
+                className={cn('w-full object-cover', last ? 'aspect-[2/1] sm:aspect-square' : 'aspect-square')}
+              />
+              <p className="px-3 py-2 text-xs font-medium text-neutral-500">{p.caption}</p>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )
