@@ -219,11 +219,19 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
         </>
       )}
+      {mode === 'customize' && (
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <h1 className="text-xl font-bold leading-tight text-ink">Personalize seu IcedCar</h1>
+          <div className="text-right">
+            <span className="block text-xs text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
+            <span className="text-xl font-bold text-ink">{formatBRL(PRICE)}</span>
+          </div>
+        </div>
+      )}
         <>
           <div
             id="personalizar"
-            className={cn('scroll-mt-24 rounded-2xl', mode === 'home' && 'mt-6')}
- border border-neutral-200 bg-neutral-50/60 p-4"
+            className={cn('scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4', mode === 'home' && 'mt-6')}
           >
             <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
               <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>

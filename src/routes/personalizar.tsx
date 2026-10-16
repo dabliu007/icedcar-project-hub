@@ -7,7 +7,7 @@ import { CartDrawer } from '@/components/store/cart-drawer'
 
 const SITE = 'https://www.icecar.com.br'
 const title = 'Personalize seu Cooler com seu Carro | IcedCar'
-const description = 'Escolha seu carro, a parte, a cor e o nome na placa e monte seu cooler IcedCar personalizado em 4 passos.'
+const description = 'Escolha seu carro, a parte, e a cor e monte seu cooler IcedCar personalizado. A placa com seu nome é brinde.'
 
 export const Route = createFileRoute('/personalizar')({
   head: () => ({
@@ -33,7 +33,7 @@ function PersonalizarPage() {
         <section className="mx-auto max-w-7xl md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10 md:px-6 md:py-8">
           <div className="min-w-0"><ProductGallery /></div>
           <div className="min-w-0 bg-white px-5 pt-6 pb-10 md:px-0 md:pt-0">
-            <ProductPurchase />
+            <ProductPurchase mode="customize" />
           </div>
         </section>
       </main>

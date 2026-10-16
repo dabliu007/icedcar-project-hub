@@ -1,13 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import { CreditCard, Loader2, Lock, ShieldCheck } from 'lucide-react'
+import { CreditCard, Gift, Loader2, Lock, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
 import { Field } from './field'
 import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
 import { OrderBumps } from './order-bumps'
+import { PlatePreview } from '@/components/store/plate-preview'
 import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
 
@@ -21,10 +22,12 @@ type StepPaymentProps = {
   error?: string | null
   onBack?: () => void
   selectedBumps: string[]
+  plates: { id: string; label: string; value: string }[]
+  onPlateChange: (id: string, value: string) => void
   onToggleBump: (id: OrderBumpId) => void
 }
 
-export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump }: StepPaymentProps) {
+export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump, plates, onPlateChange }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
   const [errors, setErrors] = useState<CustomerErrors>({})
 
@@ -61,6 +64,29 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
         }}
         error={errors.cpf}
       />
+      {plates.length > 0 && (
+        <div className="rounded-lg border border-success/30 bg-success/5 p-4">
+          <p className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Qual nome vai nela?
+          </p>
+          <div className="mt-3 flex flex-col gap-4">
+            {plates.map((p) => (
+              <div key={p.id} className="min-w-0">
+                <label htmlFor={`plate-${p.id}`} className="mb-1 block truncate text-xs text-muted-foreground">{p.label}</label>
+                <input
+                  id={`plate-${p.id}`}
+                  value={p.value}
+                  maxLength={7}
+                  onChange={(e) => onPlateChange(p.id, e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7))}
+                  placeholder="Seu nome ou apelido (até 7 letras)"
+                  className="h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+                />
+                <div className="mx-auto mt-2 w-full max-w-[200px]"><PlatePreview text={p.value} /></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex flex-col gap-3">
         <div aria-current="true" className="flex min-w-0 items-center gap-3 rounded-lg border-2 border-foreground bg-card px-3 py-3.5">
           <span aria-hidden="true" className="flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-foreground">
