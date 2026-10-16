@@ -36,7 +36,7 @@ export function Famous() {
 
         <ScrollRail
           label="Famosos que já compraram"
-          className="mt-5 md:grid md:grid-cols-3 md:overflow-visible md:px-0"
+          className="-mx-5 mt-5 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible"
         >
           {famous.map((f) => (
             <li
