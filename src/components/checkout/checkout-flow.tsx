@@ -247,7 +247,12 @@ export function CheckoutFlow() {
               )}
             </section>
 
-            {step === 1 && <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />}
+            {step === 1 && (
+              <>
+                <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />
+                <UnboxingCarousel />
+              </>
+            )}
             {step === 2 && (
               <StepDelivery
                 info={info}
