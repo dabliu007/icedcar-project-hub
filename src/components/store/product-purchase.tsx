@@ -126,6 +126,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
   const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')
   const [carView, setCarView] = useState('')
+  const [step, setStep] = useState(1)
   const [color, setColor] = useState('')
   const [error, setError] = useState<string | null>(null)
 
@@ -229,10 +230,10 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
           >
             <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
               <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
-              <span className="text-xs text-neutral-500">3 passos rápidos</span>
+              <span className="text-xs text-neutral-500"><span className="md:hidden">Passo {step} de 3</span><span className="max-md:hidden">3 passos rápidos</span></span>
             </div>
 
-            <fieldset className="min-w-0">
+            <fieldset className={cn('min-w-0', step !== 1 && 'max-md:hidden')}>
               <legend>
                 <StepTitle n={1} done={carDone}>{manual ? 'Informe seu carro' : 'Seu carro'}</StepTitle>
               </legend>
@@ -291,7 +292,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </button>
             </fieldset>
 
-            <fieldset className="mt-5 min-w-0">
+            <fieldset className={cn('mt-5 min-w-0 max-md:mt-0', step !== 2 && 'max-md:hidden')}>
               <legend>
                 <StepTitle n={2} done={!!carView}>Parte do carro</StepTitle>
               </legend>
@@ -306,6 +307,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                     onClick={() => {
                       setCarView(o.v)
                       if (error) setError(null)
+                      setStep(3)
                     }}
                     className="flex-col"
                   >
@@ -316,7 +318,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </div>
             </fieldset>
 
-            <fieldset className="mt-5 min-w-0">
+            <fieldset className={cn('mt-5 min-w-0 max-md:mt-0', step !== 3 && 'max-md:hidden')}>
               <legend>
                 <StepTitle n={3} done={!!color}>
                   Cor do carro{color && <span className="font-normal text-neutral-500">: {color}</span>}
@@ -346,6 +348,23 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                 })}
               </div>
             </fieldset>
+            <div className="mt-4 flex items-center gap-2 md:hidden">
+              {step > 1 && (
+                <button type="button" onClick={() => setStep(step - 1)} className="h-11 rounded-lg border border-neutral-300 px-4 text-sm font-medium text-ink">
+                  Voltar
+                </button>
+              )}
+              {step < 3 && (
+                <button
+                  type="button"
+                  disabled={step === 1 ? !carDone : !carView}
+                  onClick={() => setStep(step + 1)}
+                  className="h-11 flex-1 rounded-lg border border-ink bg-white text-sm font-semibold text-ink disabled:border-neutral-200 disabled:text-neutral-400"
+                >
+                  Continuar
+                </button>
+              )}
+            </div>
 
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
