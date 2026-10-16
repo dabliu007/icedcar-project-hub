@@ -23,3 +23,4 @@
 
 
 - SEO canonical URLs, Open Graph URLs, structured-data site URLs, sitemap entries and robots sitemap references use `https://www.icecar.com.br` consistently — prevents conflicting preferred-domain signals to search engines.
+- Side-scrolling card galleries render through `src/components/store/scroll-rail.tsx`, whose track is `relative` + `overflow-x-auto` + `no-scrollbar`: an absolutely positioned `sr-only` node without a positioned scroller ancestor escapes clipping and widens the whole document, so the page itself starts sliding sideways.

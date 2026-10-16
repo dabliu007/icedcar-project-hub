@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Image from '@/lib/shims/image'
 import { BadgeCheck, Star } from 'lucide-react'
 import { Stars } from './stars'
+import { ScrollRail } from './scroll-rail'
 
 const distribution = [
   { stars: 5, count: 599 },
@@ -50,7 +51,7 @@ function ReviewCard({ review }: { review: (typeof reviews)[number] }) {
           src={review.image || '/placeholder.svg'}
           alt={`Foto enviada por ${review.name}`}
           fill
-          sizes="(min-width: 768px) 25vw, 50vw"
+          sizes="(min-width: 768px) 25vw, 92vw"
           className="object-cover"
         />
         <span className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-ink shadow-sm">
@@ -117,11 +118,16 @@ export function Reviews() {
           </ul>
         </div>
 
-        <div className="relative mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:grid md:grid-cols-4 [&>*]:w-[70%] [&>*]:shrink-0 [&>*]:snap-start md:[&>*]:w-auto">
+        <ScrollRail
+          label="Avaliações de clientes"
+          className="mt-5 md:grid md:grid-cols-4 md:overflow-visible md:px-0"
+        >
           {reviews.map((r) => (
-            <ReviewCard key={r.name} review={r} />
+            <li key={r.name} className="w-full shrink-0 snap-start md:w-auto">
+              <ReviewCard review={r} />
+            </li>
           ))}
-        </div>
+        </ScrollRail>
       </div>
     </section>
   )
