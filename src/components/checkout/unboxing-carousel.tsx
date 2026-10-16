@@ -7,7 +7,7 @@ import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
 
 /** Faixa lateral de fotos de unboxing do cliente, rolável com toque ou pelas setas. */
 export function UnboxingCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLUListElement>(null)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(false)
 
