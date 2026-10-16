@@ -35,20 +35,21 @@ export function ExitOfferModal() {
       setOpen(true)
     }
 
+    const start = Date.now()
     // Back redirect: adiciona uma entrada no histórico; ao voltar, mostra a oferta.
     if (!armed.current) {
       armed.current = true
       window.history.pushState({ ...(window.history.state ?? {}), icedcarExit: true }, '', window.location.href)
     }
     const onPop = () => {
-      if (!alreadyShown() && !isOfferActive()) {
+      if (Date.now() - start > 800 && !alreadyShown() && !isOfferActive()) {
         window.history.pushState({ ...(window.history.state ?? {}), icedcarExit: true }, '', window.location.href)
         show()
       }
     }
     // Computador: mouse saindo pelo topo da janela.
     const onLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0) show()
+      if (!e.relatedTarget && e.clientY <= 0 && Date.now() - start > 5000) show()
     }
     window.addEventListener('popstate', onPop)
     document.addEventListener('mouseout', onLeave)
