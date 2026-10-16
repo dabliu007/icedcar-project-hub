@@ -109,6 +109,7 @@ function Page() {
         <StorySections />
         <TechSpecs />
         <CustomerPhotos />
+        <UnboxingSection />
         <Reviews />
         <WhoWeAre />
         <OurStore />
