@@ -27,3 +27,14 @@ export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
 /** Preço especial oferecido quando o visitante tenta sair do site. */
 export const OFFER_PRICE = 149
+
+/** Fator aplicado aos produtos: desconto Pix pós-cartão e cupom, acumulados. */
+export function itemsFactor(cardAttempted = false, couponRate = 0) {
+  return (cardAttempted ? 1 - CARD_PIX_DISCOUNT : 1) * (1 - couponRate)
+}
+
+/** Desconto total (em reais) sobre o subtotal dos produtos. */
+export function totalDiscount(subtotal: number, cardAttempted = false, couponRate = 0) {
+  const cents = Math.round(subtotal * 100)
+  return (cents - Math.round(cents * itemsFactor(cardAttempted, couponRate))) / 100
+}

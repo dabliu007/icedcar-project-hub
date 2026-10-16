@@ -3,7 +3,8 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { CARD_PIX_DISCOUNT, OFFER_PRICE, PRICE } from '@/lib/pricing'
+import { OFFER_PRICE, PRICE, itemsFactor } from '@/lib/pricing'
+import { couponRate } from '@/lib/coupons'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { AssetPayError, createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 
@@ -75,7 +76,8 @@ async function POST(request: Request) {
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
   // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
   const cardAttempted = body.cardAttempted === true
-  const itemsCents = cardAttempted ? Math.round(fullItemsCents * (1 - CARD_PIX_DISCOUNT)) : fullItemsCents
+  const factor = itemsFactor(cardAttempted, couponRate(body.coupon))
+  const itemsCents = Math.round(fullItemsCents * factor)
   const shippingFeeCents = toCents(shipping.price)
   const orderRef = `IC${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
@@ -135,7 +137,7 @@ async function POST(request: Request) {
     try {
       const assetItems = items.map((i) => ({
         title: i.title,
-        unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price),
+        unitPriceCents: Math.round(toCents(i.price) * factor),
         quantity: i.quantity,
         externalRef: i.externalRef,
       }))
@@ -191,9 +193,7 @@ async function POST(request: Request) {
       },
       items: items.map((i) => ({
         title: i.title,
-        unitPriceCents: cardAttempted
-          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
-          : toCents(i.price),
+        unitPriceCents: Math.round(toCents(i.price) * factor),
         quantity: i.quantity,
         externalRef: i.externalRef,
       })),
