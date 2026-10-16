@@ -8,6 +8,7 @@ import { Comparison } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { UnboxingSection } from '@/components/store/unboxing-section'
+import { Famous } from '@/components/store/famous'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
@@ -104,6 +105,7 @@ function Page() {
         <HowItWorks />
         <TechSpecs />
         <UnboxingSection />
+        <Famous />
         <Reviews />
         <WhoWeAre />
         <Comparison />
