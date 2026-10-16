@@ -41,7 +41,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
   return (
     <div className="md:sticky md:top-24">
-      <div className="relative overflow-hidden rounded-3xl bg-neutral-100 ring-1 ring-neutral-200">
+      <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 ring-1 ring-neutral-200">
         <div
           ref={trackRef}
           onScroll={handleScroll}
