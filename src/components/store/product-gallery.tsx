@@ -87,7 +87,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           type="button"
           aria-label="Imagem anterior"
           onClick={() => goTo(active - 1)}
-          className="absolute top-1/2 left-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="absolute top-1/2 left-3 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
         >
           <ChevronLeft className="size-4" />
         </button>
@@ -95,7 +95,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           type="button"
           aria-label="Próxima imagem"
           onClick={() => goTo(active + 1)}
-          className="absolute top-1/2 right-2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
+          className="absolute top-1/2 right-3 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-ink shadow-sm backdrop-blur-sm transition-colors hover:bg-white"
         >
           <ChevronRight className="size-4" />
         </button>
