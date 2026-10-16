@@ -1,7 +1,5 @@
-import Image from '@/lib/shims/image'
 import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import techSpecsImage from '@/assets/ficha-tecnica-ram.webp.asset.json'
 
 export function TechSpecs() {
   const specifications = [
