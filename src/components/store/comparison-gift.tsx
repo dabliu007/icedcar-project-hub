@@ -1,6 +1,5 @@
 import Image from '@/lib/shims/image'
 import { Check, X } from 'lucide-react'
-import { BlockCountdown } from './countdown'
 
 const rows = [
   'Personalizado com seu carro',
@@ -52,52 +51,6 @@ export function Comparison() {
             <p className="mt-1 text-xs leading-relaxed text-neutral-600">
               7 dias para troca ou devolução, sem burocracia, e 2 anos de garantia contra defeitos de fabricação.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function FinalCta() {
-  return (
-    <section className="px-5 py-12">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink text-white">
-        <div className="relative aspect-[16/10] w-full md:hidden">
-          <Image
-            src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
-            alt="IcedCar no churrasco"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink to-transparent" />
-        </div>
-        <div className="flex flex-col items-center gap-5 px-6 pb-8 text-center md:flex-row md:gap-10 md:p-10 md:text-left">
-          <div className="relative hidden aspect-square w-72 shrink-0 overflow-hidden rounded-3xl md:block">
-            <Image
-              src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
-              alt="IcedCar no churrasco"
-              fill
-              sizes="288px"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col items-center gap-4 md:items-start">
-            <span className="rounded-full bg-cta/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta">
-              Oferta por tempo limitado
-            </span>
-            <h2 className="text-balance text-2xl font-bold leading-tight md:text-3xl">
-              Garanta o seu antes que o lote acabe
-            </h2>
-            <p className="text-sm leading-relaxed text-white/70">A oferta encerra em:</p>
-            <BlockCountdown dark />
-            <a
-              href="#comprar"
-              className="mt-2 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-white shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
-            >
-              Aproveitar a oferta
-            </a>
           </div>
         </div>
       </div>
