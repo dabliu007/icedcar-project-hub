@@ -366,6 +366,15 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                   Continuar
                 </button>
               )}
+              {step === 3 && (
+                <button
+                  type="button"
+                  onClick={() => handleAdd(true)}
+                  className="h-11 flex-1 rounded-lg bg-success text-sm font-bold text-white transition-colors hover:bg-success/90 active:scale-[0.99]"
+                >
+                  Finalizar compra
+                </button>
+              )}
             </div>
 
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
