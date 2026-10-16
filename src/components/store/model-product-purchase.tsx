@@ -3,7 +3,8 @@ import { useNavigate, useRouter } from '@tanstack/react-router'
 import { ArrowRight, Check, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
-import { COMPARE_AT, DISCOUNT_PERCENT, PRICE } from '@/lib/pricing'
+import { COMPARE_AT, DISCOUNT_PERCENT, PRICE as BASE_PRICE } from '@/lib/pricing'
+import { useOfferPrice } from '@/lib/exit-offer'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from './cart-context'
@@ -28,6 +29,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
   const [adding, setAdding] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
+  const PRICE = useOfferPrice(BASE_PRICE)
 
   useEffect(() => {
     trackEvent('ViewContent', { ...productParams([{ price: PRICE, quantity: 1 }], PRICE), content_name: `IcedCar personalizado ${label}` })
