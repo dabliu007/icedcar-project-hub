@@ -1,8 +1,7 @@
 'use client'
 
 import { useNavigate } from '@tanstack/react-router'
-import { totalDiscount } from '@/lib/pricing'
-import { couponRate } from '@/lib/coupons'
+import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -25,6 +24,7 @@ import { UnboxingCarousel } from './unboxing-carousel'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { PixPayment, type PixCharge } from './pix-payment'
+import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
 import { ORDER_BUMP_IMAGES } from './order-bumps'
 
@@ -42,8 +42,6 @@ export function CheckoutFlow() {
   const [payError, setPayError] = useState<string | null>(null)
   // Desconto de 5% no Pix só depois de o cliente tentar pagar no cartão.
   const [cardAttempted, setCardAttempted] = useState(false)
-  const [coupon, setCoupon] = useState<string | null>(null)
-  const rate = couponRate(coupon)
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
 
@@ -124,7 +122,6 @@ export function CheckoutFlow() {
           info,
           shippingId: shipping.id,
           cardAttempted,
-          coupon,
           tracking: getTracking(),
           items: items.map(({ id, title, description, price, quantity, productId }) => ({
             productId,
@@ -146,7 +143,7 @@ export function CheckoutFlow() {
     }
   }
 
-  const displayTotal = subtotal - totalDiscount(subtotal, cardAttempted, rate) + shipping.price
+  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
 
   const goToStep = (next: 1 | 2 | 3) => {
     setStep(next)
@@ -168,15 +165,22 @@ export function CheckoutFlow() {
   return (
     <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
-        <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
+          <span className="size-5" aria-hidden="true" />
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
-            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={104} height={34} priority />
+            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={120} height={40} priority />
           </Link>
-          <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <LockKeyhole className="size-4 shrink-0" aria-hidden="true" /> Compra segura
-          </span>
+          <LockKeyhole className="size-5 shrink-0" aria-label="Ambiente 100% seguro" />
         </div>
       </header>
+      {!confirmed && !pixCharge && items.length > 0 && (
+        <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
+          <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
+          <p className="text-xs opacity-80">
+            {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+          </p>
+        </div>
+      )}
       {confirmed ? null : pixCharge ? (
         <div className="mx-auto w-full max-w-lg px-5 py-10">
           <PixPayment charge={pixCharge} onPaid={handlePixPaid} />
@@ -191,12 +195,12 @@ export function CheckoutFlow() {
         </div>
       ) : (
         <>
-          <div className="mx-auto flex max-w-xl flex-col gap-3 px-4 py-4">
+          <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-5">
             <ol aria-label="Etapas do checkout" className="relative grid grid-cols-3 px-2">
               <span aria-hidden="true" className="absolute left-[16.6%] right-[16.6%] top-4 h-0.5 bg-border" />
               <span
                 aria-hidden="true"
-                className="absolute left-[16.6%] top-4 h-0.5 bg-primary transition-all"
+                className="absolute left-[16.6%] top-4 h-0.5 bg-checkout-dark transition-all"
                 style={{ width: `${(step - 1) * 33.3}%` }}
               />
               {CHECKOUT_STEPS.map((s, i) => {
@@ -211,7 +215,7 @@ export function CheckoutFlow() {
                       aria-label={n < step ? `Voltar para ${STEP_LABELS[i]}` : undefined}
                       className={cn(
                         'flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold',
-                        done ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-checkout-page text-muted-foreground',
+                        done ? 'border-checkout-dark bg-checkout-dark text-checkout-dark-foreground' : 'border-border bg-checkout-page text-muted-foreground',
                       )}
                     >
                       {n}
@@ -222,7 +226,7 @@ export function CheckoutFlow() {
               })}
             </ol>
 
-            <section aria-label="Resumo do pedido" className="rounded-xl border border-border bg-card">
+            <section aria-label="Resumo do pedido" className="rounded-xl border border-border bg-card shadow-sm">
               <button
                 type="button"
                 onClick={() => setSummaryOpen((o) => !o)}
@@ -230,8 +234,8 @@ export function CheckoutFlow() {
                 aria-controls="order-summary"
                 className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
               >
-                <span className="text-sm font-semibold text-foreground">
-                  Seu pedido ({items.reduce((n, it) => n + it.quantity, 0)})
+                <span className="text-xs font-bold uppercase tracking-wide text-foreground">
+                  Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
                 </span>
                 <span className="flex items-center gap-2">
                   {!summaryOpen && <span className="text-sm font-bold">{formatBRL(displayTotal)}</span>}
@@ -240,7 +244,7 @@ export function CheckoutFlow() {
               </button>
               {summaryOpen && (
                 <div id="order-summary" className="border-t border-border p-4">
-                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} coupon={coupon} />
+                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
                 </div>
               )}
             </section>
@@ -269,8 +273,6 @@ export function CheckoutFlow() {
                 onPlateChange={(id, value) => setPlates((prev) => ({ ...prev, [id]: value }))}
                 selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
                 onToggleBump={toggleBump}
-                coupon={coupon}
-                onCouponChange={setCoupon}
                 onCardAttempted={() => setCardAttempted(true)}
                 onSubmit={submitCheckout}
                 onBack={() => goToStep(2)}
@@ -283,24 +285,35 @@ export function CheckoutFlow() {
           </div>
         </>
       )}
-      <footer className="border-t border-border bg-card px-4 py-5 text-center text-xs text-muted-foreground">
-        <p>IcedCar · Aparecida de Goiânia (GO)</p>
-        <p className="mt-1">
-          <Link href="/politicas/reembolso" className="underline underline-offset-2">Trocas</Link>{' · '}
-          <Link href="/politicas/entrega" className="underline underline-offset-2">Entrega</Link>{' · '}
-          <Link href="/politicas/privacidade" className="underline underline-offset-2">Privacidade</Link>
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
 
+const TRUST_ITEMS = [
+  { icon: ShieldCheck, title: 'Compra 100% Segura', text: 'Seus dados são protegidos com criptografia e ambiente seguro do início ao fim.' },
+  { icon: Truck, title: 'Entrega Garantida', text: 'Acompanhe seu pedido até a sua casa, com frete grátis para todo o Brasil.' },
+  { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria em Aparecida de Goiânia (GO).' },
+  { icon: Headphones, title: 'Atendimento Humanizado', text: 'Nossa equipe está pronta para te atender antes, durante e depois da compra.' },
+]
+
 function TrustCard() {
   return (
-    <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2 text-xs text-muted-foreground">
-      <span className="flex items-center gap-1"><ShieldCheck className="size-3.5" aria-hidden="true" /> Pagamento seguro</span>
-      <span className="flex items-center gap-1"><Truck className="size-3.5" aria-hidden="true" /> Entrega com rastreio</span>
-      <span className="flex items-center gap-1"><BadgeCheck className="size-3.5" aria-hidden="true" /> 7 dias para troca</span>
-    </p>
+    <section aria-label="Garantias" className="rounded-xl border border-border bg-card px-4 shadow-sm">
+      {TRUST_ITEMS.map(({ icon: Icon, title, text }) => (
+        <div key={title} className="flex gap-3 border-b border-border py-4 last:border-b-0">
+          <Icon className="mt-5 size-6 shrink-0 text-foreground" aria-hidden="true" />
+          <div className="min-w-0">
+            <div className="flex gap-0.5" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-3.5 fill-checkout-star text-checkout-star" />
+              ))}
+            </div>
+            <p className="mt-1 text-sm font-bold text-foreground">{title}</p>
+            <p className="text-xs leading-relaxed text-muted-foreground">{text}</p>
+          </div>
+        </div>
+      ))}
+    </section>
   )
 }

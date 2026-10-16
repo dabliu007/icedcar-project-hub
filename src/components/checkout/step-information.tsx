@@ -33,7 +33,7 @@ export function ContinueButton({ formId, label, className }: { formId: string; l
       type="submit"
       form={formId}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground transition-colors hover:bg-checkout-accent-hover',
+        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover',
         className,
       )}
     >

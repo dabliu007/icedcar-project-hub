@@ -18,7 +18,7 @@ export function pixDiscount(subtotal: number, cardAttempted = false) {
 }
 
 /** Preço de venda do IcedCar e preço de referência riscado na vitrine. */
-export const PRICE = 197
+export const PRICE = 297
 export const COMPARE_AT = 319.9
 
 /** Desconto exibido nas etiquetas, calculado a partir dos dois preços acima. */
@@ -26,15 +26,4 @@ export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
 
 /** Preço especial oferecido quando o visitante tenta sair do site. */
-export const OFFER_PRICE = 149
-
-/** Fator aplicado aos produtos: desconto Pix pós-cartão e cupom, acumulados. */
-export function itemsFactor(cardAttempted = false, couponRate = 0) {
-  return (cardAttempted ? 1 - CARD_PIX_DISCOUNT : 1) * (1 - couponRate)
-}
-
-/** Desconto total (em reais) sobre o subtotal dos produtos. */
-export function totalDiscount(subtotal: number, cardAttempted = false, couponRate = 0) {
-  const cents = Math.round(subtotal * 100)
-  return (cents - Math.round(cents * itemsFactor(cardAttempted, couponRate))) / 100
-}
+export const OFFER_PRICE = 199.9

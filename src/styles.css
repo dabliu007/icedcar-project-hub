@@ -86,8 +86,8 @@
   --checkout-header: #ffffff;
   --checkout-page: #f6f6f6;
   --checkout-sidebar: #ffffff;
-  --checkout-accent: #ec5418;
-  --checkout-accent-hover: #d2440c;
+  --checkout-accent: #21b33b;
+  --checkout-accent-hover: #1a962f;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -162,21 +162,8 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html,
-  body {
-    overflow-x: clip;
-  }
   body {
     @apply bg-background text-foreground;
-  }
-}
-
-/* Horizontal tracks move by swipe or arrows, so the scrollbar stays hidden. */
-@utility no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  &::-webkit-scrollbar {
-    display: none;
   }
 }
 

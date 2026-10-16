@@ -5,23 +5,13 @@ import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
-import ramTrx from '@/assets/hero-ram-trx.webp.asset.json'
-import hiluxAlcas from '@/assets/hero-hilux-alcas.webp.asset.json'
-import interior from '@/assets/hero-interior.webp.asset.json'
-import tresModelos from '@/assets/hero-tres-modelos.webp.asset.json'
-import heroVideo from '@/assets/hero-video.mp4.asset.json'
-import heroVideoPoster from '@/assets/hero-video-poster.webp.asset.json'
 
-type Slide =
-  | { type: 'video'; src: string; poster: string; alt: string }
-  | { type: 'image'; src: string; alt: string }
-
-const slides: Slide[] = [
-  { type: 'video', src: heroVideo.url, poster: heroVideoPoster.url, alt: 'IcedCar RAM TRX preto cheio de gelo com latas de Brahma e placa personalizada' },
-  { type: 'image', src: tresModelos.url, alt: 'Três IcedCar personalizados lado a lado: Hilux SRX branca, RAM 4x4 vinho e Silverado LTZ preta' },
-  { type: 'image', src: hiluxAlcas.url, alt: 'IcedCar Toyota Hilux SRX fechado, com alça retrátil e rodinhas, ao lado da piscina' },
-  { type: 'image', src: interior.url, alt: 'Interior do IcedCar Toyota Hilux SRX com a tampa aberta, mostrando o compartimento térmico' },
-  { type: 'image', src: ramTrx.url, alt: 'IcedCar RAM TRX preto, aberto e cheio de gelo com latas de cerveja, com placa personalizada' },
+const images = [
+  { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
+  { src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
+  { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
+  { src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
+  { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
@@ -33,13 +23,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     const el = trackRef.current
     if (!el || el.clientWidth === 0) return
     const index = Math.round(el.scrollLeft / el.clientWidth)
-    if (index !== active) setActive(Math.min(Math.max(index, 0), slides.length - 1))
+    if (index !== active) setActive(Math.min(Math.max(index, 0), images.length - 1))
   }
 
   function goTo(index: number) {
     const el = trackRef.current
     if (!el) return
-    const next = (index + slides.length) % slides.length
+    const next = (index + images.length) % images.length
     el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' })
     setActive(next)
   }
@@ -49,22 +39,9 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
   }, [active])
 
-  const videoRef = useRef<HTMLVideoElement>(null)
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (active === 0) {
-      video.play().catch(() => {})
-    } else {
-      video.pause()
-      video.currentTime = 0
-    }
-  }, [active])
-
   return (
     <div className="md:sticky md:top-24">
-      <div className="relative overflow-hidden rounded-xl bg-neutral-100 md:rounded-[28px]">
+      <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 ring-1 ring-neutral-200">
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -72,37 +49,23 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           aria-label="Fotos do produto"
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {slides.map((slide, i) => (
+          {images.map((img, i) => (
             <div
-              key={slide.src}
+              key={img.src}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} de ${slides.length}`}
-              className="relative aspect-square w-full shrink-0 snap-center snap-always"
+              aria-label={`${i + 1} de ${images.length}`}
+              className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always"
             >
-              {slide.type === 'video' ? (
-                <video
-                  ref={videoRef}
-                  src={slide.src}
-                  poster={slide.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  aria-label={slide.alt}
-                  className="absolute inset-0 size-full object-cover"
-                />
-              ) : (
-                <Image
-                  src={slide.src || '/placeholder.svg'}
-                  alt={slide.alt}
-                  fill
-                  priority={i === 0}
-                  loading={i === 0 ? undefined : 'lazy'}
-                  sizes="(min-width: 768px) 58vw, 100vw"
-                  className="object-cover"
-                />
-              )}
+              <Image
+                src={img.src || '/placeholder.svg'}
+                alt={img.alt}
+                fill
+                priority={i === 0}
+                loading={i === 0 ? undefined : 'lazy'}
+                sizes="(min-width: 768px) 58vw, 100vw"
+                className="object-cover"
+              />
             </div>
           ))}
         </div>
@@ -117,7 +80,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           65 × 40 × 38 cm · cabe 60 latas
         </span>
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
-          {active + 1} / {slides.length}
+          {active + 1} / {images.length}
         </span>
 
         <button
@@ -142,25 +105,19 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
         ref={thumbsRef}
         className="flex gap-2 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {slides.map((slide, i) => (
+        {images.map((img, i) => (
           <button
-            key={slide.src}
+            key={img.src}
             type="button"
             aria-label={`Ver imagem ${i + 1}`}
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
-              'relative aspect-square w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
+              'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
-            <Image
-              src={(slide.type === 'video' ? slide.poster : slide.src) || '/placeholder.svg'}
-              alt=""
-              fill
-              sizes="64px"
-              className="object-cover"
-            />
+            <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
           </button>
         ))}
       </div>

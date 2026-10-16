@@ -37,7 +37,7 @@ export function UnboxingCarousel() {
   }
 
   return (
-    <section aria-label="Como você vai receber" className="rounded-xl border border-border bg-card p-4">
+    <section aria-label="Como você vai receber" className="rounded-xl border border-border bg-card p-4 shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-foreground">Como você vai receber</h2>

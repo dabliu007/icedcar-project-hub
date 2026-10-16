@@ -3,8 +3,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { OFFER_PRICE, PRICE, itemsFactor } from '@/lib/pricing'
-import { couponRate } from '@/lib/coupons'
+import { CARD_PIX_DISCOUNT, OFFER_PRICE, PRICE } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { AssetPayError, createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 
@@ -76,8 +75,7 @@ async function POST(request: Request) {
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
   // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
   const cardAttempted = body.cardAttempted === true
-  const factor = itemsFactor(cardAttempted, couponRate(body.coupon))
-  const itemsCents = Math.round(fullItemsCents * factor)
+  const itemsCents = cardAttempted ? Math.round(fullItemsCents * (1 - CARD_PIX_DISCOUNT)) : fullItemsCents
   const shippingFeeCents = toCents(shipping.price)
   const orderRef = `IC${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
@@ -98,7 +96,45 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  // Codefy é o gateway Pix principal; Asset Pay e Umbrella ficam como reserva.
+  // Asset Pay é o gateway Pix principal; Codefy e Umbrella ficam como reserva.
+  if (isAssetPayConfigured()) {
+    try {
+      const assetItems = items.map((i) => ({
+        title: i.title,
+        unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price),
+        quantity: i.quantity,
+        externalRef: i.externalRef,
+      }))
+      if (shippingFeeCents > 0) {
+        assetItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
+      }
+      const tx = await createAssetPayPix({
+        amountCents: itemsCents + shippingFeeCents,
+        customer: { name, email, phone, cpf },
+        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state },
+        items: assetItems,
+        postbackUrl: `${origin}/api/webhooks/assetpay`,
+        ip,
+        orderRef,
+        tracking: trackingParameters,
+      })
+      if (tx.pix?.qrcode) {
+        return Response.json({
+          transactionId: `asp_${tx.id}`,
+          orderRef,
+          status: tx.status,
+          amount,
+          pixCode: tx.pix.qrcode,
+          expiresAt: tx.pix.expirationDate ?? null,
+        })
+      }
+      console.error('[assetpay] transaction without pix code', tx.id, tx.status)
+    } catch (error) {
+      console.error('[assetpay] falling back to codefy', error instanceof AssetPayError ? error.message : error)
+    }
+  }
+
+  // Codefy é a reserva do Pix; Umbrella fica depois.
   if (isCodefyConfigured()) {
     try {
       const tx = await createCodefyPix({
@@ -128,45 +164,7 @@ async function POST(request: Request) {
       }
       console.error('[codefy] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[codefy] falling back to assetpay', error instanceof CodefyError ? error.message : error)
-    }
-  }
-
-  // Asset Pay é reserva do Codefy; Umbrella fica depois.
-  if (isAssetPayConfigured()) {
-    try {
-      const assetItems = items.map((i) => ({
-        title: i.title,
-        unitPriceCents: Math.round(toCents(i.price) * factor),
-        quantity: i.quantity,
-        externalRef: i.externalRef,
-      }))
-      if (shippingFeeCents > 0) {
-        assetItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
-      }
-      const tx = await createAssetPayPix({
-        amountCents: itemsCents + shippingFeeCents,
-        customer: { name, email, phone, cpf },
-        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state },
-        items: assetItems,
-        postbackUrl: `${origin}/api/webhooks/assetpay`,
-        ip,
-        orderRef,
-        tracking: trackingParameters,
-      })
-      if (tx.pix?.qrcode) {
-        return Response.json({
-          transactionId: `asp_${tx.id}`,
-          orderRef,
-          status: tx.status,
-          amount,
-          pixCode: tx.pix.qrcode,
-          expiresAt: tx.pix.expirationDate ?? null,
-        })
-      }
-      console.error('[assetpay] transaction without pix code', tx.id, tx.status)
-    } catch (error) {
-      console.error('[assetpay] falling back to umbrella', error instanceof AssetPayError ? error.message : error)
+      console.error('[codefy] falling back to umbrella', error instanceof CodefyError ? error.message : error)
     }
   }
 
@@ -193,7 +191,9 @@ async function POST(request: Request) {
       },
       items: items.map((i) => ({
         title: i.title,
-        unitPriceCents: Math.round(toCents(i.price) * factor),
+        unitPriceCents: cardAttempted
+          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
+          : toCents(i.price),
         quantity: i.quantity,
         externalRef: i.externalRef,
       })),

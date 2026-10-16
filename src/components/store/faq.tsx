@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react'
 
-export const faqs = [
+const faqs = [
   {
     q: 'Qual o prazo de entrega?',
     a: 'Frete Grátis em cerca de 7 dias úteis ou Expresso (R$ 28,19) em até 3 dias úteis. Calcule pelo seu CEP na página do produto.',

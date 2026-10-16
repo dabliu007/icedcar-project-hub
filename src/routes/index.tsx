@@ -4,19 +4,16 @@ import { ProductGallery } from '@/components/store/product-gallery'
 import { HomeHero } from '@/components/store/home-hero'
 import { TrustMarquee } from '@/components/store/benefits'
 import { TechSpecs } from '@/components/store/story-sections'
-import { Comparison } from '@/components/store/comparison-gift'
+import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
 import { UnboxingSection } from '@/components/store/unboxing-section'
-import { Famous } from '@/components/store/famous'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
-import { MobileDetails } from "@/components/store/mobile-details"
-import { TeamMobile } from "@/components/store/team-mobile"
 
 const SITE = 'https://www.icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -99,25 +96,19 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-4 pt-3 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
           <ProductGallery />
           <HomeHero />
         </section>
-        <div className="hidden md:block">
-          <TrustMarquee />
-          <HowItWorks />
-        </div>
+        <TrustMarquee />
+        <HowItWorks />
         <TechSpecs />
         <UnboxingSection />
-        <Famous />
         <Reviews />
-        <MobileDetails />
-        <TeamMobile />
-        <div className="hidden md:block">
-          <WhoWeAre />
-          <Comparison />
-          <Faq />
-        </div>
+        <WhoWeAre />
+        <Comparison />
+        <Faq />
+        <FinalCta />
       </main>
       <SiteFooter />
       <CartDrawer />
