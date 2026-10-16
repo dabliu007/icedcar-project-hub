@@ -21,7 +21,7 @@ const policies = [
 export function MobileDetails() {
   return (
     <section id="produto" className="scroll-mt-16 px-4 py-6 md:hidden" aria-label="Informações do produto">
-      <Accordion type="multiple" className="border-t border-neutral-200">
+      <Accordion type="multiple" defaultValue={["ficha"]} className="border-t border-neutral-200">
         <AccordionItem value="ficha" className="border-neutral-200">
           <AccordionTrigger className="min-h-12 text-base font-semibold text-ink hover:no-underline">Ficha técnica</AccordionTrigger>
           <AccordionContent>
