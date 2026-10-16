@@ -12,7 +12,6 @@ const mainLinks = [
   { label: 'Nossos produtos', href: '/#produto' },
   { label: 'Avaliações', href: '/#avaliacoes' },
   { label: 'Quem somos', href: '/#quem-somos' },
-  { label: 'Nossa loja', href: '/#nossa-loja' },
   { label: 'Perguntas frequentes', href: '/#faq' },
 ]
 const helpLinks = [
