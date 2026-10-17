@@ -23,6 +23,7 @@ import { StepPayment } from './step-payment'
 import { UnboxingCarousel } from './unboxing-carousel'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
+import { trackTikTok } from '@/lib/tiktok'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
@@ -79,6 +80,7 @@ export function CheckoutFlow() {
         number,
       )
       trackGoogleAdsPurchase(pixCharge?.amount ?? subtotal + shipping.price, number)
+      if (pixCharge) trackTikTok('Purchase', productParams(pixelItems(), pixCharge.amount), `purchase-${pixCharge.transactionId}`, pixCharge.transactionId)
     }
     setConfirmed(true)
     setPixCharge(null)
@@ -170,7 +172,7 @@ export function CheckoutFlow() {
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
             <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={120} height={40} priority />
           </Link>
-          <LockKeyhole className="size-5 shrink-0" aria-label="Ambiente 100% seguro" />
+          <LockKeyhole className="size-5 shrink-0" aria-label="Conexão criptografada" />
         </div>
       </header>
       {!confirmed && !pixCharge && items.length > 0 && (
@@ -291,8 +293,8 @@ export function CheckoutFlow() {
 }
 
 const TRUST_ITEMS = [
-  { icon: ShieldCheck, title: 'Compra 100% Segura', text: 'Seus dados são protegidos com criptografia e ambiente seguro do início ao fim.' },
-  { icon: Truck, title: 'Entrega Garantida', text: 'Acompanhe seu pedido até a sua casa, com frete grátis para todo o Brasil.' },
+  { icon: ShieldCheck, title: 'Conexão protegida', text: 'Dados transmitidos por conexão criptografada. Pagamento via Pix.' },
+  { icon: Truck, title: 'Entrega com rastreio', text: 'Acompanhe seu pedido; opções de frete e prazos são informados na compra.' },
   { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria em Aparecida de Goiânia (GO).' },
   { icon: Headphones, title: 'Atendimento Humanizado', text: 'Nossa equipe está pronta para te atender antes, durante e depois da compra.' },
 ]

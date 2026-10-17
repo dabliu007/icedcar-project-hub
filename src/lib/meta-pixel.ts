@@ -1,3 +1,5 @@
+import { trackMappedTikTok } from './tiktok'
+
 export const META_PIXEL_ID = '2188923898708414'
 /** Segundo pixel, com API de Conversões (CAPI) via /api/meta-capi. */
 export const META_CAPI_PIXEL_ID = '1056002727497708'
@@ -75,6 +77,7 @@ function sendCapi(event: string, params: PixelParams, eventId: string) {
 export function trackEvent(event: string, params?: PixelParams, eventId?: string) {
   if (typeof window === 'undefined') return
   const id = eventId ?? newEventId()
+  trackMappedTikTok(event, params ?? {}, id)
   window.fbq?.('track', event, params ?? {}, { eventID: id })
   sendCapi(event, params ?? {}, id)
 }
