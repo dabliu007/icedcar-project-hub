@@ -27,3 +27,6 @@ export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
 /** Preço especial oferecido quando o visitante tenta sair do site. */
 export const OFFER_PRICE = 129.9
+
+/** Taxa de liberação alfandegária cobrada no rastreio quando o pedido fica retido na alfândega. */
+export const CUSTOMS_FEE = 57.12
