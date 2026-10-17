@@ -1,6 +1,7 @@
 import Link from '@/lib/shims/link'
 import { Building2, CheckCircle2, Clock, Mail } from 'lucide-react'
 import { STORE_ADDRESS_LINE, STORE_INFO, type Policy } from '@/lib/policies'
+import { TikTokPrivacy } from './tiktok-privacy'
 
 export function PolicyContent({ policy }: { policy: Policy }) {
   const sectionId = (i: number) => `secao-${i + 1}`
@@ -65,6 +66,8 @@ export function PolicyContent({ policy }: { policy: Policy }) {
           </section>
         ))}
       </div>
+
+      {policy.slug === 'privacidade' && <TikTokPrivacy />}
 
       <aside className="mt-10 rounded-2xl bg-ink p-6 text-white">
         <h2 className="text-lg font-bold">Ficou com alguma dúvida?</h2>

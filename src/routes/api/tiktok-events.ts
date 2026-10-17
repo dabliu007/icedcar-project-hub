@@ -14,17 +14,40 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
     const data = parsed.data
     const page = new URL(data.url)
     if (page.origin !== origin) return Response.json({error:'Invalid page'}, {status:400})
+    let eventTime = Math.floor(Date.now()/1000)
     if (data.event === 'Purchase' && data.transactionId) {
-      const status = await fetch(new URL(`/api/pix/${encodeURIComponent(data.transactionId)}`, origin), {headers:{cookie:request.headers.get('cookie') ?? ''}})
-      if (!status.ok || !(await status.json() as {paid?:boolean}).paid) return Response.json({error:'Payment not confirmed'}, {status:409})
-      data.event_id = `purchase-${data.transactionId}`
+      const id = data.transactionId
+      let paid = false
+      let amount = 0
+      let paidAt: string | null = null
+      if (id.startsWith('asp_')) {
+        const { getAssetPayTransaction, isAssetPayPaid } = await import('@/lib/assetpay')
+        const tx = await getAssetPayTransaction(id.slice(4))
+        paid = isAssetPayPaid(tx.status); amount = tx.amount / 100
+        paidAt = tx.paidAt ?? null
+      } else if (id.startsWith('umb_')) {
+        const { getTransaction, isPaidStatus } = await import('@/lib/umbrella')
+        const tx = await getTransaction(id.slice(4))
+        paid = isPaidStatus(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
+      } else {
+        const { getCodefyTransaction } = await import('@/lib/codefy')
+        const tx = await getCodefyTransaction(id.replace(/^cfy_/, ''))
+        paid = tx.status.toLowerCase() === 'paid'; amount = Number(tx.amount) / 100; paidAt = tx.paid_at ?? null
+      }
+      if (!paid) return Response.json({error:'Payment not confirmed'}, {status:409})
+      // Do not invent an occurrence timestamp when the payment provider omits it.
+      if (!paidAt || !Number.isFinite(Date.parse(paidAt))) return Response.json({error:'Payment timestamp unavailable'}, {status:409})
+      eventTime = Math.floor(Date.parse(paidAt)/1000)
+      if (eventTime > Date.now()/1000 || eventTime < Date.now()/1000 - 604800) return Response.json({error:'Payment outside reporting window'}, {status:409})
+      data.properties = {currency:'BRL',value:amount}
+      data.event_id = `purchase-${id}`
     }
     const token = process.env.TIKTOK_EVENTS_TOKEN
     if (!token) return Response.json({error:'Not configured'}, {status:503})
     const response = await fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
       method:'POST', headers:{'Content-Type':'application/json','Access-Token':token},
       body:JSON.stringify({event_source:'web',event_source_id:TIKTOK_PIXEL_ID,data:[{
-        event:data.event,event_time:Math.floor(Date.now()/1000),event_id:data.event_id,
+        event:data.event,event_time:eventTime,event_id:data.event_id,
         user:{ip:request.headers.get('cf-connecting-ip') ?? undefined,user_agent:request.headers.get('user-agent') ?? ''},
         page:{url:`${page.origin}${page.pathname}`}, properties:data.properties,
       }]}),

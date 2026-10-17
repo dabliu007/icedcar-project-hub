@@ -23,3 +23,4 @@
 
 
 - SEO canonical URLs, Open Graph URLs, structured-data site URLs, sitemap entries and robots sitemap references use `https://www.icecar.com.br` consistently — prevents conflicting preferred-domain signals to search engines.
+- TikTok uses a shared regional/opt-out gate and allowlisted event mapping; Purchase requires gateway confirmation, original payment time and a transaction-stable ID, preventing generated Pix codes from counting as sales.

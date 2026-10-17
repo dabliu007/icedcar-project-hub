@@ -36,6 +36,7 @@ export type AssetPayTransaction = {
   id: string
   amount: number
   status: string
+  paidAt?: string | null
   externalRef?: string
   pix?: { qrcode?: string; qrcodeUrl?: string; expirationDate?: string } | null
 }

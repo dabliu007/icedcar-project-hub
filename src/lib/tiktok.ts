@@ -1,7 +1,7 @@
 import { mappedTikTokEvent, regionPermitsTikTok, TIKTOK_PIXEL_ID } from './tiktok-shared'
 
 type Queue = unknown[][] & Record<string, any>
-declare global { interface Window { ttq?: Queue; TiktokAnalyticsObject?: string } }
+declare global { interface Window { ttq?: Queue; TiktokAnalyticsObject?: string } interface Navigator { globalPrivacyControl?: boolean } }
 let region: Promise<boolean> | undefined
 export function tikTokRefused() { return document.cookie.split('; ').some(c => c === 'icedcar_tiktok_optout=1') || navigator.globalPrivacyControl === true }
 export async function tikTokAllowed() {
@@ -26,12 +26,11 @@ function initialize() {
   script.src = `https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=${TIKTOK_PIXEL_ID}&lib=ttq`
   document.head.appendChild(script)
 }
-export function trackTikTok(event: string, params: Record<string, unknown> = {}, eventId = crypto.randomUUID(), transactionId?: string) {
+export function trackTikTok(event: string, params: Record<string, unknown> = {}, eventId: string = crypto.randomUUID(), transactionId?: string) {
   void tikTokAllowed().then(allowed => {
     if (!allowed) return
     // Never expose checkout names, emails or query parameters to ad tags.
     const url = `${location.origin}${location.pathname}`
-    const original = location.href
     if (location.search) history.replaceState(history.state, '', url)
     initialize()
     const properties = {
@@ -40,7 +39,6 @@ export function trackTikTok(event: string, params: Record<string, unknown> = {},
     }
     if (event === 'PageView') window.ttq?.page({}, {event_id: eventId})
     else window.ttq?.track(event, properties, {event_id: eventId})
-    if (location.href !== original) history.replaceState(history.state, '', original)
     void fetch('/api/tiktok-events', {method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body:JSON.stringify({event,event_id:eventId,url,properties,transactionId})})
       .then(async response => { const result = await response.json(); if (!response.ok || result.ok === false) console.warn('TikTok event not received', response.status, result.code ?? result.error) }).catch(() => {})
   })
