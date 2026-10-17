@@ -1,4 +1,10 @@
 # Checkout redesign
+# TikTok integration
+- [ ] Install Pixel and Events API with deduplication and regional privacy blocking.
+- [ ] Correct privacy, payment, shipping and refund disclosures to match the store.
+- [ ] Verify events and policies; disclose provider receipt and payment-test limitations.
+
+# Checkout redesign
 - [x] Add the two optional payment offers with uploaded photos, accurate summary and Pix totals; verify selection and removal.
 - [x] Apply the reference layout to address, delivery, payment and order summary while retaining IcedCar branding.
 - [x] Verify the internal checkout flow and layout on desktop and mobile without creating a real payment.
