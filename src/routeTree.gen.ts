@@ -17,6 +17,7 @@ import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
@@ -64,6 +65,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
   path: '/api/pix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTiktokEventsRoute = ApiTiktokEventsRouteImport.update({
+  id: '/api/tiktok-events',
+  path: '/api/tiktok-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoolerPersonalizadoModeloRoute =
   CoolerPersonalizadoModeloRouteImport.update({
     id: '/cooler-personalizado/$modelo',
@@ -105,6 +111,7 @@ export interface FileRoutesByFullPath {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByTo {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
@@ -138,6 +146,7 @@ export interface FileRoutesById {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/api/pix/$id': typeof ApiPixIdRoute
@@ -156,6 +165,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/api/pix/$id'
@@ -205,6 +217,7 @@ export interface RootRouteChildren {
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
@@ -268,6 +281,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pix'
       fullPath: '/api/pix'
       preLoaderRoute: typeof ApiPixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tiktok-events': {
+      id: '/api/tiktok-events'
+      path: '/api/tiktok-events'
+      fullPath: '/api/tiktok-events'
+      preLoaderRoute: typeof ApiTiktokEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cooler-personalizado/$modelo': {
@@ -335,6 +355,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
