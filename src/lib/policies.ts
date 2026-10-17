@@ -11,7 +11,7 @@ export const STORE_INFO = {
     state: 'GO',
     zip: '74935-840',
   },
-  updatedAt: '14 de outubro de 2026',
+  updatedAt: '17 de outubro de 2026',
 }
 
 export const STORE_ADDRESS_LINE = `${STORE_INFO.address.street} - ${STORE_INFO.address.district}, ${STORE_INFO.address.city} - ${STORE_INFO.address.state}, CEP ${STORE_INFO.address.zip}`
@@ -39,9 +39,9 @@ export const policies: Policy[] = [
     description:
       'Como a IcedCar coleta, usa e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).',
     summary: [
-      'Usamos seus dados apenas para processar e entregar seu pedido.',
+      'Usamos seus dados para o pedido, atendimento e medição publicitária conforme suas preferências.',
       'Não vendemos nem alugamos seus dados para ninguém.',
-      'Pagamentos são processados por parceiros certificados: não armazenamos dados de cartão.',
+      'O pagamento disponível é Pix; não coletamos dados de cartão.',
     ],
     sections: [
       {
@@ -59,6 +59,7 @@ export const policies: Policy[] = [
           'Endereço de entrega.',
           'Informações de personalização do produto, como modelo do carro e nome da placa.',
           'Dados de navegação, como páginas visitadas e tipo de dispositivo, coletados por cookies.',
+          'TikTok: páginas visitadas sem dados pessoais na URL, produto, valor, moeda, carrinho, início do pagamento e compra confirmada, identificador do evento, IP e navegador são compartilhados com o TikTok por meio do Pixel e da API de Eventos para medir e otimizar anúncios. Não enviamos nome, e-mail, telefone ou CPF ao TikTok nesta integração.',
           'Eventos de navegação e compra (páginas vistas, itens no carrinho, início de checkout e valor do pedido), endereço IP, navegador e identificadores de cookie da Meta (_fbp/_fbc), compartilhados com a Meta Platforms (Facebook/Instagram) pelo Pixel e pela API de Conversões para medir e otimizar nossos anúncios. Você pode se opor a esse uso a qualquer momento pelo nosso atendimento ou bloqueando cookies de terceiros no navegador.',
         ],
       },
@@ -76,7 +77,7 @@ export const policies: Policy[] = [
         heading: 'Pagamentos e segurança',
         paragraphs: [
           'Todo o site é protegido por certificado SSL, que criptografa os dados trocados entre o seu navegador e nossos servidores.',
-          'Os pagamentos via Pix e cartão de crédito são processados por intermediadores certificados no padrão PCI-DSS. A IcedCar não tem acesso nem armazena o número completo do seu cartão.',
+          'O pagamento disponível neste site é Pix, processado por intermediadores de pagamento. Cartão de crédito não está disponível e o site não coleta dados de cartão. Confira o valor e o beneficiário no aplicativo do seu banco antes de confirmar.',
         ],
       },
       {
@@ -86,11 +87,14 @@ export const policies: Policy[] = [
           'Transportadoras e Correios, para realizar a entrega.',
           'Intermediadores de pagamento, para processar a cobrança.',
           'Autoridades públicas, quando exigido por lei ou ordem judicial.',
+          'TikTok e Meta Platforms para as finalidades publicitárias descritas nesta política. Esses serviços podem tratar dados fora do Brasil; aplicam-se as obrigações de proteção de dados e os mecanismos de transferência internacional cabíveis.',
         ],
       },
       {
         heading: 'Cookies',
         paragraphs: [
+          'O TikTok não é carregado e seus eventos não são enviados em países que exigem autorização prévia ou quando a localização não pode ser confirmada. Sem aviso de consentimento nessas regiões, a medição permanece desativada. Em outras regiões, respeitamos a recusa expressa e o sinal Global Privacy Control quando disponível.',
+          'O controle de publicidade TikTok abaixo permite desativar a medição neste navegador sem afetar a compra. A escolha é guardada em cookie por até um ano e pode ser alterada nesta página. Eventos bloqueados não são reenviados após uma alteração de escolha.',
           'Utilizamos cookies para manter seu carrinho, entender como o site é usado e melhorar sua experiência. Você pode desativá-los nas configurações do seu navegador, mas algumas funções podem deixar de funcionar.',
         ],
       },
@@ -102,6 +106,7 @@ export const policies: Policy[] = [
           'Corrigir dados incompletos, inexatos ou desatualizados.',
           'Solicitar a exclusão dos dados, exceto quando a guarda for exigida por lei.',
           'Revogar o consentimento para o recebimento de comunicações.',
+          'Opor-se ao tratamento publicitário e solicitar informações pelo atendimento. Para TikTok, use também o controle disponível nesta página.',
         ],
       },
       {
@@ -135,8 +140,8 @@ export const policies: Policy[] = [
       {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
-          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
-          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Disputa), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://www.icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Devolução), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
         ],
       },
       {
@@ -149,14 +154,14 @@ export const policies: Policy[] = [
       {
         heading: 'Produto com defeito ou avariado',
         paragraphs: [
-          'Se o seu IcedCar chegar com defeito de fabricação ou avaria no transporte, entre em contato em até 7 dias após o recebimento, enviando fotos ou um vídeo do problema.',
+          'Se o seu IcedCar chegar com defeito de fabricação ou avaria, entre em contato e envie fotos ou um vídeo. Para produtos duráveis, o prazo legal para reclamar de vícios aparentes é de 90 dias após o recebimento; em vícios ocultos, começa quando o problema é identificado. Isso não reduz o direito de arrependimento de 7 dias.',
           'Após a análise, você escolhe: troca por um produto novo ou reembolso integral. Todo o custo do envio fica por nossa conta.',
         ],
       },
       {
         heading: 'Garantia',
         paragraphs: [
-          'Nossos produtos possuem garantia contra defeitos de fabricação. A garantia não cobre danos causados por mau uso, quedas, exposição a fontes de calor ou desgaste natural.',
+          'Nossos produtos possuem garantia legal de 90 dias para vícios de produtos duráveis, conforme o Código de Defesa do Consumidor. A garantia não cobre danos causados por mau uso, quedas, exposição a fontes de calor ou desgaste natural.',
         ],
       },
       {
@@ -219,7 +224,7 @@ export const policies: Policy[] = [
         items: [
           'Os preços são exibidos em reais (R$) e podem ser alterados sem aviso prévio. O valor confirmado no momento da compra é o que vale para o seu pedido.',
           'Promoções e cupons têm prazo de validade e não são cumulativos, salvo indicação contrária.',
-          'Aceitamos Pix à vista e cartão de crédito em até 3 parcelas, com os acréscimos informados no checkout.',
+          'O método de pagamento disponível é Pix à vista. Cartão de crédito não está disponível; não solicitamos seus dados de cartão.',
           'O pedido só entra em produção após a confirmação do pagamento.',
         ],
       },
@@ -271,8 +276,8 @@ export const policies: Policy[] = [
       {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
-          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
-          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Disputa), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://www.icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Devolução), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
         ],
       },
       {
@@ -286,14 +291,14 @@ export const policies: Policy[] = [
       {
         heading: 'Quando o prazo começa',
         paragraphs: [
-          'O prazo de entrega começa a contar a partir da confirmação do pagamento. No Pix, a confirmação é praticamente imediata. No cartão de crédito, pode levar até 2 dias úteis para a aprovação da operadora.',
+          'O prazo de entrega começa a contar a partir da confirmação do pagamento via Pix. O prazo aplicável ao CEP e à modalidade escolhida aparece na finalização da compra.',
           'Como cada peça é personalizada, o pedido passa por produção e conferência antes de ser postado, etapa já incluída no prazo informado.',
         ],
       },
       {
         heading: 'Rastreamento',
         paragraphs: [
-          'Assim que o pedido for postado, você recebe o código de rastreio por e-mail e pode acompanhar a entrega pelo site dos Correios.',
+          'Em até 48h após a confirmação do pagamento, enviamos o código de rastreio por WhatsApp ou e-mail. Acompanhe o pedido na página de rastreio do site e no canal da transportadora informado no envio.',
         ],
       },
       {
@@ -314,7 +319,7 @@ export const policies: Policy[] = [
       {
         heading: 'Recebeu com avaria?',
         paragraphs: [
-          'Se a embalagem chegar violada ou danificada, registre fotos antes de abrir e entre em contato em até 7 dias. Resolvemos com troca ou reembolso, sem custo para você.',
+          'Se a embalagem chegar violada ou danificada, registre fotos e entre em contato assim que possível. Os direitos e prazos legais para reclamação permanecem preservados; consulte a política de troca e reembolso.',
         ],
       },
     ],
