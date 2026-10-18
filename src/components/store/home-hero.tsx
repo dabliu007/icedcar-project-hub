@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Check, ShieldCheck, Truck, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Gift, ShieldCheck, Truck, Sparkles } from 'lucide-react'
 import { Stars } from './stars'
 import { formatBRL } from './cart-context'
 import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
@@ -34,7 +34,7 @@ export function HomeHero() {
           <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">{discount}% OFF</span>
         </div>
         <div className="font-display text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</div>
-        <p className="mt-2 text-sm font-bold text-success">🎁 A PLACA COM SEU NOME É BRINDE!</p>
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-success"><Gift className="size-4 shrink-0" aria-hidden="true" /> A PLACA COM SEU NOME É BRINDE!</p>
         <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-2.5 ring-1 ring-neutral-200">
           <div className="flex shrink-0 -space-x-3">
             {UNBOXING_PHOTOS.slice(0, 3).map((p) => (
