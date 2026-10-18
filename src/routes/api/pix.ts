@@ -3,7 +3,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { CARD_PIX_DISCOUNT, OFFER_PRICE, PRICE } from '@/lib/pricing'
+import { CARD_PIX_DISCOUNT, VALID_PRODUCT_PRICES } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { AssetPayError, createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 
@@ -33,7 +33,7 @@ async function POST(request: Request) {
     const price = Number(item.price)
     const quantity = Number(item.quantity)
     const bump = ORDER_BUMPS.find((product) => product.id === item.productId)
-    const validProduct = item.productId == null ? price === PRICE || price === OFFER_PRICE : Boolean(bump && price === bump.price && quantity === 1)
+    const validProduct = item.productId == null ? VALID_PRODUCT_PRICES.includes(price) : Boolean(bump && price === bump.price && quantity === 1)
     return {
       title: text(item.title, 200) || 'IcedCar personalizado',
       price,

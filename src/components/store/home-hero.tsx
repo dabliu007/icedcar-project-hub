@@ -2,15 +2,14 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Check, Gift, ShieldCheck, Truck, Sparkles } from 'lucide-react'
 import { Stars } from './stars'
 import { formatBRL } from './cart-context'
-import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
-import { useOfferPrice } from '@/lib/exit-offer'
+import { usePricing } from '@/lib/pricing'
+import { useOfferActive } from '@/lib/exit-offer'
 import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
 
 const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa']
 
 export function HomeHero() {
-  const price = useOfferPrice(BASE_PRICE)
-  const discount = Math.round((1 - price / COMPARE_AT) * 100)
+  const { price, compareAt, discount } = usePricing(useOfferActive())
   return (
     <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white pt-7 pb-10 md:pt-4">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
@@ -30,7 +29,7 @@ export function HomeHero() {
 
       <div className="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
         <div className="flex items-baseline gap-2">
-          <span className="text-sm text-neutral-400 line-through">{formatBRL(COMPARE_AT)}</span>
+          <span className="text-sm text-neutral-400 line-through">{formatBRL(compareAt)}</span>
           <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">{discount}% OFF</span>
         </div>
         <div className="font-display text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</div>

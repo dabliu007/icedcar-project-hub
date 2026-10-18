@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { activateOffer, isOfferActive } from '@/lib/exit-offer'
-import { COMPARE_AT, OFFER_PRICE, PRICE } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 const SHOWN_KEY = 'icedcar-oferta-saida-vista'
@@ -20,6 +20,7 @@ export function ExitOfferModal() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
   const armed = useRef(false)
+  const { price, compareAt, offerPrice } = usePricing(false)
 
   useEffect(() => {
     if (BLOCKED.some((p) => pathname.startsWith(p))) return
@@ -89,8 +90,8 @@ export function ExitOfferModal() {
           Leve seu IcedCar personalizado por menos
         </h2>
         <div className="mt-4">
-          <span className="text-sm text-neutral-400 line-through">{formatBRL(Math.max(PRICE, COMPARE_AT))}</span>
-          <div className="text-4xl font-black text-orange-600">{formatBRL(OFFER_PRICE)}</div>
+          <span className="text-sm text-neutral-400 line-through">{formatBRL(Math.max(price, compareAt))}</span>
+          <div className="text-4xl font-black text-orange-600">{formatBRL(offerPrice)}</div>
           <p className="mt-1 text-sm text-neutral-600">no Pix, válido só nesta visita</p>
         </div>
         <button
@@ -98,7 +99,7 @@ export function ExitOfferModal() {
           onClick={accept}
           className="mt-5 w-full rounded-xl bg-orange-600 px-6 py-3.5 text-base font-bold text-white transition hover:bg-orange-500"
         >
-          Quero por {formatBRL(OFFER_PRICE)}
+          Quero por {formatBRL(offerPrice)}
         </button>
         <button type="button" onClick={() => setOpen(false)} className="mt-3 text-sm text-neutral-500 underline">
           Não, obrigado

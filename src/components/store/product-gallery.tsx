@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { DISCOUNT_PERCENT } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
 import videoAsset from '@/assets/hero-clip.mp4.asset.json'
 import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
@@ -26,6 +26,7 @@ const images: Slide[] = [
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
+  const { discount } = usePricing(false)
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
@@ -125,7 +126,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
         {showDiscount && (
           <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">
-            {'Até ' + DISCOUNT_PERCENT + '% OFF'}
+            {'Até ' + discount + '% OFF'}
           </span>
         )}
 

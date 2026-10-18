@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { getTracking } from '@/lib/utm'
+
 export const MAX_INSTALLMENTS = 3
 export const INSTALLMENT_INTEREST = 0.1
 
@@ -17,13 +20,50 @@ export function pixDiscount(subtotal: number, cardAttempted = false) {
   return Math.round(subtotal * CARD_PIX_DISCOUNT * 100) / 100
 }
 
-/** Preço de venda do IcedCar e preço de referência riscado na vitrine. */
-export const PRICE = 97
-export const COMPARE_AT = 189.9
+export type Pricing = {
+  /** Preço de venda do IcedCar. */
+  price: number
+  /** Preço de referência riscado na vitrine. */
+  compareAt: number
+  /** Preço especial oferecido quando o visitante tenta sair do site (back redirect). */
+  offerPrice: number
+}
 
-/** Desconto exibido nas etiquetas, calculado a partir dos dois preços acima. */
+/** Leads do TikTok veem preço menor; demais origens (Facebook, Google, orgânico etc.) veem o preço cheio. */
+export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
+  tiktok: { price: 97, compareAt: 189.9, offerPrice: 79.9 },
+  default: { price: 179.9, compareAt: 319.9, offerPrice: 137 },
+}
+
+export function getPricing(origin?: string): Pricing {
+  return origin === 'tiktok' ? PRICING_BY_ORIGIN.tiktok : PRICING_BY_ORIGIN.default
+}
+
+/** Todos os preços válidos do produto principal, usados para validar o pedido no servidor. */
+export const VALID_PRODUCT_PRICES: number[] = [
+  PRICING_BY_ORIGIN.tiktok.price,
+  PRICING_BY_ORIGIN.tiktok.offerPrice,
+  PRICING_BY_ORIGIN.default.price,
+  PRICING_BY_ORIGIN.default.offerPrice,
+]
+
+/** Preços da origem padrão — usados em SEO/JSON-LD e no servidor. */
+export const PRICE = PRICING_BY_ORIGIN.default.price
+export const COMPARE_AT = PRICING_BY_ORIGIN.default.compareAt
+export const OFFER_PRICE = PRICING_BY_ORIGIN.default.offerPrice
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
-
-/** Preço especial oferecido quando o visitante tenta sair do site. */
-export const OFFER_PRICE = 89.9
+/** Preços da origem do visitante (TikTok ou padrão), reagindo à oferta de saída. */
+export function usePricing(offerActive: boolean) {
+  const [pricing, setPricing] = useState<Pricing>(PRICING_BY_ORIGIN.default)
+  useEffect(() => {
+    setPricing(getPricing(getTracking().origem))
+  }, [])
+  const price = offerActive ? pricing.offerPrice : pricing.price
+  return {
+    price,
+    compareAt: pricing.compareAt,
+    offerPrice: pricing.offerPrice,
+    discount: Math.round((1 - price / pricing.compareAt) * 100),
+  }
+}
