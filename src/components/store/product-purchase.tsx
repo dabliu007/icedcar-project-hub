@@ -8,8 +8,8 @@ import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
-import { useOfferPrice } from '@/lib/exit-offer'
+import { usePricing } from '@/lib/pricing'
+import { useOfferActive } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -133,8 +133,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const carDone = manual ? customComplete : !!model
   const carLabel = manual ? (customComplete ? customLabel : '') : model
 
-  const PRICE = useOfferPrice(BASE_PRICE)
-  const discount = Math.round((1 - PRICE / COMPARE_AT) * 100)
+  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing(useOfferActive())
 
   useEffect(() => {
     trackEvent('ViewContent', {
