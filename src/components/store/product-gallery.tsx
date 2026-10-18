@@ -2,22 +2,42 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
+import videoAsset from '@/assets/hero-clip.mp4.asset.json'
+import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
-const images = [
-  { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
-  { src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
-  { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
-  { src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
-  { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
+type Slide = { type: 'video' | 'image'; src: string; poster?: string; alt: string }
+
+const images: Slide[] = [
+  // Abre o carrossel: o vídeo do cooler toca sozinho, sem som.
+  {
+    type: 'video',
+    src: videoAsset.url,
+    poster: posterAsset.url,
+    alt: 'Vídeo do Mini Cooler IcedCar em formato de picape RAM, com a tampa aberta e a placa personalizada',
+  },
+  { type: 'image', src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
+  { type: 'image', src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
+  { type: 'image', src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
+  { type: 'image', src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
+  { type: 'image', src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  // O clipe só toca quando é o slide da frente: fora dele fica pausado.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (active === 0) void v.play().catch(() => undefined)
+    else v.pause()
+  }, [active])
 
   function handleScroll() {
     const el = trackRef.current
@@ -34,9 +54,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     setActive(next)
   }
 
+  // Move só a tira de miniaturas, sem deixar a página rolar sozinha.
   useEffect(() => {
-    const thumb = thumbsRef.current?.children[active] as HTMLElement | undefined
-    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+    const strip = thumbsRef.current
+    const thumb = strip?.children[active] as HTMLElement | undefined
+    if (!strip || !thumb) return
+    const target = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2
+    strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
   }, [active])
 
   return (
@@ -46,7 +70,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           ref={trackRef}
           onScroll={handleScroll}
           aria-roledescription="carrossel"
-          aria-label="Fotos do produto"
+          aria-label="Fotos e vídeo do produto"
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {images.map((img, i) => (
@@ -55,17 +79,46 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${images.length}`}
-              className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always"
+              className={cn(
+                'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
+                img.type === 'video' && 'flex items-center justify-center overflow-hidden bg-ink',
+              )}
             >
-              <Image
-                src={img.src || '/placeholder.svg'}
-                alt={img.alt}
-                fill
-                priority={i === 0}
-                loading={i === 0 ? undefined : 'lazy'}
-                sizes="(min-width: 768px) 58vw, 100vw"
-                className="object-cover"
-              />
+              {img.type === 'video' ? (
+                <>
+                  <img
+                    src={img.poster}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
+                  />
+                  <span className="absolute inset-0 bg-ink/40" aria-hidden="true" />
+                  <div className="relative aspect-[960/734] w-full">
+                    <video
+                      ref={videoRef}
+                      src={img.src}
+                      poster={img.poster}
+                      aria-label={img.alt}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      preload="metadata"
+                      className="absolute inset-0 size-full object-cover [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]"
+                    />
+                  </div>
+                </>
+              ) : (
+                <Image
+                  src={img.src || '/placeholder.svg'}
+                  alt={img.alt}
+                  fill
+                  priority={i === 1}
+                  loading={i === 1 ? undefined : 'lazy'}
+                  sizes="(min-width: 768px) 58vw, 100vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           ))}
         </div>
@@ -76,9 +129,11 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           </span>
         )}
 
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-          65 × 40 × 38 cm · cabe 60 latas
-        </span>
+        {active !== 0 && (
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            65 × 40 × 38 cm · cabe 60 latas
+          </span>
+        )}
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
           {active + 1} / {images.length}
         </span>
@@ -109,7 +164,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           <button
             key={img.src}
             type="button"
-            aria-label={`Ver imagem ${i + 1}`}
+            aria-label={`Ver ${img.type === 'video' ? 'vídeo' : 'imagem'} ${i + 1}`}
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
@@ -117,7 +172,16 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
-            <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+            {img.type === 'video' ? (
+              <>
+                <Image src={img.poster || ''} alt="" fill sizes="64px" className="object-cover" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <Play className="size-4 text-white drop-shadow" fill="currentColor" aria-hidden="true" />
+                </span>
+              </>
+            ) : (
+              <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+            )}
           </button>
         ))}
       </div>

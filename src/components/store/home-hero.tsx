@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Check, ShieldCheck, Truck, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Gift, ShieldCheck, Truck, Sparkles } from 'lucide-react'
 import { Stars } from './stars'
 import { formatBRL } from './cart-context'
 import { COMPARE_AT, PRICE as BASE_PRICE } from '@/lib/pricing'
@@ -34,7 +34,7 @@ export function HomeHero() {
           <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">{discount}% OFF</span>
         </div>
         <div className="font-display text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</div>
-        <p className="mt-2 text-sm font-bold text-success">🎁 A PLACA COM SEU NOME É BRINDE!</p>
+        <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-success"><Gift className="size-4 shrink-0" aria-hidden="true" /> A PLACA COM SEU NOME É BRINDE!</p>
         <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-2.5 ring-1 ring-neutral-200">
           <div className="flex shrink-0 -space-x-3">
             {UNBOXING_PHOTOS.slice(0, 3).map((p) => (
@@ -68,9 +68,6 @@ export function HomeHero() {
         >
           Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
         </Link>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-700">
-          <Truck className="size-4 text-success" aria-hidden="true" /> Frete Expresso: receba em até 3 dias úteis após o pagamento
-        </p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-neutral-600">
           <span className="flex items-center gap-1.5"><Truck className="size-4 text-brand" aria-hidden="true" /> Frete grátis Brasil</span>
           <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-brand" aria-hidden="true" /> Compra segura</span>

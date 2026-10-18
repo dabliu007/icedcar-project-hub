@@ -1,4 +1,7 @@
 # Checkout redesign
+# Hero video
+- [x] Add the clip as the first carousel slide with autoplay, pause when swiped away, and verify layout on desktop and mobile.
+
 # TikTok integration
 - [ ] Install Pixel and Events API with deduplication and regional privacy blocking.
 - [ ] Correct privacy, payment, shipping and refund disclosures to match the store.
