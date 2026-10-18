@@ -2,22 +2,35 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
+import videoAsset from '@/assets/hero-clip.mp4.asset.json'
+import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
-const images = [
-  { src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
-  { src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
-  { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
-  { src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
-  { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
+type Slide =
+  | { type: 'video'; src: string; poster: string; alt: string }
+  | { type: 'image'; src: string; alt: string }
+
+const images: Slide[] = [
+  {
+    type: 'video',
+    src: '/hero-clip-test.webm',
+    poster: posterAsset.url,
+    alt: 'Vídeo do Mini Cooler IcedCar em formato de picape RAM, com a tampa aberta e a placa personalizada',
+  },
+  { type: 'image', src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
+  { type: 'image', src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
+  { type: 'image', src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
+  { type: 'image', src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
+  { type: 'image', src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   function handleScroll() {
     const el = trackRef.current
@@ -39,6 +52,18 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
   }, [active])
 
+  // O vídeo abre o carrossel e toca sozinho (sem som). Pausa quando outra imagem entra.
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    if (active === 0) {
+      void video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }, [active])
+
   return (
     <div className="md:sticky md:top-24">
       <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 ring-1 ring-neutral-200">
@@ -55,17 +80,35 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${images.length}`}
-              className="relative aspect-[4/5] w-full shrink-0 snap-center snap-always"
+              className={cn(
+                'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
+                img.type === 'video' && 'bg-ink',
+              )}
             >
-              <Image
-                src={img.src || '/placeholder.svg'}
-                alt={img.alt}
-                fill
-                priority={i === 0}
-                loading={i === 0 ? undefined : 'lazy'}
-                sizes="(min-width: 768px) 58vw, 100vw"
-                className="object-cover"
-              />
+              {img.type === 'video' ? (
+                <video
+                  ref={videoRef}
+                  src={img.src}
+                  poster={img.poster}
+                  aria-label={img.alt}
+                  muted
+                  loop
+                  playsInline
+                  autoPlay
+                  preload="metadata"
+                  className="size-full object-contain"
+                />
+              ) : (
+                <Image
+                  src={img.src || '/placeholder.svg'}
+                  alt={img.alt}
+                  fill
+                  priority={i === 1}
+                  loading={i === 1 ? undefined : 'lazy'}
+                  sizes="(min-width: 768px) 58vw, 100vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           ))}
         </div>
@@ -109,15 +152,23 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           <button
             key={img.src}
             type="button"
-            aria-label={`Ver imagem ${i + 1}`}
+            aria-label={img.type === 'video' ? 'Ver vídeo' : `Ver imagem ${i + 1}`}
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
               'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
+              img.type === 'video' && 'bg-ink',
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
-            <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+            {img.type === 'video' ? (
+              <>
+                <Image src={img.poster} alt="" fill sizes="64px" className="object-contain" />
+                <Play className="absolute inset-0 m-auto size-5 text-white drop-shadow" aria-hidden="true" />
+              </>
+            ) : (
+              <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
+            )}
           </button>
         ))}
       </div>

@@ -68,9 +68,6 @@ export function HomeHero() {
         >
           Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
         </Link>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-700">
-          <Truck className="size-4 text-success" aria-hidden="true" /> Frete Expresso: receba em até 3 dias úteis após o pagamento
-        </p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-neutral-600">
           <span className="flex items-center gap-1.5"><Truck className="size-4 text-brand" aria-hidden="true" /> Frete grátis Brasil</span>
           <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-brand" aria-hidden="true" /> Compra segura</span>
