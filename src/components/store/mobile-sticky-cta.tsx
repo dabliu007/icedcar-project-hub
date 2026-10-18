@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { formatBRL } from './cart-context'
-import { PRICE } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
+import { useOfferActive } from '@/lib/exit-offer'
 
 export function MobileStickyCta() {
+  const { price } = usePricing(useOfferActive())
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -25,7 +27,7 @@ export function MobileStickyCta() {
         className="flex h-12 w-full items-center justify-between rounded-md bg-cta px-4 text-sm font-bold uppercase tracking-wide text-white"
       >
         <span>Personalizar o meu</span>
-        <span className="tabular-nums">{formatBRL(PRICE)}</span>
+        <span className="tabular-nums">{formatBRL(price)}</span>
       </a>
     </div>
   )
