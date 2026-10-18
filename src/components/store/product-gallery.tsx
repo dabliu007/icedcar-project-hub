@@ -2,22 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
-import { Check, ChevronLeft, ChevronRight, Play, Truck } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Stars } from './stars'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
 import videoAsset from '@/assets/hero-clip.mp4.asset.json'
 import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
-type Slide =
-  | { type: 'video'; src: string; poster: string; alt: string }
-  | { type: 'image'; src: string; alt: string }
+type Slide = { type: 'video' | 'image'; src: string; poster?: string; alt: string }
 
 const images: Slide[] = [
-  // Abre o carrossel: vídeo do cooler tocando sozinho, sem som.
+  // Abre o carrossel: o vídeo do cooler toca sozinho, sem som.
   {
     type: 'video',
-    src: '/hero-clip-test.webm',
+    src: videoAsset.url,
     poster: posterAsset.url,
     alt: 'Vídeo do Mini Cooler IcedCar em formato de picape RAM, com a tampa aberta e a placa personalizada',
   },
@@ -33,6 +30,14 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+
+  // O clipe só toca quando é o slide da frente: fora dele fica pausado.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    if (active === 0) void v.play().catch(() => undefined)
+    else v.pause()
+  }, [active])
 
   function handleScroll() {
     const el = trackRef.current
@@ -54,18 +59,6 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
   }, [active])
 
-  // O vídeo abre o carrossel e toca sozinho (sem som). Pausa quando outra imagem entra.
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    video.muted = true
-    if (active === 0) {
-      void video.play().catch(() => {})
-    } else {
-      video.pause()
-    }
-  }, [active])
-
   return (
     <div className="md:sticky md:top-24">
       <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 ring-1 ring-neutral-200">
@@ -73,7 +66,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           ref={trackRef}
           onScroll={handleScroll}
           aria-roledescription="carrossel"
-          aria-label="Fotos do produto"
+          aria-label="Fotos e vídeo do produto"
           className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {images.map((img, i) => (
@@ -84,12 +77,19 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               aria-label={`${i + 1} de ${images.length}`}
               className={cn(
                 'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
-                img.type === 'video' && 'flex flex-col overflow-hidden bg-ink',
+                img.type === 'video' && 'flex items-center justify-center overflow-hidden bg-ink',
               )}
             >
               {img.type === 'video' ? (
                 <>
-                  <div className="relative aspect-[960/734] w-full shrink-0">
+                  <img
+                    src={img.poster}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
+                  />
+                  <span className="absolute inset-0 bg-ink/40" aria-hidden="true" />
+                  <div className="relative aspect-[960/734] w-full">
                     <video
                       ref={videoRef}
                       src={img.src}
@@ -100,33 +100,8 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                       playsInline
                       autoPlay
                       preload="metadata"
-                      className="absolute inset-0 size-full object-cover"
+                      className="absolute inset-0 size-full object-cover [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]"
                     />
-                  </div>
-                  <div className="flex min-h-0 flex-1 flex-col justify-between px-5 pt-4 pb-5">
-                    <div>
-                      <img src="/brand/icedcar-logo-white.svg" alt="IcedCar" className="h-4 w-auto" />
-                      <p className="mt-3 text-lg leading-snug font-extrabold text-white">
-                        A placa com seu nome <span className="text-brand">é brinde</span>
-                      </p>
-                    </div>
-                    <ul className="mt-3 space-y-1.5">
-                      {['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa'].map((h) => (
-                        <li key={h} className="flex items-center gap-2 text-xs font-medium text-white/75">
-                          <Check className="size-3.5 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-3 flex items-end justify-between gap-3">
-                      <p className="flex items-center gap-1.5 text-xs text-white/60">
-                        <Stars className="size-3.5" />
-                        <span className="font-bold text-white">4,9</span> · 661 avaliações
-                      </p>
-                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
-                        <Truck className="size-3.5 text-success" aria-hidden="true" /> Frete grátis Brasil
-                      </p>
-                    </div>
                   </div>
                 </>
               ) : (
@@ -185,19 +160,20 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           <button
             key={img.src}
             type="button"
-            aria-label={img.type === 'video' ? 'Ver vídeo' : `Ver imagem ${i + 1}`}
+            aria-label={`Ver ${img.type === 'video' ? 'vídeo' : 'imagem'} ${i + 1}`}
             aria-current={active === i}
             onClick={() => goTo(i)}
             className={cn(
               'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
-              img.type === 'video' && 'bg-ink',
               active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
             {img.type === 'video' ? (
               <>
-                <Image src={img.poster} alt="" fill sizes="64px" className="object-contain" />
-                <Play className="absolute inset-0 m-auto size-5 text-white drop-shadow" aria-hidden="true" />
+                <Image src={img.poster || ''} alt="" fill sizes="64px" className="object-cover" />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <Play className="size-4 text-white drop-shadow" fill="currentColor" aria-hidden="true" />
+                </span>
               </>
             ) : (
               <Image src={img.src || '/placeholder.svg'} alt="" fill sizes="64px" className="object-cover" />
