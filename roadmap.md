@@ -1,4 +1,7 @@
 # Checkout redesign
+# Current price and personalization update
+- [ ] Set all origins to R$ 147,90 with a R$ 119,90 exit offer and remove the AI preview from personalization; verify pricing and purchase flow.
+
 # Hero video
 - [x] Add the clip as the first carousel slide with autoplay, pause when swiped away, and verify layout on desktop and mobile.
 

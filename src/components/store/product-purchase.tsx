@@ -13,7 +13,6 @@ import { useOfferActive } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import { AiCoolerPreview } from './ai-cooler-preview'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
@@ -132,7 +131,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
 
   const carDone = manual ? customComplete : !!model
-  const carLabel = manual ? (customComplete ? customLabel : '') : model
 
   const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing(useOfferActive())
 
@@ -346,8 +344,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                 })}
               </div>
             </fieldset>
-
-            <AiCoolerPreview car={carLabel} color={color} view={carView} plate="" />
 
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
