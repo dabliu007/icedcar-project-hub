@@ -14,7 +14,7 @@ const images: Slide[] = [
   // Abre o carrossel: o vídeo do cooler toca sozinho, sem som.
   {
     type: 'video',
-    src: videoAsset.url,
+    src: '/hero-clip-test.webm',
     poster: posterAsset.url,
     alt: 'Vídeo do Mini Cooler IcedCar em formato de picape RAM, com a tampa aberta e a placa personalizada',
   },
