@@ -88,14 +88,14 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             >
               {img.type === 'video' ? (
                 <>
-                  <div className="relative min-h-0 flex-1">
+                  <div className="relative flex min-h-0 flex-1 items-center justify-center">
                     <img
                       src={img.poster}
                       alt=""
                       aria-hidden="true"
                       className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
                     />
-                    <span className="absolute inset-0 bg-ink/50" aria-hidden="true" />
+                    <span className="absolute inset-0 bg-ink/45" aria-hidden="true" />
                     <video
                       ref={videoRef}
                       src={img.src}
@@ -106,7 +106,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                       playsInline
                       autoPlay
                       preload="metadata"
-                      className="relative size-full object-contain"
+                      className="relative w-full object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_84%,transparent_100%)]"
                     />
                   </div>
                   <div className="relative shrink-0 border-t border-white/10 px-5 pt-3.5 pb-4">
