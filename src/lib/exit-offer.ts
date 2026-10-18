@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { OFFER_PRICE } from '@/lib/pricing'
 
 const KEY = 'icedcar-oferta-saida'
 const EVENT = 'icedcar-offer-change'
@@ -23,8 +22,8 @@ export function activateOffer() {
   window.dispatchEvent(new Event(EVENT))
 }
 
-/** Retorna o preço da oferta de saída quando o visitante aceitou, senão o preço normal. */
-export function useOfferPrice(base: number) {
+/** Indica se o visitante aceitou a oferta de saída (back redirect). */
+export function useOfferActive() {
   const [active, setActive] = useState(false)
   useEffect(() => {
     const sync = () => setActive(isOfferActive())
@@ -32,5 +31,5 @@ export function useOfferPrice(base: number) {
     window.addEventListener(EVENT, sync)
     return () => window.removeEventListener(EVENT, sync)
   }, [])
-  return active ? OFFER_PRICE : base
+  return active
 }
