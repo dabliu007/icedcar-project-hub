@@ -94,7 +94,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           {copied ? 'Código copiado' : 'Copiar código Pix'}
         </button>
 
+        <div className="flex w-full justify-center">
           <Image
+
             src={pagarMeSeal.url}
             alt="Checkout seguro processado pela Pagar.me"
             width={1200}
