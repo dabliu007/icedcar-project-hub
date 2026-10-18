@@ -347,6 +347,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </div>
             </fieldset>
 
+            <AiCoolerPreview car={carLabel} color={color} view={carView} plate="" />
+
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-snug text-ink">
