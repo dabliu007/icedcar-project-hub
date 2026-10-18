@@ -29,10 +29,10 @@ export type Pricing = {
   offerPrice: number
 }
 
-/** Leads do TikTok veem preço menor; demais origens (Facebook, Google, orgânico etc.) veem o preço cheio. */
+/** Preço e oferta iguais para todas as origens; referências riscadas preservadas. */
 export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
-  tiktok: { price: 97, compareAt: 189.9, offerPrice: 79.9 },
-  default: { price: 179.9, compareAt: 319.9, offerPrice: 137 },
+  tiktok: { price: 147.9, compareAt: 189.9, offerPrice: 119.9 },
+  default: { price: 147.9, compareAt: 319.9, offerPrice: 119.9 },
 }
 
 export function getPricing(origin?: string): Pricing {
