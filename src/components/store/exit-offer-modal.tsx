@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { activateOffer, isOfferActive } from '@/lib/exit-offer'
-import { COMPARE_AT, OFFER_PRICE, PRICE } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 const SHOWN_KEY = 'icedcar-oferta-saida-vista'
@@ -20,6 +20,7 @@ export function ExitOfferModal() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const navigate = useNavigate()
   const armed = useRef(false)
+  const { price, compareAt, offerPrice } = usePricing(false)
 
   useEffect(() => {
     if (BLOCKED.some((p) => pathname.startsWith(p))) return
