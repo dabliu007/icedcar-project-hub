@@ -83,22 +83,31 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               aria-label={`${i + 1} de ${images.length}`}
               className={cn(
                 'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
-                img.type === 'video' && 'bg-ink',
+                img.type === 'video' && 'overflow-hidden bg-ink',
               )}
             >
               {img.type === 'video' ? (
-                <video
-                  ref={videoRef}
-                  src={img.src}
-                  poster={img.poster}
-                  aria-label={img.alt}
-                  muted
-                  loop
-                  playsInline
-                  autoPlay
-                  preload="metadata"
-                  className="size-full object-contain"
-                />
+                <>
+                  <img
+                    src={img.poster}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl"
+                  />
+                  <span className="absolute inset-0 bg-ink/55" aria-hidden="true" />
+                  <video
+                    ref={videoRef}
+                    src={img.src}
+                    poster={img.poster}
+                    aria-label={img.alt}
+                    muted
+                    loop
+                    playsInline
+                    autoPlay
+                    preload="metadata"
+                    className="relative size-full object-contain"
+                  />
+                </>
               ) : (
                 <Image
                   src={img.src || '/placeholder.svg'}
