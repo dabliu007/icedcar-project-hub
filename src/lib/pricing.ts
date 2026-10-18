@@ -18,12 +18,12 @@ export function pixDiscount(subtotal: number, cardAttempted = false) {
 }
 
 /** Preço de venda do IcedCar e preço de referência riscado na vitrine. */
-export const PRICE = 147.9
-export const COMPARE_AT = 319.9
+export const PRICE = 97
+export const COMPARE_AT = 189.9
 
 /** Desconto exibido nas etiquetas, calculado a partir dos dois preços acima. */
 export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
 
 /** Preço especial oferecido quando o visitante tenta sair do site. */
-export const OFFER_PRICE = 129.9
+export const OFFER_PRICE = 89.9
