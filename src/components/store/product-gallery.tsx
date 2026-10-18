@@ -88,14 +88,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             >
               {img.type === 'video' ? (
                 <>
-                  <div className="relative flex min-h-0 flex-1 items-center justify-center">
-                    <img
-                      src={img.poster}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
-                    />
-                    <span className="absolute inset-0 bg-ink/45" aria-hidden="true" />
+                  <div className="relative aspect-[960/734] w-full shrink-0">
                     <video
                       ref={videoRef}
                       src={img.src}
@@ -106,13 +99,26 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                       playsInline
                       autoPlay
                       preload="metadata"
-                      className="relative w-full object-contain [mask-image:linear-gradient(to_bottom,transparent_0%,black_16%,black_84%,transparent_100%)]"
+                      className="absolute inset-0 size-full object-cover"
                     />
                   </div>
-                  <div className="relative shrink-0 border-t border-white/10 px-5 pt-3.5 pb-4">
+                  <div className="flex min-h-0 flex-1 flex-col justify-center px-5 py-4">
                     <img src="/brand/icedcar-logo-white.svg" alt="IcedCar" className="h-4 w-auto" />
-                    <p className="mt-2 text-sm font-bold text-white">A placa com seu nome é brinde</p>
-                    <p className="mt-1 text-xs text-white/60">65 × 40 × 38 cm · cabe 60 latas · gelado por 12h</p>
+                    <p className="mt-3 text-lg leading-snug font-extrabold text-white">
+                      A placa com seu nome <span className="text-brand">é brinde</span>
+                    </p>
+                    <ul className="mt-3 space-y-1.5">
+                      {['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa'].map((h) => (
+                        <li key={h} className="flex items-center gap-2 text-xs font-medium text-white/75">
+                          <Check className="size-3.5 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 flex items-center gap-1.5 text-xs text-white/60">
+                      <Stars className="size-3.5" />
+                      <span className="font-bold text-white">4,9</span> · 661 avaliações
+                    </p>
                   </div>
                 </>
               ) : (
