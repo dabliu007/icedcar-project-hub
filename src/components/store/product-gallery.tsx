@@ -83,30 +83,37 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               aria-label={`${i + 1} de ${images.length}`}
               className={cn(
                 'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
-                img.type === 'video' && 'overflow-hidden bg-ink',
+                img.type === 'video' && 'flex flex-col overflow-hidden bg-ink',
               )}
             >
               {img.type === 'video' ? (
                 <>
-                  <img
-                    src={img.poster}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 size-full scale-125 object-cover opacity-70 blur-2xl"
-                  />
-                  <span className="absolute inset-0 bg-ink/55" aria-hidden="true" />
-                  <video
-                    ref={videoRef}
-                    src={img.src}
-                    poster={img.poster}
-                    aria-label={img.alt}
-                    muted
-                    loop
-                    playsInline
-                    autoPlay
-                    preload="metadata"
-                    className="relative size-full object-contain"
-                  />
+                  <div className="relative min-h-0 flex-1">
+                    <img
+                      src={img.poster}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
+                    />
+                    <span className="absolute inset-0 bg-ink/50" aria-hidden="true" />
+                    <video
+                      ref={videoRef}
+                      src={img.src}
+                      poster={img.poster}
+                      aria-label={img.alt}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      preload="metadata"
+                      className="relative size-full object-contain"
+                    />
+                  </div>
+                  <div className="relative shrink-0 border-t border-white/10 px-5 pt-3.5 pb-4">
+                    <img src="/brand/icedcar-logo-white.svg" alt="IcedCar" className="h-4 w-auto" />
+                    <p className="mt-2 text-sm font-bold text-white">A placa com seu nome é brinde</p>
+                    <p className="mt-1 text-xs text-white/60">65 × 40 × 38 cm · cabe 60 latas · gelado por 12h</p>
+                  </div>
                 </>
               ) : (
                 <Image
