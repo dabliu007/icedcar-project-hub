@@ -136,9 +136,11 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
           </span>
         )}
 
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-          65 × 40 × 38 cm · cabe 60 latas
-        </span>
+        {active !== 0 && (
+          <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-black/60 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            65 × 40 × 38 cm · cabe 60 latas
+          </span>
+        )}
         <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-medium tabular-nums text-white backdrop-blur-sm">
           {active + 1} / {images.length}
         </span>
