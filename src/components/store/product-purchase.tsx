@@ -13,6 +13,7 @@ import { useOfferActive } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
+import { AiCoolerPreview } from './ai-cooler-preview'
 import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
