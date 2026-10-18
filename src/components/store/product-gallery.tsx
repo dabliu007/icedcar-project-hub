@@ -13,6 +13,7 @@ type Slide =
   | { type: 'image'; src: string; alt: string }
 
 const images: Slide[] = [
+  // Abre o carrossel: vídeo do cooler tocando sozinho, sem som.
   {
     type: 'video',
     src: '/hero-clip-test.webm',
