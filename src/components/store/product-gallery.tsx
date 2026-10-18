@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { Stars } from './stars'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
 import videoAsset from '@/assets/hero-clip.mp4.asset.json'
 import posterAsset from '@/assets/hero-poster.webp.asset.json'
