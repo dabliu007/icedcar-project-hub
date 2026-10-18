@@ -63,6 +63,7 @@ export function usePricing(offerActive: boolean) {
   return {
     price,
     compareAt: pricing.compareAt,
+    offerPrice: pricing.offerPrice,
     discount: Math.round((1 - price / pricing.compareAt) * 100),
   }
 }
