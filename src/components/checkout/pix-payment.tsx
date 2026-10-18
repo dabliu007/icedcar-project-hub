@@ -96,7 +96,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
         <div className="w-full rounded-lg border border-neutral-200 bg-white p-4">
           <p className="text-xs font-medium text-neutral-500">Beneficiário</p>
-          <p className="mt-0.5 text-sm font-semibold text-ink">AVANTE CANAIS DIGITAIS LTDA</p>
+          <p className="mt-0.5 text-sm font-semibold text-ink">BRASIL PAY SERVIÇOS LTDA</p>
           <p className="mt-1 text-xs leading-relaxed text-neutral-600">
             Empresa responsável por reter o dinheiro do lojista até que a compra seja entregue, levando segurança para o
             comprador e vendedor.
