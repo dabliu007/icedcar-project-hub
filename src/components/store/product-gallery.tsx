@@ -54,9 +54,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
     setActive(next)
   }
 
+  // Move só a tira de miniaturas, sem deixar a página rolar sozinha.
   useEffect(() => {
-    const thumb = thumbsRef.current?.children[active] as HTMLElement | undefined
-    thumb?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+    const strip = thumbsRef.current
+    const thumb = strip?.children[active] as HTMLElement | undefined
+    if (!strip || !thumb) return
+    const target = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2
+    strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
   }, [active])
 
   return (
