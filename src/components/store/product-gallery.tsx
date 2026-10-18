@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from '@/lib/shims/image'
-import { Check, ChevronLeft, ChevronRight, Play } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Play, Truck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
@@ -103,11 +103,13 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                       className="absolute inset-0 size-full object-cover"
                     />
                   </div>
-                  <div className="flex min-h-0 flex-1 flex-col justify-center px-5 py-4">
-                    <img src="/brand/icedcar-logo-white.svg" alt="IcedCar" className="h-4 w-auto" />
-                    <p className="mt-3 text-lg leading-snug font-extrabold text-white">
-                      A placa com seu nome <span className="text-brand">é brinde</span>
-                    </p>
+                  <div className="flex min-h-0 flex-1 flex-col justify-between px-5 pt-4 pb-5">
+                    <div>
+                      <img src="/brand/icedcar-logo-white.svg" alt="IcedCar" className="h-4 w-auto" />
+                      <p className="mt-3 text-lg leading-snug font-extrabold text-white">
+                        A placa com seu nome <span className="text-brand">é brinde</span>
+                      </p>
+                    </div>
                     <ul className="mt-3 space-y-1.5">
                       {['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa'].map((h) => (
                         <li key={h} className="flex items-center gap-2 text-xs font-medium text-white/75">
@@ -116,10 +118,15 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-3 flex items-center gap-1.5 text-xs text-white/60">
-                      <Stars className="size-3.5" />
-                      <span className="font-bold text-white">4,9</span> · 661 avaliações
-                    </p>
+                    <div className="mt-3 flex items-end justify-between gap-3">
+                      <p className="flex items-center gap-1.5 text-xs text-white/60">
+                        <Stars className="size-3.5" />
+                        <span className="font-bold text-white">4,9</span> · 661 avaliações
+                      </p>
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
+                        <Truck className="size-3.5 text-success" aria-hidden="true" /> Frete grátis Brasil
+                      </p>
+                    </div>
                   </div>
                 </>
               ) : (
