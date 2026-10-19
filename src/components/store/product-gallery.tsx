@@ -30,7 +30,7 @@ const images: Slide[] = [
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
-  const { discount } = usePricing(false)
+  const { discount } = usePricing()
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)

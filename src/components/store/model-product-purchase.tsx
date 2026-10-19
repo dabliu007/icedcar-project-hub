@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useRouter } from '@tanstack/react-router'
 import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
-import { usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
+import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
-import { formatBRL, useCart } from './cart-context'
+import { formatBRL } from './cart-context'
 
 const COLORS = [
   { name: 'Branco', token: 'bg-car-white' }, { name: 'Preto', token: 'bg-car-black' },
@@ -18,9 +16,6 @@ const COLORS = [
 const inputClass = 'h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-cta focus:outline-none focus:ring-1 focus:ring-cta'
 
 export function ModelProductPurchase({ car }: { car: CarPage }) {
-  const { addItem, setOpen } = useCart()
-  const navigate = useNavigate()
-  const router = useRouter()
   const [year, setYear] = useState('')
   const [version, setVersion] = useState('')
   const [view, setView] = useState('')
@@ -29,12 +24,11 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
   const [adding, setAdding] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
-  const { price: PRICE, compareAt: COMPARE_AT, discount: DISCOUNT_PERCENT } = usePricing(useOfferActive())
+  const { price: PRICE, compareAt: COMPARE_AT, discount: DISCOUNT_PERCENT } = usePricing()
 
   useEffect(() => {
     trackEvent('ViewContent', { ...productParams([{ price: PRICE, quantity: 1 }], PRICE), content_name: `IcedCar personalizado ${label}` })
-    void router.preloadRoute({ to: '/checkout' }).catch(() => {})
-  }, [label, router])
+  }, [label])
 
   function buy(event: React.FormEvent) {
     event.preventDefault()
@@ -51,17 +45,9 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
     setError('')
     setAdding(true)
     const vehicle = [label, version.trim(), year].filter(Boolean).join(' ')
-    addItem({
-      title: `IcedCar personalizado ${label}`,
-      description: [vehicle, `Parte do carro: ${view}`, `Cor: ${color}`].filter(Boolean).join(' • '),
-      price: PRICE,
-      image: '/media/icedcar-personalizacao.webp',
-    })
     trackEvent('CustomizeProduct', { content_name: vehicle })
     trackEvent('AddToCart', { ...productParams([{ price: PRICE, quantity: 1 }], PRICE), content_name: `IcedCar personalizado ${label}` })
-    void navigate
-    setOpen(true)
-    setAdding(false)
+    window.location.href = CHECKOUT_URL
   }
 
   return (

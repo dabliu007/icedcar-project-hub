@@ -5,15 +5,13 @@ import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
 import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
-import { formatBRL, useCart } from './cart-context'
+import { formatBRL } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
+import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -112,12 +110,6 @@ function OptionButton({
 }
 
 export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize' }) {
-  const { addItem, setOpen } = useCart()
-  const navigate = useNavigate()
-  const router = useRouter()
-  useEffect(() => {
-    void router.preloadRoute({ to: '/checkout' }).catch(() => {})
-  }, [router])
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
   const model =
     car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
@@ -132,7 +124,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   const carDone = manual ? customComplete : !!model
 
-  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing(useOfferActive())
+  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing()
 
   useEffect(() => {
     trackEvent('ViewContent', {
@@ -148,7 +140,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
     trackEvent('CustomizeProduct', { content_ids: [CONTENT_ID], content_type: 'product', content_name: detail })
   }
 
-  function handleAdd(openCart: boolean) {
+  function handleAdd() {
     let message: string | null = null
     if (manual && !customComplete) message = 'Preencha a marca, o modelo e o ano do seu carro.'
     else if (!manual && !car.brand) message = 'Escolha a marca do seu carro.'
@@ -162,24 +154,11 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       return
     }
     setError(null)
-    addItem({
-      title: PRODUCT_TITLE,
-      description: [
-        manual ? `${customLabel} (sob medida)` : model,
-        `Parte do carro: ${carView}`,
-        `Cor: ${color}`,
-      ]
-        .filter(Boolean)
-        .join(' • '),
-      price: PRICE,
-      customModel: manual,
-    })
     trackEvent('AddToCart', {
       ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
       content_name: PRODUCT_TITLE,
     })
-    void openCart; void navigate
-    setOpen(true)
+    window.location.href = CHECKOUT_URL
   }
 
   return (
@@ -363,7 +342,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
           <button
             id="comprar-cta"
             type="button"
-            onClick={() => handleAdd(true)}
+            onClick={handleAdd}
             className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99]"
           >
             Comprar agora <ArrowRight className="size-5" aria-hidden="true" />

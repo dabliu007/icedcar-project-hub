@@ -31,3 +31,6 @@
 - [x] Add a "Quem Somos" section (team photo, 4+ years story, location) linked from the header menu and the footer.
 - [x] Verify the section renders on desktop and mobile and that the photo loads.
 - [ ] Publish the site so the new section goes live (awaiting user's explicit publish request).
+
+# Checkout externo
+- [x] "Comprar agora" (home, /personalizar e páginas de modelo) leva direto a https://checkout.icecar.com.br/VCCL1O8SDA04; back redirect removido, preço único R$ 247,90.
