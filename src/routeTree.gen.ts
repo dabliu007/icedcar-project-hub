@@ -15,9 +15,11 @@ import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
+import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
@@ -56,6 +58,11 @@ const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
   path: '/api/cooler-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCpfRoute = ApiCpfRouteImport.update({
+  id: '/api/cpf',
+  path: '/api/cpf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiFipeRoute = ApiFipeRouteImport.update({
   id: '/api/fipe',
   path: '/api/fipe',
@@ -69,6 +76,11 @@ const ApiMetaCapiRoute = ApiMetaCapiRouteImport.update({
 const ApiPixRoute = ApiPixRouteImport.update({
   id: '/api/pix',
   path: '/api/pix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTaxaRoute = ApiTaxaRouteImport.update({
+  id: '/api/taxa',
+  path: '/api/taxa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTiktokEventsRoute = ApiTiktokEventsRouteImport.update({
@@ -115,9 +127,11 @@ export interface FileRoutesByFullPath {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
+  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -133,9 +147,11 @@ export interface FileRoutesByTo {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
+  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -152,9 +168,11 @@ export interface FileRoutesById {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
+  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -172,9 +190,11 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/api/cooler-preview'
+    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -190,9 +210,11 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/api/cooler-preview'
+    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -208,9 +230,11 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/api/cooler-preview'
+    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -227,9 +251,11 @@ export interface RootRouteChildren {
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
+  ApiCpfRoute: typeof ApiCpfRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
@@ -282,6 +308,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCoolerPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/cpf': {
+      id: '/api/cpf'
+      path: '/api/cpf'
+      fullPath: '/api/cpf'
+      preLoaderRoute: typeof ApiCpfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/fipe': {
       id: '/api/fipe'
       path: '/api/fipe'
@@ -301,6 +334,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pix'
       fullPath: '/api/pix'
       preLoaderRoute: typeof ApiPixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/taxa': {
+      id: '/api/taxa'
+      path: '/api/taxa'
+      fullPath: '/api/taxa'
+      preLoaderRoute: typeof ApiTaxaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/tiktok-events': {
@@ -373,9 +413,11 @@ const rootRouteChildren: RootRouteChildren = {
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
+  ApiCpfRoute: ApiCpfRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
