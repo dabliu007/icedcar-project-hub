@@ -10,6 +10,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { usePricing } from '@/lib/pricing'
+import { useOfferActive } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -127,7 +128,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   const carDone = manual ? customComplete : !!model
 
-  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing()
+  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing(useOfferActive())
 
   useEffect(() => {
     trackEvent('ViewContent', {
