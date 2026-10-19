@@ -128,7 +128,9 @@ async function POST(request: Request) {
     } catch (error) {
       console.error('[codefy] falling back to assetpay', error instanceof CodefyError ? error.message : error)
     }
-  }  if (isAssetPayConfigured()) {
+  }
+
+  if (isAssetPayConfigured()) {
     try {
       const assetItems = items.map((i) => ({
         title: i.title,
