@@ -18,6 +18,7 @@ import { MetaPixel } from "@/components/meta-pixel";
 import { FraudAlertModal } from "@/components/store/fraud-alert-modal";
 import { captureUtms } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
+import { ExitOfferModal } from "@/components/store/exit-offer-modal";
 
 function NotFoundComponent() {
   return (
@@ -145,6 +146,7 @@ function RootComponent() {
       </CartProvider>
       <MetaPixel />
       <FraudAlertModal />
+      <ExitOfferModal />
       <GoogleAdsTag />
     </QueryClientProvider>
   );
