@@ -11,18 +11,22 @@ import posterAsset from '@/assets/hero-poster.webp.asset.json'
 type Slide = { type: 'video' | 'image'; src: string; poster?: string; alt: string }
 
 const images: Slide[] = [
-  // Abre o carrossel: o vídeo do cooler toca sozinho, sem som.
+  // Fecha o carrossel: o vídeo do cooler toca sozinho, sem som.
+  {
+    type: 'image',
+    src: '/media/icedcar-main.webp',
+    alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada',
+  },
+  { type: 'image', src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
+  { type: 'image', src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
+  { type: 'image', src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
+  { type: 'image', src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
   {
     type: 'video',
     src: videoAsset.url,
     poster: posterAsset.url,
     alt: 'Vídeo do Mini Cooler IcedCar em formato de picape RAM, com a tampa aberta e a placa personalizada',
   },
-  { type: 'image', src: '/media/icedcar-main.webp', alt: 'Mini Cooler IcedCar em formato de picape RAM com bebidas e placa personalizada' },
-  { type: 'image', src: '/media/icedcar-personalizacao.webp', alt: 'Personalização do IcedCar com seu carro e seu nome na placa' },
-  { type: 'image', src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do IcedCar: 45 litros, até 60 latas' },
-  { type: 'image', src: '/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp', alt: 'IcedCar em uso no churrasco' },
-  { type: 'image', src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do IcedCar: 65 × 40 × 38 cm' },
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
