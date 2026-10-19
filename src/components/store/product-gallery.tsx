@@ -5,6 +5,7 @@ import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { usePricing } from '@/lib/pricing'
+import { useOfferActive } from '@/lib/exit-offer'
 import videoAsset from '@/assets/hero-clip.mp4.asset.json'
 import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
@@ -30,7 +31,7 @@ const images: Slide[] = [
 ]
 
 export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean }) {
-  const { discount } = usePricing()
+  const { discount } = usePricing(useOfferActive())
   const [active, setActive] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
