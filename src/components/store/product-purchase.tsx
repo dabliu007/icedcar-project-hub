@@ -8,12 +8,10 @@ import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
+import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import { useNavigate, useRouter } from '@tanstack/react-router'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
