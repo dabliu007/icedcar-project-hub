@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHECKOUT_URL, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
+import { getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
 
 describe('current product pricing', () => {
   it('charges R$ 247,90 for every origin', () => {
@@ -17,9 +17,5 @@ describe('current product pricing', () => {
 
   it('accepts only the current regular product price', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)]).toEqual([247.9])
-  })
-
-  it('sends buyers to the external checkout', () => {
-    expect(CHECKOUT_URL).toBe('https://checkout.icecar.com.br/VCCL1O8SDA04')
   })
 })

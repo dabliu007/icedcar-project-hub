@@ -96,7 +96,40 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  // Asset Pay é o gateway Pix principal; Codefy e Umbrella ficam como reserva.
+  // Codefy é o gateway Pix principal; Asset Pay e Umbrella ficam como reserva.
+  if (isCodefyConfigured()) {
+    try {
+      const tx = await createCodefyPix({
+        amount,
+        description: items.map((i) => `${i.quantity}x ${i.title}`).join(', ').slice(0, 250),
+        originUrl: origin,
+        externalId: orderRef,
+        callbackUrl: `${origin}/api/webhooks/codefy`,
+        customer: {
+          name,
+          email,
+          phone,
+          cpf,
+          address: { street, number: streetNumber, complement, neighborhood, city, state, zip: zipCode },
+        },
+        trackingParameters,
+      })
+      if (tx.pix_code) {
+        return Response.json({
+          transactionId: `cfy_${tx.id}`,
+          orderRef,
+          status: tx.status,
+          amount,
+          pixCode: tx.pix_code,
+          expiresAt: tx.expires_at ?? null,
+        })
+      }
+      console.error('[codefy] transaction without pix code', tx.id, tx.status)
+    } catch (error) {
+      console.error('[codefy] falling back to assetpay', error instanceof CodefyError ? error.message : error)
+    }
+  }
+
   if (isAssetPayConfigured()) {
     try {
       const assetItems = items.map((i) => ({
@@ -130,43 +163,11 @@ async function POST(request: Request) {
       }
       console.error('[assetpay] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[assetpay] falling back to codefy', error instanceof AssetPayError ? error.message : error)
+      console.error('[assetpay] falling back to umbrella', error instanceof AssetPayError ? error.message : error)
     }
   }
 
-  // Codefy é a reserva do Pix; Umbrella fica depois.
-  if (isCodefyConfigured()) {
-    try {
-      const tx = await createCodefyPix({
-        amount,
-        description: items.map((i) => `${i.quantity}x ${i.title}`).join(', ').slice(0, 250),
-        originUrl: origin,
-        externalId: orderRef,
-        callbackUrl: `${origin}/api/webhooks/codefy`,
-        customer: {
-          name,
-          email,
-          phone,
-          cpf,
-          address: { street, number: streetNumber, complement, neighborhood, city, state, zip: zipCode },
-        },
-        trackingParameters,
-      })
-      if (tx.pix_code) {
-        return Response.json({
-          transactionId: `cfy_${tx.id}`,
-          orderRef,
-          status: tx.status,
-          amount,
-          pixCode: tx.pix_code,
-          expiresAt: tx.expires_at ?? null,
-        })
-      }
-      console.error('[codefy] transaction without pix code', tx.id, tx.status)
-    } catch (error) {
-      console.error('[codefy] falling back to umbrella', error instanceof CodefyError ? error.message : error)
-    }
-  }
+
 
 
 
