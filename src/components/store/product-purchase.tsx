@@ -5,10 +5,11 @@ import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
 import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
-import { formatBRL } from './cart-context'
+import { formatBRL, useCart } from './cart-context'
+import { useNavigate } from '@tanstack/react-router'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -120,6 +121,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const [carView, setCarView] = useState('')
   const [color, setColor] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const { addItem } = useCart()
+  const navigate = useNavigate()
 
 
   const carDone = manual ? customComplete : !!model
@@ -158,7 +161,13 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
       content_name: PRODUCT_TITLE,
     })
-    window.location.href = CHECKOUT_URL
+    addItem({
+      title: PRODUCT_TITLE,
+      description: [manual ? customLabel : model, `Parte do carro: ${carView}`, `Cor: ${color}`].filter(Boolean).join(' • '),
+      price: PRICE,
+      image: '/media/icedcar-personalizacao.webp',
+    })
+    void navigate({ to: '/checkout' })
   }
 
   return (
