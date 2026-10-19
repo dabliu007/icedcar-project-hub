@@ -102,7 +102,6 @@ function Page() {
         <TrustMarquee />
         <HowItWorks />
         <TechSpecs />
-        <UnboxingSection />
         <Reviews />
         <WhoWeAre />
         <Comparison />
