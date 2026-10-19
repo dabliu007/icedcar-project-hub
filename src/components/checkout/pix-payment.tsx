@@ -94,6 +94,14 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           {copied ? 'Código copiado' : 'Copiar código Pix'}
         </button>
 
+        <div className="w-full rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-center">
+          <p className="text-xs text-neutral-500">Beneficiário</p>
+          <p className="text-sm font-semibold text-ink">PAGAR.ME PAGAMENTOS S.A.</p>
+          <p className="mt-1 text-xs leading-relaxed text-neutral-600">
+            Empresa responsável por reter o dinheiro do lojista até que a compra seja entregue, levando segurança para o comprador e vendedor.
+          </p>
+        </div>
+
         <div className="flex w-full justify-center">
           <Image
 
