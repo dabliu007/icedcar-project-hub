@@ -49,8 +49,7 @@ export function HomeHero() {
             ))}
           </div>
           <p className="text-xs leading-snug text-neutral-600">
-            <span className="font-bold text-ink">+600 clientes</span> já receberam o seu IcedCar.{' '}
-            <a href="#unboxing" className="font-semibold text-brand underline-offset-2 hover:underline">Ver fotos</a>
+            <span className="font-bold text-ink">+600 clientes</span> já receberam o seu IcedCar.
           </p>
         </div>
         <ul className="mt-4 space-y-2">
