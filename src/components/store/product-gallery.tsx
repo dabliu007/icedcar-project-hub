@@ -40,7 +40,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
   useEffect(() => {
     const v = videoRef.current
     if (!v) return
-    if (active === 0) void v.play().catch(() => undefined)
+    if (active === images.length - 1) void v.play().catch(() => undefined)
     else v.pause()
   }, [active])
 
@@ -118,8 +118,8 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                   src={img.src || '/placeholder.svg'}
                   alt={img.alt}
                   fill
-                  priority={i === 1}
-                  loading={i === 1 ? undefined : 'lazy'}
+                  priority={i === 0}
+                  loading={i === 0 ? undefined : 'lazy'}
                   sizes="(min-width: 768px) 58vw, 100vw"
                   className="object-cover"
                 />
