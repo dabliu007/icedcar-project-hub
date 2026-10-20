@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { getPricing, PRICE, OFFER_PRICE, VALID_PRODUCT_PRICES } from './pricing'
+import { CHECKOUT_URL, getPricing, PRICE, OFFER_PRICE, VALID_PRODUCT_PRICES } from './pricing'
+
+describe('external checkout', () => {
+  it('uses the payment address supplied by the store owner', () => {
+    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/1e352f9c-5d89-4617-b839-de6366d3a9d3')
+  })
+})
 
 describe('current product pricing', () => {
   it('charges R$ 199,90 for every origin', () => {
