@@ -34,4 +34,4 @@
 
 # Checkout externo
 - [x] Back redirect, modal de saída e preço de oferta removidos; quatro testes passaram, preço fixo confirmado com oferta antiga salva e navegação de volta sem interrupções verificada.
-- [x] Compras de /personalizar, páginas de modelo e carrinho usam https://pagamento.icecar.com.br/pay/1e352f9c-5d89-4617-b839-de6366d3a9d3 na mesma aba; preços mantidos, cinco testes passaram e os dois formulários tiveram navegação verificada com destino interceptado (pagamento externo não testado).
+- [x] Compras de /personalizar, páginas de modelo e carrinho usam https://pagamento.icecar.com.br/pay/2255f32b-f24c-4504-b8c4-a8af0f4c78f7 na mesma aba; preços mantidos, cinco testes passaram e os dois formulários tiveram navegação verificada com destino interceptado (pagamento externo não testado).
