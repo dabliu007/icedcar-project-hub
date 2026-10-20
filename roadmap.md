@@ -33,4 +33,4 @@
 - [ ] Publish the site so the new section goes live (awaiting user's explicit publish request).
 
 # Checkout externo
-- [x] "Comprar agora" (home, /personalizar e páginas de modelo) leva direto a https://checkout.icecar.com.br/VCCL1O8SDA04; back redirect removido, preço único R$ 247,90.
+- [ ] Direcionar compras de /personalizar, páginas de modelo e carrinho para https://pagamento.icecar.com.br/pay/1e352f9c-5d89-4617-b839-de6366d3a9d3 na mesma aba; manter preços e oferta existentes e verificar redirecionamentos.

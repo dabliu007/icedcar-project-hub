@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
-import { usePricing } from '@/lib/pricing'
+import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
 import { useOfferActive } from '@/lib/exit-offer'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
-import { formatBRL, useCart } from './cart-context'
-import { useNavigate } from '@tanstack/react-router'
+import { formatBRL } from './cart-context'
 
 const COLORS = [
   { name: 'Branco', token: 'bg-car-white' }, { name: 'Preto', token: 'bg-car-black' },
@@ -18,8 +17,6 @@ const COLORS = [
 const inputClass = 'h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-cta focus:outline-none focus:ring-1 focus:ring-cta'
 
 export function ModelProductPurchase({ car }: { car: CarPage }) {
-  const { addItem } = useCart()
-  const navigate = useNavigate()
   const [year, setYear] = useState('')
   const [version, setVersion] = useState('')
   const [view, setView] = useState('')
@@ -51,13 +48,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
     const vehicle = [label, version.trim(), year].filter(Boolean).join(' ')
     trackEvent('CustomizeProduct', { content_name: vehicle })
     trackEvent('AddToCart', { ...productParams([{ price: PRICE, quantity: 1 }], PRICE), content_name: `IcedCar personalizado ${label}` })
-    addItem({
-      title: `IcedCar personalizado ${label}`,
-      description: [vehicle, `Parte do carro: ${view}`, `Cor: ${color}`].filter(Boolean).join(' • '),
-      price: PRICE,
-      image: '/media/icedcar-personalizacao.webp',
-    })
-    void navigate({ to: '/checkout' })
+    window.location.assign(CHECKOUT_URL)
   }
 
   return (

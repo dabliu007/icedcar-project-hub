@@ -1,7 +1,7 @@
 'use client'
 
 import Image from '@/lib/shims/image'
-import Link from '@/lib/shims/link'
+import { CHECKOUT_URL } from '@/lib/pricing'
 import { Plus, ShoppingBag, X } from 'lucide-react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
@@ -102,13 +102,13 @@ export function CartDrawer() {
               >
                 <Plus className="size-4" /> Adicionar mais uma unidade
               </button>
-              <Link
-                href="/checkout"
+              <a
+                href={CHECKOUT_URL}
                 onClick={() => setOpen(false)}
                 className="mt-2 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
               >
                 Finalizar compra
-              </Link>
+              </a>
               <button
                 type="button"
                 onClick={() => setOpen(false)}

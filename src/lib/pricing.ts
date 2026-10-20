@@ -21,6 +21,7 @@ export function pixDiscount(subtotal: number, cardAttempted = false) {
 }
 
 /** Checkout externo para onde o cliente é levado ao clicar em comprar. */
+export const CHECKOUT_URL = 'https://pagamento.icecar.com.br/pay/1e352f9c-5d89-4617-b839-de6366d3a9d3'
 
 export type Pricing = {
   /** Preço de venda do IcedCar. */
