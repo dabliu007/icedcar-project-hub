@@ -3,7 +3,7 @@ import { CHECKOUT_URL, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing
 
 describe('external checkout', () => {
   it('uses the payment address supplied by the store owner', () => {
-    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/2255f32b-f24c-4504-b8c4-a8af0f4c78f7')
+    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/7110666c-aef2-4460-a2dc-528c981d2af6')
   })
 })
 
