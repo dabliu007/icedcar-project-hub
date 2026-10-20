@@ -96,7 +96,44 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  // Codefy é o gateway Pix principal; Asset Pay e Umbrella ficam como reserva.
+  // Asset Pay é o gateway Pix principal; Codefy e Umbrella ficam como reserva.
+  if (isAssetPayConfigured()) {
+    try {
+      const assetItems = items.map((i) => ({
+        title: i.title,
+        unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price),
+        quantity: i.quantity,
+        externalRef: i.externalRef,
+      }))
+      if (shippingFeeCents > 0) {
+        assetItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
+      }
+      const tx = await createAssetPayPix({
+        amountCents: itemsCents + shippingFeeCents,
+        customer: { name, email, phone, cpf },
+        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state },
+        items: assetItems,
+        postbackUrl: `${origin}/api/webhooks/assetpay`,
+        ip,
+        orderRef,
+        tracking: trackingParameters,
+      })
+      if (tx.pix?.qrcode) {
+        return Response.json({
+          transactionId: `asp_${tx.id}`,
+          orderRef,
+          status: tx.status,
+          amount,
+          pixCode: tx.pix.qrcode,
+          expiresAt: tx.pix.expirationDate ?? null,
+        })
+      }
+      console.error('[assetpay] transaction without pix code', tx.id, tx.status)
+    } catch (error) {
+      console.error('[assetpay] falling back to codefy', error instanceof AssetPayError ? error.message : error)
+    }
+  }
+
   if (isCodefyConfigured()) {
     try {
       const tx = await createCodefyPix({
