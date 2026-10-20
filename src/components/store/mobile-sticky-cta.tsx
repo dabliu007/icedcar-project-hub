@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react'
 import { formatBRL } from './cart-context'
 import { usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
 
 export function MobileStickyCta() {
-  const { price } = usePricing(useOfferActive())
+  const { price } = usePricing()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
