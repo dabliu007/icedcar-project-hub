@@ -3,13 +3,12 @@ import { ArrowRight, Check, Gift, ShieldCheck, Truck, Sparkles } from 'lucide-re
 import { Stars } from './stars'
 import { formatBRL } from './cart-context'
 import { usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
 import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
 
 const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa']
 
 export function HomeHero() {
-  const { price, compareAt, discount } = usePricing(useOfferActive())
+  const { price, compareAt, discount } = usePricing()
   return (
     <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white pt-7 pb-10 md:pt-4">
       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">

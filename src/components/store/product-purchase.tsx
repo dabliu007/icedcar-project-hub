@@ -9,7 +9,6 @@ import { formatBRL } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
-import { useOfferActive } from '@/lib/exit-offer'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -125,7 +124,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   const carDone = manual ? customComplete : !!model
 
-  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing(useOfferActive())
+  const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing()
 
   useEffect(() => {
     trackEvent('ViewContent', {
