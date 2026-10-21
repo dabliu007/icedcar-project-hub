@@ -5,10 +5,11 @@ import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
 import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
-import { formatBRL } from './cart-context'
+import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { CHECKOUT_URL, usePricing } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
+import { useNavigate } from '@tanstack/react-router'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -124,6 +125,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
 
   const carDone = manual ? customComplete : !!model
 
+  const { addItem } = useCart()
+  const navigate = useNavigate()
   const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing()
 
   useEffect(() => {
@@ -158,7 +161,13 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
       content_name: PRODUCT_TITLE,
     })
-    window.location.assign(CHECKOUT_URL)
+    addItem({
+      title: PRODUCT_TITLE,
+      description: [manual ? customLabel : model, carView, `Cor ${color}`].filter(Boolean).join(' · '),
+      price: PRICE,
+      customModel: manual,
+    })
+    void navigate({ to: '/checkout' })
   }
 
   return (
