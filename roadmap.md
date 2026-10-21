@@ -42,4 +42,4 @@
 - [ ] Validar novo par de chaves da Codefy (bloqueado: API responde 401 "Chaves de API inválidas" com a nova secret; aguardando public key atualizada).
 
 # Umbrella Pix
-- [ ] Tornar Umbrella principal, mantendo Codefy e Asset Pay de reserva e o beneficiário Pagar Me; verificar geração do Pix.
+- [x] Umbrella principal, Codefy e Asset Pay de reserva; cinco testes passaram e checkout gerou Pix Umbrella de R$ 228,09 com Pagar Me visível (sem pagamento).
