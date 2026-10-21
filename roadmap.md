@@ -6,9 +6,9 @@
 - [x] Add the clip as the first carousel slide with autoplay, pause when swiped away, and verify layout on desktop and mobile.
 
 # TikTok integration
-- [ ] Install Pixel and Events API with deduplication and regional privacy blocking.
-- [ ] Correct privacy, payment, shipping and refund disclosures to match the store.
-- [ ] Verify events and policies; disclose provider receipt and payment-test limitations.
+- [x] Install Pixel and Events API with deduplication and regional privacy blocking.
+- [x] Correct privacy, payment, shipping and refund disclosures to match the store.
+- [x] Verify events and policies; disclose provider receipt and payment-test limitations.
 
 # Checkout redesign
 - [x] Add the two optional payment offers with uploaded photos, accurate summary and Pix totals; verify selection and removal.
@@ -35,3 +35,8 @@
 # Checkout externo
 - [x] Back redirect, modal de saída e preço de oferta removidos; quatro testes passaram, preço fixo confirmado com oferta antiga salva e navegação de volta sem interrupções verificada.
 - [x] Compras de /personalizar, páginas de modelo e carrinho usam https://pagamento.icecar.com.br/pay/7110666c-aef2-4460-a2dc-528c981d2af6 na mesma aba; preços mantidos, cinco testes passaram e os dois formulários tiveram navegação verificada com destino interceptado (pagamento externo não testado).
+
+# Checkout interno + Codefy
+- [x] Checkout voltou ao fluxo interno: /personalizar, páginas de modelo e carrinho adicionam ao carrinho e navegam para /checkout; testes passaram e navegação verificada.
+- [x] Codefy definida como gateway principal do Pix com Asset Pay e Umbrella de reserva; beneficiário PAGAR.ME na tela do Pix.
+- [ ] Validar novo par de chaves da Codefy (bloqueado: API responde 401 "Chaves de API inválidas" com a nova secret; aguardando public key atualizada).
