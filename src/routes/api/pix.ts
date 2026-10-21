@@ -96,7 +96,59 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  // Codefy é o gateway Pix principal; Asset Pay e Umbrella ficam como reserva.
+  // Tentar Umbrella antes dos gateways de reserva.
+  try {
+    const tx = await createPixTransaction({
+      amountCents: itemsCents + shippingFeeCents,
+      shippingFeeCents,
+      customer: {
+        name,
+        email,
+        phone,
+        cpf,
+        address: {
+          street: text(info.street),
+          streetNumber: text(info.number, 20),
+          complement: text(info.complement),
+          zipCode,
+          neighborhood: text(info.district),
+          city: text(info.city),
+          state,
+        },
+      },
+      items: items.map((i) => ({
+        title: i.title,
+        unitPriceCents: cardAttempted
+          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
+          : toCents(i.price),
+        quantity: i.quantity,
+        externalRef: i.externalRef,
+      })),
+      postbackUrl: `${origin}/api/webhooks/umbrella`,
+      ip,
+      orderRef,
+      tracking: trackingParameters,
+    })
+
+    const pixCode = extractPixCode(tx)
+    if (!pixCode) {
+      console.error('[umbrella] transaction without pix code', tx.id, tx.status)
+      throw new UmbrellaError('O gateway não retornou o código Pix', 502)
+    }
+
+    return Response.json({
+      transactionId: `umb_${tx.id}`,
+      orderRef,
+      status: tx.status,
+      amount: (itemsCents + shippingFeeCents) / 100,
+      pixCode,
+      expiresAt: tx.pix?.expirationDate ?? null,
+    })
+  } catch (error) {
+    console.error('[umbrella] falling back to codefy', error instanceof UmbrellaError ? error.message : error)
+  }
+
+  // Umbrella é o gateway Pix principal; Codefy e Asset Pay ficam como reserva.
   if (isCodefyConfigured()) {
     try {
       const tx = await createCodefyPix({
@@ -163,69 +215,14 @@ async function POST(request: Request) {
       }
       console.error('[assetpay] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[assetpay] falling back to umbrella', error instanceof AssetPayError ? error.message : error)
+      console.error('[assetpay] failed', error instanceof AssetPayError ? error.message : error)
     }
   }
 
-
-
-
-
-
-  try {
-    const tx = await createPixTransaction({
-      amountCents: itemsCents + shippingFeeCents,
-      shippingFeeCents,
-      customer: {
-        name,
-        email,
-        phone,
-        cpf,
-        address: {
-          street: text(info.street),
-          streetNumber: text(info.number, 20),
-          complement: text(info.complement),
-          zipCode,
-          neighborhood: text(info.district),
-          city: text(info.city),
-          state,
-        },
-      },
-      items: items.map((i) => ({
-        title: i.title,
-        unitPriceCents: cardAttempted
-          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
-          : toCents(i.price),
-        quantity: i.quantity,
-        externalRef: i.externalRef,
-      })),
-      postbackUrl: `${origin}/api/webhooks/umbrella`,
-      ip,
-      orderRef,
-      tracking: trackingParameters,
-    })
-
-    const pixCode = extractPixCode(tx)
-    if (!pixCode) {
-      console.error('[umbrella] transaction without pix code', tx.id, tx.status)
-      return Response.json({ error: 'O gateway não retornou o código Pix' }, { status: 502 })
-    }
-
-    return Response.json({
-      transactionId: `umb_${tx.id}`,
-      orderRef,
-      status: tx.status,
-      amount: (itemsCents + shippingFeeCents) / 100,
-      pixCode,
-      expiresAt: tx.pix?.expirationDate ?? null,
-    })
-  } catch (error) {
-    const status = error instanceof UmbrellaError ? error.status : 502
-    return Response.json(
-      { error: 'Não foi possível gerar o Pix agora. Tente novamente.' },
-      { status: status >= 500 ? 502 : 400 },
-    )
-  }
+  return Response.json(
+    { error: 'Não foi possível gerar o Pix agora. Tente novamente.' },
+    { status: 502 },
+  )
 }
 
 export const Route = createFileRoute('/api/pix')({

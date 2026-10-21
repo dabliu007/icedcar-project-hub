@@ -40,3 +40,6 @@
 - [x] Checkout voltou ao fluxo interno: /personalizar, páginas de modelo e carrinho adicionam ao carrinho e navegam para /checkout; testes passaram e navegação verificada.
 - [x] Codefy definida como gateway principal do Pix com Asset Pay e Umbrella de reserva; beneficiário PAGAR.ME na tela do Pix.
 - [ ] Validar novo par de chaves da Codefy (bloqueado: API responde 401 "Chaves de API inválidas" com a nova secret; aguardando public key atualizada).
+
+# Umbrella Pix
+- [x] Umbrella principal, Codefy e Asset Pay de reserva; cinco testes passaram e checkout gerou Pix Umbrella de R$ 228,09 com Pagar Me visível (sem pagamento).
