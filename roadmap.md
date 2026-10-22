@@ -45,4 +45,4 @@
 - [x] Umbrella principal, Codefy e Asset Pay de reserva; cinco testes passaram e checkout gerou Pix Umbrella de R$ 228,09 com Pagar Me visível (sem pagamento).
 
 # Retorno à Codefy
-- [ ] Voltar a Codefy como principal, com Umbrella e Asset Pay de reserva, mantendo Pagar Me; verificar prioridade do Pix.
+- [x] Codefy principal, Umbrella e Asset Pay de reserva, mantendo Pagar Me; dois testes passaram e API gerou Pix Codefy de R$ 228,09, sem pagamento.
