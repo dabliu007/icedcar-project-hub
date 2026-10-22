@@ -14,8 +14,8 @@ import { Route } from './pix'
 
 afterEach(() => vi.resetAllMocks())
 
-it('uses Umbrella first and keeps its provider ID for payment confirmation', async () => {
-  gateways.umbrella.mockResolvedValue({ id: 'umbrella-test', status: 'WAITING_PAYMENT', pix: { qrcode: 'test-pix' } })
+it('uses Codefy first and keeps its provider ID for payment confirmation', async () => {
+  gateways.codefy.mockResolvedValue({ id: 'codefy-test', status: 'PENDING', pix_code: 'test-pix' })
   const route = Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }
   const response = await route.server.handlers.POST({ request: new Request('https://www.icecar.com.br/api/pix', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
@@ -24,8 +24,8 @@ it('uses Umbrella first and keeps its provider ID for payment confirmation', asy
     }),
   }) })
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({ transactionId: 'umb_umbrella-test', pixCode: 'test-pix', amount: 228.09 })
-  expect(gateways.umbrella).toHaveBeenCalledOnce()
-  expect(gateways.codefy).not.toHaveBeenCalled()
+  expect(await response.json()).toMatchObject({ transactionId: 'cfy_codefy-test', pixCode: 'test-pix', amount: 228.09 })
+  expect(gateways.codefy).toHaveBeenCalledOnce()
+  expect(gateways.umbrella).not.toHaveBeenCalled()
   expect(gateways.assetpay).not.toHaveBeenCalled()
 })
