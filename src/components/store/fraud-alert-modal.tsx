@@ -10,7 +10,7 @@ const ALLOWED_PATHS = ['/', '/rastreio', '/politicas/reembolso', '/politicas/ent
 export function FraudAlertModal() {
   const [open, setOpen] = useState(false)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const allowed = ALLOWED_PATHS.includes(pathname.replace(/\/$/, ''))
+  const allowed = ALLOWED_PATHS.includes(pathname.replace(/\/+$/, '') || '/')
 
   useEffect(() => {
     if (typeof window === 'undefined' || !allowed) {
