@@ -183,7 +183,10 @@ export function CheckoutFlow() {
   }
 
   // O aviso de pagamento assegurado pela Pagar.me abre antes de qualquer Pix ser gerado.
-  const submitCheckout = () => setPixNotice(true)
+  const submitCheckout = () => {
+    setPixNotice(true)
+    void handlePay('pix')
+  }
 
   return (
     <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
@@ -218,14 +221,8 @@ export function CheckoutFlow() {
           }}
         />
       )}
-      {pixNotice && !pixCharge && !confirmed && (
-        <PixSecurityModal
-          onConfirm={() => {
-            setPixNotice(false)
-            void handlePay('pix')
-          }}
-          onCancel={() => setPixNotice(false)}
-        />
+      {pixNotice && pixCharge && !confirmed && (
+        <PixSecurityModal onConfirm={() => setPixNotice(false)} onCancel={() => setPixNotice(false)} />
       )}
       {confirmed ? null : pixCharge ? (
         <div className="mx-auto w-full max-w-lg px-5 py-10">

@@ -82,14 +82,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
             onClick={onConfirm}
             className="h-12 w-full rounded-lg bg-primary text-sm font-bold uppercase text-primary-foreground transition-colors hover:bg-checkout-accent-hover"
           >
-            Entendi, gerar meu Pix
-          </button>
-          <button
-            type="button"
-            onClick={onCancel}
-            className="h-11 w-full rounded-lg border border-border text-sm font-semibold text-muted-foreground transition-colors hover:bg-checkout-page"
-          >
-            Voltar
+            Entendi, ver meu Pix
           </button>
         </div>
       </div>
