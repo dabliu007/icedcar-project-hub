@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CreditCard, Gift, Loader2, Lock, ShieldCheck } from 'lucide-react'
+import { CreditCard, Gift, Loader2, Lock, MessageCircle, ShieldCheck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { cn } from '@/lib/utils'
 import { Field } from './field'
@@ -126,6 +126,14 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
       )}
 
       <OrderBumps selected={selectedBumps} onToggle={onToggleBump} disabled={loading} />
+
+      <div className="flex gap-3 rounded-lg border border-success/30 bg-success/5 p-4">
+        <MessageCircle className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
+        <p className="min-w-0 text-sm leading-6 text-foreground">
+          Após a sua compra você será redirecionado para o <span className="font-bold text-success">WhatsApp de Projetos</span> para fazer a
+          personalização junto com a nossa Equipe, você acompanha a montagem em tempo real através de vídeos e ligação.
+        </p>
+      </div>
 
       <div className="flex gap-3">
         {onBack && <BackButton onClick={onBack} />}
