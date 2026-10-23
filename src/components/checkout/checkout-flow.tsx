@@ -1,7 +1,8 @@
 'use client'
 
 import { useNavigate } from '@tanstack/react-router'
-import { pixDiscount } from '@/lib/pricing'
+import { BACK_REDIRECT_PRICE, pixDiscount } from '@/lib/pricing'
+import { BackRedirectModal } from './back-redirect-modal'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -33,7 +34,7 @@ import { ORDER_BUMP_IMAGES } from './order-bumps'
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, setMainPrice } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [step, setStep] = useState<1 | 2 | 3>(1)
@@ -65,6 +66,23 @@ export function CheckoutFlow() {
       image: ORDER_BUMP_IMAGES[id],
     })
   }
+
+  // Back redirect: ao tentar voltar, oferece o cooler pelo preço especial (uma vez).
+  const [backOffer, setBackOffer] = useState(false)
+  const backUsedRef = useRef(false)
+  const hasCooler = items.some((item) => !item.productId)
+  useEffect(() => {
+    if (!hasCooler || backUsedRef.current) return
+    window.history.pushState({ backOffer: true }, '')
+    const onPop = () => {
+      if (backUsedRef.current) return
+      backUsedRef.current = true
+      setBackOffer(true)
+      window.history.pushState({ backOffer: true }, '')
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [hasCooler])
 
   const initiatedRef = useRef(false)
   useEffect(() => {
@@ -185,6 +203,20 @@ export function CheckoutFlow() {
             {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
+      )}
+      {backOffer && !pixCharge && !confirmed && (
+        <BackRedirectModal
+          price={items.find((item) => !item.productId)?.price ?? BACK_REDIRECT_PRICE}
+          offerPrice={BACK_REDIRECT_PRICE}
+          onAccept={() => {
+            setMainPrice(BACK_REDIRECT_PRICE)
+            setBackOffer(false)
+          }}
+          onLeave={() => {
+            setBackOffer(false)
+            window.history.go(-2)
+          }}
+        />
       )}
       {pixNotice && !pixCharge && !confirmed && (
         <PixSecurityModal
