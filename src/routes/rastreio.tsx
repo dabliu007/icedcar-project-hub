@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, ChevronRight, Clock3, Mail, PackageCheck, ShieldAlert, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowLeft, ChevronRight, Clock3, Mail, PackageCheck, ShieldCheck, Truck } from 'lucide-react'
 import { OrderTracking } from '@/components/store/order-tracking'
 import { SiteFooter } from '@/components/store/site-footer'
 import { STORE_INFO } from '@/lib/policies'
