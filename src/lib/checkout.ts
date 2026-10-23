@@ -1,6 +1,6 @@
 import { getTracking, UTM_KEYS, type Tracking } from './utm'
 
-export const CHECKOUT_URL = 'https://pagamento.icecar.com.br/pay/58d94541-9ae3-45d6-9926-51f7737918a5'
+export const CHECKOUT_URL = 'https://pagamento.icecar.com.br/pay/d8fc4646-cf20-43ad-a45d-c1cd8ad4532d'
 
 export function getCheckoutUrl(tracking: Tracking): string {
   const url = new URL(CHECKOUT_URL)
