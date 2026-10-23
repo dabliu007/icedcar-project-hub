@@ -98,7 +98,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           <p className="text-xs text-neutral-500">Beneficiário</p>
           <p className="text-sm font-semibold text-ink">PAGAR.ME PAGAMENTOS S.A.</p>
           <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-            Empresa responsável por reter o dinheiro do lojista até que a compra seja entregue, levando segurança para o comprador e vendedor.
+            A Pagar.me é nossa intermediadora de pagamentos e é uma empresa segura do grupo Stone. Ela retém o dinheiro do lojista até que a compra seja entregue, levando segurança para o comprador e vendedor.
           </p>
         </div>
 
