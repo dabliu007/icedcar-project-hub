@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 
 const GOOGLE_ADS_ID = 'AW-18514126903'
+const NEW_GOOGLE_ADS_ID = 'AW-18476760520'
 const PURCHASE_CONVERSION = 'AW-18514126903/IS-FCPSYr50dELfQnPxE'
 
 type GtagFn = (...args: unknown[]) => void
@@ -13,7 +14,7 @@ function ensureGtag(): GtagFn {
     // gtag.js only processes `arguments` objects, exactly like the official snippet.
     w.gtag = function gtag() {
       // eslint-disable-next-line prefer-rest-params
-      w.dataLayer!.push(arguments)
+      w.dataLayer?.push(arguments)
     } as GtagFn
   }
   return w.gtag
@@ -48,6 +49,7 @@ export function GoogleAdsTag() {
     }
     gtag('js', new Date())
     gtag('config', GOOGLE_ADS_ID)
+    gtag('config', NEW_GOOGLE_ADS_ID)
   }, [])
 
   return null
