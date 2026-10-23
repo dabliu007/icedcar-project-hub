@@ -4,6 +4,7 @@ import Image from '@/lib/shims/image'
 import { Plus, ShoppingBag, X } from 'lucide-react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
+import { openCheckout } from '@/lib/checkout'
 
 export function CartDrawer() {
   const { items, isOpen, setOpen, removeItem, subtotal, count } = useCart()
@@ -105,7 +106,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={() => {
                   setOpen(false)
-                  void navigate({ to: '/checkout' })
+                  openCheckout()
                 }}
                 className="mt-2 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
               >
