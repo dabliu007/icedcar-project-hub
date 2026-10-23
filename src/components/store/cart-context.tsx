@@ -33,6 +33,7 @@ type CartContextValue = {
   incrementItem: (id: string) => void
   decrementItem: (id: string) => void
   clear: () => void
+  setMainPrice: (price: number) => void
   setOpen: (open: boolean) => void
 }
 
@@ -60,6 +61,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const clear = useCallback(() => setItems([]), [])
+  const setMainPrice = useCallback((price: number) => {
+    setItems((prev) => prev.map((i) => (i.productId ? i : { ...i, price })))
+  }, [])
 
   const value = useMemo(() => {
     const shipping = getShippingOption(shippingId)
@@ -73,6 +77,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       incrementItem,
       decrementItem,
       clear,
+      setMainPrice,
       shipping,
       extraDays: items.some((i) => i.customModel) ? CUSTOM_MODEL_EXTRA_DAYS : 0,
       setShipping,
@@ -82,7 +87,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       total: subtotal > 0 ? subtotal + shipping.price : 0,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
     }
-  }, [items, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, shippingId, cep])
+  }, [items, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
@@ -103,6 +108,7 @@ const EMPTY_CART: CartContextValue = {
   incrementItem: () => {},
   decrementItem: () => {},
   clear: () => {},
+  setMainPrice: () => {},
   setOpen: () => {},
 }
 
