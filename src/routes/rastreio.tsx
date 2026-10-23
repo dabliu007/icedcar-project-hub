@@ -26,12 +26,6 @@ function TrackingPage() {
       </header>
       <main className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-20">
         <nav aria-label="Navegação estrutural" className="flex items-center gap-2 py-6 text-xs text-muted-foreground"><Link to="/" className="hover:text-cta">Início</Link><ChevronRight className="size-3" /><span aria-current="page">Rastrear pedido</span></nav>
-        <section aria-label="Aviso importante sobre golpes" className="mb-8 grid gap-3 rounded-xl border border-car-red/30 bg-car-red/5 p-4 sm:p-5">
-          <p className="flex items-center gap-2 text-sm font-bold text-car-red sm:text-base"><ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes</p>
-          <p className="text-sm leading-relaxed text-neutral-700">Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.</p>
-          <p className="text-sm leading-relaxed text-neutral-700">Se você não comprou através do <a href="https://www.icecar.com.br" className="font-semibold text-car-red hover:underline">www.icecar.com.br</a> infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.</p>
-          <p className="text-sm leading-relaxed text-neutral-700">As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.</p>
-        </section>
         <section className="border-b border-border pb-8 sm:pb-10">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase text-cta"><Truck className="size-4" /> Sua entrega IcedCar</p>
           <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Onde está seu IcedCar?</h1>
