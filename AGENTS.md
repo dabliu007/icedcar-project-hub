@@ -27,3 +27,4 @@
 - TikTok uses a shared regional/opt-out gate and allowlisted event mapping; Purchase requires gateway confirmation, original payment time and a transaction-stable ID, preventing generated Pix codes from counting as sales.
 
 - The Pix endpoint tries the primary gateway before configured fallback gateways and retains provider-prefixed transaction IDs and matching webhooks; status lookup must use the provider that created the transaction.
+- Google Ads accounts share one global gtag loader; configure additional accounts without replacing existing purchase conversion destinations, since conversion labels are account-specific.
