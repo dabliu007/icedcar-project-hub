@@ -9,7 +9,7 @@ import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { usePricing } from '@/lib/pricing'
-import { useNavigate } from '@tanstack/react-router'
+import { openCheckout } from '@/lib/checkout'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -126,7 +126,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const carDone = manual ? customComplete : !!model
 
   const { addItem } = useCart()
-  const navigate = useNavigate()
   const { price: PRICE, compareAt: COMPARE_AT, discount } = usePricing()
 
   useEffect(() => {
@@ -167,7 +166,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
       price: PRICE,
       customModel: manual,
     })
-    void navigate({ to: '/checkout' })
+    openCheckout()
   }
 
   return (
