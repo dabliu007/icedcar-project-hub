@@ -14,6 +14,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
+import { Route as TaxaAlfandegariaRouteImport } from './routes/taxa-alfandegaria'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
@@ -51,6 +52,11 @@ const PersonalizarRoute = PersonalizarRouteImport.update({
 const RastreioRoute = RastreioRouteImport.update({
   id: '/rastreio',
   path: '/rastreio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TaxaAlfandegariaRoute = TaxaAlfandegariaRouteImport.update({
+  id: '/taxa-alfandegaria',
+  path: '/taxa-alfandegaria',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
@@ -146,6 +153,7 @@ export interface FileRoutesByTo {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
@@ -167,6 +175,7 @@ export interface FileRoutesById {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/taxa-alfandegaria'
     | '/api/cooler-preview'
     | '/api/cpf'
     | '/api/fipe'
@@ -209,6 +219,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/taxa-alfandegaria'
     | '/api/cooler-preview'
     | '/api/cpf'
     | '/api/fipe'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/taxa-alfandegaria'
     | '/api/cooler-preview'
     | '/api/cpf'
     | '/api/fipe'
@@ -250,6 +262,7 @@ export interface RootRouteChildren {
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
+  TaxaAlfandegariaRoute: typeof TaxaAlfandegariaRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiCpfRoute: typeof ApiCpfRoute
   ApiFipeRoute: typeof ApiFipeRoute
@@ -299,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/rastreio'
       fullPath: '/rastreio'
       preLoaderRoute: typeof RastreioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/taxa-alfandegaria': {
+      id: '/taxa-alfandegaria'
+      path: '/taxa-alfandegaria'
+      fullPath: '/taxa-alfandegaria'
+      preLoaderRoute: typeof TaxaAlfandegariaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/cooler-preview': {
@@ -412,6 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
+  TaxaAlfandegariaRoute: TaxaAlfandegariaRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiCpfRoute: ApiCpfRoute,
   ApiFipeRoute: ApiFipeRoute,
