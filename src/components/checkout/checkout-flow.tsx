@@ -40,6 +40,7 @@ export function CheckoutFlow() {
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
+  const [pixNotice, setPixNotice] = useState(false)
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
   // Desconto de 5% no Pix só depois de o cliente tentar pagar no cartão.
@@ -163,7 +164,8 @@ export function CheckoutFlow() {
     goToStep(3)
   }
 
-  const submitCheckout = () => handlePay('pix')
+  // O aviso de pagamento assegurado pela Pagar.me abre antes de qualquer Pix ser gerado.
+  const submitCheckout = () => setPixNotice(true)
 
   return (
     <div className="checkout-theme min-h-dvh bg-checkout-page text-foreground">
@@ -183,6 +185,15 @@ export function CheckoutFlow() {
             {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
+      )}
+      {pixNotice && !pixCharge && !confirmed && (
+        <PixSecurityModal
+          onConfirm={() => {
+            setPixNotice(false)
+            void handlePay('pix')
+          }}
+          onCancel={() => setPixNotice(false)}
+        />
       )}
       {confirmed ? null : pixCharge ? (
         <div className="mx-auto w-full max-w-lg px-5 py-10">
