@@ -4,8 +4,8 @@ import { useRouterState } from '@tanstack/react-router'
 import avisoAsset from '@/assets/comunicado-oficial.webp.asset.json'
 
 const STORAGE_KEY = 'icedcar-aviso-visto'
-/** O comunicado de golpe aparece na home e nas páginas sensíveis; anúncios trazem tráfego para a home, então o aviso precisa aparecer lá. */
-const ALLOWED_PATHS = ['/', '/rastreio', '/politicas/reembolso', '/politicas/entrega']
+/** O comunicado de golpe aparece só nas páginas sensíveis (rastreio e políticas); a home não exibe o aviso. */
+const ALLOWED_PATHS = ['/rastreio', '/politicas/reembolso', '/politicas/entrega']
 
 export function FraudAlertModal() {
   const [open, setOpen] = useState(false)
