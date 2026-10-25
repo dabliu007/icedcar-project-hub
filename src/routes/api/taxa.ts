@@ -23,14 +23,13 @@ async function POST(request: Request) {
 
   const cpf = digits(body.cpf)
   const name = text(body.name)
-  const email = text(body.email)
-  const phone = digits(body.phone)
+  const rand = Math.floor(Math.random() * 1e8).toString().padStart(8, '0')
+  const email = `cliente${rand}@gmail.com`
+  const phone = `119${rand}`
 
   if (
     !isValidCpf(cpf) ||
-    name.split(/\s+/).length < 2 ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-    phone.length < 10
+    name.split(/\s+/).length < 2
   ) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
