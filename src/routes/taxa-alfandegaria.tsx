@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { AlertTriangle, ArrowLeft, CalendarDays, MapPin, PackageCheck, ShieldCheck, User } from 'lucide-react'
+import { AlertTriangle, Check, Clock, ArrowLeft, CalendarDays, MapPin, PackageCheck, ShieldCheck, User } from 'lucide-react'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CustomsFeePayment } from '@/components/store/customs-fee-payment'
 import { getTrackingSession } from '@/lib/tracking-session'
@@ -9,6 +9,18 @@ import { formatBRL } from '@/components/store/cart-context'
 
 const title = 'Taxa alfandegária do seu pedido | IcedCar'
 const description = 'Veja a situação do envio do seu pedido IcedCar e gere o Pix da taxa alfandegária para liberar a entrega.'
+
+const ROUTE_STEPS = [
+  'Pedido Criado',
+  'Pedido Despachado (Navegantes)',
+  'Pedido entrou no Centro de Distribuição de Joinville',
+  'Pedido saiu para o Centro de Distribuição em Curitiba',
+  'Pedido Chegou ao CD Curitiba',
+  'Pedido Retido no setor de embaraço aduaneiro',
+  'Aguardando Pagamento da Taxa',
+  'Pedido Liberado para ser entregue em até 48h úteis',
+]
+const CURRENT_STEP = 6
 
 export const Route = createFileRoute('/taxa-alfandegaria')({
   head: () => ({
@@ -52,6 +64,28 @@ function CustomsFeePage() {
               <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Data de nascimento</dt><dd className="mt-1 text-base font-semibold">{session.birthDate}</dd></div></div>
               <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Local atual da encomenda</dt><dd className="mt-1 text-base font-semibold">Alfândega de Curitiba (PR)</dd></div></div>
             </dl>
+            <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 sm:p-5">
+              <img src="/media/icedcar-main.webp" alt="Ice Cooler Personalizado 45L" width={80} height={80} className="size-20 shrink-0 rounded-lg object-cover" />
+              <div className="min-w-0"><p className="text-xs font-medium text-muted-foreground">Produto</p><p className="mt-1 text-base font-bold">Ice Cooler Personalizado 45L</p><p className="mt-1 text-xs text-muted-foreground">Quantidade: 1</p></div>
+            </div>
+            <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="text-base font-bold">Rota da entrega</h2>
+              <ol className="mt-4">
+                {ROUTE_STEPS.map((step, i) => {
+                  const done = i < CURRENT_STEP
+                  const current = i === CURRENT_STEP
+                  return (
+                    <li key={step} className="relative flex gap-3 pb-5 last:pb-0">
+                      {i < ROUTE_STEPS.length - 1 && <span aria-hidden="true" className={`absolute left-[11px] top-6 h-[calc(100%-1.25rem)] w-0.5 ${done ? 'bg-success' : 'bg-border'}`} />}
+                      <span className={`relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full ${done ? 'bg-success text-white' : current ? 'bg-amber-500 text-white' : 'border-2 border-border bg-background'}`}>
+                        {done ? <Check className="size-3.5" /> : current ? <Clock className="size-3.5" /> : null}
+                      </span>
+                      <span className={`pt-0.5 text-sm ${done ? 'font-medium' : current ? 'font-bold text-amber-700' : 'text-muted-foreground'}`}>{step}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+            </section>
             <div className="rounded-xl border border-car-red/30 bg-car-red/5 p-5 sm:p-6">
               <p className="flex items-center gap-2 text-sm font-bold text-car-red"><PackageCheck className="size-5 shrink-0" /> Por que meu pedido está parado?</p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-700">Seu produto é importado e fica armazenado no galpão do Porto de Navegantes (SC). Durante o envio, a encomenda ficou retida na alfândega de Curitiba (PR), por onde o produto é despachado. Por esse motivo, é necessário o pagamento da taxa alfandegária para a liberação e a continuidade da entrega.</p>
