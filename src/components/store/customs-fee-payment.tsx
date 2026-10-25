@@ -2,15 +2,11 @@
 
 import { useState, type FormEvent } from 'react'
 import { Loader2, Lock, PackageCheck, Truck } from 'lucide-react'
-import { Field } from '@/components/checkout/field'
-import { maskPhone } from '@/lib/checkout'
 import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
 import { PixPayment, type PixCharge } from '@/components/checkout/pix-payment'
 
 export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) {
-  const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
   const [error, setError] = useState<string | undefined>()
   const [loading, setLoading] = useState(false)
   const [charge, setCharge] = useState<PixCharge | null>(null)
@@ -18,21 +14,13 @@ export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) 
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError('Informe um e-mail válido')
-      return
-    }
-    if (phone.replace(/\D/g, '').length < 10) {
-      setError('Informe um telefone válido')
-      return
-    }
     setError(undefined)
     setLoading(true)
     try {
       const response = await fetch('/api/taxa', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cpf, name, email, phone }),
+        body: JSON.stringify({ cpf, name }),
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error ?? 'Não foi possível gerar o Pix.')
@@ -74,32 +62,10 @@ export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) 
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         Pague a taxa via Pix para liberar sua encomenda na alfândega e ela seguir viagem até você.
       </p>
+      <p className="mt-3 rounded-lg bg-success/10 p-3 text-sm font-semibold text-success">
+        Após o pagamento em até 48h úteis o produto é entregue ao destinatário final.
+      </p>
       <form onSubmit={handleSubmit} noValidate className="mt-5 flex flex-col gap-4">
-        <Field
-          id="taxa-email"
-          label="E-mail"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          placeholder="voce@email.com"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value)
-            setError(undefined)
-          }}
-        />
-        <Field
-          id="taxa-phone"
-          label="Telefone (WhatsApp)"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="(00) 00000-0000"
-          value={phone}
-          onChange={(e) => {
-            setPhone(maskPhone(e.target.value))
-            setError(undefined)
-          }}
-        />
         {error && (
           <p role="alert" className="text-sm text-destructive">
             {error}
