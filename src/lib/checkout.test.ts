@@ -3,7 +3,7 @@ import { CHECKOUT_URL, getCheckoutUrl } from './checkout'
 
 describe('external checkout', () => {
   it('uses the requested payment destination', () => {
-    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/cfbeaa53-92b5-441a-8f7a-3001f32770bf')
+    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/8a2881df-750f-47b9-a488-81d2b11d353c')
     expect(getCheckoutUrl({})).toBe(CHECKOUT_URL)
   })
 
