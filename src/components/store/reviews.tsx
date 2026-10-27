@@ -182,7 +182,7 @@ const reviews = [
   },
   {
     name: 'César Augusto',
-    car: 'Chevrolet S10',
+    car: 'RAM 3500',
     image: ram3500Unboxing.url,
     text: 'O suporte e a atenção da equipe fazem toda diferença. Corrigiram um detalhe da arte sem cobrar nada.',
   },
@@ -195,12 +195,12 @@ const reviews = [
   {
     name: 'Alex Sandro',
     car: 'VW Gol',
-    image: '/media/testimonials/eecd29bf-1ceb-4dfc-87ae-82681000cc9c.webp',
+    image: fusca.url,
     text: 'Chegou embalado com plástico bolha por toda parte, nada de amassado. Produto chegou perfeito.',
   },
   {
     name: 'Caio Vitor',
-    car: 'Ford Ranger',
+    car: 'Honda Civic',
     image: '/media/testimonials/2a3cdf57-cbe1-4ede-9f7e-a1a8c267e367.webp',
     text: 'A placa com meu nome virou meu novo xodró kkk. Tiro foto com o cooler toda vez que sai pra roda.',
   },
@@ -212,7 +212,7 @@ const reviews = [
   },
   {
     name: 'Samuel Duarte',
-    car: 'Jeep Renegade',
+    car: 'BMW X1',
     image: bmwX1.url,
     text: 'Fui o primeiro do meu grupo de amigos a comprar e hoje somos 4 com cooler personalizado kkk.',
   },
@@ -230,13 +230,13 @@ const reviews = [
   },
   {
     name: 'Marcelo Tavares',
-    car: 'Nissan Frontier',
+    car: 'Toyota Hilux',
     image: hiluxSrx.url,
     text: 'Já é o segundo que compro, agora pro meu cunhado. Nunca decepciona, qualidade sempre a mesma.',
   },
   {
     name: 'Otávio Bastos',
-    car: 'Porsche 911',
+    car: 'RAM 3500',
     image: ram3500.url,
     text: 'Exposição na vitrine da lanchonete e o cooler em cima do balcão kkk. Movimenta mais que promoção.',
   },
