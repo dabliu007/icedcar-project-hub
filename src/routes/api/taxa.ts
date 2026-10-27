@@ -48,7 +48,7 @@ async function POST(request: Request) {
       amountCents: toCents(amount),
       customer: { name, email, phone, cpf },
       address: DEFAULT_ADDRESS,
-      items: [{ title: 'Taxa de liberação alfandegária', unitPriceCents: toCents(amount), quantity: 1, externalRef: 'taxa' }],
+      items: [{ title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1, externalRef: 'taxa' }],
       postbackUrl: `${origin}/api/webhooks/assetpay`,
       ip,
       orderRef,
