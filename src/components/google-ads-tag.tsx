@@ -41,6 +41,7 @@ export function trackGoogleAdsPurchase(value: number, transactionId: string) {
   // Ambas as contas recebem a conversão; os labels são específicos de cada conta.
   ensureGtag()('event', 'conversion', { send_to: PURCHASE_CONVERSION, ...conversionParams })
   ensureGtag()('event', 'conversion', { send_to: NEW_PURCHASE_CONVERSION, ...conversionParams })
+  ensureGtag()('event', 'conversion', { send_to: THIRD_PURCHASE_CONVERSION, ...conversionParams })
 }
 
 export function GoogleAdsTag() {
