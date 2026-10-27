@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { BACK_REDIRECT_PRICE, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
 
 describe('current product pricing', () => {
-  it('charges R$ 297,00 for every origin', () => {
+  it('charges R$ 197,00 for every origin', () => {
     for (const origin of [undefined, 'tiktok', 'facebook', 'google', 'youtube', 'organic']) {
-      expect(getPricing(origin).price).toBe(297.0)
+      expect(getPricing(origin).price).toBe(197.0)
     }
-    expect(PRICE).toBe(297.0)
+    expect(PRICE).toBe(197.0)
   })
 
   it('offers R$ 169,90 as the back redirect price', () => {
@@ -19,9 +19,9 @@ describe('current product pricing', () => {
     }
   })
 
-  it('accepts only R$ 297,00 and R$ 169,90 and rejects previous prices', () => {
-    expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([169.9, 297])
-    for (const oldPrice of [149.9, 129.9, 249.9, 319.9, 197, 199.9, 279.9, 197.9]) {
+  it('accepts only R$ 197,00 and R$ 169,90 and rejects previous prices', () => {
+    expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([169.9, 197])
+    for (const oldPrice of [149.9, 129.9, 249.9, 319.9, 197.9, 199.9, 279.9, 297]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
