@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 
 const GOOGLE_ADS_ID = 'AW-18514126903'
 const NEW_GOOGLE_ADS_ID = 'AW-18476760520'
+const THIRD_GOOGLE_ADS_ID = 'AW-18511825514'
 const PURCHASE_CONVERSION = 'AW-18514126903/IS-FCPSYr50dELfQnPxE'
 const NEW_PURCHASE_CONVERSION = 'AW-18476760520/M-EbCN3hgacdEMj7s-pE'
+const THIRD_PURCHASE_CONVERSION = 'AW-18511825514/M3hTCMDarasdEOqUkPtE'
 
 type GtagFn = (...args: unknown[]) => void
 type GtagWindow = { dataLayer?: unknown[]; gtag?: GtagFn }
