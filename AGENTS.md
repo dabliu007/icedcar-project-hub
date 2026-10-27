@@ -19,6 +19,7 @@
 - All storefront purchase actions use the shared external checkout helper in the same tab after customization validation; its allowlisted attribution forwarding prevents inconsistent destinations and lost campaign data.
 - Model-specific product routes use dedicated gallery and purchase components, validating the vehicle and artwork before checkout; this keeps model purchases self-contained without altering the homepage or generic configurator.
 - Model-product grids use zero-minimum tracks and min-width-zero children/fieldsets; intrinsic input and button widths must not expand the product column beyond the viewport.
+- Side-by-side storefront galleries (famous customers, reviews) render through the shared `ScrollRail` component, whose `no-scrollbar` utility and `scroll-px-5` scroll padding must stay: without the scroll padding the track rests offset from the first card, so the "Anterior" arrow never dims at the start.
 - The tracking page loads the supplied DiaLOG script only after hydration, retains its fallback URL, and scopes widget CSS overrides to avoid affecting store pages.
 - Capture attribution on every router location change and retain it through checkout even when browser storage is blocked; map only allowlisted attribution to Codefy's documented top-level fields so campaign data cannot override payment fields.
 
