@@ -214,3 +214,12 @@
     letter-spacing: -0.02em;
   }
 }
+
+/* Side-by-side galleries (famous customers, reviews) show arrows instead of a scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
