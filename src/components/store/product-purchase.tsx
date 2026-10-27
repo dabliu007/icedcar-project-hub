@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
-import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2, Video } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
@@ -336,6 +336,15 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-snug text-ink">
                 <strong>A PLACA É BRINDE!</strong> Você escolhe o nome que vai nela no checkout, antes de pagar.
+              </p>
+            </div>
+
+            <div className="mt-3 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
+              <Video className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
+              <p className="text-sm leading-snug text-ink">
+                Após a confirmação da sua compra você acompanha o processo de montagem do seu cooler através do
+                WhatsApp seja por envio de vídeos ou vídeo chamada. O produto só é despachado após confirmação de
+                que ele está personalizado da forma como o cliente gostaria.
               </p>
             </div>
           </div>
