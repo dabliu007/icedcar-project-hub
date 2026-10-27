@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 
 const GOOGLE_ADS_ID = 'AW-18514126903'
 const NEW_GOOGLE_ADS_ID = 'AW-18476760520'
+const THIRD_GOOGLE_ADS_ID = 'AW-18511825514'
 const PURCHASE_CONVERSION = 'AW-18514126903/IS-FCPSYr50dELfQnPxE'
 const NEW_PURCHASE_CONVERSION = 'AW-18476760520/M-EbCN3hgacdEMj7s-pE'
+const THIRD_PURCHASE_CONVERSION = 'AW-18511825514/M3hTCMDarasdEOqUkPtE'
 
 type GtagFn = (...args: unknown[]) => void
 type GtagWindow = { dataLayer?: unknown[]; gtag?: GtagFn }
@@ -39,6 +41,7 @@ export function trackGoogleAdsPurchase(value: number, transactionId: string) {
   // Ambas as contas recebem a conversão; os labels são específicos de cada conta.
   ensureGtag()('event', 'conversion', { send_to: PURCHASE_CONVERSION, ...conversionParams })
   ensureGtag()('event', 'conversion', { send_to: NEW_PURCHASE_CONVERSION, ...conversionParams })
+  ensureGtag()('event', 'conversion', { send_to: THIRD_PURCHASE_CONVERSION, ...conversionParams })
 }
 
 export function GoogleAdsTag() {
@@ -53,6 +56,7 @@ export function GoogleAdsTag() {
     gtag('js', new Date())
     gtag('config', GOOGLE_ADS_ID)
     gtag('config', NEW_GOOGLE_ADS_ID)
+    gtag('config', THIRD_GOOGLE_ADS_ID)
   }, [])
 
   return null
