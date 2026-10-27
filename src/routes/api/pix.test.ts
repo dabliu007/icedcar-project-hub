@@ -19,12 +19,12 @@ it('uses Codefy first and keeps its provider ID for payment confirmation', async
   const route = Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }
   const response = await route.server.handlers.POST({ request: new Request('https://www.icecar.com.br/api/pix', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-      items: [{ title: 'IcedCar personalizado', price: 319.9, quantity: 1 }], shippingId: 'expresso',
+      items: [{ title: 'IcedCar personalizado', price: 279.9, quantity: 1 }], shippingId: 'expresso',
       info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' },
     }),
   }) })
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({ transactionId: 'cfy_codefy-test', pixCode: 'test-pix', amount: 348.09 })
+  expect(await response.json()).toMatchObject({ transactionId: 'cfy_codefy-test', pixCode: 'test-pix', amount: 308.09 })
   expect(gateways.codefy).toHaveBeenCalledOnce()
   expect(gateways.umbrella).not.toHaveBeenCalled()
   expect(gateways.assetpay).not.toHaveBeenCalled()
