@@ -6,6 +6,7 @@ import { TrustMarquee } from '@/components/store/benefits'
 import { TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
+import { UnboxingSection } from '@/components/store/unboxing-section'
 import { Reviews } from '@/components/store/reviews'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
@@ -102,6 +103,7 @@ function Page() {
         <TrustMarquee />
         <HowItWorks />
         <TechSpecs />
+        <UnboxingSection />
         <Reviews />
         <WhoWeAre />
         <Comparison />
