@@ -104,7 +104,7 @@ const reviews = [
   },
   {
     name: 'Wesley Cardoso',
-    car: 'Toyota Corolla',
+    car: 'Porsche 911',
     image: porsche911.url,
     text: 'Fiz de presente pra minha esposa e ela amou. A placa com o nome dela foi o toque que faltava.',
   },
@@ -224,7 +224,7 @@ const reviews = [
   },
   {
     name: 'Kleber Antunes',
-    car: 'Toyota Corolla',
+    car: 'Porsche 911',
     image: porsche911.url,
     text: 'Ganhei do meu filho no aniversário e me emocionei com o nome na placa. Presente inesquecível.',
   },
