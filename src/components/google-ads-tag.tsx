@@ -56,6 +56,7 @@ export function GoogleAdsTag() {
     gtag('js', new Date())
     gtag('config', GOOGLE_ADS_ID)
     gtag('config', NEW_GOOGLE_ADS_ID)
+    gtag('config', THIRD_GOOGLE_ADS_ID)
   }, [])
 
   return null
