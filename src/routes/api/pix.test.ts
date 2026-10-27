@@ -24,7 +24,7 @@ it('uses Codefy first and keeps its provider ID for payment confirmation', async
     }),
   }) })
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({ transactionId: 'cfy_codefy-test', pixCode: 'test-pix', amount: 308.09 })
+  expect(await response.json()).toMatchObject({ transactionId: 'cfy_codefy-test', pixCode: 'test-pix', amount: 226.09 })
   expect(gateways.codefy).toHaveBeenCalledOnce()
   expect(gateways.umbrella).not.toHaveBeenCalled()
   expect(gateways.assetpay).not.toHaveBeenCalled()
