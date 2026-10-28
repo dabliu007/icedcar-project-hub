@@ -11,9 +11,11 @@ export function getCheckoutUrl(tracking: Tracking): string {
   return url.toString()
 }
 
+/** Internal checkout (Codefy Pix). The external link above is kept only for reference/tests. */
 export function openCheckout() {
-  window.location.assign(getCheckoutUrl(getTracking()))
-}export type CheckoutStep = 'informacoes' | 'envio' | 'pagamento'
+  window.location.assign('/checkout')
+}
+export type CheckoutStep = 'informacoes' | 'envio' | 'pagamento'
 
 export const CHECKOUT_STEPS: { id: CheckoutStep; label: string }[] = [
   { id: 'informacoes', label: 'Informações' },
