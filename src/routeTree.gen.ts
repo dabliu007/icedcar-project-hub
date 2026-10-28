@@ -20,6 +20,7 @@ import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
@@ -84,6 +85,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
   path: '/api/pix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
+  id: '/api/store-presence',
+  path: '/api/store-presence',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTaxaRoute = ApiTaxaRouteImport.update({
   id: '/api/taxa',
   path: '/api/taxa',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
@@ -268,6 +280,7 @@ export interface RootRouteChildren {
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
@@ -356,6 +369,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/store-presence': {
+      id: '/api/store-presence'
+      path: '/api/store-presence'
+      fullPath: '/api/store-presence'
+      preLoaderRoute: typeof ApiStorePresenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/taxa': {
       id: '/api/taxa'
       path: '/api/taxa'
@@ -438,6 +458,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
