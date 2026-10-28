@@ -33,4 +33,5 @@
 - Admin reads use authenticated server functions and user_roles-backed RLS, while commerce writes stay in server-only helpers after gateway validation; this keeps customer data private and payment state authoritative.
 - Admin access additionally requires the verified Lovable provider identity and an explicit project-preview hostname check in the server function; deployment classification must never replace identity authorization, and iframe presence is not a security boundary.
 - First-party presence uses a tab-scoped opaque ID, sanitized pathnames and visibility-aware heartbeats without CPF or full IP; abandoned carts exclude confirmed orders and use centralized inactivity rules.
+- Session attribution is allowlisted and page/stage transitions are bounded by a database trigger; checkout owns cart totals while generic checkout heartbeats omit cart fields to prevent overwrites.
 - The administrator has an isolated CSS theme and separate protected routes, so the reference dashboard cannot recolor or interrupt the storefront.

@@ -1,5 +1,6 @@
 # Checkout redesign
 # Administrator
+- [x] Expand order details, recorded marketing attribution, cart contact actions and live checkout filters; real order/cart dialogs and persisted stage/campaign journey verified. Historical campaigns and delivery tracking codes are unavailable when not recorded.
 - [x] Create protected admin access for the selected email, without profiles.
 - [x] Persist orders and verified payment statuses, carts and visitor presence.
 - [x] Build reference-based dashboard, orders, abandoned carts and live pages.
