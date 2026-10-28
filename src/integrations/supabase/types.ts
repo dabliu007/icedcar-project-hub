@@ -14,7 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cooler_preview_leads: {
+        Row: {
+          car: string
+          color: string
+          created_at: string
+          id: string
+          image_path: string
+          lead_id: string
+          plate: string
+          view: string
+        }
+        Insert: {
+          car: string
+          color: string
+          created_at?: string
+          id?: string
+          image_path: string
+          lead_id: string
+          plate?: string
+          view: string
+        }
+        Update: {
+          car?: string
+          color?: string
+          created_at?: string
+          id?: string
+          image_path?: string
+          lead_id?: string
+          plate?: string
+          view?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
