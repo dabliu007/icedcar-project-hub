@@ -3,7 +3,7 @@
 - [x] Create protected admin access for the selected email, without profiles.
 - [x] Persist orders and verified payment statuses, carts and visitor presence.
 - [x] Build reference-based dashboard, orders, abandoned carts and live pages.
-- [ ] Verify administrative access and dashboard data end-to-end (blocked: first administrator has not signed in; no auth users exist).
+- [x] Restrict admin to the selected Lovable identity and project preview, remove other sign-in methods and verify authenticated access with real order data; editor-iframe presence is not independently attestable.
 
 # Current price and personalization update
 - [x] Set all origins to R$ 147,90 with a R$ 119,90 exit offer and remove the AI preview from personalization; pricing tests and customized-cart/exit-offer flows verified.

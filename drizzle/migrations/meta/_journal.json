@@ -15,6 +15,20 @@
       "when": 1793216677585,
       "tag": "0001_admin_commerce_monitoring",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793230797271,
+      "tag": "0002_restrict_admin_to_lovable_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793230883045,
+      "tag": "0003_validate_lovable_admin_against_verified_account",
+      "breakpoints": true
     }
   ]
 }
