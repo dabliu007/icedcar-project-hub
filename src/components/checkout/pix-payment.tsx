@@ -96,10 +96,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
         <div className="w-full rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-center">
           <p className="text-xs text-neutral-500">Beneficiário</p>
-          <p className="text-sm font-semibold text-ink">PAGAR.ME PAGAMENTOS S.A.</p>
-          <p className="text-xs font-semibold text-ink">HUBFLUX · conta interna da Pagar.me</p>
+          <p className="text-sm font-semibold text-ink">PRIME SOLUÇÕES CORPORATIVAS</p>
           <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-            A Pagar.me é nossa intermediadora de pagamentos e é uma empresa segura do grupo Stone. Ela retém o dinheiro do lojista até que a compra seja entregue, levando segurança para o comprador e vendedor. A Hubflux é a conta interna da Pagar.me responsável por assegurar o dinheiro do cliente.
+            A Prime Soluções Corporativas é a empresa responsável por reter o seu pagamento até a entrega do produto, levando segurança para o comprador e o vendedor.
           </p>
         </div>
 

@@ -5,9 +5,9 @@ import { ShieldCheck } from 'lucide-react'
 
 const STEPS = [
   'Você efetua o pagamento do Cooler Ice Car',
-  'A Pagar Me recebe o seu pagamento e retém o valor até o produto ser entregue.',
+  'A Prime Soluções Corporativas recebe o seu pagamento e retém o valor até o produto ser entregue.',
   'O cliente confirma recebimento do Produto na plataforma',
-  'A Pagar Me libera o dinheiro para o lojista.',
+  'A Prime Soluções Corporativas libera o dinheiro para o lojista.',
 ]
 
 /**
@@ -47,7 +47,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
         <div className="flex items-start gap-3 bg-checkout-dark px-5 py-4">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-checkout-star" aria-hidden="true" />
           <h2 id="pix-security-title" className="text-base font-bold uppercase leading-snug text-checkout-dark-foreground">
-            Atenção: SEU PAGAMENTO É ASSEGURADO POR PAGAR ME.
+            Atenção: SEU PAGAMENTO É ASSEGURADO POR PRIME SOLUÇÕES CORPORATIVAS.
           </h2>
         </div>
 
