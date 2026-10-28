@@ -47,15 +47,141 @@ export type Database = {
         }
         Relationships: []
       }
+      store_orders: {
+        Row: {
+          address: Json
+          amount: number
+          created_at: string
+          customer_name: string
+          email: string
+          id: string
+          items: Json
+          order_ref: string
+          paid_at: string | null
+          phone: string
+          provider_status: string
+          session_id: string | null
+          status: string
+          tracking: Json
+          transaction_id: string
+        }
+        Insert: {
+          address?: Json
+          amount: number
+          created_at?: string
+          customer_name: string
+          email: string
+          id?: string
+          items?: Json
+          order_ref: string
+          paid_at?: string | null
+          phone: string
+          provider_status?: string
+          session_id?: string | null
+          status?: string
+          tracking?: Json
+          transaction_id: string
+        }
+        Update: {
+          address?: Json
+          amount?: number
+          created_at?: string
+          customer_name?: string
+          email?: string
+          id?: string
+          items?: Json
+          order_ref?: string
+          paid_at?: string | null
+          phone?: string
+          provider_status?: string
+          session_id?: string | null
+          status?: string
+          tracking?: Json
+          transaction_id?: string
+        }
+        Relationships: []
+      }
+      store_sessions: {
+        Row: {
+          cart: Json
+          cart_total: number
+          checkout_step: number
+          city: string
+          country: string
+          created_at: string
+          customer_name: string
+          device: string
+          email: string
+          id: string
+          last_seen: string
+          page: string
+          phone: string
+        }
+        Insert: {
+          cart?: Json
+          cart_total?: number
+          checkout_step?: number
+          city?: string
+          country?: string
+          created_at?: string
+          customer_name?: string
+          device?: string
+          email?: string
+          id: string
+          last_seen?: string
+          page?: string
+          phone?: string
+        }
+        Update: {
+          cart?: Json
+          cart_total?: number
+          checkout_step?: number
+          city?: string
+          country?: string
+          created_at?: string
+          customer_name?: string
+          device?: string
+          email?: string
+          id?: string
+          last_seen?: string
+          page?: string
+          phone?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -182,6 +308,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const

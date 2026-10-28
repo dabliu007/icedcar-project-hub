@@ -8,6 +8,13 @@
       "when": 1793215877801,
       "tag": "0000_create_cooler_preview_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793216677585,
+      "tag": "0001_admin_commerce_monitoring",
+      "breakpoints": true
     }
   ]
 }
