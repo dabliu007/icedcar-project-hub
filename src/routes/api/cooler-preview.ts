@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { editImage, imageSettings } from '@/lib/image-gateway.server'
 
 const COLORS = ['Branco', 'Preto', 'Prata', 'Cinza', 'Vermelho', 'Azul', 'Verde', 'Bege']
@@ -43,15 +44,12 @@ function base64ToBytes(b64: string): Uint8Array {
   return bytes
 }
 
-type AdminClient = Awaited<ReturnType<typeof getAdmin>>
-let adminPromise: Promise<AdminClient> | undefined
-async function getAdmin() {
-  adminPromise ??= import('@/integrations/supabase/client.server')
-  const { supabaseAdmin } = await adminPromise
+async function getAdmin(): Promise<SupabaseClient> {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   return supabaseAdmin
 }
 
-async function readStoredImage(client: AdminClient, path: string): Promise<string | null> {
+async function readStoredImage(client: SupabaseClient, path: string): Promise<string | null> {
   const { data, error } = await client.storage.from(BUCKET).download(path)
   if (error || !data) return null
   return toBase64(new Uint8Array(await data.arrayBuffer()))
