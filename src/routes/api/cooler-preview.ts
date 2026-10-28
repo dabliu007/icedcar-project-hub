@@ -56,7 +56,7 @@ async function readStoredImage(client: SupabaseClient, path: string): Promise<st
 }
 
 async function recordLead(
-  client: AdminClient,
+  client: SupabaseClient,
   leadId: string,
   car: string,
   color: string,
