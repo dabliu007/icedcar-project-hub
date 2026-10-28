@@ -13,6 +13,7 @@ import { openCheckout } from '@/lib/checkout'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
+import { AiCoolerPreview } from './ai-cooler-preview'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -118,6 +119,7 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
   const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
   const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')
+  const carLabel = manual ? (customComplete ? customLabel : '') : model
   const [carView, setCarView] = useState('')
   const [color, setColor] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -331,6 +333,8 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
                 })}
               </div>
             </fieldset>
+
+            <AiCoolerPreview car={carLabel} color={color} view={carView} plate="" />
 
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
