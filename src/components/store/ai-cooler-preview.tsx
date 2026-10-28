@@ -5,6 +5,22 @@ import { streamImage } from '@/lib/stream-image'
 
 const MAX_PER_VISIT = 1
 
+// Identidade do lead: uma por navegador, guardada para sempre. O servidor usa
+// esse id para garantir UMA personalização por lead e reaproveitar imagens iguais.
+function getLeadId() {
+  try {
+    const key = 'icedcar-lead-id'
+    let id = localStorage.getItem(key)
+    if (!id) {
+      id = crypto.randomUUID()
+      localStorage.setItem(key, id)
+    }
+    return id
+  } catch {
+    return `v-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  }
+}
+
 type Props = { car: string; color: string; view: string; plate: string }
 
 export function AiCoolerPreview({ car, color, view, plate }: Props) {
@@ -23,7 +39,7 @@ export function AiCoolerPreview({ car, color, view, plate }: Props) {
     setFinal(false)
     setCount((c) => c + 1)
     try {
-      await streamImage('/api/cooler-preview', { car, color, view, plate }, (src, isFinal) => {
+      await streamImage('/api/cooler-preview', { car, color, view, plate, leadId: getLeadId() }, (src, isFinal) => {
         setImage(src)
         setFinal(isFinal)
       })
