@@ -29,6 +29,13 @@
       "when": 1793230883045,
       "tag": "0003_validate_lovable_admin_against_verified_account",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793231287740,
+      "tag": "0004_session_attribution_and_journey",
+      "breakpoints": true
     }
   ]
 }

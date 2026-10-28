@@ -1,5 +1,6 @@
 # Checkout redesign
 # Administrator
+- [ ] Expand order details, marketing attribution, abandoned-cart recovery and live checkout monitoring; verify with real order and presence data.
 - [x] Create protected admin access for the selected email, without profiles.
 - [x] Persist orders and verified payment statuses, carts and visitor presence.
 - [x] Build reference-based dashboard, orders, abandoned carts and live pages.
