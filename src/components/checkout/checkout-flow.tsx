@@ -35,7 +35,7 @@ import { getStoreSessionId } from '@/lib/store-session'
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, setMainPrice } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, setMainPrice, hydrated } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [step, setStep] = useState<1 | 2 | 3>(1)
@@ -238,6 +238,8 @@ export function CheckoutFlow() {
         <div className="mx-auto w-full max-w-lg px-5 py-10">
           <PixPayment charge={pixCharge} onPaid={handlePixPaid} />
         </div>
+      ) : !hydrated ? (
+        <div className="mx-auto max-w-md px-5 py-20 text-center text-sm text-muted-foreground">Carregando seu carrinho…</div>
       ) : items.length === 0 ? (
         <div className="mx-auto flex max-w-md flex-col items-center gap-4 px-5 py-20 text-center">
           <ShoppingBag className="size-9 text-muted-foreground" aria-hidden="true" />
