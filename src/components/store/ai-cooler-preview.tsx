@@ -48,13 +48,13 @@ export function AiCoolerPreview({ car, color, view, plate }: Props) {
         className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-cta text-sm font-semibold text-cta transition-colors hover:bg-cta/5 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Sparkles className="size-4" aria-hidden="true" />
-        {loading ? 'Gerando sua prévia…' : image ? 'Gerar outra prévia realista' : 'Ver prévia realista'}
+        {loading ? 'Gerando sua prévia…' : 'Ver prévia realista'}
       </button>
       <p className="mt-1.5 text-center text-[11px] text-neutral-400">
         {!ready
           ? 'Escolha o carro e a cor para gerar a prévia.'
           : limitReached
-            ? 'Você já gerou o máximo de prévias nesta visita.'
+            ? 'Você já gerou a sua prévia nesta visita.'
             : 'Leva cerca de 30 segundos.'}
       </p>
       <p className="mt-1 text-center text-[11px] leading-snug text-neutral-400">
