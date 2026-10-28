@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import {
   CUSTOM_MODEL_EXTRA_DAYS,
   DEFAULT_SHIPPING_ID,
@@ -44,18 +44,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false)
   const [shippingId, setShipping] = useState<ShippingOptionId>(DEFAULT_SHIPPING_ID)
   const [cep, setCep] = useState('')
-  const [restored, setRestored] = useState(false)
-  useEffect(() => {
-    try {
-      const saved: unknown = JSON.parse(sessionStorage.getItem('icecar-cart') ?? '[]')
-      if (Array.isArray(saved)) setItems(saved.filter((item): item is CartItem => Boolean(item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.description === 'string' && Number.isFinite(item.price) && Number.isInteger(item.quantity) && item.quantity > 0)).slice(0, 10))
-    } catch {}
-    setRestored(true)
-  }, [])
-  useEffect(() => {
-    if (!restored) return
-    try { sessionStorage.setItem('icecar-cart', JSON.stringify(items)) } catch {}
-  }, [items, restored])
 
   const addItem = useCallback((item: Omit<CartItem, 'id' | 'quantity'>) => {
     setItems((prev) => [...prev, { ...item, id: crypto.randomUUID(), quantity: 1 }])
