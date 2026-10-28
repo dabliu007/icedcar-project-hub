@@ -128,7 +128,8 @@ export function CheckoutFlow() {
   useEffect(() => {
     if (!items.length) return
     const timeout = setTimeout(() => {
-      void fetch('/api/store-presence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: getStoreSessionId(), page: '/checkout', device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop', cart: items.map(({ title, description, price, quantity }) => ({ title, description, price, quantity })), cartTotal: subtotal + shipping.price, customer: { name: info.name, email: info.email, phone: info.phone, step } }) }).catch(() => {})
+      if (document.visibilityState !== 'visible') return
+      void fetch('/api/store-presence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: getStoreSessionId(), page: '/checkout', device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop', tracking: getTracking(), cart: items.map(({ title, description, price, quantity }) => ({ title, description, price, quantity })), cartTotal: subtotal + shipping.price, customer: { name: info.name, email: info.email, phone: info.phone, step } }) }).catch(() => {})
     }, 800)
     return () => clearTimeout(timeout)
   }, [info.name, info.email, info.phone, step, items, subtotal, shipping.price])
