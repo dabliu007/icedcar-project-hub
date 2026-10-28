@@ -1,6 +1,8 @@
 'use client'
 
-import { createContext, useCallback, useContext, useMemo, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+
+const CART_KEY = 'icecar-cart-v1'
 import {
   CUSTOM_MODEL_EXTRA_DAYS,
   DEFAULT_SHIPPING_ID,
@@ -35,6 +37,7 @@ type CartContextValue = {
   clear: () => void
   setMainPrice: (price: number) => void
   setOpen: (open: boolean) => void
+  hydrated: boolean
 }
 
 const CartContext = createContext<CartContextValue | null>(null)
@@ -44,6 +47,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false)
   const [shippingId, setShipping] = useState<ShippingOptionId>(DEFAULT_SHIPPING_ID)
   const [cep, setCep] = useState('')
+  const [hydrated, setHydrated] = useState(false)
+
+  // O carrinho sobrevive ao recarregamento da página (ex.: ida para /checkout).
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(CART_KEY) ?? window.localStorage.getItem(CART_KEY)
+      if (raw) {
+        const saved = JSON.parse(raw)
+        if (Array.isArray(saved?.items)) setItems(saved.items)
+        if (typeof saved?.cep === 'string') setCep(saved.cep)
+        if (typeof saved?.shippingId === 'string') setShipping(saved.shippingId)
+      }
+    } catch {}
+    setHydrated(true)
+  }, [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    const raw = JSON.stringify({ items, cep, shippingId })
+    try { window.sessionStorage.setItem(CART_KEY, raw) } catch {}
+    try { window.localStorage.setItem(CART_KEY, raw) } catch {}
+  }, [hydrated, items, cep, shippingId])
 
   const addItem = useCallback((item: Omit<CartItem, 'id' | 'quantity'>) => {
     setItems((prev) => [...prev, { ...item, id: crypto.randomUUID(), quantity: 1 }])
@@ -70,6 +95,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
     return {
       items,
+      hydrated,
       isOpen,
       setOpen,
       addItem,
@@ -87,7 +113,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       total: subtotal > 0 ? subtotal + shipping.price : 0,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
     }
-  }, [items, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
+  }, [items, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
@@ -110,6 +136,7 @@ const EMPTY_CART: CartContextValue = {
   clear: () => {},
   setMainPrice: () => {},
   setOpen: () => {},
+  hydrated: true,
 }
 
 export function useCart() {
