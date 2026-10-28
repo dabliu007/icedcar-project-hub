@@ -57,6 +57,9 @@ export function AiCoolerPreview({ car, color, view, plate }: Props) {
             ? 'Você já gerou o máximo de prévias nesta visita.'
             : 'Leva cerca de 30 segundos.'}
       </p>
+      <p className="mt-1 text-center text-[11px] leading-snug text-neutral-400">
+        A prévia é gerada por I.A. — o modelo final é corrigido junto à nossa equipe de montagem pelo WhatsApp após a compra.
+      </p>
       {error && <p role="alert" className="mt-2 text-center text-xs font-medium text-red-700">{error}</p>}
       {(image || loading) && (
         <div className="mt-3 overflow-hidden rounded-lg bg-neutral-100">
