@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { streamImage } from '@/lib/stream-image'
 
-const MAX_PER_VISIT = 2
+const MAX_PER_VISIT = 1
 
 type Props = { car: string; color: string; view: string; plate: string }
 

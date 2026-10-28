@@ -113,6 +113,6 @@ export async function editImage(config: ImageConfig, form: FormData, signal?: Ab
 
 export const imageSettings: Omit<ImageConfig, "apiKey"> = {
   baseURL: "https://ai.gateway.lovable.dev",
-  model: "google/gemini-3.1-flash-image",
+  model: "google/gemini-3.1-flash-lite-image",
   format: "gemini-chat",
 };
