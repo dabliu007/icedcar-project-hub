@@ -1,4 +1,10 @@
 # Checkout redesign
+# Administrator
+- [ ] Create protected admin access for the selected email, without profiles.
+- [ ] Persist orders and verified payment statuses, carts and visitor presence.
+- [ ] Build reference-based dashboard, orders, abandoned carts and live pages.
+- [ ] Verify storefront collection and administrative access end-to-end.
+
 # Current price and personalization update
 - [x] Set all origins to R$ 147,90 with a R$ 119,90 exit offer and remove the AI preview from personalization; pricing tests and customized-cart/exit-offer flows verified.
 
