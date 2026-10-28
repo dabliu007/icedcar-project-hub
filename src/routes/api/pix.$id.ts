@@ -10,13 +10,19 @@ async function GET(_request: Request, params: { id: string }) {
   try {
     if (id.startsWith('asp_')) {
       const tx = await getAssetPayTransaction(id.slice(4))
+      const { updateStorePayment } = await import('@/lib/orders.server')
+      await updateStorePayment(id, tx.status, isAssetPayPaid(tx.status))
       return Response.json({ status: tx.status, paid: isAssetPayPaid(tx.status), paidAt: null })
     }
     if (id.startsWith('umb_')) {
       const tx = await getTransaction(id.slice(4))
+      const { updateStorePayment } = await import('@/lib/orders.server')
+      await updateStorePayment(id, tx.status, isPaidStatus(tx.status), tx.paidAt)
       return Response.json({ status: tx.status, paid: isPaidStatus(tx.status), paidAt: tx.paidAt })
     }
     const tx = await getCodefyTransaction(id.replace(/^cfy_/, ''))
+    const { updateStorePayment } = await import('@/lib/orders.server')
+    await updateStorePayment(id, tx.status, String(tx.status).toLowerCase() === 'paid', tx.paid_at)
     return Response.json({
       status: tx.status,
       paid: String(tx.status).toLowerCase() === 'paid',

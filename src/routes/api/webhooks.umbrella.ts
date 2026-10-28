@@ -12,6 +12,8 @@ async function POST(request: Request) {
   try {
     const tx = await getTransaction(transactionId)
     const paid = isPaidStatus(tx.status)
+    const { updateStorePayment } = await import('@/lib/orders.server')
+    await updateStorePayment(`umb_${tx.id}`, tx.status, paid, tx.paidAt)
     console.log('[umbrella] webhook', tx.id, tx.status, paid ? 'paid' : 'pending')
     if (paid) {
       const valor = (tx.amount / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

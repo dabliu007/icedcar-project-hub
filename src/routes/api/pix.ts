@@ -96,6 +96,11 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
+  const persistOrder = async (transactionId: string, providerStatus: string) => {
+    const { saveStoreOrder } = await import('@/lib/orders.server')
+    await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+  }
+
   // Asset Pay é o gateway Pix principal; Codefy e Umbrella ficam como reserva.
   if (isAssetPayConfigured()) {
     try {
@@ -119,6 +124,7 @@ async function POST(request: Request) {
         tracking: trackingParameters,
       })
       if (tx.pix?.qrcode) {
+        await persistOrder(`asp_${tx.id}`, tx.status)
         return Response.json({
           transactionId: `asp_${tx.id}`,
           orderRef,
@@ -152,6 +158,7 @@ async function POST(request: Request) {
         trackingParameters,
       })
       if (tx.pix_code) {
+        await persistOrder(`cfy_${tx.id}`, tx.status)
         return Response.json({
           transactionId: `cfy_${tx.id}`,
           orderRef,
@@ -207,6 +214,7 @@ async function POST(request: Request) {
       throw new UmbrellaError('O gateway não retornou o código Pix', 502)
     }
 
+    await persistOrder(`umb_${tx.id}`, tx.status)
     return Response.json({
       transactionId: `umb_${tx.id}`,
       orderRef,

@@ -10,20 +10,28 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as TaxaAlfandegariaRouteImport } from './routes/taxa-alfandegaria'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminCarrinhosRouteImport } from './routes/_authenticated/admin.carrinhos'
+import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
+import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
@@ -32,6 +40,15 @@ import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.u
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -59,6 +76,11 @@ const TaxaAlfandegariaRoute = TaxaAlfandegariaRouteImport.update({
   path: '/taxa-alfandegaria',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
   id: '/api/cooler-preview',
   path: '/api/cooler-preview',
@@ -84,6 +106,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
   path: '/api/pix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
+  id: '/api/store-presence',
+  path: '/api/store-presence',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTaxaRoute = ApiTaxaRouteImport.update({
   id: '/api/taxa',
   path: '/api/taxa',
@@ -105,6 +132,29 @@ const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
   path: '/politicas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminCarrinhosRoute =
+  AuthenticatedAdminCarrinhosRouteImport.update({
+    id: '/carrinhos',
+    path: '/carrinhos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPedidosRoute =
+  AuthenticatedAdminPedidosRouteImport.update({
+    id: '/pedidos',
+    path: '/pedidos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminVisitantesRoute =
+  AuthenticatedAdminVisitantesRouteImport.update({
+    id: '/visitantes',
+    path: '/visitantes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const ApiPixIdRoute = ApiPixIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -128,27 +178,35 @@ const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
@@ -159,62 +217,83 @@ export interface FileRoutesByTo {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
+  '/_authenticated/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
     | '/taxa-alfandegaria'
+    | '/admin'
     | '/api/cooler-preview'
     | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
+    | '/admin/carrinhos'
+    | '/admin/pedidos'
+    | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
@@ -225,39 +304,54 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
+    | '/admin/carrinhos'
+    | '/admin/pedidos'
+    | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/checkout'
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
     | '/taxa-alfandegaria'
+    | '/_authenticated/admin'
     | '/api/cooler-preview'
     | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
+    | '/_authenticated/admin/carrinhos'
+    | '/_authenticated/admin/pedidos'
+    | '/_authenticated/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
@@ -268,6 +362,7 @@ export interface RootRouteChildren {
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
@@ -284,6 +379,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -321,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TaxaAlfandegariaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/cooler-preview': {
       id: '/api/cooler-preview'
       path: '/api/cooler-preview'
@@ -356,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/store-presence': {
+      id: '/api/store-presence'
+      path: '/api/store-presence'
+      fullPath: '/api/store-presence'
+      preLoaderRoute: typeof ApiStorePresenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/taxa': {
       id: '/api/taxa'
       path: '/api/taxa'
@@ -383,6 +506,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/politicas/$slug'
       preLoaderRoute: typeof PoliticasSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/carrinhos': {
+      id: '/_authenticated/admin/carrinhos'
+      path: '/carrinhos'
+      fullPath: '/admin/carrinhos'
+      preLoaderRoute: typeof AuthenticatedAdminCarrinhosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pedidos': {
+      id: '/_authenticated/admin/pedidos'
+      path: '/pedidos'
+      fullPath: '/admin/pedidos'
+      preLoaderRoute: typeof AuthenticatedAdminPedidosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/visitantes': {
+      id: '/_authenticated/admin/visitantes'
+      path: '/visitantes'
+      fullPath: '/admin/visitantes'
+      preLoaderRoute: typeof AuthenticatedAdminVisitantesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/api/pix/$id': {
       id: '/api/pix/$id'
@@ -415,6 +566,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminCarrinhosRoute: typeof AuthenticatedAdminCarrinhosRoute
+  AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
+  AuthenticatedAdminVisitantesRoute: typeof AuthenticatedAdminVisitantesRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminCarrinhosRoute: AuthenticatedAdminCarrinhosRoute,
+  AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
+  AuthenticatedAdminVisitantesRoute: AuthenticatedAdminVisitantesRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 interface ApiPixRouteChildren {
   ApiPixIdRoute: typeof ApiPixIdRoute
 }
@@ -428,6 +607,8 @@ const ApiPixRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
@@ -438,6 +619,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,

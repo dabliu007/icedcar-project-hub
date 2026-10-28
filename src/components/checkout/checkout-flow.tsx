@@ -30,6 +30,7 @@ import { PixSecurityModal } from './pix-security-modal'
 import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
 import { ORDER_BUMP_IMAGES } from './order-bumps'
+import { getStoreSessionId } from '@/lib/store-session'
 
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
@@ -124,6 +125,14 @@ export function CheckoutFlow() {
 
   const [plates, setPlates] = useState<Record<string, string>>({})
 
+  useEffect(() => {
+    if (!items.length) return
+    const timeout = setTimeout(() => {
+      void fetch('/api/store-presence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: getStoreSessionId(), page: '/checkout', device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop', cart: items.map(({ title, description, price, quantity }) => ({ title, description, price, quantity })), cartTotal: subtotal + shipping.price, customer: { name: info.name, email: info.email, phone: info.phone, step } }) }).catch(() => {})
+    }, 800)
+    return () => clearTimeout(timeout)
+  }, [info.name, info.email, info.phone, step, items, subtotal, shipping.price])
+
   const handlePay = async (method: PaymentMethod) => {
     trackEvent('AddPaymentInfo', {
       ...productParams(pixelItems(), subtotal + shipping.price),
@@ -141,6 +150,7 @@ export function CheckoutFlow() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          sessionId: getStoreSessionId(),
           info,
           shippingId: shipping.id,
           cardAttempted,

@@ -30,3 +30,6 @@
 - The Pix endpoint tries the primary gateway before configured fallback gateways and retains provider-prefixed transaction IDs and matching webhooks; status lookup must use the provider that created the transaction.
 - Google Ads accounts share one global gtag loader; configure additional accounts without replacing existing purchase conversion destinations, since conversion labels are account-specific.
 - AI preview persistence lives in Lovable Cloud: the /api/cooler-preview route stores generated previews in the private cooler-previews bucket and the cooler_preview_leads table (cache keyed by car+color+view+plate, one personalization per persistent lead id); never regenerate a preview the table already has, and keep the one-per-lead limit enforced server-side.
+- Admin reads use authenticated server functions and user_roles-backed RLS, while commerce writes stay in server-only helpers after gateway validation; this keeps customer data private and payment state authoritative.
+- First-party presence uses a tab-scoped opaque ID, sanitized pathnames and visibility-aware heartbeats without CPF or full IP; abandoned carts exclude confirmed orders and use centralized inactivity rules.
+- The administrator has an isolated CSS theme and separate protected routes, so the reference dashboard cannot recolor or interrupt the storefront.
