@@ -1,0 +1,10 @@
+import { Link } from '@tanstack/react-router'
+import { Button } from '@/components/ui/button'
+import { ArrowUpRight, ShoppingCart, CreditCard, Users } from 'lucide-react'
+import { formatBRL } from '@/components/store/cart-context'
+import { checkoutStage } from '@/lib/admin-insights'
+import type { AdminSession } from './detail-panel'
+export function SalesOpportunities({ live, carts, open }: { live: AdminSession[]; carts: AdminSession[]; open: (s: AdminSession) => void }) {
+  const checkout = live.filter(s => s.page === '/checkout')
+  return <section className="mb-7 border-y py-5"><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-sm font-bold">Oportunidades de venda</h2><Link to="/admin/carrinhos" className="flex items-center gap-1 text-xs text-primary">Carrinhos<ArrowUpRight className="size-3" /></Link></div><div className="grid grid-cols-2 gap-4 xl:grid-cols-4">{[{label:'No checkout agora',value:checkout.length,icon:Users},{label:'Na etapa de pagamento',value:checkout.filter(s=>s.checkout_step===3).length,icon:CreditCard},{label:'Carrinhos abandonados',value:carts.length,icon:ShoppingCart},{label:'Valor em carrinhos',value:formatBRL(carts.reduce((sum,s)=>sum+Number(s.cart_total),0)),icon:ShoppingCart}].map(k=><div key={k.label} className="min-w-0"><p className="flex items-center gap-2 text-[11px] text-muted-foreground"><k.icon className="size-4 shrink-0" />{k.label}</p><p className="mt-2 break-words text-xl font-bold">{k.value}</p></div>)}</div>{checkout.length > 0 && <div className="mt-5 border-t pt-3"><p className="mb-2 text-xs font-bold">Clientes no checkout</p>{checkout.slice(0,5).map(s=><Button key={s.id} variant="ghost" onClick={()=>open(s)} className="h-auto w-full justify-between gap-4 rounded-none border-b px-0 py-3 text-xs"><span className="min-w-0 truncate">{s.customer_name || 'Visitante não identificado'}</span><span>{checkoutStage(s.page,s.checkout_step)}</span><span>{formatBRL(Number(s.cart_total))}</span></Button>)}</div>}</section>
+}
