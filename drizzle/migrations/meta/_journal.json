@@ -15,6 +15,13 @@
       "when": 1793216677585,
       "tag": "0001_admin_commerce_monitoring",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793230797271,
+      "tag": "0002_restrict_admin_to_lovable_identity",
+      "breakpoints": true
     }
   ]
 }
