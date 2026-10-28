@@ -135,6 +135,30 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
+    // After a new deploy/restart, old cached chunks vanish; reload once to fetch fresh files.
+    const reloadOnce = (event: Event) => {
+      const key = 'icecar-chunk-reload';
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch { /* storage blocked: still reload */ }
+      event.preventDefault?.();
+      window.location.reload();
+    };
+    const onRejection = (event: PromiseRejectionEvent) => {
+      const msg = String((event.reason as Error)?.message ?? event.reason ?? '');
+      if (/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg)) reloadOnce(event);
+    };
+    window.addEventListener('vite:preloadError', reloadOnce);
+    window.addEventListener('unhandledrejection', onRejection);
+    const clear = window.setTimeout(() => { try { sessionStorage.removeItem('icecar-chunk-reload'); } catch { /* ignore */ } }, 10000);
+    return () => {
+      window.removeEventListener('vite:preloadError', reloadOnce);
+      window.removeEventListener('unhandledrejection', onRejection);
+      window.clearTimeout(clear);
+    };
+  }, []);
+  useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
       if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
       void router.invalidate();
