@@ -144,7 +144,6 @@ function RootComponent() {
         <Outlet />
       </CartProvider>
       <MetaPixel />
-      <FraudAlertModal />
       <GoogleAdsTag />
     </QueryClientProvider>
   );
