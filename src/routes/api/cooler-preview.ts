@@ -2,12 +2,13 @@ import { createFileRoute } from '@tanstack/react-router'
 import { editImage, imageSettings } from '@/lib/image-gateway.server'
 
 const COLORS = ['Branco', 'Preto', 'Prata', 'Cinza', 'Vermelho', 'Azul', 'Verde', 'Bege']
+const BUCKET = 'cooler-previews'
 const clean = (v: unknown, max: number) =>
   typeof v === 'string' ? v.replace(/[^\p{L}\p{N} .\-]/gu, '').trim().slice(0, max) : ''
 
-// Cache em memória: a mesma combinação carro+cor+ângulo+placa nunca gera duas vezes.
-// Entradas em andamento ficam como Promise para requisições simultâneas dividirem o mesmo resultado.
-const previewCache = new Map<string, string | Promise<string | null>>()
+// Guarda gerações em andamento para requisições simultâneas dividirem o mesmo resultado.
+// O cache definitivo fica no Lovable Cloud (bucket + tabela), sobrevivendo a reinícios.
+const pending = new Map<string, Promise<string | null>>()
 
 function sseResponse(b64: string) {
   const event = `event: image_generation.completed\ndata: ${JSON.stringify({ type: 'image_generation.completed', b64_json: b64 })}\n\n`
@@ -21,6 +22,55 @@ function extractB64(json: unknown): string | null {
   return candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)?.inlineData?.data ?? null
 }
 
+async function sha256(input: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input))
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+function toBase64(bytes: Uint8Array): string {
+  let binary = ''
+  const chunk = 0x8000
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk))
+  }
+  return btoa(binary)
+}
+
+function base64ToBytes(b64: string): Uint8Array {
+  const binary = atob(b64)
+  const bytes = new Uint8Array(binary.length)
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+  return bytes
+}
+
+type AdminClient = Awaited<ReturnType<typeof getAdmin>>
+let adminPromise: Promise<AdminClient> | undefined
+async function getAdmin() {
+  adminPromise ??= import('@/integrations/supabase/client.server')
+  const { supabaseAdmin } = await adminPromise
+  return supabaseAdmin
+}
+
+async function readStoredImage(client: AdminClient, path: string): Promise<string | null> {
+  const { data, error } = await client.storage.from(BUCKET).download(path)
+  if (error || !data) return null
+  return toBase64(new Uint8Array(await data.arrayBuffer()))
+}
+
+async function recordLead(
+  client: AdminClient,
+  leadId: string,
+  car: string,
+  color: string,
+  view: string,
+  plate: string,
+  imagePath: string,
+) {
+  await client
+    .from('cooler_preview_leads')
+    .upsert({ lead_id: leadId, car, color, view, plate, image_path: imagePath }, { onConflict: 'lead_id' })
+}
+
 export const Route = createFileRoute('/api/cooler-preview')({
   server: {
     handlers: {
@@ -32,17 +82,46 @@ export const Route = createFileRoute('/api/cooler-preview')({
         const color = COLORS.includes(String(body.color)) ? String(body.color) : ''
         const view = body.view === 'Traseira' ? 'rear' : 'front'
         const plate = clean(body.plate, 7).toUpperCase()
+        const leadId = clean(body.leadId, 100)
         if (!car || !color) return new Response('Escolha o carro e a cor primeiro.', { status: 400 })
+        if (!leadId) return new Response('Identificação do visitante ausente.', { status: 400 })
 
-        const cacheKey = `${car.toLowerCase()}|${color}|${view}|${plate}`
-        const cached = previewCache.get(cacheKey)
-        if (typeof cached === 'string') return sseResponse(cached)
-        if (cached) {
-          const b64 = await cached
-          return b64 ? sseResponse(b64) : new Response('Não conseguimos gerar a prévia agora. Tente novamente.', { status: 502 })
+        const carKey = car.toLowerCase()
+        const comboKey = `${carKey}|${color}|${view}|${plate}`
+
+        const client = await getAdmin()
+
+        // 1) O lead já gerou a sua personalização: devolve a imagem salva, sem gastar crédito.
+        const { data: leadRow } = await client
+          .from('cooler_preview_leads')
+          .select('image_path')
+          .eq('lead_id', leadId)
+          .maybeSingle()
+        if (leadRow?.image_path) {
+          const stored = await readStoredImage(client, leadRow.image_path)
+          if (stored) return sseResponse(stored)
         }
 
-        const pending = (async (): Promise<string | null> => {
+        // 2) Outro lead já gerou essa mesma personalização: reaproveita a imagem salva.
+        const { data: cachedRow } = await client
+          .from('cooler_preview_leads')
+          .select('image_path')
+          .eq('car', carKey)
+          .eq('color', color)
+          .eq('view', view)
+          .eq('plate', plate)
+          .order('created_at', { ascending: true })
+          .limit(1)
+          .maybeSingle()
+        if (cachedRow?.image_path) {
+          const stored = await readStoredImage(client, cachedRow.image_path)
+          if (stored) {
+            await recordLead(client, leadId, carKey, color, view, plate, cachedRow.image_path)
+            return sseResponse(stored)
+          }
+        }
+
+        const generate = async (): Promise<string | null> => {
           const photo = await fetch(new URL('/media/cooler-reference.webp', request.url))
           if (!photo.ok) return null
           const file = new File([await photo.arrayBuffer()], 'icedcar.webp', { type: 'image/webp' })
@@ -88,16 +167,26 @@ export const Route = createFileRoute('/api/cooler-preview')({
           if (!upstream.ok) return null
           const b64 = extractB64(await upstream.json().catch(() => null))
           return b64
-        })()
-
-        previewCache.set(cacheKey, pending)
-        const b64 = await pending
-        if (b64) {
-          previewCache.set(cacheKey, b64)
-          return sseResponse(b64)
         }
-        previewCache.delete(cacheKey)
-        return new Response('Não conseguimos gerar a prévia agora. Tente novamente.', { status: 502 })
+
+        const existing = pending.get(comboKey)
+        const b64 = existing ? await existing : await ((): Promise<string | null> => {
+          const task = generate()
+          pending.set(comboKey, task)
+          return task
+        })()
+        pending.delete(comboKey)
+        if (!b64) return new Response('Não conseguimos gerar a prévia agora. Tente novamente.', { status: 502 })
+
+        // 3) Salva a imagem no Cloud e registra o lead para nunca gerar de novo.
+        const imagePath = `previews/${await sha256(comboKey)}.png`
+        const { error: uploadError } = await client.storage
+          .from(BUCKET)
+          .upload(imagePath, base64ToBytes(b64), { contentType: 'image/png', upsert: true })
+        if (uploadError) console.error('[cooler-preview] upload falhou:', uploadError.message)
+        else await recordLead(client, leadId, carKey, color, view, plate, imagePath)
+
+        return sseResponse(b64)
       },
     },
   },
