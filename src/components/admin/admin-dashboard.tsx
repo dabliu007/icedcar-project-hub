@@ -16,7 +16,7 @@ type View = 'home' | 'orders' | 'carts' | 'live'
 const nav = [{ id: 'home' as const, label: 'Início', icon: Home }, { id: 'orders' as const, label: 'Pedidos', icon: ShoppingBag }, { id: 'carts' as const, label: 'Carrinhos abandonados', icon: ShoppingCart }, { id: 'live' as const, label: 'Live View', icon: Globe2 }]
 type Data = Awaited<ReturnType<typeof getAdminData>>
 type Order = Data['orders'][number]
-const date = (value: string) => new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+const date = (value: string) => new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' })
 const labels: Record<string, string> = { paid: 'Pago', pending: 'Aguardando Pix', cancelled: 'Cancelado / expirado' }
 export function AdminDashboard({ view = 'home' }: { view?: View }) {
   const fetchData = useServerFn(getAdminData)
