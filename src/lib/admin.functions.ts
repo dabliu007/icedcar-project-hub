@@ -1,6 +1,11 @@
 import { createServerFn } from '@tanstack/react-start'
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
+import { getRequest } from '@tanstack/react-start/server'
+import { isAdminIdentity, isAdminPreviewHost } from './admin-access'
 export const getAdminData = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  if (!isAdminPreviewHost(new URL(getRequest().url).hostname)) throw new Error('Painel disponível somente na prévia do Lovable.')
+  const metadata = context.claims.app_metadata as { provider?: string } | undefined
+  if (!isAdminIdentity(context.claims.email, metadata?.provider)) throw new Error('Acesso restrito ao administrador.')
   const { data: allowed, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' })
   if (roleError || !allowed) throw new Error('Acesso restrito ao administrador.')
   const [orders, sessions] = await Promise.all([
