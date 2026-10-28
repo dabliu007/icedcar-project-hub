@@ -12,6 +12,8 @@ async function POST(request: Request) {
   try {
     const tx = await getAssetPayTransaction(id)
     const paid = isAssetPayPaid(tx.status)
+    const { updateStorePayment } = await import('@/lib/orders.server')
+    await updateStorePayment(`asp_${tx.id}`, tx.status, paid)
     console.log('[assetpay] webhook', tx.id, tx.status)
     if (paid) {
       const valor = (tx.amount / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

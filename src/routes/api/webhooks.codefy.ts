@@ -14,6 +14,8 @@ async function POST(request: Request) {
   // The body is not trusted on its own: the status is re-read from Codefy with our secret key.
   try {
     const tx = await getCodefyTransaction(transactionId)
+    const { updateStorePayment } = await import('@/lib/orders.server')
+    await updateStorePayment(`cfy_${tx.id}`, tx.status, String(tx.status).toLowerCase() === 'paid', tx.paid_at)
     console.log('[codefy] webhook', tx.id, tx.external_id, tx.status)
   } catch {
     console.error('[codefy] webhook could not verify transaction', transactionId)

@@ -17,6 +17,8 @@ import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
 import { captureUtms } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
+import { StorePresence } from '@/components/store/store-presence';
+import { supabase } from '@/integrations/supabase/client';
 
 function NotFoundComponent() {
   return (
@@ -131,6 +133,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
+      if (!['SIGNED_IN', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) return;
+      void router.invalidate();
+      if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
+    });
+    return () => subscription.unsubscribe();
+  }, [router, queryClient]);
   const locationHref = useRouterState({ select: (state) => state.location.href });
   useEffect(() => {
     captureUtms();
@@ -140,6 +151,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider>
+        <StorePresence />
         <Outlet />
       </CartProvider>
       <MetaPixel />

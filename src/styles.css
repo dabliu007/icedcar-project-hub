@@ -216,6 +216,28 @@
 }
 
 /* Side-by-side galleries (famous customers, reviews) show arrows instead of a scrollbar. */
+.admin-theme {
+  --background: #f7f7f8;
+  --foreground: #18181d;
+  --card: #ffffff;
+  --card-foreground: #18181d;
+  --primary: #8854ef;
+  --primary-foreground: #ffffff;
+  --secondary: #efebfa;
+  --secondary-foreground: #6840bc;
+  --muted: #f1f1f3;
+  --muted-foreground: #8b8c99;
+  --accent: #eeebf5;
+  --accent-foreground: #18181d;
+  --border: #e6e6ec;
+  --input: #dedee5;
+  --ring: #8854ef;
+  --radius: 0.5rem;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+.admin-theme h1, .admin-theme h2, .admin-theme h3 { font-family: inherit; letter-spacing: 0; }
+.admin-panel { border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: 0 2px 8px color-mix(in srgb, var(--foreground) 4%, transparent); }
+.admin-map { background-color: var(--muted); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 6px 6px; }
 @utility no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

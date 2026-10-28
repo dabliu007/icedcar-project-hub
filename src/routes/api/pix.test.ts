@@ -9,6 +9,7 @@ vi.mock('@/lib/umbrella', () => ({
 }))
 vi.mock('@/lib/codefy', () => ({ createCodefyPix: gateways.codefy, isCodefyConfigured: () => true, CodefyError: class extends Error {} }))
 vi.mock('@/lib/assetpay', () => ({ createAssetPayPix: gateways.assetpay, isAssetPayConfigured: () => true, AssetPayError: class extends Error {} }))
+vi.mock('@/lib/orders.server', () => ({ saveStoreOrder: vi.fn() }))
 
 import { Route } from './pix'
 
