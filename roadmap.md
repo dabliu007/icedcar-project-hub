@@ -1,11 +1,11 @@
 # Checkout redesign
 # Administrator
-- [ ] Authenticate the Brevo sender domain with the exact requested Cloudflare DNS records, preserving storefront records; prepare recovery templates in Brevo and verify workflow-creation availability.
+- [x] Authenticate icecar.com.br and activate avisso@icecar.com.br sender in Brevo; add DKIM/property DNS and consolidate DMARC with two confirmations, preserving storefront/MX/SPF/notify records. Five inactive recovery templates created and read back; workflow creation unavailable in documented API, no recovery sends.
 - [x] Create order generated/confirmed/shipped/completed templates and wire persisted per-order events with stable send keys; 11 tests and four email renders passed, no live customer sends performed.
 - [x] Prepare 2 cart and 3 pending Pix recovery copy drafts outside the managed app-email registry.
 - [ ] Activate order emails on published store (blocked: domain verification and explicit publish request); live delivery remains unverified.
 - [x] Connect Brevo and create consent-only contact sync, admin retry control, private recovery profiles and expiring cart/original-Pix links; contact sync and cart restoration verified in browser, authenticated admin sync verified, 13 tests passed.
-- [ ] Activate 2 cart + 3 Pix recovery emails (blocked: Brevo workflows must be configured in its interface, sender domain authentication in Brevo, durable failure reconciliation/pre-send payment checks, and explicit publication); no recovery messages sent. Historical contacts lack recorded marketing consent and are not imported.
+- [ ] Activate 2 cart + 3 Pix recovery emails (blocked: Brevo workflows must be configured in its interface, durable failure reconciliation/pre-send payment checks, and explicit publication); five templates saved, domain authenticated, no recovery messages sent. Historical contacts lack recorded marketing consent and are not imported.
 - [x] Add persistent admin Pix priority, encrypted credential replacement and per-transaction snapshots, automatic fallback, and fixed Asset Pay customs payments; authenticated reorder/save/reload verified and original order restored; payment, encryption and access tests passed without generating a live charge.
 - [x] Correct LiveView lifecycle and checkout heartbeats; verified a filled cart at payment, repeated heartbeats, hidden/visible transitions and page changes in authenticated admin. Test visits removed.
 - [x] Enhance live monitoring with filters, stage counts, recent activity, sorting and exports; CSV download and layout at the user's viewport verified.
