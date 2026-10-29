@@ -23,6 +23,7 @@ import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
@@ -30,7 +31,10 @@ import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-p
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminCarrinhosRouteImport } from './routes/_authenticated/admin.carrinhos'
+import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
+import { Route as AuthenticatedAdminComprovantesRouteImport } from './routes/_authenticated/admin.comprovantes'
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
+import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
 import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
@@ -106,6 +110,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
   path: '/api/pix',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReceiptsRoute = ApiReceiptsRouteImport.update({
+  id: '/api/receipts',
+  path: '/api/receipts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
   id: '/api/store-presence',
   path: '/api/store-presence',
@@ -143,10 +152,28 @@ const AuthenticatedAdminCarrinhosRoute =
     path: '/carrinhos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminClientesRoute =
+  AuthenticatedAdminClientesRouteImport.update({
+    id: '/clientes',
+    path: '/clientes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminComprovantesRoute =
+  AuthenticatedAdminComprovantesRouteImport.update({
+    id: '/comprovantes',
+    path: '/comprovantes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminPedidosRoute =
   AuthenticatedAdminPedidosRouteImport.update({
     id: '/pedidos',
     path: '/pedidos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminRastreioRoute =
+  AuthenticatedAdminRastreioRouteImport.update({
+    id: '/rastreio',
+    path: '/rastreio',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminVisitantesRoute =
@@ -190,13 +217,17 @@ export interface FileRoutesByFullPath {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/receipts': typeof ApiReceiptsRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
@@ -217,13 +248,17 @@ export interface FileRoutesByTo {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/receipts': typeof ApiReceiptsRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
@@ -247,13 +282,17 @@ export interface FileRoutesById {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/receipts': typeof ApiReceiptsRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/_authenticated/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
+  '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/_authenticated/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
+  '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
@@ -277,13 +316,17 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/receipts'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/admin/carrinhos'
+    | '/admin/clientes'
+    | '/admin/comprovantes'
     | '/admin/pedidos'
+    | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
@@ -304,13 +347,17 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/receipts'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/admin/carrinhos'
+    | '/admin/clientes'
+    | '/admin/comprovantes'
     | '/admin/pedidos'
+    | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
@@ -333,13 +380,17 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/receipts'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/_authenticated/admin/carrinhos'
+    | '/_authenticated/admin/clientes'
+    | '/_authenticated/admin/comprovantes'
     | '/_authenticated/admin/pedidos'
+    | '/_authenticated/admin/rastreio'
     | '/_authenticated/admin/visitantes'
     | '/api/pix/$id'
     | '/api/webhooks/assetpay'
@@ -362,6 +413,7 @@ export interface RootRouteChildren {
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiReceiptsRoute: typeof ApiReceiptsRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
@@ -472,6 +524,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/receipts': {
+      id: '/api/receipts'
+      path: '/api/receipts'
+      fullPath: '/api/receipts'
+      preLoaderRoute: typeof ApiReceiptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/store-presence': {
       id: '/api/store-presence'
       path: '/api/store-presence'
@@ -521,11 +580,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminCarrinhosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/clientes': {
+      id: '/_authenticated/admin/clientes'
+      path: '/clientes'
+      fullPath: '/admin/clientes'
+      preLoaderRoute: typeof AuthenticatedAdminClientesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/comprovantes': {
+      id: '/_authenticated/admin/comprovantes'
+      path: '/comprovantes'
+      fullPath: '/admin/comprovantes'
+      preLoaderRoute: typeof AuthenticatedAdminComprovantesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/pedidos': {
       id: '/_authenticated/admin/pedidos'
       path: '/pedidos'
       fullPath: '/admin/pedidos'
       preLoaderRoute: typeof AuthenticatedAdminPedidosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/rastreio': {
+      id: '/_authenticated/admin/rastreio'
+      path: '/rastreio'
+      fullPath: '/admin/rastreio'
+      preLoaderRoute: typeof AuthenticatedAdminRastreioRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/visitantes': {
@@ -568,14 +648,20 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCarrinhosRoute: typeof AuthenticatedAdminCarrinhosRoute
+  AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
+  AuthenticatedAdminComprovantesRoute: typeof AuthenticatedAdminComprovantesRoute
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
+  AuthenticatedAdminRastreioRoute: typeof AuthenticatedAdminRastreioRoute
   AuthenticatedAdminVisitantesRoute: typeof AuthenticatedAdminVisitantesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCarrinhosRoute: AuthenticatedAdminCarrinhosRoute,
+  AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
+  AuthenticatedAdminComprovantesRoute: AuthenticatedAdminComprovantesRoute,
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
+  AuthenticatedAdminRastreioRoute: AuthenticatedAdminRastreioRoute,
   AuthenticatedAdminVisitantesRoute: AuthenticatedAdminVisitantesRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
@@ -619,6 +705,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiReceiptsRoute: ApiReceiptsRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
