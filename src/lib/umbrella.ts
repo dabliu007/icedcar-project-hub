@@ -1,3 +1,4 @@
+import type { GatewayCredentials } from './gateway-rules'
 
 const BASE_URL = 'https://api-gateway.umbrellapag.com/api'
 const USER_AGENT = 'UMBRELLAB2B/1.0'
@@ -11,8 +12,10 @@ export class UmbrellaError extends Error {
   }
 }
 
-async function umbrellaRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const apiKey = process.env.UMBRELLA_API_KEY
+async function umbrellaRequest<T>(path: string, init: RequestInit = {}, credentials?: GatewayCredentials, transactionId?: string): Promise<T> {
+  const { resolveCredentials, rememberCredentials } = await import('./gateway-settings.server')
+  const selected = credentials ?? await resolveCredentials('umbrella', transactionId)
+  const apiKey = selected?.apiKey ?? process.env.UMBRELLA_API_KEY
   if (!apiKey) throw new UmbrellaError('UMBRELLA_API_KEY não configurada', 500)
 
   const response = await fetch(`${BASE_URL}${path}`, {
@@ -24,13 +27,15 @@ async function umbrellaRequest<T>(path: string, init: RequestInit = {}): Promise
       ...init.headers,
     },
     cache: 'no-store',
+    signal: AbortSignal.timeout(15000),
   })
 
   const body = await response.json().catch(() => null)
   if (!response.ok || !body?.data) {
-    console.error('[umbrella] request failed', path, response.status, body?.message ?? body)
-    throw new UmbrellaError(body?.message ?? 'Falha ao comunicar com o gateway', response.status || 502)
+    console.error('[pix] provider request failed', response.status)
+    throw new UmbrellaError('Falha ao comunicar com o gateway', response.status || 502)
   }
+  if (init.method === 'POST') await rememberCredentials('umbrella', body.data.id, { apiKey })
   return body.data as T
 }
 
@@ -68,7 +73,7 @@ export type PixTransactionInput = {
   tracking?: Record<string, string>
 }
 
-export function createPixTransaction(input: PixTransactionInput) {
+export function createPixTransaction(input: PixTransactionInput, credentials?: GatewayCredentials) {
   const address = { ...input.customer.address, country: 'BR' }
   return umbrellaRequest<UmbrellaTransaction>('/user/transactions', {
     method: 'POST',
@@ -99,11 +104,11 @@ export function createPixTransaction(input: PixTransactionInput) {
       traceable: true,
       ip: input.ip,
     }),
-  })
+  }, credentials)
 }
 
 export function getTransaction(id: string) {
-  return umbrellaRequest<UmbrellaTransaction>(`/user/transactions/${encodeURIComponent(id)}`)
+  return umbrellaRequest<UmbrellaTransaction>(`/user/transactions/${encodeURIComponent(id)}`, {}, undefined, id)
 }
 
 export function extractPixCode(tx: UmbrellaTransaction) {
