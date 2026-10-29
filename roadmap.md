@@ -1,6 +1,6 @@
 # Checkout redesign
 # E-commerce storefront
-- [ ] Optimize approved mobile hero incrementally: image framing, alternative title, quieter price, full-width CTA and secondary link; align home search with personalization and verify common mobile sizes without payment/tracking changes.
+- [x] Optimize approved mobile hero incrementally: preserved photo with 5% taller mobile framing, alternative mobile title, quieter price, full-width CTA and secondary link; home search and CTA reach personalization. Verified 360/375/390/393px mobile and desktop, CTA fully visible at 375x667, no overflow; 11 regression tests passed and build OK. Originals saved for per-change rollback; checkout/tracking/customization unchanged.
 - [x] Upgrade model product pages with gallery, product navigation, clear purchase area and details; add categories page and shared navigation. Mobile/desktop layout, image zoom, validation, customized checkout and reload verified; 11 tests passed, no live payment generated. Publication pending.
 - [x] Improve hero with an optimized product scene and mobile framing, add automatic brand filters, and link custom-model requests directly to manual personalization; 11 tests passed, brand/category combinations and custom fields verified in browser. Preserve payment and additional production lead time.
 - [x] Redesign home with an e-commerce header, model search, filterable catalog and clear product pricing; preserve customization, checkout, tracking and removed sections.
