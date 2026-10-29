@@ -8,6 +8,9 @@ import { usePricing } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { formatBRL } from './cart-context'
 import amarok from '@/assets/icedcar-amarok-hero.webp.asset.json'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { productContentQuery } from '@/lib/product-content.functions'
+import { defaultProductTitle } from '@/lib/product-content'
 
 const categories: { value: CatalogCategory; label: string }[] = [
   { value: 'todos', label: 'Todos os modelos' },
@@ -31,6 +34,7 @@ export function StoreShoppingBenefits() {
 }
 
 export function StoreCatalog({ query, initialBrand = '', showAll = false }: { query: string; initialBrand?: string; showAll?: boolean }) {
+  const { data: productContent } = useSuspenseQuery(productContentQuery())
   const [category, setCategory] = useState<CatalogCategory>('todos')
   const [expanded, setExpanded] = useState(showAll)
   const [brand, setBrand] = useState(initialBrand)
@@ -61,16 +65,17 @@ export function StoreCatalog({ query, initialBrand = '', showAll = false }: { qu
         {visible.length > 0 ? <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {visible.map((car) => {
             const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
-            const photo = car.slug === 'amarok' ? amarok.url : '/media/icedcar-main.webp'
+            const content = productContent.find(item => item.slug === car.slug)
+            const photo = content?.images[0]?.url ?? (car.slug === 'amarok' ? amarok.url : '/media/icedcar-main.webp')
             return <article key={car.slug} className="group min-w-0 overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-brand/50">
               <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} aria-label={`Ver cooler ${label}`} className="relative block aspect-square overflow-hidden bg-muted">
-                <img src={photo} alt={`Exemplo do cooler IcedCar${car.slug === 'amarok' ? ' Amarok' : ' da linha automotiva'}`} loading="lazy" width={400} height={400} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none" />
+                <img src={photo} alt={content?.images[0]?.alt || `Exemplo do cooler ${label}`} loading="lazy" width={400} height={400} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none" />
                 <span className="absolute left-2 top-2 rounded bg-background/95 px-2 py-1 text-[10px] font-bold text-success md:left-3 md:top-3">{discount}% OFF</span>
                 <span className="absolute inset-x-0 bottom-0 bg-store-dark/85 px-2 py-1.5 text-center text-[9px] text-store-on-dark">{car.slug === 'amarok' ? 'Exemplo de personalização' : 'Foto exemplo da linha IcedCar'}</span>
               </Link>
               <div className="p-3 md:p-4">
                 <p className="text-[9px] uppercase text-muted-foreground md:text-[10px]">IcedCar · 45 litros</p>
-                <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className="mt-1.5 block min-h-20 text-sm font-bold leading-5 hover:text-brand md:min-h-12 md:text-base">Cooler: {label}</Link>
+                <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className="mt-1.5 block min-h-20 text-sm font-bold leading-5 hover:text-brand md:min-h-12 md:text-base">{content?.title || defaultProductTitle(car)}</Link>
                 <p className="mt-3 text-[11px] text-muted-foreground line-through">{formatBRL(compareAt)}</p>
                 <p className="mt-0.5 text-xl font-extrabold md:text-2xl">{formatBRL(price)}</p>
                 <p className="text-[10px] text-muted-foreground">à vista no Pix</p>

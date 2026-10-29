@@ -167,6 +167,33 @@ export type Database = {
         }
         Relationships: []
       }
+      store_product_content: {
+        Row: {
+          description: string
+          images: Json
+          slug: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          description?: string
+          images?: Json
+          slug: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          description?: string
+          images?: Json
+          slug?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_receipts: {
         Row: {
           contact: string

@@ -11,36 +11,41 @@ import { ShippingCalculator } from '@/components/store/shipping-calculator'
 import { Stars } from '@/components/store/stars'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { productContentQuery } from '@/lib/product-content.functions'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { productLabel } from '@/lib/product-content'
 
 const SITE = 'https://www.icecar.com.br'
 const image = `${SITE}/media/icedcar-product-share.webp`
 
 export const Route = createFileRoute('/cooler-personalizado/$modelo')({
-  loader: ({ params }) => {
+  loader: async ({ params, context }) => {
     const car = getCarPage(params.modelo)
     if (!car) throw notFound()
-    return { car }
+    const products = await context.queryClient.ensureQueryData(productContentQuery())
+    return { car, content: products.find(item => item.slug === car.slug) }
   },
   head: ({ loaderData }) => {
     const car = loaderData?.car
     if (!car) return { meta: [{ title: 'Modelo indisponível | IcedCar' }, { name: 'description', content: 'Este modelo de cooler IcedCar não está disponível.' }, { property: 'og:title', content: 'Modelo indisponível | IcedCar' }, { property: 'og:description', content: 'Este modelo de cooler IcedCar não está disponível.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }
-    const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
+    const label = productLabel(car)
     const url = `${SITE}/cooler-personalizado/${car.slug}`
-    const title = `Cooler Personalizado ${label} 45L com Nome na Placa | IcedCar`
-    const description = `Compre seu cooler personalizado ${label} por R$ ${PRICE.toFixed(2).replace('.', ',')}. Escolha ano, parte frontal ou traseira, cor e nome na placa. 45 litros, até 60 latas e opção de frete grátis.`
+    const title = loaderData?.content?.title ? `${loaderData.content.title} | IcedCar` : `Cooler Personalizado ${label} 45L com Nome na Placa | IcedCar`
+    const description = loaderData?.content?.summary || `Compre seu cooler personalizado ${label} por R$ ${PRICE.toFixed(2).replace('.', ',')}. Escolha ano, parte frontal ou traseira, cor e nome na placa. 45 litros, até 60 latas e opção de frete grátis.`
+    const productImage = loaderData?.content?.images[0]?.url || image
     return {
       meta: [
         { title }, { name: 'description', content: description },
         { property: 'og:title', content: title }, { property: 'og:description', content: description },
         { property: 'og:type', content: 'product' }, { property: 'og:url', content: url },
-        { property: 'og:image', content: image }, { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: image },
+        { property: 'og:image', content: productImage }, { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: productImage },
       ],
       links: [{ rel: 'canonical', href: url }],
       scripts: [{
         type: 'application/ld+json',
         children: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-          { '@type': 'Product', name: `Cooler IcedCar personalizado ${label} 45L`, description, image: [image], sku: `icedcar-${car.slug}`, brand: { '@type': 'Brand', name: 'IcedCar' }, offers: { '@type': 'Offer', url, priceCurrency: 'BRL', price: PRICE.toFixed(2), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'IcedCar' } } },
+          { '@type': 'Product', name: loaderData?.content?.title || `Cooler IcedCar personalizado ${label} 45L`, description, image: [productImage], sku: `icedcar-${car.slug}`, brand: { '@type': 'Brand', name: 'IcedCar' }, offers: { '@type': 'Offer', url, priceCurrency: 'BRL', price: PRICE.toFixed(2), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'IcedCar' } } },
           { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'IcedCar', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: `Cooler personalizado ${label}`, item: url }] },
         ] }),
       }],
@@ -51,7 +56,10 @@ export const Route = createFileRoute('/cooler-personalizado/$modelo')({
 
 function CarPageView() {
   const { car } = Route.useLoaderData()
-  const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
+  const { data: products } = useSuspenseQuery(productContentQuery())
+  const content = products.find(item => item.slug === car.slug)
+  const photos = content?.images.flatMap(photo => photo.url ? [{ src: photo.url, alt: photo.alt }] : [])
+  const label = productLabel(car)
   const others = CAR_PAGES.filter((item) => item.slug !== car.slug).slice(0, 4)
   return (
     <div className="bg-background text-foreground">
@@ -64,12 +72,12 @@ function CarPageView() {
           <section className="grid min-w-0 grid-cols-1 gap-x-12 gap-y-4 pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <div className="min-w-0 lg:col-start-2 lg:row-start-1">
               <p className="text-[10px] font-semibold uppercase text-brand">Original IcedCar · Coleção {car.brand}</p>
-              <h1 className="mt-2 text-[25px] font-bold leading-tight lg:text-3xl">Cooler personalizado {label} 45L</h1>
-              <p className="mt-2 text-sm text-muted-foreground">Seu carro. Seu nome na placa. Seu próximo rolê.</p>
+              <h1 className="mt-2 text-[25px] font-bold leading-tight lg:text-3xl">{content?.title || `Cooler personalizado ${label} 45L`}</h1>
+              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{content?.summary || 'Seu carro. Seu nome na placa. Seu próximo rolê.'}</p>
               <div className="mt-3 flex items-center gap-2 text-xs"><Stars className="size-3.5" /><span className="font-semibold">4,9</span><Link to="/" hash="avaliacoes" className="text-muted-foreground underline underline-offset-2">Avaliações da IcedCar</Link></div>
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-              <ModelProductGallery />
+              <ModelProductGallery key={car.slug} images={photos} />
               <div className="mt-5 grid grid-cols-3 divide-x divide-border border-y border-border py-4">
                 {[{ icon: Snowflake, title: 'Até 12 horas', text: 'de conservação' }, { icon: Package, title: '45 litros', text: 'até 60 latas' }, { icon: Gift, title: 'Placa de brinde', text: 'com seu nome' }].map(({ icon: Icon, title, text }) => <div key={title} className="flex min-w-0 flex-col items-center gap-1 text-center"><Icon className="mb-1 size-5 text-brand" /><strong className="text-[11px]">{title}</strong><span className="text-[10px] text-muted-foreground">{text}</span></div>)}
               </div>
@@ -90,7 +98,7 @@ function CarPageView() {
           <section id="detalhes" className="scroll-mt-44 border-b border-border py-9">
             <p className="text-xs font-semibold uppercase text-brand">Muito mais que um cooler</p>
             <h2 className="mt-2 text-2xl font-bold">Sua paixão por {car.name} vai junto.</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">{car.intro} Com 45 litros, espaço para até 60 latas e conservação térmica por até 12 horas, seu IcedCar é feito para acompanhar os encontros, viagens e churrascos.</p>
+            <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-7 text-muted-foreground">{content?.description || `${car.intro} Com 45 litros, espaço para até 60 latas e conservação térmica por até 12 horas, seu IcedCar é feito para acompanhar os encontros, viagens e churrascos.`}</p>
           </section>
           <section id="caracteristicas" className="scroll-mt-44 border-b border-border py-9">
             <h2 className="text-2xl font-bold">Cada detalhe do seu IcedCar</h2>

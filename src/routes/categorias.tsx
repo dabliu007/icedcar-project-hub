@@ -5,8 +5,10 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { StoreCatalog } from '@/components/store/store-catalog'
 import { STORE_BRANDS } from '@/lib/store-catalog'
+import { productContentQuery } from '@/lib/product-content.functions'
 
 export const Route = createFileRoute('/categorias')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(productContentQuery()),
   validateSearch: (search: Record<string, unknown>): { marca?: string; q?: string } => ({
     marca: typeof search.marca === 'string' && STORE_BRANDS.includes(search.marca) ? search.marca : undefined,
     q: typeof search.q === 'string' ? search.q.slice(0, 100) : undefined,
