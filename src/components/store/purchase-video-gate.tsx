@@ -4,11 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LockKeyhole, Play, Volume2, VolumeX } from 'lucide-react'
 import videoAsset from '@/assets/comprar-video.mp4.asset.json'
 import posterAsset from '@/assets/comprar-video-poster.webp.asset.json'
-import { openCheckout } from '@/lib/checkout'
+import { useRouter } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
 import {
   isPurchaseVideoComplete,
   purchaseVideoProgress,
+  CHECKOUT_NAVIGATE_EVENT,
   PURCHASE_VIDEO_EVENT,
   PURCHASE_VIDEO_HEADLINE,
 } from '@/lib/purchase-video'
@@ -27,6 +28,18 @@ export function PurchaseVideoGate() {
   const [progress, setProgress] = useState(0)
   const videoRef = useRef<HTMLVideoElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const continueRef = useRef<(() => void) | null>(null)
+  const router = useRouter()
+
+  // Botões de compra: vai ao checkout sem recarregar o site (carrinho já em memória).
+  useEffect(() => {
+    const go = () => {
+      if (router.state.location.pathname === '/checkout') return
+      void router.navigate({ to: '/checkout' })
+    }
+    window.addEventListener(CHECKOUT_NAVIGATE_EVENT, go)
+    return () => window.removeEventListener(CHECKOUT_NAVIGATE_EVENT, go)
+  }, [router])
 
   const close = useCallback(() => {
     setOpen(false)
@@ -34,7 +47,8 @@ export function PurchaseVideoGate() {
   }, [])
 
   useEffect(() => {
-    const onOpen = () => {
+    const onOpen = (event: Event) => {
+      continueRef.current = (event as CustomEvent<{ onContinue?: () => void }>).detail?.onContinue ?? null
       setStarted(false)
       setMuted(false)
       setFailed(false)
@@ -89,7 +103,10 @@ export function PurchaseVideoGate() {
 
   const goToCheckout = () => {
     setOpen(false)
-    openCheckout()
+    videoRef.current?.pause()
+    const next = continueRef.current
+    continueRef.current = null
+    next?.()
   }
 
   return (
@@ -108,10 +125,10 @@ export function PurchaseVideoGate() {
             ref={closeRef}
             type="button"
             onClick={close}
-            aria-label="Sair sem comprar"
+            aria-label="Voltar para a entrega"
             className="-mr-1 -mt-1 shrink-0 rounded-full p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
           >
-            <span className="block text-xs font-semibold uppercase">sair</span>
+            <span className="block text-xs font-semibold uppercase">voltar</span>
           </button>
         </div>
 
