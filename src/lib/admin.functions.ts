@@ -4,6 +4,8 @@ import { getRequest } from '@tanstack/react-start/server'
 import { isAdminIdentity, isAdminPreviewHost } from './admin-access'
 import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
+import { validateProductContent, type ProductContent } from './product-content'
+import { getCarPage } from './car-pages'
 
 type Ctx = { supabase: any; userId: string }
 async function assertAdmin(context: Ctx) {
@@ -24,6 +26,27 @@ export const getGatewaySettings = createServerFn({ method: 'GET' }).middleware([
   return { priority: data ? validatePriority(data.priority) : [...GATEWAYS], updatedAt: data?.updated_at ?? null,
     configured: { assetpay: Boolean(process.env.ASSETPAY_PUBLIC_KEY && process.env.ASSETPAY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'assetpay')), codefy: Boolean(process.env.CODEFY_PUBLIC_KEY && process.env.CODEFY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'codefy')), umbrella: Boolean(process.env.UMBRELLA_API_KEY) || Boolean(saved.data?.some(g => g.gateway === 'umbrella')) } }
 })
+
+export const saveProductContent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: ProductContent) => validateProductContent(input))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { error } = await context.supabase.from('store_product_content').upsert({ ...data, updated_at: new Date().toISOString() })
+    if (error) throw new Error('Não foi possível salvar o produto.')
+    return { ok: true }
+  })
+
+export const prepareProductUpload = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { slug: string }) => {
+    if (!input || !getCarPage(input.slug)) throw new Error('Modelo inválido.')
+    return { slug: input.slug }
+  }).handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const path = `${data.slug}/${crypto.randomUUID()}.webp`
+    const { data: upload, error } = await context.supabase.storage.from('store-products').createSignedUploadUrl(path)
+    if (error || !upload) throw new Error('Não foi possível preparar o envio da foto.')
+    return { path, token: upload.token }
+  })
 
 export const saveGatewayPriority = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((d: { priority: unknown }) => ({ priority: validatePriority(d?.priority) }))
