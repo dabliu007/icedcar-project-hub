@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { ProductColorNotice } from './product-color-notice'
 
 export const MODEL_PRODUCT_IMAGES = [
   { src: '/media/icedcar-personalizacao.webp', alt: 'Cooler IcedCar com arte automotiva e nome na placa' },
@@ -36,7 +37,7 @@ export function ModelProductGallery({ images: suppliedImages }: { images?: { src
           </Button>
         ))}
       </div>
-      <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">Fotos ilustrativas da linha IcedCar. A arte será feita com o modelo, a cor e a placa escolhidos.</p>
+      <div className="mt-3 text-center"><ProductColorNotice /></div>
       {zoom && createPortal(
         <div role="dialog" aria-modal="true" aria-label="Foto ampliada do produto" className="fixed inset-0 z-50 flex items-center justify-center bg-background p-5" onKeyDown={(event) => { if (event.key === 'Escape') setZoom(false) }}>
           <Button autoFocus variant="outline" size="icon" className="absolute right-5 top-5" onClick={() => setZoom(false)} aria-label="Fechar foto ampliada"><X /></Button>
