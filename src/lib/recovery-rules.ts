@@ -7,7 +7,7 @@ export const recoveryCaptureSchema = z.object({
   email: z.string().trim().email().max(120).transform(s => s.toLowerCase()),
   phone: z.string().min(10).max(25),
   consent: z.boolean(),
-  shippingId: z.enum(['free', 'express']).optional(),
+  shippingId: z.enum(['gratis', 'expresso']).optional(),
   cart: z.array(z.object({
     title: z.string().min(1).max(200), description: z.string().max(500),
     price: z.number().positive().max(10000), quantity: z.number().int().min(1).max(10),
