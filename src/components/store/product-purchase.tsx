@@ -10,6 +10,7 @@ import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { usePricing } from '@/lib/pricing'
 import { openCheckout } from '@/lib/checkout'
+import { ProductColorNotice } from './product-color-notice'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -333,6 +334,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
               </div>
             </fieldset>
 
+            <div className="mt-3"><ProductColorNotice /></div>
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-snug text-ink">

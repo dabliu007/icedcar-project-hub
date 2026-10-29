@@ -7,6 +7,7 @@ import { openCheckout } from '@/lib/checkout'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from './cart-context'
+import { ProductColorNotice } from './product-color-notice'
 
 const COLORS = [
   { name: 'Branco', token: 'bg-car-white' }, { name: 'Preto', token: 'bg-car-black' },
@@ -76,6 +77,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
         </div>
         <fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold">Parte do veículo <span className="text-cta">*</span></legend><div className="grid grid-cols-2 gap-2">{['Frontal', 'Traseira'].map((option) => <Button key={option} type="button" variant="outline" aria-pressed={view === option} onClick={() => { setView(option); setError('') }} className={cn('h-11 min-w-0', view === option && 'border-cta bg-cta/5 text-cta')}>{view === option && <Check className="size-4" />}{option}</Button>)}</div></fieldset>
         <fieldset className="min-w-0"><legend className="mb-3 text-sm font-semibold">Cor do veículo <span className="text-cta">*</span>{color && <span className="ml-2 font-normal text-muted-foreground">{color}</span>}</legend><div className="grid grid-cols-4 gap-x-2 gap-y-2 sm:grid-cols-8 lg:grid-cols-8">{COLORS.map((option) => <Button key={option.name} type="button" variant="ghost" aria-label={`Cor ${option.name}`} aria-pressed={color === option.name} onClick={() => { setColor(option.name); setError('') }} className="h-16 min-w-0 flex-col gap-2 px-0 py-1 text-[10px]"><span className={cn('size-8 shrink-0 rounded-full border border-border', option.token, color === option.name && 'ring-2 ring-cta ring-offset-2 ring-offset-background')} /><span className={cn(color === option.name && 'font-bold text-cta')}>{option.name}</span></Button>)}</div></fieldset>
+        <ProductColorNotice />
         <p className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-foreground"><Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /><span><strong>A PLACA É BRINDE!</strong> Você escolhe o nome que vai nela no checkout, antes de pagar.</span></p>
         {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
