@@ -110,11 +110,11 @@ function OptionButton({
   )
 }
 
-export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize' }) {
+export function ProductPurchase({ mode = 'home', initialManual = false }: { mode?: 'home' | 'customize'; initialManual?: boolean }) {
   const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
   const model =
     car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
-  const [manual, setManual] = useState(false)
+  const [manual, setManual] = useState(initialManual)
   const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
   const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
   const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')

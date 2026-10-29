@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, CarFront, ChevronDown, Gift, Search, ShieldCheck, SlidersHorizontal, Snowflake, Truck } from 'lucide-react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { CAR_PAGES } from '@/lib/car-pages'
-import { filterStoreCatalog, type CatalogCategory } from '@/lib/store-catalog'
+import { filterStoreCatalog, STORE_BRANDS, type CatalogCategory } from '@/lib/store-catalog'
 import { usePricing } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { formatBRL } from './cart-context'
@@ -33,19 +33,26 @@ export function StoreShoppingBenefits() {
 export function StoreCatalog({ query }: { query: string }) {
   const [category, setCategory] = useState<CatalogCategory>('todos')
   const [expanded, setExpanded] = useState(false)
+  const [brand, setBrand] = useState('')
   const { price, compareAt, discount } = usePricing()
-  useEffect(() => { setCategory('todos'); setExpanded(false) }, [query])
-  const models = filterStoreCatalog(query, category)
-  const visible = query || expanded || category !== 'todos' ? models : models.slice(0, 4)
+  useEffect(() => { setCategory('todos'); setBrand(''); setExpanded(false) }, [query])
+  const models = filterStoreCatalog(query, category, brand)
+  const visible = query || brand || expanded || category !== 'todos' ? models : models.slice(0, 4)
 
   return (
     <section id="modelos" className="scroll-mt-44 bg-store-soft py-9 md:scroll-mt-40 md:py-12" aria-labelledby="catalog-title">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><p className="mb-2 text-[10px] font-semibold uppercase text-brand">Coleção automotiva</p><h2 id="catalog-title" className="text-2xl font-bold md:text-3xl">Encontre o cooler do seu carro</h2><p className="mt-2 text-sm text-muted-foreground">Escolha seu modelo. A cor, o ano e os detalhes ficam por sua conta.</p></div>
-          <Link to="/personalizar" className="inline-flex items-center gap-2 text-xs font-semibold hover:text-brand">Meu modelo é outro<ArrowRight className="size-4" /></Link>
+        <div className="grid min-w-0 gap-4 sm:flex sm:items-end sm:justify-between">
+          <div className="min-w-0"><p className="mb-2 text-[10px] font-semibold uppercase text-brand">Coleção automotiva</p><h2 id="catalog-title" className="text-2xl font-bold md:text-3xl">Encontre o cooler do seu carro</h2><p className="mt-2 text-sm text-muted-foreground">Escolha a marca e encontre seu modelo.</p></div>
+          <Link to="/personalizar" search={{ sobMedida: true }} className="inline-flex items-center gap-2 text-xs font-semibold hover:text-brand">Solicitar outro modelo<ArrowRight className="size-4 shrink-0" /></Link>
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="mt-6" aria-label="Marcas de veículos">
+          <p className="mb-3 text-xs font-semibold">Compre por marca</p>
+          <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
+            {['', ...STORE_BRANDS].map((value) => <Button key={value} variant="outline" aria-pressed={brand === value} onClick={() => { setBrand(value); setExpanded(false) }} className={cn('h-12 min-w-0 px-1 text-[10px] font-bold md:h-14 md:text-xs', brand === value ? 'border-brand bg-brand/5 text-brand hover:bg-brand/10' : 'bg-background')}>{value || 'Todas'}</Button>)}
+          </div>
+        </div>
+        <div className="mt-5 grid min-w-0 gap-3 border-b border-border pb-4 sm:flex sm:items-center sm:justify-between">
           <div className="flex max-w-full items-center gap-1 overflow-x-auto" aria-label="Categorias de veículos">
             {categories.map(({ value, label }) => <Button key={value} variant="ghost" aria-pressed={category === value} onClick={() => { setCategory(value); setExpanded(false) }} className={cn('h-9 px-3 text-xs', category === value && 'bg-store-dark text-store-on-dark hover:bg-store-dark hover:text-store-on-dark')}>{value === 'todos' && <SlidersHorizontal className="size-3.5" />}{label}</Button>)}
           </div>
@@ -73,10 +80,10 @@ export function StoreCatalog({ query }: { query: string }) {
             </article>
           })}
         </div> : <div className="flex flex-col items-center py-12 text-center"><Search className="mb-4 size-8 text-muted-foreground" /><h3 className="text-lg font-bold">Não encontramos esse modelo</h3><p className="mt-2 max-w-sm text-sm text-muted-foreground">Você pode escolher outros veículos na personalização.</p><Link to="/personalizar" className={cn(buttonVariants(), 'mt-5 h-11 bg-cta px-5 text-primary-foreground hover:bg-cta-hover')}>Buscar meu carro<ArrowRight /></Link></div>}
-        {!query && category === 'todos' && !expanded && models.length > visible.length && <div className="mt-7 text-center"><Button variant="outline" onClick={() => setExpanded(true)} className="h-11 gap-3 bg-background px-6">Ver todos os {CAR_PAGES.length} modelos<ChevronDown className="size-4" /></Button></div>}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
-          <div className="flex items-center gap-3"><CarFront className="size-6 text-brand" /><div><h3 className="font-sans text-sm font-bold">Seu carro não está aqui?</h3><p className="mt-1 text-xs text-muted-foreground">Mais marcas e modelos disponíveis na personalização.</p></div></div>
-          <Link to="/personalizar" className="inline-flex items-center gap-2 text-xs font-semibold text-brand">Encontrar meu veículo<ArrowRight className="size-4" /></Link>
+        {!query && !brand && category === 'todos' && !expanded && models.length > visible.length && <div className="mt-7 text-center"><Button variant="outline" onClick={() => setExpanded(true)} className="h-11 gap-3 bg-background px-6">Ver todos os {CAR_PAGES.length} modelos<ChevronDown className="size-4" /></Button></div>}
+        <div className="mt-8 grid min-w-0 gap-5 border-t border-border pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <div className="flex min-w-0 items-start gap-3"><CarFront className="mt-1 size-7 shrink-0 text-brand" /><div className="min-w-0"><p className="mb-1 text-[10px] font-bold uppercase text-brand">Personalização sob medida</p><h3 className="font-sans text-lg font-bold">Ainda não temos seu modelo? Nós criamos.</h3><p className="mt-2 max-w-xl text-xs leading-5 text-muted-foreground">Solicite seu veículo e começamos a personalização após a confirmação da compra. A montagem é acompanhada com nossa equipe pelo WhatsApp.</p></div></div>
+          <Link to="/personalizar" search={{ sobMedida: true }} className={cn(buttonVariants(), 'h-12 gap-3 bg-cta px-5 text-primary-foreground hover:bg-cta-hover')}>Solicitar meu modelo<ArrowRight className="size-4" /></Link>
         </div>
       </div>
     </section>
