@@ -110,7 +110,7 @@ function CarPageView() {
           </section>
           <section className="py-9">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"><h2 className="text-xl font-bold">Explore a garagem</h2><Link to="/categorias" className="flex items-center gap-1 text-xs text-brand">Ver todos<ArrowRight className="size-3" /></Link></div>
-            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">{others.map((item) => <Link key={item.slug} to="/cooler-personalizado/$modelo" params={{ modelo: item.slug }} className="min-w-0 rounded-md border border-border p-4 hover:border-brand"><p className="text-[10px] text-muted-foreground">{item.brand} · 45L</p><strong className="mt-2 block text-sm">Cooler {item.name}</strong><span className="mt-3 flex items-center gap-2 text-xs font-semibold text-brand">Personalizar<ArrowRight className="size-3" /></span></Link>)}</div>
+            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">{others.map((item) => <Link key={item.slug} to="/cooler-personalizado/$modelo" params={{ modelo: item.slug }} className="min-w-0 rounded-md border border-border p-4 hover:border-brand"><p className="text-[10px] text-muted-foreground">{item.brand} · 45L</p><strong className="mt-2 block text-sm">Cooler: {item.brand} {item.name}</strong><span className="mt-3 flex items-center gap-2 text-xs font-semibold text-brand">Personalizar<ArrowRight className="size-3" /></span></Link>)}</div>
             <Link to="/personalizar" search={{ sobMedida: true }} className={cn(buttonVariants({ variant: 'outline' }), 'mt-6 h-11 gap-2')}>Solicitar outro modelo<ArrowRight className="size-4" /></Link>
           </section>
         </div>
