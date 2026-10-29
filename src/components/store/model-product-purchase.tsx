@@ -3,7 +3,7 @@ import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck, Video, CarFro
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
 import { usePricing } from '@/lib/pricing'
-import { openCheckout } from '@/lib/checkout'
+import { requestCheckout } from '@/lib/purchase-video'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from './cart-context'
@@ -55,7 +55,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
       description: [vehicle, view, `Cor ${color}`].filter(Boolean).join(' · '),
       price: PRICE,
     })
-    openCheckout()
+    requestCheckout()
   }
 
   return (

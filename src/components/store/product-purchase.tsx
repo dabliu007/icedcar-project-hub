@@ -9,7 +9,7 @@ import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { usePricing } from '@/lib/pricing'
-import { openCheckout } from '@/lib/checkout'
+import { requestCheckout } from '@/lib/purchase-video'
 import { ProductColorNotice } from './product-color-notice'
 
 
@@ -168,7 +168,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
       price: PRICE,
       customModel: manual,
     })
-    openCheckout()
+    requestCheckout()
   }
 
   return (
