@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck, Video, CarFront, Palette, BadgeCheck } from 'lucide-react'
+import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck, Video, CarFront, BadgeCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
 import { usePricing } from '@/lib/pricing'
