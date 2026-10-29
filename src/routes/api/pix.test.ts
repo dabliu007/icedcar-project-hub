@@ -40,7 +40,7 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
 const request = () => new Request('https://www.icecar.com.br/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 169.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
 const handler = (Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }).server.handlers.POST
 it('generates Codefy first at R$ 169,90 plus shipping without calling reserves on success', async () => {
-  gateways.codefy.mockResolvedValue({ id: 'primary', status: 'pending', pix: { qrcode: 'pix-primary' } })
+  gateways.codefy.mockResolvedValue({ id: 'primary', status: 'pending', pix_code: 'pix-primary' })
   const response = await handler({ request: request() })
   expect(response.status).toBe(200)
   expect(await response.json()).toMatchObject({ transactionId: 'cfy_primary', pixCode: 'pix-primary', amount: 198.09 })
