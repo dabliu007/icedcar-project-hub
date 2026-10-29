@@ -1,7 +1,5 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
-import { formatBRL } from './cart-context'
-import { usePricing } from '@/lib/pricing'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import heroPortrait from '@/assets/hero-showroom-portrait.webp.asset.json'
