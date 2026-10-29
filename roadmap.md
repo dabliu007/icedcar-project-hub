@@ -1,5 +1,6 @@
 # Checkout redesign
 # Administrator
+- [ ] Create order generated/confirmed/shipped/completed emails and wire per-order events; prepare 2 cart and 3 pending Pix recovery drafts without sending marketing through app emails.
 - [x] Add persistent admin Pix priority, encrypted credential replacement and per-transaction snapshots, automatic fallback, and fixed Asset Pay customs payments; authenticated reorder/save/reload verified and original order restored; payment, encryption and access tests passed without generating a live charge.
 - [x] Correct LiveView lifecycle and checkout heartbeats; verified a filled cart at payment, repeated heartbeats, hidden/visible transitions and page changes in authenticated admin. Test visits removed.
 - [x] Enhance live monitoring with filters, stage counts, recent activity, sorting and exports; CSV download and layout at the user's viewport verified.

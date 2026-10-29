@@ -1,0 +1,6 @@
+import React from 'react'
+import { Text } from '@react-email/components'
+import type { TemplateEntry } from './registry'
+import { OrderLayout, paragraph, previewOrder, type OrderEmailProps } from './order-layout'
+const Email = (props: OrderEmailProps) => <OrderLayout {...props} title="Seu pedido foi gerado" preview="Recebemos seu pedido. O pagamento ainda está pendente."><Text style={paragraph}>Seu pedido foi registrado e o Pix está disponível na tela de pagamento da loja.</Text><Text style={paragraph}>O pagamento ainda não foi confirmado. Confira o valor e a validade na tela do Pix antes de pagar. Se você já pagou, aguarde a confirmação — não faça um segundo pagamento.</Text><Text style={paragraph}>Após a confirmação, você acompanha a personalização com nossa equipe pelo WhatsApp informado na compra.</Text></OrderLayout>
+export const template = { component: Email, subject: 'IcedCar — seu pedido foi gerado', displayName: 'Pedido gerado', previewData: previewOrder } satisfies TemplateEntry
