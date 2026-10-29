@@ -1,4 +1,4 @@
-export const GATEWAYS = ['codefy', 'assetpay', 'umbrella'] as const
+export const GATEWAYS = ['assetpay', 'codefy', 'umbrella'] as const
 export type Gateway = typeof GATEWAYS[number]
 export const GATEWAY_LABELS: Record<Gateway, string> = { assetpay: 'Asset Pay', codefy: 'Codefy', umbrella: 'Umbrella' }
 export type GatewayCredentials = { publicKey?: string; secretKey?: string; apiKey?: string }
