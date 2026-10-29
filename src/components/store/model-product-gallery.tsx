@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils'
 import { ProductColorNotice } from './product-color-notice'
 
 export const MODEL_PRODUCT_IMAGES = [
+  { src: '/media/icedcar-main.webp', alt: 'Cooler IcedCar, vista traseira, aberto com bebidas' },
   { src: '/media/icedcar-personalizacao.webp', alt: 'Cooler IcedCar com arte automotiva e nome na placa' },
-  { src: '/media/icedcar-main.webp', alt: 'Cooler IcedCar aberto com bebidas' },
   { src: '/media/icedcar-capacidade.webp', alt: 'Capacidade do cooler: 45 litros e até 60 latas' },
   { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do cooler IcedCar' },
 ]
