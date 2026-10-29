@@ -70,8 +70,13 @@ export const updateShipping = createServerFn({ method: 'POST' }).middleware([req
   })
   .handler(async ({ context, data }) => {
     await assertAdmin(context)
-    const { error } = await context.supabase.from('store_orders').update({ tracking_code: data.tracking_code, shipping_status: data.shipping_status, shipping_updated_at: new Date().toISOString() }).eq('id', data.id)
+    const { data: order, error } = await context.supabase.from('store_orders').update({ tracking_code: data.tracking_code, shipping_status: data.shipping_status, shipping_updated_at: new Date().toISOString() }).eq('id', data.id).eq('status', 'paid').select('*').maybeSingle()
     if (error) throw new Error('Não foi possível salvar o rastreio.')
+    if (!order) throw new Error('Pedido pago não encontrado.')
+    if (data.shipping_status === 'enviado' || data.shipping_status === 'em_transito' || data.shipping_status === 'entregue') {
+      const { notifyOrder } = await import('./order-email.server')
+      await notifyOrder(data.shipping_status === 'entregue' ? 'order-completed' : 'order-shipped', order)
+    }
     return { ok: true }
   })
 
