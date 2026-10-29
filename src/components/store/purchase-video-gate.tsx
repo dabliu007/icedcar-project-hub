@@ -158,20 +158,20 @@ export function PurchaseVideoGate() {
         </div>
 
         <p aria-live="polite" className="mt-3 text-center text-xs text-muted-foreground">
-          {watched ? 'Obrigado por assistir. É só seguir para o pagamento.' : 'O vídeo precisa terminar para você continuar.'}
+          {canContinue ? 'Obrigado por assistir. É só seguir para o pagamento.' : 'O vídeo precisa terminar para você continuar.'}
         </p>
 
         <button
           type="button"
           onClick={goToCheckout}
-          disabled={!watched}
+          disabled={!canContinue}
           className={cn(
             'mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-lg text-[15px] font-bold',
-            watched ? 'bg-cta text-white hover:bg-cta-hover' : 'cursor-not-allowed bg-muted text-muted-foreground',
+            canContinue ? 'bg-cta text-white hover:bg-cta-hover' : 'cursor-not-allowed bg-muted text-muted-foreground',
           )}
         >
-          {!watched && <LockKeyhole className="size-4" aria-hidden="true" />}
-          {watched ? 'Continuar para o pagamento' : 'Assista ao vídeo para continuar'}
+          {!canContinue && <LockKeyhole className="size-4" aria-hidden="true" />}
+          {canContinue ? 'Continuar para o pagamento' : 'Assista ao vídeo para continuar'}
         </button>
       </div>
     </div>
