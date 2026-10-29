@@ -20,7 +20,7 @@ const description =
 const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
-  validateSearch: (search: Record<string, unknown>): { q: string } => ({ q: typeof search.q === 'string' ? search.q.slice(0, 100) : '' }),
+  validateSearch: (search: Record<string, unknown>): { q?: string } => ({ q: typeof search.q === 'string' ? search.q.slice(0, 100) : undefined }),
   head: () => ({
     meta: [
       { title },
@@ -98,7 +98,7 @@ function Page() {
       <main>
         <HomeHero />
         <StoreShoppingBenefits />
-        <StoreCatalog query={q} />
+        <StoreCatalog query={q ?? ''} />
         <HowItWorks />
         <TechSpecs />
         <Reviews />
