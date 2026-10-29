@@ -18,6 +18,7 @@ import { MetaPixel } from "@/components/meta-pixel";
 import { captureUtms } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
+import { PurchaseVideoGate } from '@/components/store/purchase-video-gate';
 import { supabase } from '@/integrations/supabase/client';
 
 function NotFoundComponent() {
@@ -177,6 +178,7 @@ function RootComponent() {
       <CartProvider>
         <StorePresence />
         <Outlet />
+        <PurchaseVideoGate />
       </CartProvider>
       <MetaPixel />
       <GoogleAdsTag />
