@@ -1,5 +1,6 @@
 # Checkout redesign
 # E-commerce storefront
+- [x] Improve hero with an optimized product scene and mobile framing, add automatic brand filters, and link custom-model requests directly to manual personalization; 11 tests passed, brand/category combinations and custom fields verified in browser. Preserve payment and additional production lead time.
 - [x] Redesign home with an e-commerce header, model search, filterable catalog and clear product pricing; preserve customization, checkout, tracking and removed sections.
 - [x] Verify search/filter/show-all/empty state, model purchase reaching checkout and cart surviving reload, plus desktop/mobile layout; nine tests passed and build OK. Existing Utmify script fails against localhost:3001 in local browser tests; tracking behavior unchanged. No live payment generated or publication performed.
 # Administrator

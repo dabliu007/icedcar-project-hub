@@ -9,6 +9,7 @@ const title = 'Personalize seu Cooler com seu Carro | IcedCar'
 const description = 'Escolha seu carro, a parte, e a cor e monte seu cooler IcedCar personalizado. A placa com seu nome é brinde.'
 
 export const Route = createFileRoute('/personalizar')({
+  validateSearch: (search: Record<string, unknown>): { sobMedida?: boolean } => ({ sobMedida: search.sobMedida === true || search.sobMedida === 'true' }),
   head: () => ({
     meta: [
       { title },
@@ -25,12 +26,13 @@ export const Route = createFileRoute('/personalizar')({
 })
 
 function PersonalizarPage() {
+  const { sobMedida } = Route.useSearch()
   return (
     <>
       <SiteHeader />
       <main>
         <section className="mx-auto w-full max-w-2xl px-5 py-8 md:px-6 md:py-10">
-          <ProductPurchase mode="customize" />
+          <ProductPurchase key={String(sobMedida)} mode="customize" initialManual={sobMedida} />
         </section>
       </main>
       <SiteFooter />
