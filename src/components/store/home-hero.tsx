@@ -1,75 +1,33 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Check, Gift, ShieldCheck, Truck, Sparkles } from 'lucide-react'
-import { Stars } from './stars'
+import { ArrowRight, Gift } from 'lucide-react'
 import { formatBRL } from './cart-context'
 import { usePricing } from '@/lib/pricing'
-import { UNBOXING_PHOTOS } from '@/lib/unboxing-photos'
-
-const highlights = ['Gelado por 12h', '60 latas · 45 L', 'Seu carro + seu nome na placa']
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export function HomeHero() {
   const { price, compareAt, discount } = usePricing()
   return (
-    <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white pt-7 pb-10 md:pt-4">
-      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
-        <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
-      </span>
-      <h1 className="mt-4 text-balance text-[2.1rem] font-extrabold leading-[1.05] text-ink sm:text-5xl">
-        O cooler que tem a <span className="text-brand">cara do seu carro</span>
-      </h1>
-      <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-neutral-600">
-        A traseira ou a frente do seu carro estampada no cooler, com o seu nome na placa. Um presente que ninguém esquece.
-      </p>
-      <a href="#avaliacoes" className="mt-4 flex w-fit items-center gap-1.5 text-sm">
-        <Stars className="size-4" />
-        <span className="font-bold text-ink">4,9</span>
-        <span className="text-neutral-500">· 661 avaliações</span>
-      </a>
-
-      <div className="mt-6 rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
-        <div className="flex items-baseline gap-2">
-          <span className="text-sm text-neutral-400 line-through">{formatBRL(compareAt)}</span>
-          <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">{discount}% OFF</span>
-        </div>
-        <div className="font-display text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</div>
-        <p className="mt-2 flex items-center gap-1.5 text-sm font-bold text-success"><Gift className="size-4 shrink-0" aria-hidden="true" /> A PLACA COM SEU NOME É BRINDE!</p>
-        <div className="mt-4 flex items-center gap-3 rounded-xl bg-white p-2.5 ring-1 ring-neutral-200">
-          <div className="flex shrink-0 -space-x-3">
-            {UNBOXING_PHOTOS.slice(0, 3).map((p) => (
-              <img
-                key={p.src}
-                src={p.src}
-                alt={p.alt}
-                width={48}
-                height={48}
-                loading="lazy"
-                className="size-12 rounded-full object-cover ring-2 ring-white"
-              />
-            ))}
+    <section id="comprar" className="relative isolate scroll-mt-40 overflow-hidden bg-store-dark text-store-on-dark">
+      <img src="/media/icedcar-main.webp" alt="Cooler IcedCar RAM com bebidas e placa personalizada" fetchPriority="high" className="store-hero-photo absolute inset-0 h-full w-full object-cover" />
+      <div className="store-hero-shade absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto flex min-h-[520px] max-w-7xl items-end px-5 pb-7 pt-48 md:min-h-[440px] md:items-center md:px-8 md:py-10">
+        <div className="max-w-lg">
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase"><span className="h-px w-6 bg-brand" />Original IcedCar · Feito para você</p>
+          <h1 className="text-[32px] font-extrabold leading-[1.08] md:text-5xl">Cooler personalizado<br /><span className="text-brand">com o seu carro.</span></h1>
+          <p className="mt-3 max-w-sm text-sm leading-6 text-store-on-dark/75">45 litros de personalidade. Seu carro na arte, seu nome na placa e a resenha sempre gelada.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="text-sm text-store-on-dark/60 line-through">{formatBRL(compareAt)}</span>
+            <span className="text-xs font-semibold text-store-on-dark">{discount}% OFF</span>
           </div>
-          <p className="text-xs leading-snug text-neutral-600">
-            <span className="font-bold text-ink">+600 clientes</span> já receberam o seu IcedCar.
-          </p>
-        </div>
-        <ul className="mt-4 space-y-2">
-          {highlights.map((h) => (
-            <li key={h} className="flex items-center gap-2 text-sm font-medium text-neutral-700">
-              <Check className="size-4 shrink-0 text-success" strokeWidth={2.5} aria-hidden="true" />
-              {h}
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/personalizar"
-          className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition hover:bg-cta-hover"
-        >
-          Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
-        </Link>
-        <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-neutral-600">
-          <span className="flex items-center gap-1.5"><Truck className="size-4 text-brand" aria-hidden="true" /> Frete grátis Brasil</span>
-          <span className="flex items-center gap-1.5"><ShieldCheck className="size-4 text-brand" aria-hidden="true" /> Compra segura</span>
+          <p className="mt-1 flex items-baseline gap-2"><strong className="font-display text-4xl md:text-[42px]">{formatBRL(price)}</strong><span className="text-xs text-store-on-dark/70">no Pix</span></p>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <Link to="/personalizar" className={cn(buttonVariants(), 'h-12 gap-3 bg-cta px-6 text-sm font-bold text-primary-foreground hover:bg-cta-hover')}>Personalizar o meu<ArrowRight className="size-4" /></Link>
+            <Link to="/" search={{ q: '' }} hash="modelos" className="flex items-center gap-2 text-xs font-semibold underline decoration-store-on-dark/40 underline-offset-4">Ver modelos<ArrowRight className="size-3" /></Link>
+          </div>
+          <p className="mt-4 flex items-center gap-2 text-xs text-store-on-dark/75"><Gift className="size-4 text-brand" /><span><strong className="text-store-on-dark">A PLACA É BRINDE!</strong> Nome escolhido no checkout.</span></p>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
