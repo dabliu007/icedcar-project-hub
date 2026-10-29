@@ -12,6 +12,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
+import { productContentQuery } from '@/lib/product-content.functions'
 
 const SITE = 'https://www.icecar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -20,6 +21,7 @@ const description =
 const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(productContentQuery()),
   validateSearch: (search: Record<string, unknown>): { q?: string } => ({ q: typeof search.q === 'string' ? search.q.slice(0, 100) : undefined }),
   head: () => ({
     meta: [

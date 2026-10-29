@@ -11,11 +11,12 @@ export const MODEL_PRODUCT_IMAGES = [
   { src: '/media/icedcar-dimensoes.webp', alt: 'Dimensões do cooler IcedCar' },
 ]
 
-export function ModelProductGallery() {
+export function ModelProductGallery({ images: suppliedImages }: { images?: { src: string; alt: string }[] }) {
+  const images = suppliedImages?.length ? suppliedImages : MODEL_PRODUCT_IMAGES
   const [active, setActive] = useState(0)
   const [zoom, setZoom] = useState(false)
-  const image = MODEL_PRODUCT_IMAGES[active] ?? MODEL_PRODUCT_IMAGES[0]
-  const change = (direction: number) => setActive((current) => (current + direction + MODEL_PRODUCT_IMAGES.length) % MODEL_PRODUCT_IMAGES.length)
+  const image = images[active] ?? images[0]
+  const change = (direction: number) => setActive((current) => (current + direction + images.length) % images.length)
 
   return (
     <div className="min-w-0 lg:sticky lg:top-40">
@@ -23,13 +24,13 @@ export function ModelProductGallery() {
         <Button variant="ghost" onClick={() => setZoom(true)} aria-label="Ampliar foto do produto" className="h-full w-full rounded-none p-0">
           <img src={image.src} alt={image.alt} className="h-full w-full object-contain" fetchPriority="high" />
         </Button>
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded bg-background/90 px-2 py-1 text-xs text-muted-foreground">{active + 1} / {MODEL_PRODUCT_IMAGES.length}</span>
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded bg-background/90 px-2 py-1 text-xs text-muted-foreground">{active + 1} / {images.length}</span>
         <Button variant="outline" size="icon" className="absolute bottom-3 right-3" onClick={() => setZoom(true)} aria-label="Ampliar imagem"><ZoomIn /></Button>
         <Button variant="outline" size="icon" className="absolute left-3 top-1/2 -translate-y-1/2" onClick={() => change(-1)} aria-label="Foto anterior"><ChevronLeft /></Button>
         <Button variant="outline" size="icon" className="absolute right-3 top-1/2 -translate-y-1/2" onClick={() => change(1)} aria-label="Próxima foto"><ChevronRight /></Button>
       </div>
       <div className="mx-auto mt-3 grid max-w-72 grid-cols-4 gap-3">
-        {MODEL_PRODUCT_IMAGES.map((item, index) => (
+        {images.map((item, index) => (
           <Button key={item.src} variant="outline" onClick={() => setActive(index)} aria-label={`Ver foto ${index + 1}`} aria-pressed={index === active} className={cn('aspect-square h-auto w-full min-w-0 overflow-hidden p-1', index === active && 'border-cta ring-1 ring-cta')}>
             <img src={item.src} alt="" className="h-full w-full rounded object-cover" loading="lazy" />
           </Button>
