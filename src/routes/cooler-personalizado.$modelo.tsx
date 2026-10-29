@@ -54,7 +54,7 @@ function CarPageView() {
   const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
   const others = CAR_PAGES.filter((item) => item.slug !== car.slug).slice(0, 4)
   return (
-    <div className="bg-background pb-20 text-foreground lg:pb-0">
+    <div className="bg-background text-foreground">
       <SiteHeader compact />
       <main>
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
