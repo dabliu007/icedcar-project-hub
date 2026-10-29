@@ -7,7 +7,6 @@ import { filterStoreCatalog, STORE_BRANDS, type CatalogCategory } from '@/lib/st
 import { usePricing } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { formatBRL } from './cart-context'
-import amarok from '@/assets/icedcar-amarok-hero.webp.asset.json'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { productContentQuery } from '@/lib/product-content.functions'
 import { defaultProductTitle } from '@/lib/product-content'
@@ -66,7 +65,7 @@ export function StoreCatalog({ query, initialBrand = '', showAll = false }: { qu
           {visible.map((car) => {
             const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
             const content = productContent.find(item => item.slug === car.slug)
-            const photo = content?.images[0]?.url ?? (car.slug === 'amarok' ? amarok.url : '/media/icedcar-main.webp')
+            const photo = content?.images[0]?.url ?? '/media/icedcar-main.webp'
              return <article key={car.slug} className="group min-w-0 overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-brand/50">
               <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} aria-label={`Ver cooler ${label}`} className="relative block aspect-square overflow-hidden bg-muted">
                 <img src={photo} alt={content?.images[0]?.alt || `Exemplo do cooler ${label}`} loading="lazy" width={400} height={400} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none" />
