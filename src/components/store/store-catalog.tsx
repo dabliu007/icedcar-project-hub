@@ -63,7 +63,7 @@ export function StoreCatalog({ query }: { query: string }) {
               </Link>
               <div className="p-3 md:p-4">
                 <p className="text-[9px] uppercase text-muted-foreground md:text-[10px]">IcedCar · 45 litros</p>
-                <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className="mt-1.5 block min-h-12 text-sm font-bold leading-5 hover:text-brand md:text-base">Cooler personalizado<br />{label}</Link>
+                <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className="mt-1.5 block min-h-20 text-sm font-bold leading-5 hover:text-brand md:min-h-12 md:text-base">Cooler personalizado<br />{label}</Link>
                 <p className="mt-3 text-[11px] text-muted-foreground line-through">{formatBRL(compareAt)}</p>
                 <p className="mt-0.5 text-xl font-extrabold md:text-2xl">{formatBRL(price)}</p>
                 <p className="text-[10px] text-muted-foreground">à vista no Pix</p>
