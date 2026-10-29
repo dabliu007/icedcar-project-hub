@@ -67,11 +67,10 @@ export function StoreCatalog({ query, initialBrand = '', showAll = false }: { qu
             const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
             const content = productContent.find(item => item.slug === car.slug)
             const photo = content?.images[0]?.url ?? (car.slug === 'amarok' ? amarok.url : '/media/icedcar-main.webp')
-            return <article key={car.slug} className="group min-w-0 overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-brand/50">
+             return <article key={car.slug} className="group min-w-0 overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-brand/50">
               <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} aria-label={`Ver cooler ${label}`} className="relative block aspect-square overflow-hidden bg-muted">
-                <img src={photo} alt={content?.images[0]?.alt || `Exemplo do cooler ${label}`} loading="lazy" width={400} height={400} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none" />
+                <img src={photo} alt={content?.images[0]?.alt || `Exemplo do cooler ${label}`} loading="lazy" width={400} height={400} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none" />
                 <span className="absolute left-2 top-2 rounded bg-background/95 px-2 py-1 text-[10px] font-bold text-success md:left-3 md:top-3">{discount}% OFF</span>
-                <span className="absolute inset-x-0 bottom-0 bg-store-dark/85 px-2 py-1.5 text-center text-[9px] text-store-on-dark">{car.slug === 'amarok' ? 'Exemplo de personalização' : 'Foto exemplo da linha IcedCar'}</span>
               </Link>
               <div className="p-3 md:p-4">
                 <p className="text-[9px] uppercase text-muted-foreground md:text-[10px]">IcedCar · 45 litros</p>
