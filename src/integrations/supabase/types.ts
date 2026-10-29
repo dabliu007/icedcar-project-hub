@@ -61,8 +61,11 @@ export type Database = {
           phone: string
           provider_status: string
           session_id: string | null
+          shipping_status: string
+          shipping_updated_at: string | null
           status: string
           tracking: Json
+          tracking_code: string
           transaction_id: string
         }
         Insert: {
@@ -78,8 +81,11 @@ export type Database = {
           phone: string
           provider_status?: string
           session_id?: string | null
+          shipping_status?: string
+          shipping_updated_at?: string | null
           status?: string
           tracking?: Json
+          tracking_code?: string
           transaction_id: string
         }
         Update: {
@@ -95,9 +101,45 @@ export type Database = {
           phone?: string
           provider_status?: string
           session_id?: string | null
+          shipping_status?: string
+          shipping_updated_at?: string | null
           status?: string
           tracking?: Json
+          tracking_code?: string
           transaction_id?: string
+        }
+        Relationships: []
+      }
+      store_receipts: {
+        Row: {
+          contact: string
+          created_at: string
+          customer_name: string
+          file_path: string
+          file_type: string
+          id: string
+          order_ref: string
+          status: string
+        }
+        Insert: {
+          contact?: string
+          created_at?: string
+          customer_name?: string
+          file_path: string
+          file_type?: string
+          id?: string
+          order_ref: string
+          status?: string
+        }
+        Update: {
+          contact?: string
+          created_at?: string
+          customer_name?: string
+          file_path?: string
+          file_type?: string
+          id?: string
+          order_ref?: string
+          status?: string
         }
         Relationships: []
       }

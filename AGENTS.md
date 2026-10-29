@@ -37,3 +37,4 @@
 - The administrator has an isolated CSS theme and separate protected routes, so the reference dashboard cannot recolor or interrupt the storefront.
 
 - Live monitoring filters, stage summaries and CSV exports live in a dedicated admin component to keep storefront tracking independent of dashboard presentation.
+- Payment receipts are uploaded through the public /api/receipts route into the private store-receipts bucket (type/size/per-order limits) and read only by admins via signed URLs — customers can submit but never list files.

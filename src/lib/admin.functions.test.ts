@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-vi.mock('@tanstack/react-start', () => ({ createServerFn: () => ({ middleware: () => ({ handler: (fn: unknown) => fn }) }) }))
+vi.mock('@tanstack/react-start', () => ({ createServerFn: () => { const chain = { middleware: () => chain, inputValidator: () => chain, handler: (fn: unknown) => fn }; return chain } }))
 vi.mock('@/integrations/supabase/auth-middleware', () => ({ requireSupabaseAuth: {} }))
 vi.mock('@tanstack/react-start/server', () => ({ getRequest: () => ({ url: 'http://localhost:8080' }) }))
 import { getAdminData } from './admin.functions'

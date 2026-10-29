@@ -3,6 +3,7 @@ import { Check, LockKeyhole, Mail, MessageCircle, Truck } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { SiteFooter } from '@/components/store/site-footer'
+import { ReceiptUpload } from '@/components/store/receipt-upload'
 
 type ObrigadoSearch = {
   pedido: string | undefined
@@ -103,6 +104,8 @@ function ObrigadoPage() {
             </div>
           </div>
         </section>
+
+        <ReceiptUpload orderRef={pedido} name={nome} />
 
         <Link
           href="/"
