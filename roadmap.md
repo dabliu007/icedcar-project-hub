@@ -1,4 +1,7 @@
 # Checkout redesign
+# E-commerce storefront
+- [ ] Redesign home with an e-commerce header, model search, filterable catalog and clear product pricing; preserve customization, checkout, tracking and removed sections.
+- [ ] Verify model search, navigation, customized cart and checkout, plus desktop/mobile layout.
 # Administrator
 - [x] Authenticate icecar.com.br and activate avisso@icecar.com.br sender in Brevo; add DKIM/property DNS and consolidate DMARC with two confirmations, preserving storefront/MX/SPF/notify records. Five inactive recovery templates created and read back; workflow creation unavailable in documented API, no recovery sends.
 - [x] Create order generated/confirmed/shipped/completed templates and wire persisted per-order events with stable send keys; 11 tests and four email renders passed, no live customer sends performed.
