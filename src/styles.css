@@ -90,8 +90,8 @@
   --store-on-dark: oklch(0.985 0 0);
   --store-soft: oklch(0.972 0.003 220);
   --store-overlay: oklch(0.16 0.008 220 / 0.48);
-  --store-hero-shade: linear-gradient(90deg, oklch(0.17 0.008 220 / 0.98) 0%, oklch(0.17 0.008 220 / 0.92) 32%, oklch(0.17 0.008 220 / 0.22) 67%, transparent 100%);
-  --store-hero-shade-mobile: linear-gradient(0deg, oklch(0.17 0.008 220 / 0.99) 0%, oklch(0.17 0.008 220 / 0.8) 38%, oklch(0.17 0.008 220 / 0.08) 80%);
+  --store-hero-shade: linear-gradient(90deg, oklch(0.17 0.008 220 / 0.8) 0%, oklch(0.17 0.008 220 / 0.72) 30%, transparent  sixty);
+  --store-hero-shade-mobile: linear-gradient(0deg, var(--store-dark) 0%, var(--store-dark) 44%, oklch(0.21 0.009 220 / 0.7) 52%, transparent 67%);
   --tracking-accent: #ffbc05;
   --checkout-header: #ffffff;
   --checkout-page: #f6f6f6;
@@ -226,10 +226,10 @@
 }
 
 .store-hero-shade { background: var(--store-hero-shade); }
-.store-hero-photo { object-position: 78% 70%; }
+.store-hero-photo { object-position: center; }
 @media (max-width: 767px) {
   .store-hero-shade { background: var(--store-hero-shade-mobile); }
-  .store-hero-photo { object-position: center 70%; }
+  .store-hero-photo { height: 320px; object-position: right center; }
 }
 
 /* Side-by-side galleries (famous customers, reviews) show arrows instead of a scrollbar. */

@@ -12,4 +12,11 @@ describe('Store model search', () => {
   it('does not substitute unrelated models for an unavailable search', () => {
     expect(filterStoreCatalog('modelo inexistente', 'todos')).toEqual([])
   })
+  it('shows only models from the chosen brand', () => {
+    expect(filterStoreCatalog('', 'todos', 'Volkswagen').map((car) => car.slug)).toEqual(['amarok', 'saveiro', 'golf', 'gol'])
+  })
+  it('combines brand, category and model search', () => {
+    expect(filterStoreCatalog('Golf', 'carro', 'Volkswagen').map((car) => car.slug)).toEqual(['golf'])
+    expect(filterStoreCatalog('Hilux', 'todos', 'Ford')).toEqual([])
+  })
 })
