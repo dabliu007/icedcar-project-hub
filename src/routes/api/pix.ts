@@ -1,11 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
-import { CodefyError, createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
+import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { CARD_PIX_DISCOUNT, VALID_PRODUCT_PRICES } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
-import { AssetPayError, createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
+import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 
 const TRACKING_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
@@ -101,8 +101,13 @@ async function POST(request: Request) {
     await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
   }
 
-  // Asset Pay é o gateway Pix principal; Codefy e Umbrella ficam como reserva.
-  if (isAssetPayConfigured()) {
+  const { getGatewayPriority, resolveCredentials } = await import('@/lib/gateway-settings.server')
+  let priority: Awaited<ReturnType<typeof getGatewayPriority>>
+  try { priority = await getGatewayPriority() } catch {
+    return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
+  }
+  for (const gateway of priority) {
+  if (gateway === 'assetpay') {
     try {
       const assetItems = items.map((i) => ({
         title: i.title,
@@ -113,6 +118,8 @@ async function POST(request: Request) {
       if (shippingFeeCents > 0) {
         assetItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
       }
+      const credentials = await resolveCredentials('assetpay')
+      if (!credentials && !isAssetPayConfigured()) continue
       const tx = await createAssetPayPix({
         amountCents: itemsCents + shippingFeeCents,
         customer: { name, email, phone, cpf },
@@ -122,7 +129,7 @@ async function POST(request: Request) {
         ip,
         orderRef,
         tracking: trackingParameters,
-      })
+      }, credentials)
       if (tx.pix?.qrcode) {
         await persistOrder(`asp_${tx.id}`, tx.status)
         return Response.json({
@@ -136,12 +143,14 @@ async function POST(request: Request) {
       }
       console.error('[assetpay] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[assetpay] falling back to codefy', error instanceof AssetPayError ? error.message : error)
+      console.error('[pix] gateway failed: assetpay')
     }
   }
 
-  if (isCodefyConfigured()) {
+  if (gateway === 'codefy') {
     try {
+      const credentials = await resolveCredentials('codefy')
+      if (!credentials && !isCodefyConfigured()) continue
       const tx = await createCodefyPix({
         amount,
         description: items.map((i) => `${i.quantity}x ${i.title}`).join(', ').slice(0, 250),
@@ -156,7 +165,7 @@ async function POST(request: Request) {
           address: { street, number: streetNumber, complement, neighborhood, city, state, zip: zipCode },
         },
         trackingParameters,
-      })
+      }, credentials)
       if (tx.pix_code) {
         await persistOrder(`cfy_${tx.id}`, tx.status)
         return Response.json({
@@ -170,12 +179,14 @@ async function POST(request: Request) {
       }
       console.error('[codefy] transaction without pix code', tx.id, tx.status)
     } catch (error) {
-      console.error('[codefy] falling back to umbrella', error instanceof CodefyError ? error.message : error)
+      console.error('[pix] gateway failed: codefy')
     }
   }
 
-  // Umbrella é a primeira reserva da Codefy.
+  if (gateway === 'umbrella') {
   try {
+    const credentials = await resolveCredentials('umbrella')
+    if (!credentials && !process.env.UMBRELLA_API_KEY) continue
     const tx = await createPixTransaction({
       amountCents: itemsCents + shippingFeeCents,
       shippingFeeCents,
@@ -206,7 +217,7 @@ async function POST(request: Request) {
       ip,
       orderRef,
       tracking: trackingParameters,
-    })
+    }, credentials)
 
     const pixCode = extractPixCode(tx)
     if (!pixCode) {
@@ -224,9 +235,11 @@ async function POST(request: Request) {
       expiresAt: tx.pix?.expirationDate ?? null,
     })
   } catch (error) {
-    console.error('[umbrella] falling back to assetpay', error instanceof UmbrellaError ? error.message : error)
+    console.error('[pix] gateway failed: umbrella')
   }
 
+  }
+  }
 
   return Response.json(
     { error: 'Não foi possível gerar o Pix agora. Tente novamente.' },

@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
 import { getRequest } from '@tanstack/react-start/server'
 import { isAdminIdentity, isAdminPreviewHost } from './admin-access'
 import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
+import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 
 type Ctx = { supabase: any; userId: string }
 async function assertAdmin(context: Ctx) {
@@ -12,6 +13,40 @@ async function assertAdmin(context: Ctx) {
   const { data: allowed, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' })
   if (roleError || !allowed) throw new Error('Acesso restrito ao administrador.')
 }
+
+export const getGatewaySettings = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  await assertAdmin(context)
+  const { data, error } = await context.supabase.from('store_gateway_settings').select('priority,updated_at').eq('id', true).maybeSingle()
+  if (error) throw new Error('Não foi possível carregar os gateways.')
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const saved = await supabaseAdmin.from('store_gateway_credentials').select('gateway')
+  if (saved.error) throw new Error('Não foi possível carregar os gateways.')
+  return { priority: data ? validatePriority(data.priority) : [...GATEWAYS], updatedAt: data?.updated_at ?? null,
+    configured: { assetpay: Boolean(process.env.ASSETPAY_PUBLIC_KEY && process.env.ASSETPAY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'assetpay')), codefy: Boolean(process.env.CODEFY_PUBLIC_KEY && process.env.CODEFY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'codefy')), umbrella: Boolean(process.env.UMBRELLA_API_KEY) || Boolean(saved.data?.some(g => g.gateway === 'umbrella')) } }
+})
+
+export const saveGatewayPriority = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((d: { priority: unknown }) => ({ priority: validatePriority(d?.priority) }))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { error } = await context.supabase.from('store_gateway_settings').upsert({ id: true, priority: data.priority, updated_at: new Date().toISOString() })
+    if (error) throw new Error('Não foi possível salvar a prioridade.')
+    return { ok: true }
+  })
+
+export const saveGatewayCredentials = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((d: { gateway: Gateway; credentials: GatewayCredentials }) => {
+    if (!GATEWAYS.includes(d?.gateway)) throw new Error('Gateway inválido.')
+    return { gateway: d.gateway, credentials: validateCredentials(d.gateway, d.credentials) }
+  }).handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { encryptCredentials } = await import('./gateway-settings.server')
+    const encrypted = await encryptCredentials(data.credentials, data.gateway)
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    const { error } = await supabaseAdmin.from('store_gateway_credentials').upsert({ gateway: data.gateway, encrypted_value: encrypted, updated_at: new Date().toISOString() })
+    if (error) throw new Error('Não foi possível salvar as chaves.')
+    return { ok: true }
+  })
 
 export const getAdminData = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await assertAdmin(context)

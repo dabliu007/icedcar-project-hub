@@ -1,5 +1,6 @@
 # Checkout redesign
 # Administrator
+- [x] Add persistent admin Pix priority, encrypted credential replacement and per-transaction snapshots, automatic fallback, and fixed Asset Pay customs payments; authenticated reorder/save/reload verified and original order restored; payment, encryption and access tests passed without generating a live charge.
 - [x] Correct LiveView lifecycle and checkout heartbeats; verified a filled cart at payment, repeated heartbeats, hidden/visible transitions and page changes in authenticated admin. Test visits removed.
 - [x] Enhance live monitoring with filters, stage counts, recent activity, sorting and exports; CSV download and layout at the user's viewport verified.
 - [x] Expand order details, recorded marketing attribution, cart contact actions and live checkout filters; real order/cart dialogs and persisted stage/campaign journey verified. Historical campaigns and delivery tracking codes are unavailable when not recorded.

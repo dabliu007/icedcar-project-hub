@@ -28,6 +28,7 @@
 - TikTok uses a shared regional/opt-out gate and allowlisted event mapping; Purchase requires gateway confirmation, original payment time and a transaction-stable ID, preventing generated Pix codes from counting as sales.
 
 - The Pix endpoint tries the primary gateway before configured fallback gateways and retains provider-prefixed transaction IDs and matching webhooks; status lookup must use the provider that created the transaction.
+- Main-product Pix priority is persisted in admin-only settings; credentials are encrypted server-side and snapshotted per transaction so rotations do not break status/webhook verification. Customs payments bypass the priority list and always use Asset Pay.
 - Google Ads accounts share one global gtag loader; configure additional accounts without replacing existing purchase conversion destinations, since conversion labels are account-specific.
 - AI preview persistence lives in Lovable Cloud: the /api/cooler-preview route stores generated previews in the private cooler-previews bucket and the cooler_preview_leads table (cache keyed by car+color+view+plate, one personalization per persistent lead id); never regenerate a preview the table already has, and keep the one-per-lead limit enforced server-side.
 - Admin reads use authenticated server functions and user_roles-backed RLS, while commerce writes stay in server-only helpers after gateway validation; this keeps customer data private and payment state authoritative.

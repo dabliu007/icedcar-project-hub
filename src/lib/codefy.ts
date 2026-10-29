@@ -1,3 +1,4 @@
+import type { GatewayCredentials } from './gateway-rules'
 
 const BASE_URL = 'https://usecodefy.com/api/v1/gateway'
 
@@ -14,9 +15,11 @@ export function isCodefyConfigured() {
   return Boolean(process.env.CODEFY_PUBLIC_KEY && process.env.CODEFY_SECRET_KEY)
 }
 
-async function codefyRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const publicKey = process.env.CODEFY_PUBLIC_KEY
-  const secretKey = process.env.CODEFY_SECRET_KEY
+async function codefyRequest<T>(path: string, init: RequestInit = {}, credentials?: GatewayCredentials, transactionId?: string): Promise<T> {
+  const { resolveCredentials, rememberCredentials } = await import('./gateway-settings.server')
+  const selected = credentials ?? await resolveCredentials('codefy', transactionId)
+  const publicKey = selected?.publicKey ?? process.env.CODEFY_PUBLIC_KEY
+  const secretKey = selected?.secretKey ?? process.env.CODEFY_SECRET_KEY
   if (!publicKey || !secretKey) throw new CodefyError('Chaves da Codefy não configuradas', 500)
 
   const response = await fetch(`${BASE_URL}${path}`, {
@@ -33,9 +36,10 @@ async function codefyRequest<T>(path: string, init: RequestInit = {}): Promise<T
 
   const body = await response.json().catch(() => null)
   if (!response.ok || !body?.transaction) {
-    console.error('[codefy] request failed', path, response.status, body?.error ?? body?.message ?? body)
-    throw new CodefyError(body?.message ?? 'Falha ao comunicar com a Codefy', response.status || 502)
+    console.error('[pix] provider request failed', response.status)
+    throw new CodefyError('Falha ao comunicar com a Codefy', response.status || 502)
   }
+  if (init.method === 'POST') await rememberCredentials('codefy', body.transaction.id, { publicKey, secretKey })
   return body.transaction as T
 }
 
@@ -74,7 +78,7 @@ export type CodefyPixInput = {
   trackingParameters?: Record<string, string>
 }
 
-export function createCodefyPix(input: CodefyPixInput) {
+export function createCodefyPix(input: CodefyPixInput, credentials?: GatewayCredentials) {
   return codefyRequest<CodefyTransaction>('/pix/receive', {
     method: 'POST',
     body: JSON.stringify({
@@ -93,9 +97,9 @@ export function createCodefyPix(input: CodefyPixInput) {
           .map((key) => [key, input.trackingParameters?.[key]?.trim().slice(0, 200)]),
       ),
     }),
-  })
+  }, credentials)
 }
 
 export function getCodefyTransaction(id: string) {
-  return codefyRequest<CodefyTransaction>(`/transactions/${encodeURIComponent(id)}`)
+  return codefyRequest<CodefyTransaction>(`/transactions/${encodeURIComponent(id)}`, {}, undefined, id)
 }
