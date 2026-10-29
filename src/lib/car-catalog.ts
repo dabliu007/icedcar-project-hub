@@ -1,8 +1,9 @@
 /** Lista de carros por categoria usada na personalização. */
 export const CAR_CATALOG: Record<string, Record<string, string[]>> = {
     'Caminhonete': {
-      Toyota:['Hilux','Hilux SW4'], Ford:['Ranger','Ranger Raptor','Maverick','F-150','F-250','F-350','Courier'],
+      Toyota:['Hilux','Hilux SW4'], Ford:['Ranger','Ranger Raptor','Maverick','F-1000','F-150','F-250','F-350','Courier'],
       Chevrolet:['S10','Montana','Silverado','D20','C10'], Fiat:['Toro','Strada','Titano','Fiorino'],
+
       Volkswagen:['Amarok','Saveiro'], Ram:['Rampage','1500','2500','3500'], Nissan:['Frontier','NP300'],
       Mitsubishi:['L200 Triton','L200 Outdoor'], Renault:['Oroch','Duster Oroch'], Peugeot:['Hoggar','Partner Rapid'],
       GWM:['Poer','Poer P30'], Kia:['Bongo'], Troller:['T4'], Outra:['Outro modelo']
