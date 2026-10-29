@@ -1,5 +1,6 @@
 # Checkout redesign
 # Administrator
+- [ ] Authenticate the Brevo sender domain with the exact requested Cloudflare DNS records, preserving storefront records; prepare recovery templates in Brevo and verify workflow-creation availability.
 - [x] Create order generated/confirmed/shipped/completed templates and wire persisted per-order events with stable send keys; 11 tests and four email renders passed, no live customer sends performed.
 - [x] Prepare 2 cart and 3 pending Pix recovery copy drafts outside the managed app-email registry.
 - [ ] Activate order emails on published store (blocked: domain verification and explicit publish request); live delivery remains unverified.
