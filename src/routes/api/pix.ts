@@ -96,9 +96,18 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  const persistOrder = async (transactionId: string, providerStatus: string) => {
+  const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null) => {
     const { saveStoreOrder } = await import('@/lib/orders.server')
     await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    try {
+      const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+      if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {
+        const { data } = await supabaseAdmin.from('store_recovery_profiles').update({ state: 'pix', pix: { transactionId, orderRef, amount, pixCode, expiresAt },
+          expires_at: expiresAt && Number.isFinite(Date.parse(expiresAt)) ? expiresAt : new Date().toISOString(), updated_at: new Date().toISOString(),
+        }).eq('session_id', body.sessionId).eq('email', email.toLowerCase()).select('*').maybeSingle()
+        if (data) { const { syncRecoveryProfile } = await import('@/lib/brevo.server'); await syncRecoveryProfile(data) }
+      }
+    } catch { console.error('[Brevo] Pix sync failed') }
   }
 
   const { getGatewayPriority, resolveCredentials } = await import('@/lib/gateway-settings.server')
@@ -131,7 +140,7 @@ async function POST(request: Request) {
         tracking: trackingParameters,
       }, credentials)
       if (tx.pix?.qrcode) {
-        await persistOrder(`asp_${tx.id}`, tx.status)
+        await persistOrder(`asp_${tx.id}`, tx.status, tx.pix.qrcode, tx.pix.expirationDate ?? null)
         return Response.json({
           transactionId: `asp_${tx.id}`,
           orderRef,
@@ -167,7 +176,7 @@ async function POST(request: Request) {
         trackingParameters,
       }, credentials)
       if (tx.pix_code) {
-        await persistOrder(`cfy_${tx.id}`, tx.status)
+        await persistOrder(`cfy_${tx.id}`, tx.status, tx.pix_code, tx.expires_at ?? null)
         return Response.json({
           transactionId: `cfy_${tx.id}`,
           orderRef,
@@ -225,7 +234,7 @@ async function POST(request: Request) {
       throw new UmbrellaError('O gateway não retornou o código Pix', 502)
     }
 
-    await persistOrder(`umb_${tx.id}`, tx.status)
+    await persistOrder(`umb_${tx.id}`, tx.status, pixCode, tx.pix?.expirationDate ?? null)
     return Response.json({
       transactionId: `umb_${tx.id}`,
       orderRef,

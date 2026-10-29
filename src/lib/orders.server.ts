@@ -14,6 +14,9 @@ export async function updateStorePayment(id: string, status: string, paid: boole
   if (paid) {
     const result = await supabaseAdmin.from('store_orders').select('*').eq('transaction_id', id).eq('status', 'paid').maybeSingle()
     // Replayed verified notifications retry a failed send; the stable API key deduplicates successful sends.
-    if (result.data && !result.error) await notifyOrder('order-confirmed', result.data)
+    if (result.data && !result.error) {
+      await notifyOrder('order-confirmed', result.data)
+      try { const { markRecoveryPaid } = await import('./brevo.server'); await markRecoveryPaid(result.data.email) } catch { console.error('[Brevo] payment sync failed') }
+    }
   }
 }
