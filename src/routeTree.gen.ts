@@ -24,6 +24,7 @@ import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
+import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-capture'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
@@ -115,6 +116,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
 const ApiReceiptsRoute = ApiReceiptsRouteImport.update({
   id: '/api/receipts',
   path: '/api/receipts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRecoveryCaptureRoute = ApiRecoveryCaptureRouteImport.update({
+  id: '/api/recovery-capture',
+  path: '/api/recovery-capture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
@@ -232,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -337,6 +346,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -370,6 +380,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -405,6 +416,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -440,6 +452,7 @@ export interface RootRouteChildren {
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
   ApiReceiptsRoute: typeof ApiReceiptsRoute
+  ApiRecoveryCaptureRoute: typeof ApiRecoveryCaptureRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
@@ -556,6 +569,13 @@ declare module '@tanstack/react-router' {
       path: '/api/receipts'
       fullPath: '/api/receipts'
       preLoaderRoute: typeof ApiReceiptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/recovery-capture': {
+      id: '/api/recovery-capture'
+      path: '/api/recovery-capture'
+      fullPath: '/api/recovery-capture'
+      preLoaderRoute: typeof ApiRecoveryCaptureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/store-presence': {
@@ -749,6 +769,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
   ApiReceiptsRoute: ApiReceiptsRoute,
+  ApiRecoveryCaptureRoute: ApiRecoveryCaptureRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
