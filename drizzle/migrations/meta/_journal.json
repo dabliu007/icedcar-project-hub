@@ -36,6 +36,20 @@
       "when": 1793231287740,
       "tag": "0004_session_attribution_and_journey",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793232098565,
+      "tag": "0005_store_presence_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793232127835,
+      "tag": "0006_presence_event_order",
+      "breakpoints": true
     }
   ]
 }

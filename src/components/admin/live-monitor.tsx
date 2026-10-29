@@ -1,0 +1,47 @@
+import { useState } from 'react'
+import { Activity, ArrowDownToLine, ChevronRight, CreditCard, Monitor, Smartphone, Users, ShoppingCart, Search, MessageCircle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { isLive } from '@/lib/admin-rules'
+import { attribution, checkoutStage, whatsappLink } from '@/lib/admin-insights'
+import { formatBRL } from '@/components/store/cart-context'
+import type { AdminSession } from './detail-panel'
+
+export function LiveMonitor({ sessions, now, open }: { sessions: AdminSession[]; now: number; open: (s: AdminSession) => void }) {
+  const [scope, setScope] = useState('live')
+  const [stage, setStage] = useState('all')
+  const [device, setDevice] = useState('all')
+  const [source, setSource] = useState('all')
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState('recent')
+  const live = sessions.filter(s => isLive(s.last_seen, now, s.is_visible))
+  const recent = sessions.filter(s => now - Date.parse(s.last_seen) < 30 * 60_000)
+  const origins = [...new Set(recent.map(s => attribution(s.tracking).origin))].sort()
+  const visible = (scope === 'live' ? live : recent).filter(s =>
+    (stage === 'all' || stage === 'cart' && Number(s.cart_total) > 0 || stage === 'checkout' && s.page === '/checkout' || stage === 'payment' && s.page === '/checkout' && s.checkout_step === 3 || stage === 'store' && s.page !== '/checkout') &&
+    (device === 'all' || s.device === device) && (source === 'all' || attribution(s.tracking).origin === source) &&
+    `${s.customer_name} ${s.page} ${s.email} ${attribution(s.tracking).campaign}`.toLowerCase().includes(search.toLowerCase())
+  ).sort((a,b) => sort === 'value' ? Number(b.cart_total) - Number(a.cart_total) : Date.parse(b.last_seen) - Date.parse(a.last_seen))
+  const pages = Object.entries(live.reduce<Record<string, number>>((acc,s) => { acc[s.page] = (acc[s.page] || 0) + 1; return acc }, {})).sort((a,b) => b[1]-a[1])
+  const checkout = live.filter(s => s.page === '/checkout')
+  function exportRows() {
+    const rows = [['Visitante','Página','Etapa','Origem','Campanha','Dispositivo','Valor','Última atividade'], ...visible.map(s => [s.customer_name || s.id,s.page,checkoutStage(s.page,s.checkout_step),attribution(s.tracking).origin,attribution(s.tracking).campaign,s.device,String(s.cart_total),s.last_seen])]
+    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/^[=+@-]/,"'").replaceAll('"','""')}"`).join(';')).join('\r\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+    const a = document.createElement('a'); a.href = url; a.download = 'icecar-visitantes.csv'; a.click(); URL.revokeObjectURL(url)
+  }
+  return <section className="space-y-6">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b pb-4"><div className="flex items-center gap-3"><Activity className="size-5 text-success" /><h2 className="text-base font-bold">Central de visitantes</h2></div><Button variant="outline" size="sm" disabled={!visible.length} onClick={exportRows}><ArrowDownToLine />Exportar</Button></div>
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{[{ label:'Na loja agora',value:live.length,icon:Users,filter:'all' },{label:'Com carrinho',value:live.filter(s=>Number(s.cart_total)>0).length,icon:ShoppingCart,filter:'cart'},{label:'No checkout',value:checkout.length,icon:Users,filter:'checkout'},{label:'No pagamento',value:checkout.filter(s=>s.checkout_step===3).length,icon:CreditCard,filter:'payment'}].map(k=><Button key={k.label} variant="outline" onClick={()=>{setScope('live');setStage(k.filter)}} className={`h-auto min-w-0 justify-start gap-3 p-4 ${stage===k.filter ? 'border-primary bg-secondary' : 'bg-card'}`}><k.icon className="size-5 shrink-0 text-primary" /><span className="min-w-0 whitespace-normal text-left"><span className="block text-[11px] text-muted-foreground">{k.label}</span><strong className="mt-1 block text-2xl">{k.value}</strong></span></Button>)}</div>
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <aside className="min-w-0 space-y-6"><section className="border-y py-4"><h3 className="text-xs font-bold uppercase text-muted-foreground">Checkout agora</h3><div className="mt-4 space-y-4">{[1,2,3].map(n=><div key={n} className="flex items-center gap-3 text-xs"><span className="flex size-6 items-center justify-center rounded-full border text-muted-foreground">{n}</span><span className="flex-1">{checkoutStage('/checkout',n)}</span><strong>{checkout.filter(s=>s.checkout_step===n).length}</strong></div>)}</div></section>
+      <section><h3 className="mb-3 text-sm font-bold">Páginas ativas</h3>{pages.map(([page,count])=><Button key={page} variant="ghost" onClick={()=>{setSearch(page);setScope('live');setStage('all')}} className="h-auto w-full justify-between gap-3 rounded-none border-b px-0 py-3 text-xs"><span className="min-w-0 break-all whitespace-normal text-left">{page}</span><strong className="shrink-0 text-primary">{count}</strong></Button>)}{!pages.length&&<p className="py-6 text-xs text-muted-foreground">Nenhuma página ativa agora.</p>}</section>
+      <section className="border-t pt-4"><p className="text-xs text-muted-foreground">Valor nos carrinhos ativos</p><strong className="mt-2 block text-xl">{formatBRL(live.reduce((sum,s)=>sum+Number(s.cart_total),0))}</strong></section></aside>
+      <div className="min-w-0"><div className="mb-4 flex flex-wrap gap-2"><Button size="sm" variant={scope==='live'?'default':'outline'} onClick={()=>setScope('live')}>Ao vivo · {live.length}</Button><Button size="sm" variant={scope==='recent'?'default':'outline'} onClick={()=>setScope('recent')}>Últimos 30 minutos · {recent.length}</Button></div>
+      <div className="mb-4 flex items-center gap-2 rounded-md border bg-card px-3"><Search className="size-4 text-muted-foreground"/><input aria-label="Buscar visitantes" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nome, página ou campanha" className="h-10 min-w-0 flex-1 bg-transparent text-xs outline-none"/></div>
+      <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">{[{label:'Filtrar visitantes',value:stage,set:setStage,options:[['all','Todas as etapas'],['store','Na loja'],['cart','Com carrinho'],['checkout','No checkout'],['payment','No pagamento']]},{label:'Dispositivo',value:device,set:setDevice,options:[['all','Todos dispositivos'],['mobile','Celular'],['desktop','Computador']]},{label:'Origem do visitante',value:source,set:setSource,options:[['all','Todas as origens'],...origins.map(o=>[o,o])]},{label:'Ordenar visitantes',value:sort,set:setSort,options:[['recent','Mais recentes'],['value','Maior carrinho']]}].map(f=><select key={f.label} aria-label={f.label} value={f.value} onChange={e=>f.set(e.target.value)} className="h-9 w-full min-w-0 rounded-md border bg-card px-2 text-[11px]">{f.options.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select>)}</div>
+      <div className="flex justify-between border-b pb-3 text-[11px] text-muted-foreground"><span>{visible.length} visitantes encontrados</span><span>Última atividade</span></div>
+      {visible.map(s=>{const active=isLive(s.last_seen,now,s.is_visible);const contact=whatsappLink(s.phone,s.customer_name);const age=Math.max(0,Math.floor((now-Date.parse(s.last_seen))/1000));return <div key={s.id} className="flex items-center gap-2 border-b py-3"><Button variant="ghost" onClick={()=>open(s)} className="h-auto min-w-0 flex-1 justify-start gap-3 px-0 py-2 text-xs">{s.device==='mobile'?<Smartphone className="size-5 shrink-0 text-muted-foreground"/>:<Monitor className="size-5 shrink-0 text-muted-foreground"/>}<span className="min-w-0 flex-1 whitespace-normal text-left"><strong className="flex items-center gap-2"><span className={`size-1.5 shrink-0 rounded-full ${active?'bg-success':'bg-muted-foreground'}`}/>{s.customer_name||`Visitante ${s.id.slice(0,6)}`}</strong><span className="mt-1 block break-all text-muted-foreground">{s.page}</span><span className="mt-1 block text-primary">{checkoutStage(s.page,s.checkout_step)}</span><span className="mt-1 block text-[10px] text-muted-foreground">{attribution(s.tracking).origin} · {attribution(s.tracking).campaign} · {s.city||s.country||'Local não informado'}</span></span><span className="shrink-0 text-right"><span className="block text-[10px] text-muted-foreground">{age<60?`${age}s`:`${Math.floor(age/60)}min`}</span><span className="mt-2 block">{Number(s.cart_total)>0?formatBRL(Number(s.cart_total)):'—'}</span><ChevronRight className="ml-auto mt-2 size-4"/></span></Button>{contact&&<Button nativeButton={false} render={<a href={contact} target="_blank" rel="noreferrer"/>} size="icon" variant="outline" aria-label={`WhatsApp de ${s.customer_name||'visitante'}`} title="Conversar no WhatsApp"><MessageCircle className="size-4"/></Button>}</div>})}
+      {!visible.length&&<div className="py-14 text-center text-muted-foreground"><Users className="mx-auto mb-3 size-7"/><p className="text-xs">Nenhum visitante neste filtro.</p><Button variant="ghost" size="sm" className="mt-3" onClick={()=>{setStage('all');setDevice('all');setSource('all');setSearch('')}}>Limpar filtros</Button></div>}</div>
+    </div>
+  </section>
+}

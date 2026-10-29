@@ -113,10 +113,12 @@ export type Database = {
           device: string
           email: string
           id: string
+          is_visible: boolean
           journey: Json
           last_seen: string
           page: string
           phone: string
+          presence_event_at: number
           tracking: Json
         }
         Insert: {
@@ -130,10 +132,12 @@ export type Database = {
           device?: string
           email?: string
           id: string
+          is_visible?: boolean
           journey?: Json
           last_seen?: string
           page?: string
           phone?: string
+          presence_event_at?: number
           tracking?: Json
         }
         Update: {
@@ -147,10 +151,12 @@ export type Database = {
           device?: string
           email?: string
           id?: string
+          is_visible?: boolean
           journey?: Json
           last_seen?: string
           page?: string
           phone?: string
+          presence_event_at?: number
           tracking?: Json
         }
         Relationships: []

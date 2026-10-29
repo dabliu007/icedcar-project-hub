@@ -1,0 +1,3 @@
+ALTER TABLE public.store_sessions ADD COLUMN presence_event_at bigint NOT NULL DEFAULT 0;
+CREATE OR REPLACE FUNCTION public.reject_stale_presence() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.presence_event_at < OLD.presence_event_at THEN RETURN NULL; END IF; RETURN NEW; END; $$;
+CREATE TRIGGER a_reject_stale_presence BEFORE UPDATE ON public.store_sessions FOR EACH ROW EXECUTE FUNCTION public.reject_stale_presence();
