@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react'
 import { FooterSeals } from '@/components/store/footer-seals'
 import { STORE_ADDRESS_LINE, STORE_INFO } from '@/lib/policies'
 import { CAR_PAGES } from '@/lib/car-pages'
+import { Link } from '@tanstack/react-router'
 
 const mainLinks = [
   { label: 'Comprar agora', href: '/#comprar' },
@@ -74,6 +75,7 @@ export function SiteFooter() {
           <nav aria-label="Menu principal">
             <h3 className="font-bold">Menu principal</h3>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-white/80">
+              <li><Link to="/categorias">Categorias por marca</Link></li>
               {mainLinks.map((l) => (
                 <li key={l.label}>
                   <a href={l.href} className="hover:text-white">

@@ -30,12 +30,12 @@ export function StoreShoppingBenefits() {
   )
 }
 
-export function StoreCatalog({ query }: { query: string }) {
+export function StoreCatalog({ query, initialBrand = '', showAll = false }: { query: string; initialBrand?: string; showAll?: boolean }) {
   const [category, setCategory] = useState<CatalogCategory>('todos')
-  const [expanded, setExpanded] = useState(false)
-  const [brand, setBrand] = useState('')
+  const [expanded, setExpanded] = useState(showAll)
+  const [brand, setBrand] = useState(initialBrand)
   const { price, compareAt, discount } = usePricing()
-  useEffect(() => { setCategory('todos'); setBrand(''); setExpanded(false) }, [query])
+  useEffect(() => { setCategory('todos'); setBrand(initialBrand); setExpanded(showAll) }, [query, initialBrand, showAll])
   const models = filterStoreCatalog(query, category, brand)
   const visible = query || brand || expanded || category !== 'todos' ? models : models.slice(0, 4)
 

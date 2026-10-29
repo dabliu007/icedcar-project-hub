@@ -18,8 +18,8 @@ export function ModelProductGallery() {
   const change = (direction: number) => setActive((current) => (current + direction + MODEL_PRODUCT_IMAGES.length) % MODEL_PRODUCT_IMAGES.length)
 
   return (
-    <div className="min-w-0 lg:sticky lg:top-24">
-      <div className="relative flex aspect-square max-h-[580px] items-center justify-center overflow-hidden rounded-lg bg-muted">
+    <div className="min-w-0 lg:sticky lg:top-40">
+      <div className="relative flex aspect-square max-h-[580px] items-center justify-center overflow-hidden rounded-md bg-store-soft">
         <Button variant="ghost" onClick={() => setZoom(true)} aria-label="Ampliar foto do produto" className="h-full w-full rounded-none p-0">
           <img src={image.src} alt={image.alt} className="h-full w-full object-contain" fetchPriority="high" />
         </Button>

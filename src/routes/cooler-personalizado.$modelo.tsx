@@ -1,15 +1,16 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import { ArrowLeft, ChevronRight, LockKeyhole, Package, RotateCcw, ShieldCheck, ShoppingBag } from 'lucide-react'
+import { ArrowRight, ChevronRight, Package, RotateCcw, ShieldCheck, Snowflake, Gift, Video } from 'lucide-react'
 import { CAR_PAGES, getCarPage } from '@/lib/car-pages'
 import { PRICE } from '@/lib/pricing'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
-import { useCart } from '@/components/store/cart-context'
+import { SiteHeader } from '@/components/store/site-header'
 import { ModelProductGallery } from '@/components/store/model-product-gallery'
 import { ModelProductPurchase } from '@/components/store/model-product-purchase'
 import { ShippingCalculator } from '@/components/store/shipping-calculator'
 import { Stars } from '@/components/store/stars'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const SITE = 'https://www.icecar.com.br'
 const image = `${SITE}/media/icedcar-product-share.webp`
@@ -50,60 +51,71 @@ export const Route = createFileRoute('/cooler-personalizado/$modelo')({
 
 function CarPageView() {
   const { car } = Route.useLoaderData()
-  const { count, setOpen } = useCart()
   const label = car.brand === car.name ? car.name : `${car.brand} ${car.name}`
-  const others = CAR_PAGES.filter((item) => item.slug !== car.slug)
+  const others = CAR_PAGES.filter((item) => item.slug !== car.slug).slice(0, 4)
   return (
     <div className="bg-background pb-20 text-foreground lg:pb-0">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
-          <Link to="/" aria-label="IcedCar - Início"><img src="/brand/icedcar-logo.svg" alt="IcedCar" width={124} height={41} /></Link>
-          <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex"><LockKeyhole className="size-4" /> Loja oficial IcedCar</span>
-          <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label={`Abrir carrinho (${count} itens)`} className="relative"><ShoppingBag className="size-5" />{count > 0 && <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-cta text-[10px] text-primary-foreground">{count}</span>}</Button>
+      <SiteHeader compact />
+      <main>
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <nav aria-label="Navegação estrutural" className="flex min-w-0 flex-wrap items-center gap-1.5 py-4 text-[11px] text-muted-foreground">
+            <Link to="/">Início</Link><ChevronRight className="size-3 shrink-0" /><Link to="/categorias">Coolers</Link><ChevronRight className="size-3 shrink-0" /><Link to="/categorias" search={{ marca: car.brand }}>{car.brand}</Link><ChevronRight className="size-3 shrink-0" /><span>{car.name}</span>
+          </nav>
+          <section className="grid min-w-0 grid-cols-1 gap-x-12 gap-y-4 pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+              <p className="text-[10px] font-semibold uppercase text-brand">Original IcedCar · Coleção {car.brand}</p>
+              <h1 className="mt-2 text-[25px] font-bold leading-tight lg:text-3xl">Cooler personalizado {label} 45L</h1>
+              <p className="mt-2 text-sm text-muted-foreground">Seu carro. Seu nome na placa. Seu próximo rolê.</p>
+              <div className="mt-3 flex items-center gap-2 text-xs"><Stars className="size-3.5" /><span className="font-semibold">4,9</span><Link to="/" hash="avaliacoes" className="text-muted-foreground underline underline-offset-2">Avaliações da IcedCar</Link></div>
+            </div>
+            <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+              <ModelProductGallery />
+              <div className="mt-5 grid grid-cols-3 divide-x divide-border border-y border-border py-4">
+                {[{ icon: Snowflake, title: 'Até 12 horas', text: 'de conservação' }, { icon: Package, title: '45 litros', text: 'até 60 latas' }, { icon: Gift, title: 'Placa de brinde', text: 'com seu nome' }].map(({ icon: Icon, title, text }) => <div key={title} className="flex min-w-0 flex-col items-center gap-1 text-center"><Icon className="mb-1 size-5 text-brand" /><strong className="text-[11px]">{title}</strong><span className="text-[10px] text-muted-foreground">{text}</span></div>)}
+              </div>
+            </div>
+            <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+              <ModelProductPurchase key={car.slug} car={car} />
+              <div className="mt-5"><ShippingCalculator compact extraDays={0} /></div>
+              <div className="mt-4 flex items-start gap-2 text-xs leading-5 text-muted-foreground"><RotateCcw className="mt-0.5 size-4 shrink-0" /><span><Link to="/politicas/$slug" params={{ slug: 'reembolso' }} className="underline underline-offset-2">Trocas e devoluções</Link> em até 7 dias após o recebimento.</span></div>
+            </div>
+          </section>
         </div>
-      </header>
-      <main className="mx-auto max-w-7xl px-5 lg:px-8">
-        <nav aria-label="Navegação estrutural" className="flex flex-wrap items-center gap-1.5 py-4 text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-cta">Início</Link><ChevronRight className="size-3" /><span>Coolers personalizados</span><ChevronRight className="size-3" /><span className="font-medium text-foreground">{label}</span>
-        </nav>
-        <section className="grid min-w-0 grid-cols-1 gap-x-12 gap-y-5 pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <p className="text-xs text-muted-foreground">IcedCar · Personalizado para você</p>
-            <h1 className="mt-2 text-2xl font-bold leading-snug lg:text-3xl">Cooler personalizado {label} 45L com seu nome na placa</h1>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs"><span className="font-medium">4,9</span><Stars className="size-3.5" /><span className="text-muted-foreground">Avaliações da loja IcedCar</span></div>
+        <nav aria-label="Informações do produto" className="border-y border-border bg-store-soft">
+          <div className="mx-auto flex max-w-7xl gap-7 overflow-x-auto px-5 lg:px-8">
+            {[['detalhes', 'Sobre o produto'], ['caracteristicas', 'Ficha técnica'], ['personalizacao', 'Personalização'], ['duvidas-produto', 'Dúvidas frequentes']].map(([id, title]) => <a key={id} href={`#${id}`} className="shrink-0 py-4 text-xs font-semibold hover:text-brand">{title}</a>)}
           </div>
-          <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1"><ModelProductGallery /></div>
-          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
-            <ModelProductPurchase key={car.slug} car={car} />
-            <div className="mt-6 border-t border-border pt-5"><ShippingCalculator compact extraDays={0} /></div>
-            <ul className="mt-5 space-y-3 text-xs text-muted-foreground">
-              <li className="flex gap-2"><ShieldCheck className="size-4 shrink-0 text-success" /><span><strong className="text-foreground">Produto original.</strong> Produzido pela IcedCar.</span></li>
-              <li className="flex gap-2"><RotateCcw className="size-4 shrink-0" /><span><Link to="/politicas/$slug" params={{ slug: 'reembolso' }} className="underline underline-offset-2">Trocas e devoluções</Link> em até 7 dias após o recebimento.</span></li>
-              <li className="flex gap-2"><Package className="size-4 shrink-0" /><span>Código de rastreio em até 48h por WhatsApp ou e-mail após a confirmação do pagamento.</span></li>
-            </ul>
-          </div>
-        </section>
-        <section className="border-t border-border py-8" aria-labelledby="specifications-title">
-          <h2 id="specifications-title" className="text-xl font-bold">Características do produto</h2>
-          <dl className="mt-5 grid overflow-hidden rounded-md border border-border text-sm md:grid-cols-2">
-            {[
-              ['Marca', 'IcedCar'], ['Modelo da arte', label], ['Capacidade', '45 litros · até 60 latas'], ['Conservação térmica', 'Até 12 horas'], ['Dimensões', '65 × 40 × 38 cm'], ['Personalização', 'Ano, versão, cor e nome na placa'], ['Vista do veículo', 'Frontal ou traseira'], ['Nome na placa', 'Até 7 caracteres'],
-            ].map(([name, value], index) => <div key={name} className={`grid grid-cols-2 gap-3 p-3 ${Math.floor(index / 2) % 2 === 0 ? 'bg-muted' : 'bg-background'}`}><dt className="text-muted-foreground">{name}</dt><dd className="font-medium">{value}</dd></div>)}
-          </dl>
-        </section>
-        <section className="border-t border-border py-8">
-          <h2 className="text-xl font-bold">Descrição</h2>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">{car.intro} O cooler IcedCar tem capacidade de 45 litros para até 60 latas e conservação térmica de até 12 horas. A arte é personalizada com a {car.name}, na vista frontal ou traseira, na cor escolhida e com seu nome ou apelido na placa.</p>
-          <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Informe o ano e, se desejar, a versão do seu veículo. As fotos mostram exemplos da linha IcedCar; o acabamento da arte acompanha as informações da sua compra.</p>
-        </section>
-        <nav aria-label="Outros modelos" className="border-t border-border py-8">
-          <h2 className="text-xl font-bold">Encontre outro modelo</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">{others.map((item) => <li key={item.slug}><Link to="/cooler-personalizado/$modelo" params={{ modelo: item.slug }} className="flex items-center justify-between gap-2 border-b border-border py-2 text-sm hover:text-cta">{item.brand === item.name ? item.name : `${item.brand} ${item.name}`}<ChevronRight className="size-4 shrink-0" /></Link></li>)}</ul>
-          <Link to="/" className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-cta"><ArrowLeft className="size-4" /> Voltar à loja</Link>
         </nav>
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <section id="detalhes" className="scroll-mt-44 border-b border-border py-9">
+            <p className="text-xs font-semibold uppercase text-brand">Muito mais que um cooler</p>
+            <h2 className="mt-2 text-2xl font-bold">Sua paixão por {car.name} vai junto.</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">{car.intro} Com 45 litros, espaço para até 60 latas e conservação térmica por até 12 horas, seu IcedCar é feito para acompanhar os encontros, viagens e churrascos.</p>
+          </section>
+          <section id="caracteristicas" className="scroll-mt-44 border-b border-border py-9">
+            <h2 className="text-2xl font-bold">Cada detalhe do seu IcedCar</h2>
+            <dl className="mt-5 grid overflow-hidden rounded-md border border-border text-sm md:grid-cols-2">
+              {[['Marca', 'IcedCar'], ['Modelo da arte', label], ['Capacidade', '45 litros · até 60 latas'], ['Conservação térmica', 'Até 12 horas'], ['Dimensões', '65 × 40 × 38 cm'], ['Personalização', 'Ano, versão, cor e placa'], ['Vista do veículo', 'Frontal ou traseira'], ['Nome na placa', 'Até 7 caracteres']].map(([name, value], index) => <div key={name} className={`grid grid-cols-2 gap-3 p-4 ${index % 2 === 0 ? 'bg-store-soft' : 'bg-background'}`}><dt className="text-muted-foreground">{name}</dt><dd className="font-medium">{value}</dd></div>)}
+            </dl>
+          </section>
+          <section id="personalizacao" className="scroll-mt-44 border-b border-border py-9">
+            <h2 className="text-2xl font-bold">Feito com você, do começo ao fim.</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {[{ icon: Gift, title: '1. Escolha os detalhes', text: 'Informe ano, vista e cor do veículo. Seu nome na placa é escolhido no checkout, antes do Pix.' }, { icon: Video, title: '2. Acompanhe a montagem', text: 'Após a compra confirmada, você acompanha a personalização com nossa equipe pelo WhatsApp, por vídeos ou vídeo chamada.' }, { icon: ShieldCheck, title: '3. Aprove e receba', text: 'Seu cooler só é despachado depois da sua confirmação de que a personalização ficou como você gostaria.' }].map(({ icon: Icon, title, text }) => <div key={title}><Icon className="size-6 text-brand" /><h3 className="mt-3 text-base font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p></div>)}
+            </div>
+          </section>
+          <section id="duvidas-produto" className="scroll-mt-44 border-b border-border py-9">
+            <h2 className="mb-5 text-2xl font-bold">Antes de levar o seu</h2>
+            {[['Posso escolher a frente ou a traseira?', 'Sim. Escolha a vista do veículo e a cor na personalização acima.'], ['Quando escolho o nome da placa?', 'O nome é informado na etapa de pagamento, antes de gerar o Pix. A placa é brinde.'], ['Como calculo o prazo de entrega?', 'Informe seu CEP no campo de frete desta página para conferir as opções e os prazos disponíveis.'], ['Não encontrei meu modelo. Vocês fazem?', 'Sim. Você pode solicitar outro veículo na opção de personalização sob medida. Modelos fora da lista têm prazo adicional de produção.']].map(([question, answer]) => <details key={question} className="border-b border-border py-4"><summary className="cursor-pointer text-sm font-semibold">{question}</summary><p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">{answer}</p></details>)}
+          </section>
+          <section className="py-9">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"><h2 className="text-xl font-bold">Explore a garagem</h2><Link to="/categorias" className="flex items-center gap-1 text-xs text-brand">Ver todos<ArrowRight className="size-3" /></Link></div>
+            <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">{others.map((item) => <Link key={item.slug} to="/cooler-personalizado/$modelo" params={{ modelo: item.slug }} className="min-w-0 rounded-md border border-border p-4 hover:border-brand"><p className="text-[10px] text-muted-foreground">{item.brand} · 45L</p><strong className="mt-2 block text-sm">Cooler {item.name}</strong><span className="mt-3 flex items-center gap-2 text-xs font-semibold text-brand">Personalizar<ArrowRight className="size-3" /></span></Link>)}</div>
+            <Link to="/personalizar" search={{ sobMedida: true }} className={cn(buttonVariants({ variant: 'outline' }), 'mt-6 h-11 gap-2')}>Solicitar outro modelo<ArrowRight className="size-4" /></Link>
+          </section>
+        </div>
       </main>
-      <SiteFooter />
-      <CartDrawer />
+      <SiteFooter /><CartDrawer />
     </div>
   )
 }
