@@ -15,7 +15,7 @@ const navLinks = [
   { label: 'Perguntas frequentes', hash: 'faq' },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({ compact = false }: { compact?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const { count, setOpen } = useCart()
@@ -24,7 +24,7 @@ export function SiteHeader() {
   function search(event: React.FormEvent) {
     event.preventDefault()
     setMenuOpen(false)
-    void navigate({ to: '/', search: { q: query.trim() }, hash: 'modelos' })
+    void navigate({ to: '/categorias', search: { q: query.trim() }, hash: 'modelos' })
   }
 
   return (
@@ -39,7 +39,7 @@ export function SiteHeader() {
           <Link to="/" search={{ q: '' }} aria-label="IcedCar - Início" className="w-fit justify-self-center md:justify-self-start">
             <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={150} height={50} priority className="w-32 md:w-40" />
           </Link>
-          <form onSubmit={search} role="search" className="col-span-3 row-start-2 flex h-11 min-w-0 items-center rounded-md border border-border bg-store-soft focus-within:border-brand md:col-span-1 md:col-start-2 md:row-start-1">
+          <form onSubmit={search} role="search" className={`${compact ? 'hidden md:flex' : 'flex'} col-span-3 row-start-2 h-11 min-w-0 items-center rounded-md border border-border bg-store-soft focus-within:border-brand md:col-span-1 md:col-start-2 md:row-start-1`}>
             <Search className="ml-4 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <input aria-label="Buscar modelo de carro" placeholder="Qual é o seu carro? Busque marca ou modelo" value={query} onChange={(event) => setQuery(event.target.value)} className="h-full w-full min-w-0 bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground" />
             <Button type="submit" variant="ghost" size="icon" aria-label="Buscar modelos" className="mr-1"><ArrowRight /></Button>
@@ -51,6 +51,7 @@ export function SiteHeader() {
         </div>
         <nav aria-label="Navegação da loja" className="hidden border-t border-border md:block">
           <div className="mx-auto flex h-11 max-w-7xl items-center gap-7 px-8 text-xs font-semibold">
+            <Link to="/categorias" className="flex h-full items-center gap-2 text-brand"><Menu className="size-4" />Categorias</Link>
             {navLinks.map((link) => <Link key={link.hash} to="/" search={{ q: '' }} hash={link.hash} className="flex h-full items-center gap-2 transition-colors hover:text-brand">{link.hash === 'modelos' && <Menu className="size-4 text-brand" />}{link.label}</Link>)}
             <Link to="/personalizar" className="ml-auto flex items-center gap-2 text-brand">Personalizar o meu<ArrowRight className="size-3.5" /></Link>
           </div>
@@ -66,6 +67,7 @@ export function SiteHeader() {
               <Button autoFocus variant="ghost" size="icon" aria-label="Fechar menu" onClick={() => setMenuOpen(false)}><X /></Button>
             </div>
             <ul className="flex flex-col gap-1">
+              <li><Link to="/categorias" onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-3 text-sm font-bold text-brand">Categorias por marca</Link></li>
               {navLinks.map((link) => (
                 <li key={link.hash}><Link to="/" search={{ q: '' }} hash={link.hash} onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-3 text-sm font-semibold hover:bg-muted">{link.label}</Link></li>
               ))}
