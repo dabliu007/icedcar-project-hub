@@ -40,6 +40,17 @@ export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, setMainPrice, hydrated } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
+  const [recoveryConsent, setRecoveryConsent] = useState(false)
+  useEffect(() => {
+    if (!hydrated || !info.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(info.email) || info.phone.replace(/\D/g, '').length < 10 || !items.length) return
+    const timer = setTimeout(() => {
+      void fetch('/api/recovery-capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        sessionId: getStoreSessionId(), name: info.name, email: info.email, phone: info.phone, consent: recoveryConsent,
+        shippingId: shipping.id, cart: items.map(({ title, description, price, quantity, productId, customModel }) => ({ title, description, price, quantity, productId, customModel })),
+      }) }).catch(() => {})
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [hydrated, info.name, info.email, info.phone, items, shipping.id, recoveryConsent])
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
@@ -314,7 +325,7 @@ export function CheckoutFlow() {
 
             {step === 1 && (
               <>
-                <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} />
+                <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} recoveryConsent={recoveryConsent} onRecoveryConsent={setRecoveryConsent} />
                 <UnboxingCarousel />
               </>
             )}

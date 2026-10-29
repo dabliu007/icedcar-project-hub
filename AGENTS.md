@@ -39,4 +39,4 @@
 
 - Live monitoring filters, stage summaries and CSV exports live in a dedicated admin component to keep storefront tracking independent of dashboard presentation.
 - Payment receipts are uploaded through the public /api/receipts route into the private store-receipts bucket (type/size/per-order limits) and read only by admins via signed URLs — customers can submit but never list files.
-- Order notices use fixed React Email templates, persisted recipient data and event-stable managed-email idempotency keys; delivery failures never roll back commerce. Recovery drips remain marketing drafts, not app-email sends; no email queues, tables or cron.
+- Order notices use React Email and event-stable idempotency; mail failures never roll back commerce. Recovery uses consented private profiles, expiring links and Brevo contacts/events; configure delays/actions in Brevo, not managed app emails. Never resubscribe blocklisted contacts or import unconsented old leads.

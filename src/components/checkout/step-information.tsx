@@ -13,6 +13,7 @@ import {
   type CustomerInfo,
 } from '@/lib/checkout'
 import { formatCep } from '@/lib/shipping'
+import { Checkbox } from '@/components/ui/checkbox'
 
 type StepProps = {
   info: CustomerInfo
@@ -52,7 +53,7 @@ function focusFirstError(errors: CustomerErrors) {
   return true
 }
 
-export function StepIdentification({ info, onChange, onValid }: StepProps & { onValid: () => void }) {
+export function StepIdentification({ info, onChange, onValid, recoveryConsent, onRecoveryConsent }: StepProps & { onValid: () => void; recoveryConsent: boolean; onRecoveryConsent: (value: boolean) => void }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
 
   const update = (field: keyof CustomerInfo, value: string) => {
@@ -76,6 +77,7 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
           <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-muted-foreground"><Checkbox checked={recoveryConsent} onCheckedChange={v => onRecoveryConsent(v === true)} aria-label="Autorizar lembretes de compra" />Quero receber por e-mail até 2 lembretes de carrinho e até 3 de Pix pendente. Posso cancelar a qualquer momento.</label>
         <ContinueButton formId="checkout-form-step1" label="Ir para Entrega" className="flex" />
       </SectionCard>
     </form>

@@ -16,6 +16,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as TaxaAlfandegariaRouteImport } from './routes/taxa-alfandegaria'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
@@ -24,6 +25,7 @@ import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
+import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-capture'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
@@ -77,6 +79,11 @@ const RastreioRoute = RastreioRouteImport.update({
   path: '/rastreio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TaxaAlfandegariaRoute = TaxaAlfandegariaRouteImport.update({
   id: '/taxa-alfandegaria',
   path: '/taxa-alfandegaria',
@@ -115,6 +122,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
 const ApiReceiptsRoute = ApiReceiptsRouteImport.update({
   id: '/api/receipts',
   path: '/api/receipts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRecoveryCaptureRoute = ApiRecoveryCaptureRouteImport.update({
+  id: '/api/recovery-capture',
+  path: '/api/recovery-capture',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
@@ -224,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
@@ -232,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -258,6 +272,7 @@ export interface FileRoutesByTo {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
@@ -265,6 +280,7 @@ export interface FileRoutesByTo {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -293,6 +309,7 @@ export interface FileRoutesById {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
@@ -301,6 +318,7 @@ export interface FileRoutesById {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/receipts': typeof ApiReceiptsRoute
+  '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
@@ -329,6 +347,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/admin'
     | '/api/cooler-preview'
@@ -337,6 +356,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -363,6 +383,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/api/cooler-preview'
     | '/api/cpf'
@@ -370,6 +391,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -397,6 +419,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/_authenticated/admin'
     | '/api/cooler-preview'
@@ -405,6 +428,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/receipts'
+    | '/api/recovery-capture'
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
@@ -433,6 +457,7 @@ export interface RootRouteChildren {
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
+  RecuperarRoute: typeof RecuperarRoute
   TaxaAlfandegariaRoute: typeof TaxaAlfandegariaRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiCpfRoute: typeof ApiCpfRoute
@@ -440,6 +465,7 @@ export interface RootRouteChildren {
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
   ApiReceiptsRoute: typeof ApiReceiptsRoute
+  ApiRecoveryCaptureRoute: typeof ApiRecoveryCaptureRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
@@ -502,6 +528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RastreioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/taxa-alfandegaria': {
       id: '/taxa-alfandegaria'
       path: '/taxa-alfandegaria'
@@ -556,6 +589,13 @@ declare module '@tanstack/react-router' {
       path: '/api/receipts'
       fullPath: '/api/receipts'
       preLoaderRoute: typeof ApiReceiptsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/recovery-capture': {
+      id: '/api/recovery-capture'
+      path: '/api/recovery-capture'
+      fullPath: '/api/recovery-capture'
+      preLoaderRoute: typeof ApiRecoveryCaptureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/store-presence': {
@@ -742,6 +782,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
+  RecuperarRoute: RecuperarRoute,
   TaxaAlfandegariaRoute: TaxaAlfandegariaRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiCpfRoute: ApiCpfRoute,
@@ -749,6 +790,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
   ApiReceiptsRoute: ApiReceiptsRoute,
+  ApiRecoveryCaptureRoute: ApiRecoveryCaptureRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
