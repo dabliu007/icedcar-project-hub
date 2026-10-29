@@ -16,6 +16,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as TaxaAlfandegariaRouteImport } from './routes/taxa-alfandegaria'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
@@ -76,6 +77,11 @@ const PersonalizarRoute = PersonalizarRouteImport.update({
 const RastreioRoute = RastreioRouteImport.update({
   id: '/rastreio',
   path: '/rastreio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TaxaAlfandegariaRoute = TaxaAlfandegariaRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByTo {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/cpf': typeof ApiCpfRoute
@@ -301,6 +309,7 @@ export interface FileRoutesById {
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
+  '/recuperar': typeof RecuperarRoute
   '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/admin'
     | '/api/cooler-preview'
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/api/cooler-preview'
     | '/api/cpf'
@@ -408,6 +419,7 @@ export interface FileRouteTypes {
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
+    | '/recuperar'
     | '/taxa-alfandegaria'
     | '/_authenticated/admin'
     | '/api/cooler-preview'
@@ -445,6 +457,7 @@ export interface RootRouteChildren {
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
+  RecuperarRoute: typeof RecuperarRoute
   TaxaAlfandegariaRoute: typeof TaxaAlfandegariaRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiCpfRoute: typeof ApiCpfRoute
@@ -513,6 +526,13 @@ declare module '@tanstack/react-router' {
       path: '/rastreio'
       fullPath: '/rastreio'
       preLoaderRoute: typeof RastreioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/taxa-alfandegaria': {
@@ -762,6 +782,7 @@ const rootRouteChildren: RootRouteChildren = {
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
+  RecuperarRoute: RecuperarRoute,
   TaxaAlfandegariaRoute: TaxaAlfandegariaRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiCpfRoute: ApiCpfRoute,
