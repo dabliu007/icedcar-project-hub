@@ -1,5 +1,8 @@
 import { expect, it } from 'vitest'
-import { validatePriority, validateCredentials } from './gateway-rules'
+import { GATEWAYS, validatePriority, validateCredentials } from './gateway-rules'
+it('defaults to Codefy first and Asset Pay second with Umbrella as final reserve', () => {
+  expect([...GATEWAYS]).toEqual(['codefy', 'assetpay', 'umbrella'])
+})
 it('accepts selected priority and rejects duplicates, empty lists and unsupported providers', () => {
   expect(validatePriority(['umbrella', 'codefy', 'assetpay'])).toEqual(['umbrella', 'codefy', 'assetpay'])
   expect(() => validatePriority(['codefy', 'codefy'])).toThrow()

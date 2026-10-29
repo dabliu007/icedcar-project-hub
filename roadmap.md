@@ -1,3 +1,8 @@
+# Current requested price and gateway update
+- [x] Change main cooler price to R$ 169,90, retaining reference price and optional offers; pricing and Pix tests pass.
+- [x] Persist Codefy first, Asset Pay second, retaining Umbrella as final fallback and customs on Asset Pay; settings write returned the requested order.
+- [ ] Verify a real Codefy Pix through checkout without paying it (blocked: Codefy returns HTTP 422 both with local origin and official store origin; Asset Pay fallback generated unpaid R$ 198,09 Pix, comprising R$ 169,90 cooler + R$ 28,19 shipping, and QR/code rendered in checkout).
+
 # Checkout redesign
 # E-commerce storefront
 - [x] Optimize approved mobile hero incrementally: preserved photo with 5% taller mobile framing, alternative mobile title, quieter price, full-width CTA and secondary link; home search and CTA reach personalization. Verified 360/375/390/393px mobile and desktop, CTA fully visible at 375x667, no overflow; 11 regression tests passed and build OK. Originals saved for per-change rollback; checkout/tracking/customization unchanged.
