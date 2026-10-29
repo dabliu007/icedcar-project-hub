@@ -1,4 +1,7 @@
 # Checkout redesign
+# E-commerce storefront
+- [x] Redesign home with an e-commerce header, model search, filterable catalog and clear product pricing; preserve customization, checkout, tracking and removed sections.
+- [x] Verify search/filter/show-all/empty state, model purchase reaching checkout and cart surviving reload, plus desktop/mobile layout; nine tests passed and build OK. Existing Utmify script fails against localhost:3001 in local browser tests; tracking behavior unchanged. No live payment generated or publication performed.
 # Administrator
 - [x] Authenticate icecar.com.br and activate avisso@icecar.com.br sender in Brevo; add DKIM/property DNS and consolidate DMARC with two confirmations, preserving storefront/MX/SPF/notify records. Five inactive recovery templates created and read back; workflow creation unavailable in documented API, no recovery sends.
 - [x] Create order generated/confirmed/shipped/completed templates and wire persisted per-order events with stable send keys; 11 tests and four email renders passed, no live customer sends performed.

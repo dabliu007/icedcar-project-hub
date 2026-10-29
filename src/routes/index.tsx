@@ -1,8 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/store/site-header'
-import { ProductGallery } from '@/components/store/product-gallery'
 import { HomeHero } from '@/components/store/home-hero'
-import { TrustMarquee } from '@/components/store/benefits'
+import { StoreCatalog, StoreShoppingBenefits } from '@/components/store/store-catalog'
 import { TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
@@ -21,6 +20,7 @@ const description =
 const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): { q?: string } => ({ q: typeof search.q === 'string' ? search.q.slice(0, 100) : undefined }),
   head: () => ({
     meta: [
       { title },
@@ -91,15 +91,14 @@ export const Route = createFileRoute('/')({
 })
 
 function Page() {
+  const { q } = Route.useSearch()
   return (
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
-          <ProductGallery />
-          <HomeHero />
-        </section>
-        <TrustMarquee />
+        <HomeHero />
+        <StoreShoppingBenefits />
+        <StoreCatalog query={q ?? ''} />
         <HowItWorks />
         <TechSpecs />
         <Reviews />

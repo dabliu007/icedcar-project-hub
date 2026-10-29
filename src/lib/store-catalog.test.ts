@@ -1,0 +1,15 @@
+import { describe, expect, it } from 'vitest'
+import { filterStoreCatalog } from './store-catalog'
+
+describe('Store model search', () => {
+  it('finds a specific vehicle by brand and model', () => {
+    expect(filterStoreCatalog(' TOYOTA hilux ', 'todos').map((car) => car.slug)).toEqual(['hilux'])
+  })
+  it('combines search with vehicle category', () => {
+    expect(filterStoreCatalog('Toyota', 'carro').map((car) => car.slug)).toEqual(['corolla'])
+    expect(filterStoreCatalog('Toyota', 'caminhonete').map((car) => car.slug)).toEqual(['hilux'])
+  })
+  it('does not substitute unrelated models for an unavailable search', () => {
+    expect(filterStoreCatalog('modelo inexistente', 'todos')).toEqual([])
+  })
+})
