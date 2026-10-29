@@ -1,0 +1,115 @@
+import { createFileRoute } from '@tanstack/react-router'
+import { SiteHeader } from '@/components/store/site-header'
+import { HomeHero } from '@/components/store/home-hero'
+import { StoreCatalog, StoreShoppingBenefits } from '@/components/store/store-catalog'
+import { TechSpecs } from '@/components/store/story-sections'
+import { Comparison, FinalCta } from '@/components/store/comparison-gift'
+import { Faq } from '@/components/store/faq'
+import { Reviews } from '@/components/store/reviews'
+import { WhoWeAre } from '@/components/store/who-we-are'
+import { HowItWorks } from '@/components/store/how-it-works'
+import { SiteFooter } from '@/components/store/site-footer'
+import { PRICE } from '@/lib/pricing'
+import { CartDrawer } from '@/components/store/cart-drawer'
+import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
+
+const SITE = 'https://www.icecar.com.br'
+const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
+const description =
+  'Cooler térmico personalizado com o seu carro e seu nome na placa. Presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'
+const image = `${SITE}/media/icedcar-main.webp`
+
+export const Route = createFileRoute('/')({
+  validateSearch: (search: Record<string, unknown>): { q?: string } => ({ q: typeof search.q === 'string' ? search.q.slice(0, 100) : undefined }),
+  head: () => ({
+    meta: [
+      { title },
+      { name: 'description', content: description },
+      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome na placa, cooler caminhonete, cooler RAM, cooler Hilux, presente para quem ama carros, presente criativo, cooler térmico personalizado, IcedCar, Ice Car' },
+      { name: 'robots', content: 'index, follow, max-image-preview:large' },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: description },
+      { property: 'og:type', content: 'product' },
+      { property: 'og:url', content: `${SITE}/` },
+      { property: 'og:site_name', content: 'IcedCar' },
+      { property: 'og:locale', content: 'pt_BR' },
+      { property: 'og:image', content: image },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: image },
+    ],
+    links: [{ rel: 'canonical', href: `${SITE}/` }],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              name: 'IcedCar',
+              url: SITE,
+              logo: `${SITE}/brand/icedcar-logo.svg`,
+              foundingDate: '2022',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: 'Av. V 8, s/n, Quadra 010, Lote 0001, Bairro Ilda',
+                addressLocality: 'Aparecida de Goiânia',
+                addressRegion: 'GO',
+                postalCode: '74935-840',
+                addressCountry: 'BR',
+              },
+            },
+            { '@type': 'WebSite', name: 'IcedCar', url: SITE, inLanguage: 'pt-BR' },
+            {
+              '@type': 'Product',
+              name: 'IcedCar – Cooler personalizado com seu carro e nome na placa',
+              description,
+              image: [image],
+              brand: { '@type': 'Brand', name: 'IcedCar' },
+              offers: {
+                '@type': 'Offer',
+                url: `${SITE}/`,
+                priceCurrency: 'BRL',
+                price: PRICE.toFixed(2),
+                availability: 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+                shippingDetails: {
+                  '@type': 'OfferShippingDetails',
+                  shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'BRL' },
+                  shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BR' },
+                },
+              },
+            },
+          ],
+        }),
+      },
+    ],
+  }),
+  component: Page,
+})
+
+function Page() {
+  const { q } = Route.useSearch()
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <HomeHero />
+        <StoreShoppingBenefits />
+        <StoreCatalog query={q ?? ''} />
+        <HowItWorks />
+        <TechSpecs />
+        <Reviews />
+        <WhoWeAre />
+        <Comparison />
+        <Faq />
+        <FinalCta />
+      </main>
+      <SiteFooter />
+      <CartDrawer />
+      <MobileStickyCta />
+    </>
+  )
+}

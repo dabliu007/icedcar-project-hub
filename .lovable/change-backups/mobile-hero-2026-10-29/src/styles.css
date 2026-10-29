@@ -1,0 +1,264 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Manrope', sans-serif;
+  --color-ink: #202528;
+  --color-brand: #ee5b1d;
+  --color-cta: #ec5418;
+  --color-cta-hover: #d2440c;
+  --color-star: #f5a623;
+  --color-success: #15803d;
+  --color-car-white: #f5f5f5;
+  --color-car-black: #111111;
+  --color-car-silver: #c0c4c8;
+  --color-car-gray: #6b7076;
+  --color-car-red: #c62828;
+  --color-car-blue: #1e4fa3;
+  --color-car-green: #2e6b3f;
+  --color-car-beige: #d8c3a0;
+  --color-tracking-accent: var(--tracking-accent);
+  --color-cream: #f4eee6;
+  --color-store-dark: var(--store-dark);
+  --color-store-on-dark: var(--store-on-dark);
+  --color-store-soft: var(--store-soft);
+  --color-store-overlay: var(--store-overlay);
+  --color-checkout-header: var(--checkout-header);
+  --color-checkout-page: var(--checkout-page);
+  --color-checkout-sidebar: var(--checkout-sidebar);
+  --color-checkout-accent: var(--checkout-accent);
+  --color-checkout-dark: var(--checkout-dark);
+  --color-checkout-star: var(--checkout-star);
+  --color-checkout-dark-foreground: var(--checkout-dark-foreground);
+  --color-checkout-accent-hover: var(--checkout-accent-hover);
+  --animate-marquee: marquee 28s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --store-dark: oklch(0.21 0.009 220);
+  --store-on-dark: oklch(0.985 0 0);
+  --store-soft: oklch(0.972 0.003 220);
+  --store-overlay: oklch(0.16 0.008 220 / 0.48);
+  --store-hero-shade: linear-gradient(90deg, oklch(0.17 0.008 220 / 0.8) 0%, oklch(0.17 0.008 220 / 0.72) 30%, transparent 60%);
+  --store-hero-shade-mobile: linear-gradient(0deg, var(--store-dark) 0%, var(--store-dark) 44%, oklch(0.21 0.009 220 / 0.7) 52%, transparent 67%);
+  --tracking-accent: #ffbc05;
+  --checkout-header: #ffffff;
+  --checkout-page: #f6f6f6;
+  --checkout-sidebar: #ffffff;
+  --checkout-accent: #21b33b;
+  --checkout-accent-hover: #1a962f;
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.checkout-theme {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --primary: var(--checkout-accent);
+  --primary-foreground: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --border: #e6e6e6;
+  --input: #d4d4d4;
+  --ring: var(--checkout-accent);
+  --checkout-dark: #111111;
+  --checkout-star: #f5b301;
+  --checkout-dark-foreground: #ffffff;
+  color-scheme: light;
+}
+
+/* The supplied tracking widget is isolated from the storefront theme. */
+.tracking-widget .dlg-track { max-width: 100%; min-width: 0; padding: 0; font-family: var(--font-sans); color: var(--foreground); }
+.tracking-widget .dlg-track-header { text-align: left; margin-bottom: 24px; }
+.tracking-widget .dlg-track-header h2 { font-size: 22px; color: var(--foreground); }
+.tracking-widget .dlg-track-header p { color: var(--muted-foreground); }
+.tracking-widget .dlg-track-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.tracking-widget .dlg-track-input { width: 100%; min-width: 0; border-radius: 6px; border-color: var(--input); background: var(--background); color: var(--foreground); font-size: 16px; }
+.tracking-widget .dlg-track-input:focus { border-color: var(--tracking-accent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--tracking-accent) 25%, transparent); }
+.tracking-widget .dlg-track-btn { min-height: 48px; border-radius: 6px; background: var(--tracking-accent); color: var(--ink); font-weight: 700; }
+.tracking-widget .dlg-track-empty { padding: 36px 16px; border-radius: 6px; background: var(--muted); color: var(--muted-foreground); }
+.tracking-widget .dlg-track-status-card, .tracking-widget .dlg-track-timeline-card { min-width: 0; border-radius: 6px; border-color: var(--border); background: var(--background); box-shadow: none; padding: 20px; }
+.tracking-widget .dlg-track-status-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tracking-widget .dlg-track-code, .tracking-widget .dlg-track-info-value, .tracking-widget .dlg-track-event-desc { overflow-wrap: anywhere; }
+.tracking-widget .dlg-track-badge { width: fit-content; max-width: 100%; white-space: normal; }
+.tracking-widget .dlg-track-info-grid { min-width: 0; }
+.tracking-widget .dlg-track-info-grid > div { min-width: 0; }
+.tracking-widget .dlg-track-error { border-radius: 6px; background: color-mix(in oklab, var(--destructive) 7%, var(--background)); color: var(--destructive); border-color: color-mix(in oklab, var(--destructive) 25%, var(--border)); }
+@media (max-width: 639px) {
+  .tracking-widget .dlg-track-search { grid-template-columns: minmax(0, 1fr); }
+  .tracking-widget .dlg-track-btn { width: 100%; }
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+}
+
+.store-hero-shade { background: var(--store-hero-shade); }
+.store-hero-photo { left: auto; right: 0; width: 65%; object-fit: contain; object-position: right center; }
+@media (max-width: 767px) {
+  .store-hero-shade { background: var(--store-hero-shade-mobile); }
+  .store-hero-photo { width: 100%; height: 320px; object-fit: cover; object-position: right center; }
+}
+
+/* Side-by-side galleries (famous customers, reviews) show arrows instead of a scrollbar. */
+.admin-theme {
+  --background: #f7f7f8;
+  --foreground: #18181d;
+  --card: #ffffff;
+  --card-foreground: #18181d;
+  --primary: #8854ef;
+  --primary-foreground: #ffffff;
+  --secondary: #efebfa;
+  --secondary-foreground: #6840bc;
+  --muted: #f1f1f3;
+  --muted-foreground: #8b8c99;
+  --accent: #eeebf5;
+  --accent-foreground: #18181d;
+  --border: #e6e6ec;
+  --input: #dedee5;
+  --ring: #8854ef;
+  --radius: 0.5rem;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+.admin-theme h1, .admin-theme h2, .admin-theme h3 { font-family: inherit; letter-spacing: 0; }
+.admin-panel { border: 1px solid var(--border); border-radius: 8px; background: var(--card); box-shadow: 0 2px 8px color-mix(in srgb, var(--foreground) 4%, transparent); }
+.admin-map { background-color: var(--muted); background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 6px 6px; }
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
