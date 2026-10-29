@@ -13,7 +13,6 @@ import {
   type CustomerInfo,
 } from '@/lib/checkout'
 import { formatCep } from '@/lib/shipping'
-import { Checkbox } from '@/components/ui/checkbox'
 
 type StepProps = {
   info: CustomerInfo
@@ -53,7 +52,7 @@ function focusFirstError(errors: CustomerErrors) {
   return true
 }
 
-export function StepIdentification({ info, onChange, onValid, recoveryConsent, onRecoveryConsent }: StepProps & { onValid: () => void; recoveryConsent: boolean; onRecoveryConsent: (value: boolean) => void }) {
+export function StepIdentification({ info, onChange, onValid }: StepProps & { onValid: () => void; recoveryConsent: boolean; onRecoveryConsent: (value: boolean) => void }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
 
   const update = (field: keyof CustomerInfo, value: string) => {
