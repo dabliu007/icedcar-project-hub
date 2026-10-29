@@ -23,7 +23,7 @@ export const getAdminData = createServerFn({ method: 'GET' }).middleware([requir
   if (orders.error || sessions.error || receipts.error) throw new Error('Não foi possível carregar os dados.')
   const list = receipts.data ?? []
   const signed = list.length ? await context.supabase.storage.from('store-receipts').createSignedUrls(list.map(r => r.file_path), 3600) : { data: [] }
-  const urls = new Map<string, string>((signed.data ?? []).map((s: { path: string | null; signedUrl: string }) => [s.path ?? '', s.signedUrl]))
+  const urls = new Map<string, string>((signed.data ?? []).map((s: { path: string | null; signedUrl: string | null }) => [s.path ?? '', s.signedUrl ?? '']))
   return { orders: orders.data ?? [], sessions: sessions.data ?? [], receipts: list.map(r => ({ ...r, url: urls.get(r.file_path) ?? '' })), updatedAt: new Date().toISOString() }
 })
 
