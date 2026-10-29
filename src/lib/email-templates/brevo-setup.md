@@ -2,6 +2,10 @@
 
 Conta conectada; plano gratuito confirmado: 300 envios/dia. Lista criada: IcedCar — Recuperação com consentimento. O site sincroniza apenas novos contatos que autorizam os lembretes. Leads históricos não têm consentimento registrado e não são importados.
 
+Domínio icecar.com.br verificado e autenticado pela Brevo em 29/10/2026. Remetente avisso@icecar.com.br ativo (sender 2). Cloudflare: adicionados os dois CNAME DKIM e o TXT de propriedade; com dupla confirmação, consolidado DMARC mantendo p=reject, alinhamento estrito e relatórios existentes, acrescentando Brevo. Registros do site, MX, NS notify e SPF preservados; os dois SPF existentes ainda conflitam e não foram alterados.
+
+Cinco modelos salvos e conferidos na Brevo, todos inativos e sem testes/envios: Carrinho 1 (template 1), Carrinho 2 (2), Pix 1 (3), Pix 2 (4), Pix 3 (5). Os modelos não são workflows nem agendamentos.
+
 A API pública documentada da Brevo não cria workflows. Os dois fluxos precisam ser montados e ativados em Automação na Brevo. Não há nenhum envio de recuperação ativo.
 
 ## Carrinho — máximo 2 mensagens
@@ -18,7 +22,7 @@ Link: `{{ contact.ICEDCAR_LINK }}`. Primeira palavra do nome: `{{ contact.NOME }
 
 ## Bloqueios de ativação
 
-- Configurar e autenticar o remetente do domínio da loja na Brevo; o único remetente listado é Gmail. Verificação Lovable não autentica o domínio automaticamente na Brevo.
+- Remetente Brevo autenticado; verificar entrega em conta controlada antes de ativar os fluxos.
 - Montar workflows e condições de saída na interface Brevo (não expostos pela API documentada).
 - Publicar o site mediante pedido explícito e testar uma sequência com conta controlada, inclusive pagamento e descadastro.
 - Implementar reconciliação durável de falhas e confirmação autoritativa antes de cada envio; não depender apenas do envio inicial do evento para afirmar automação completa.
