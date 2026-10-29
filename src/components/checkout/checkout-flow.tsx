@@ -5,6 +5,7 @@ import { BACK_REDIRECT_PRICE, pixDiscount } from '@/lib/pricing'
 import { BackRedirectModal } from './back-redirect-modal'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
+import { requestPaymentVideo } from '@/lib/purchase-video'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { ChevronDown, Headphones, LockKeyhole, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
@@ -208,7 +209,7 @@ export function CheckoutFlow() {
     setUserData({ email: info.email, phone: info.phone, name: info.name, cep: info.cep, city: info.city, state: info.state })
     trackEvent('Lead', { value: Number(subtotal.toFixed(2)), currency: 'BRL' })
     trackCustomEvent('AddShippingInfo', { ...productParams(pixelItems(), subtotal + shipping.price), shipping_tier: shipping.name })
-    goToStep(3)
+    requestPaymentVideo(() => goToStep(3))
   }
 
   // O aviso de pagamento assegurado pela Pagar.me abre antes de qualquer Pix ser gerado.
