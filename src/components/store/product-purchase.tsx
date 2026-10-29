@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { CONTENT_ID, productParams, trackEvent } from '@/lib/meta-pixel'
-import { ArrowRight, Check, ChevronDown, Gift, MessageCircle, Package, RotateCcw, ShieldCheck, Truck, Undo2, Video } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Gift, Package, RotateCcw, ShieldCheck, Truck, Undo2, Video } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
@@ -13,7 +13,6 @@ import { openCheckout } from '@/lib/checkout'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
-import { AiCoolerPreview } from './ai-cooler-preview'
 
 const carColors = [
   { name: 'Branco', hex: '#f5f5f5' },
@@ -334,8 +333,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </div>
             </fieldset>
 
-            <AiCoolerPreview car={carLabel} color={color} view={carView} plate="" />
-
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-snug text-ink">
@@ -352,13 +349,6 @@ export function ProductPurchase({ mode = 'home' }: { mode?: 'home' | 'customize'
               </p>
             </div>
 
-            <div className="mt-3 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
-              <MessageCircle className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-snug text-ink">
-                A Prévia do seu produto é enviada para o WhatsApp da compra após o pagamento ser confirmado. Você
-                recebe o projeto inteiro antes de autorizar a personalização.
-              </p>
-            </div>
           </div>
 
 
