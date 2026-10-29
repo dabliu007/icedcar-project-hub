@@ -31,6 +31,8 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
 import { ORDER_BUMP_IMAGES } from './order-bumps'
 import { getStoreSessionId } from '@/lib/store-session'
+import { sendPresence } from '@/lib/presence-client'
+import { HEARTBEAT_MS } from '@/lib/admin-rules'
 
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
@@ -126,13 +128,18 @@ export function CheckoutFlow() {
   const [plates, setPlates] = useState<Record<string, string>>({})
 
   useEffect(() => {
-    if (!items.length) return
-    const timeout = setTimeout(() => {
-      if (document.visibilityState !== 'visible') return
-      void fetch('/api/store-presence', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: getStoreSessionId(), page: '/checkout', device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop', tracking: getTracking(), cart: items.map(({ title, description, price, quantity }) => ({ title, description, price, quantity })), cartTotal: subtotal + shipping.price, customer: { name: info.name, email: info.email, phone: info.phone, step } }) }).catch(() => {})
-    }, 800)
-    return () => clearTimeout(timeout)
-  }, [info.name, info.email, info.phone, step, items, subtotal, shipping.price])
+    if (!hydrated) return
+    const send = (visible = document.visibilityState === 'visible') => {
+      void sendPresence({ id: getStoreSessionId(), page: '/checkout', device: matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop', tracking: getTracking(), ...(visible ? { cart: items.map(({ title, description, price, quantity }) => ({ title, description, price, quantity })), cartTotal: items.length ? subtotal + shipping.price : 0, customer: { name: info.name, email: info.email, phone: info.phone, step } } : {}) }, visible)
+    }
+    const visibility = () => send()
+    const hide = () => send(false)
+    const timeout = setTimeout(() => send(), 300)
+    const interval = setInterval(() => { if (document.visibilityState === 'visible') send() }, HEARTBEAT_MS)
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', hide)
+    return () => { clearTimeout(timeout); clearInterval(interval); document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', hide) }
+  }, [hydrated, info.name, info.email, info.phone, step, items, subtotal, shipping.price])
 
   const handlePay = async (method: PaymentMethod) => {
     trackEvent('AddPaymentInfo', {

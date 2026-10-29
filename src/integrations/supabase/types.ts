@@ -118,6 +118,7 @@ export type Database = {
           last_seen: string
           page: string
           phone: string
+          presence_event_at: number
           tracking: Json
         }
         Insert: {
@@ -136,6 +137,7 @@ export type Database = {
           last_seen?: string
           page?: string
           phone?: string
+          presence_event_at?: number
           tracking?: Json
         }
         Update: {
@@ -154,6 +156,7 @@ export type Database = {
           last_seen?: string
           page?: string
           phone?: string
+          presence_event_at?: number
           tracking?: Json
         }
         Relationships: []
