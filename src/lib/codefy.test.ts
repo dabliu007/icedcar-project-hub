@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { createCodefyPix } from './codefy'
+vi.mock('./gateway-settings.server', () => ({ resolveCredentials: vi.fn().mockResolvedValue(undefined), rememberCredentials: vi.fn() }))
 
 afterEach(() => {
   vi.unstubAllGlobals()

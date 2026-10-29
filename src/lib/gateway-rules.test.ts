@@ -1,0 +1,12 @@
+import { expect, it } from 'vitest'
+import { validatePriority, validateCredentials } from './gateway-rules'
+it('accepts selected priority and rejects duplicates, empty lists and unsupported providers', () => {
+  expect(validatePriority(['umbrella', 'codefy', 'assetpay'])).toEqual(['umbrella', 'codefy', 'assetpay'])
+  expect(() => validatePriority(['codefy', 'codefy'])).toThrow()
+  expect(() => validatePriority([])).toThrow()
+  expect(() => validatePriority(['unknown'])).toThrow()
+})
+it('requires both keys for Asset Pay and Codefy, one API key for Umbrella', () => {
+  for (const gateway of ['assetpay', 'codefy'] as const) expect(() => validateCredentials(gateway, { publicKey: 'test' })).toThrow()
+  expect(validateCredentials('umbrella', { apiKey: 'test' })).toEqual({ apiKey: 'test' })
+})
