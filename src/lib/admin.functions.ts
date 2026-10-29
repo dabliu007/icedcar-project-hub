@@ -62,6 +62,16 @@ export const getAdminData = createServerFn({ method: 'GET' }).middleware([requir
   return { orders: orders.data ?? [], sessions: sessions.data ?? [], receipts: list.map(r => ({ ...r, url: urls.get(r.file_path) ?? '' })), updatedAt: new Date().toISOString() }
 })
 
+export const syncBrevoContacts = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  await assertAdmin(context)
+  const { data, error } = await context.supabase.from('store_recovery_profiles').select('*').eq('consent', true).order('updated_at', { ascending: false }).limit(25)
+  if (error) throw new Error('Não foi possível carregar contatos autorizados.')
+  const { syncRecoveryProfile } = await import('./brevo.server')
+  let synced = 0
+  for (const profile of data ?? []) if ((await syncRecoveryProfile(profile)).synced) synced++
+  return { eligible: data?.length ?? 0, synced }
+})
+
 export const updateShipping = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string; tracking_code: string; shipping_status: string }) => {
     if (typeof d?.id !== 'string' || typeof d.tracking_code !== 'string' || d.tracking_code.length > 60) throw new Error('Dados inválidos.')

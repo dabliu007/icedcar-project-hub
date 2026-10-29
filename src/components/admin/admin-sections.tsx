@@ -4,7 +4,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { formatBRL } from '@/components/store/cart-context'
 import { FileText, ExternalLink, MessageCircle, Truck, Users, Download } from 'lucide-react'
-import { updateReceiptStatus, updateShipping, type getAdminData } from '@/lib/admin.functions'
+import { syncBrevoContacts, updateReceiptStatus, updateShipping, type getAdminData } from '@/lib/admin.functions'
 import { SHIPPING_LABELS, SHIPPING_STATUSES } from '@/lib/admin-rules'
 import { whatsappLink } from '@/lib/admin-insights'
 import { adminDate, type AdminOrder, type AdminSession } from './detail-panel'
@@ -60,6 +60,13 @@ export function buildCustomers(orders: AdminOrder[], sessions: AdminSession[]) {
 }
 
 export function CustomersView({ orders, sessions, search, openOrder, openSession }: { orders: AdminOrder[]; sessions: AdminSession[]; search: string; openOrder: (o: AdminOrder) => void; openSession: (s: AdminSession) => void }) {
+  const syncBrevo = useServerFn(syncBrevoContacts)
+  const [brevoState, setBrevoState] = useState('')
+  async function sync() {
+    setBrevoState('Sincronizando…')
+    try { const result = await syncBrevo(); setBrevoState(`${result.synced} de ${result.eligible} contatos autorizados sincronizados`) }
+    catch (e) { setBrevoState(e instanceof Error ? e.message : 'Falha ao sincronizar') }
+  }
   const [filter, setFilter] = useState('all')
   const all = buildCustomers(orders, sessions)
   const list = all.filter(c => (filter === 'all' || (filter === 'buyers' ? c.paid > 0 : c.paid === 0)) && `${c.name} ${c.email} ${c.phone} ${c.city}`.toLowerCase().includes(search.toLowerCase()))
@@ -71,6 +78,7 @@ export function CustomersView({ orders, sessions, search, openOrder, openSession
   return <section className="admin-panel p-5">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-sm font-bold">Clientes e leads</h2><p className="mt-1 text-xs text-muted-foreground">{all.length} contatos · {all.filter(c => c.paid).length} compradores</p></div>
       <div className="flex gap-2"><select aria-label="Filtrar clientes" value={filter} onChange={e => setFilter(e.target.value)} className="h-9 rounded-md border bg-card px-3 text-xs"><option value="all">Todos</option><option value="buyers">Compraram</option><option value="leads">Ainda não compraram</option></select><Button size="sm" variant="outline" onClick={exportCsv}><Download />CSV</Button></div></div>
+    <div className="mt-4 flex flex-wrap items-center gap-3"><Button size="sm" variant="outline" disabled={brevoState === 'Sincronizando…'} onClick={sync}><Users />Sincronizar Brevo</Button><p role="status" className="text-xs text-muted-foreground">{brevoState || 'Brevo conectada · somente contatos com autorização · sequências aguardam ativação na Brevo'}</p></div>
     <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[720px] text-left text-xs"><thead className="text-[10px] uppercase text-muted-foreground"><tr className="border-b"><th className="py-3 pr-3">Cliente</th><th className="pr-3">Contato</th><th className="pr-3">Cidade</th><th className="pr-3">Pedidos</th><th className="pr-3">Total pago</th><th className="pr-3">Última atividade</th><th /></tr></thead>
       <tbody className="divide-y">{list.map(c => { const wa = whatsappLink(c.phone, c.name); return <tr key={c.key}><td className="py-3 pr-3 font-semibold">{c.name || '—'}</td><td className="pr-3"><p className="break-all">{c.email || '—'}</p><p className="text-muted-foreground">{c.phone || '—'}</p></td><td className="pr-3">{c.city || '—'}</td><td className="pr-3">{c.orders.length} {c.paid > 0 && <span className="text-success">({c.paid} pago{c.paid > 1 ? 's' : ''})</span>}</td><td className="pr-3 font-semibold">{formatBRL(c.spent)}</td><td className="pr-3">{adminDate(c.last)}</td>
         <td className="whitespace-nowrap text-right">{wa && <a className={buttonVariants({ size: 'icon', variant: 'ghost' })} aria-label="Chamar no WhatsApp" href={wa} target="_blank" rel="noreferrer"><MessageCircle /></a>}<Button size="sm" variant="outline" onClick={() => c.orders[0] ? openOrder(c.orders[0]) : c.session && openSession(c.session)}>Ver</Button></td></tr> })}</tbody></table></div>

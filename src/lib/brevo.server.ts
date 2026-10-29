@@ -30,10 +30,11 @@ export async function syncRecoveryProfile(profile: Profile) {
       ICEDCAR_CONSENT: profile.consent, ICEDCAR_LINK: `https://www.icecar.com.br/recuperar?token=${profile.token}` }
     await brevoRequest('/contacts', 'POST', { email: profile.email, attributes, listIds: [LIST_ID], updateEnabled: true })
     // updateEnabled preserves provider blocklists: never send emailBlacklisted:false.
+    const pix = profile.pix as { orderRef?: string; amount?: number; expiresAt?: string } | null
     await brevoRequest('/events', 'POST', { event_name: recoveryEvent(profile.state),
       event_date: profile.updated_at, identifiers: { email_id: profile.email },
       event_properties: { recovery_link: attributes.ICEDCAR_LINK, consent: profile.consent, state: profile.state,
-        cart: profile.cart, pix: profile.pix, expires_at: profile.expires_at },
+        cart: profile.cart, pix: pix ? { orderRef: pix.orderRef, amount: pix.amount, expiresAt: pix.expiresAt } : null, expires_at: profile.expires_at },
     })
     const { error } = await supabaseAdmin.from('store_recovery_profiles').update({ synced_at: new Date().toISOString(), synced_fingerprint: fingerprint, sync_error: null }).eq('id', profile.id).eq('updated_at', profile.updated_at)
     if (error) throw error

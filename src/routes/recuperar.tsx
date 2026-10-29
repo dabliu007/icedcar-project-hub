@@ -20,7 +20,7 @@ export const Route = createFileRoute('/recuperar')({
 function Recovery() {
   const { token } = Route.useSearch()
   const read = useServerFn(getRecovery)
-  const { clear, addItem, incrementItem, setShipping, hydrated } = useCart()
+  const { clear, addItem, setShipping, hydrated } = useCart()
   const navigate = useNavigate()
   const [charge, setCharge] = useState<PixCharge | null>(null)
   const [message, setMessage] = useState('')
