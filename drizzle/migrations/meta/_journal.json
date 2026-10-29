@@ -64,6 +64,13 @@
       "when": 1793235270654,
       "tag": "0008_pix_gateway_configuration",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793237965754,
+      "tag": "0009_brevo_recovery_profiles",
+      "breakpoints": true
     }
   ]
 }

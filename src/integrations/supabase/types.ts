@@ -200,6 +200,69 @@ export type Database = {
         }
         Relationships: []
       }
+      store_recovery_profiles: {
+        Row: {
+          cart: Json
+          consent: boolean
+          consent_at: string | null
+          consent_version: string
+          customer_name: string
+          email: string
+          expires_at: string
+          id: string
+          phone: string
+          pix: Json | null
+          session_id: string
+          shipping_id: string | null
+          state: string
+          sync_error: string | null
+          synced_at: string | null
+          synced_fingerprint: string | null
+          token: string
+          updated_at: string
+        }
+        Insert: {
+          cart?: Json
+          consent?: boolean
+          consent_at?: string | null
+          consent_version?: string
+          customer_name: string
+          email: string
+          expires_at?: string
+          id?: string
+          phone: string
+          pix?: Json | null
+          session_id: string
+          shipping_id?: string | null
+          state?: string
+          sync_error?: string | null
+          synced_at?: string | null
+          synced_fingerprint?: string | null
+          token?: string
+          updated_at?: string
+        }
+        Update: {
+          cart?: Json
+          consent?: boolean
+          consent_at?: string | null
+          consent_version?: string
+          customer_name?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          phone?: string
+          pix?: Json | null
+          session_id?: string
+          shipping_id?: string | null
+          state?: string
+          sync_error?: string | null
+          synced_at?: string | null
+          synced_fingerprint?: string | null
+          token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_sessions: {
         Row: {
           cart: Json
