@@ -31,6 +31,8 @@ export async function resolveCredentials(gateway: Gateway, transactionId?: strin
     const { data, error } = await supabaseAdmin.from('store_payment_credentials').select('encrypted_value').eq('transaction_id', prefix + transactionId).maybeSingle()
     if (error) throw new Error('Chaves do pagamento indisponíveis.')
     if (data) return decryptCredentials(data.encrypted_value, gateway)
+    // Transactions created before snapshots used the original project credentials.
+    return undefined
   }
   const { data, error } = await supabaseAdmin.from('store_gateway_credentials').select('encrypted_value').eq('gateway', gateway).maybeSingle()
   if (error) throw new Error('Chaves do gateway indisponíveis.')
