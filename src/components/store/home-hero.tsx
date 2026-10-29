@@ -4,13 +4,18 @@ import { formatBRL } from './cart-context'
 import { usePricing } from '@/lib/pricing'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import hero from '@/assets/icedcar-store-hero.webp'
+import heroPortrait from '@/assets/hero-showroom-portrait.webp.asset.json'
+import heroLandscape from '@/assets/hero-showroom-landscape.webp.asset.json'
 
 export function HomeHero() {
   const { price, compareAt, discount } = usePricing()
   return (
     <section id="comprar" className="relative isolate scroll-mt-40 overflow-hidden bg-store-dark text-store-on-dark">
-      <img src={hero} alt="Cooler IcedCar RAM aberto, com bebidas e placa com seu nome" fetchPriority="high" className="store-hero-photo absolute inset-0 h-full w-full object-cover" />
+      <picture>
+        <source media="(max-width: 767px)" srcSet={heroPortrait.url} />
+        <source media="(min-width: 768px)" srcSet={heroLandscape.url} />
+        <img src={heroLandscape.url} alt="Showroom IcedCar com coolers personalizados de RAM, Hilux e Amarok" fetchPriority="high" className="store-hero-photo absolute inset-0 h-full w-full object-cover" />
+      </picture>
       <div className="store-hero-shade absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto flex min-h-[540px] max-w-7xl items-end px-5 pb-5 pt-60 md:min-h-[500px] md:items-center md:px-8 md:py-10">
         <div className="w-full min-w-0 max-w-lg">
