@@ -1,5 +1,7 @@
 # Checkout redesign
 # Administrator
+- [ ] Correct LiveView lifecycle and checkout heartbeats; verify storefront activity reads back in authenticated admin.
+- [ ] Enhance live monitoring with filters, stage counts, recent activity, sorting and exports.
 - [x] Expand order details, recorded marketing attribution, cart contact actions and live checkout filters; real order/cart dialogs and persisted stage/campaign journey verified. Historical campaigns and delivery tracking codes are unavailable when not recorded.
 - [x] Create protected admin access for the selected email, without profiles.
 - [x] Persist orders and verified payment statuses, carts and visitor presence.

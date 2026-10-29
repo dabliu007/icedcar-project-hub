@@ -1,8 +1,12 @@
 import { expect, it } from 'vitest'
 import { isLive, isAbandoned, paymentState } from './admin-rules'
-it('excludes a visitor after 90 seconds without activity', () => {
-  expect(isLive(new Date(0).toISOString(), 89_999)).toBe(true)
-  expect(isLive(new Date(0).toISOString(), 90_000)).toBe(false)
+it('excludes a visitor after 45 seconds without activity', () => {
+  expect(isLive(new Date(0).toISOString(), 44_999)).toBe(true)
+  expect(isLive(new Date(0).toISOString(), 45_000)).toBe(false)
+})
+it('excludes hidden tabs and invalid future heartbeats', () => {
+  expect(isLive(new Date(0).toISOString(), 1000, false)).toBe(false)
+  expect(isLive(new Date(2000).toISOString(), 1000)).toBe(false)
 })
 it('counts a nonempty unpaid cart after 30 minutes', () => {
   const s = { id: 'one', cart: [{}], last_seen: new Date(0).toISOString() }

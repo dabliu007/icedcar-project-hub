@@ -113,6 +113,7 @@ export type Database = {
           device: string
           email: string
           id: string
+          is_visible: boolean
           journey: Json
           last_seen: string
           page: string
@@ -130,6 +131,7 @@ export type Database = {
           device?: string
           email?: string
           id: string
+          is_visible?: boolean
           journey?: Json
           last_seen?: string
           page?: string
@@ -147,6 +149,7 @@ export type Database = {
           device?: string
           email?: string
           id?: string
+          is_visible?: boolean
           journey?: Json
           last_seen?: string
           page?: string
