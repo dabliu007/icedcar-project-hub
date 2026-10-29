@@ -40,6 +40,7 @@ import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -202,6 +203,12 @@ const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
   path: '/api/webhooks/umbrella',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -234,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -265,6 +273,7 @@ export interface FileRoutesByTo {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -299,6 +308,7 @@ export interface FileRoutesById {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/admin/'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/admin'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -397,6 +409,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/_authenticated/admin/'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -422,6 +435,7 @@ export interface RootRouteChildren {
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -643,6 +657,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksUmbrellaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -714,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
