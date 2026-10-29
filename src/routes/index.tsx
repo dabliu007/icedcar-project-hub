@@ -94,7 +94,7 @@ function Page() {
   const { q } = Route.useSearch()
   return (
     <>
-      <SiteHeader />
+      <SiteHeader personalizeSearch />
       <main>
         <HomeHero />
         <StoreShoppingBenefits />

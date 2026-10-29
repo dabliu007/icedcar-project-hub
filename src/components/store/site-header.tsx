@@ -15,7 +15,7 @@ const navLinks = [
   { label: 'Perguntas frequentes', hash: 'faq' },
 ]
 
-export function SiteHeader({ compact = false }: { compact?: boolean }) {
+export function SiteHeader({ compact = false, personalizeSearch = false }: { compact?: boolean; personalizeSearch?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [query, setQuery] = useState('')
   const { count, setOpen } = useCart()
@@ -24,6 +24,10 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
   function search(event: React.FormEvent) {
     event.preventDefault()
     setMenuOpen(false)
+    if (personalizeSearch) {
+      void navigate({ to: '/personalizar' })
+      return
+    }
     void navigate({ to: '/categorias', search: { q: query.trim() }, hash: 'modelos' })
   }
 
