@@ -33,6 +33,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCarrinhosRouteImport } from './routes/_authenticated/admin.carrinhos'
 import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
 import { Route as AuthenticatedAdminComprovantesRouteImport } from './routes/_authenticated/admin.comprovantes'
+import { Route as AuthenticatedAdminGatewaysRouteImport } from './routes/_authenticated/admin.gateways'
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
 import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
@@ -165,6 +166,12 @@ const AuthenticatedAdminComprovantesRoute =
     path: '/comprovantes',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminGatewaysRoute =
+  AuthenticatedAdminGatewaysRouteImport.update({
+    id: '/gateways',
+    path: '/gateways',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminPedidosRoute =
   AuthenticatedAdminPedidosRouteImport.update({
     id: '/pedidos',
@@ -233,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
+  '/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
@@ -265,6 +273,7 @@ export interface FileRoutesByTo {
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
+  '/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
@@ -300,6 +309,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
   '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/_authenticated/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
+  '/_authenticated/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
@@ -335,6 +345,7 @@ export interface FileRouteTypes {
     | '/admin/carrinhos'
     | '/admin/clientes'
     | '/admin/comprovantes'
+    | '/admin/gateways'
     | '/admin/pedidos'
     | '/admin/rastreio'
     | '/admin/visitantes'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/admin/carrinhos'
     | '/admin/clientes'
     | '/admin/comprovantes'
+    | '/admin/gateways'
     | '/admin/pedidos'
     | '/admin/rastreio'
     | '/admin/visitantes'
@@ -401,6 +413,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/carrinhos'
     | '/_authenticated/admin/clientes'
     | '/_authenticated/admin/comprovantes'
+    | '/_authenticated/admin/gateways'
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/rastreio'
     | '/_authenticated/admin/visitantes'
@@ -608,6 +621,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminComprovantesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/gateways': {
+      id: '/_authenticated/admin/gateways'
+      path: '/gateways'
+      fullPath: '/admin/gateways'
+      preLoaderRoute: typeof AuthenticatedAdminGatewaysRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/pedidos': {
       id: '/_authenticated/admin/pedidos'
       path: '/pedidos'
@@ -671,6 +691,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCarrinhosRoute: typeof AuthenticatedAdminCarrinhosRoute
   AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
   AuthenticatedAdminComprovantesRoute: typeof AuthenticatedAdminComprovantesRoute
+  AuthenticatedAdminGatewaysRoute: typeof AuthenticatedAdminGatewaysRoute
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
   AuthenticatedAdminRastreioRoute: typeof AuthenticatedAdminRastreioRoute
   AuthenticatedAdminVisitantesRoute: typeof AuthenticatedAdminVisitantesRoute
@@ -681,6 +702,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCarrinhosRoute: AuthenticatedAdminCarrinhosRoute,
   AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
   AuthenticatedAdminComprovantesRoute: AuthenticatedAdminComprovantesRoute,
+  AuthenticatedAdminGatewaysRoute: AuthenticatedAdminGatewaysRoute,
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
   AuthenticatedAdminRastreioRoute: AuthenticatedAdminRastreioRoute,
   AuthenticatedAdminVisitantesRoute: AuthenticatedAdminVisitantesRoute,
