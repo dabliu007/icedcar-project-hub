@@ -47,6 +47,42 @@ export type Database = {
         }
         Relationships: []
       }
+      store_gateway_credentials: {
+        Row: {
+          encrypted_value: string
+          gateway: string
+          updated_at: string
+        }
+        Insert: {
+          encrypted_value: string
+          gateway: string
+          updated_at?: string
+        }
+        Update: {
+          encrypted_value?: string
+          gateway?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      store_gateway_settings: {
+        Row: {
+          id: boolean
+          priority: string[]
+          updated_at: string
+        }
+        Insert: {
+          id?: boolean
+          priority?: string[]
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          priority?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_orders: {
         Row: {
           address: Json
@@ -106,6 +142,27 @@ export type Database = {
           status?: string
           tracking?: Json
           tracking_code?: string
+          transaction_id?: string
+        }
+        Relationships: []
+      }
+      store_payment_credentials: {
+        Row: {
+          created_at: string
+          encrypted_value: string
+          gateway: string
+          transaction_id: string
+        }
+        Insert: {
+          created_at?: string
+          encrypted_value: string
+          gateway: string
+          transaction_id: string
+        }
+        Update: {
+          created_at?: string
+          encrypted_value?: string
+          gateway?: string
           transaction_id?: string
         }
         Relationships: []

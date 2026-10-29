@@ -57,6 +57,13 @@
       "when": 1793233138542,
       "tag": "0007_receipts_and_shipping",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793235270654,
+      "tag": "0008_pix_gateway_configuration",
+      "breakpoints": true
     }
   ]
 }
