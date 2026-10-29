@@ -81,10 +81,6 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
         <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
         <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /><span>Compra segura · Vendido e enviado por IcedCar</span></p>
         <p className="flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-muted-foreground"><Video className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" /><span>Após a confirmação da sua compra você acompanha o processo de montagem do seu cooler através do WhatsApp seja por envio de vídeos ou vídeo chamada. O produto só é despachado após confirmação de que ele está personalizado da forma como o cliente gostaria.</span></p>
-        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border-t border-border bg-background px-4 py-3 lg:hidden">
-          <div className="min-w-0"><span className="block text-[10px] text-muted-foreground">Seu IcedCar</span><strong className="text-xl">{formatBRL(PRICE)}</strong></div>
-          <Button type="submit" disabled={adding} className="h-11 min-w-0 bg-cta text-sm font-bold text-primary-foreground hover:bg-cta-hover">{adding ? 'Abrindo…' : 'Comprar agora'}<ArrowRight /></Button>
-        </div>
       </form>
     </div>
   )
