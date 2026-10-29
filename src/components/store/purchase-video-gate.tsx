@@ -83,6 +83,10 @@ export function PurchaseVideoGate() {
     if (isPurchaseVideoComplete({ currentTime: video.currentTime, duration: video.duration })) setWatched(true)
   }
 
+  // Só se segue para o pagamento com o vídeo visto até o fim — ou quando ele
+  // não pôde ser reproduzido no aparelho, para nunca prender o cliente.
+  const canContinue = watched || failed
+
   const goToCheckout = () => {
     setOpen(false)
     openCheckout()
