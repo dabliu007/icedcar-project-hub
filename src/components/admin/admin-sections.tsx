@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useServerFn } from '@tanstack/react-start'
 import { useQueryClient } from '@tanstack/react-query'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { formatBRL } from '@/components/store/cart-context'
 import { FileText, ExternalLink, MessageCircle, Truck, Users, Download } from 'lucide-react'
 import { updateReceiptStatus, updateShipping, type getAdminData } from '@/lib/admin.functions'
@@ -29,7 +29,7 @@ export function ReceiptsView({ receipts, orders, search, openOrder }: { receipts
         <div className="min-w-0"><p className="text-sm font-semibold">Pedido {r.order_ref}</p><p className="mt-1 break-words text-xs text-muted-foreground">{r.customer_name || 'Nome não informado'}{r.contact && ` · ${r.contact}`}</p><p className="mt-1 text-[11px] text-muted-foreground">Enviado em {adminDate(r.created_at)} · {receiptLabels[r.status] ?? r.status}</p>
           {order ? <button onClick={() => openOrder(order)} className="mt-1 text-xs text-primary">Pedido encontrado · {formatBRL(Number(order.amount))} · {order.status === 'paid' ? 'Pago' : 'Não pago'}</button> : <p className="mt-1 text-xs text-muted-foreground">Pedido não encontrado no painel</p>}</div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">{r.url && <Button asChild size="sm" variant="outline"><a href={r.url} target="_blank" rel="noreferrer">Abrir<ExternalLink /></a></Button>}<Button size="sm" variant="outline" disabled={r.status === 'conferido'} onClick={() => set(r.id, 'conferido')}>Conferido</Button><Button size="sm" variant="ghost" disabled={r.status === 'recusado'} onClick={() => set(r.id, 'recusado')}>Recusar</Button></div>
+      <div className="flex flex-wrap items-center gap-2">{r.url && <a className={buttonVariants({ size: 'sm', variant: 'outline' })} href={r.url} target="_blank" rel="noreferrer">Abrir<ExternalLink /></a>}<Button size="sm" variant="outline" disabled={r.status === 'conferido'} onClick={() => set(r.id, 'conferido')}>Conferido</Button><Button size="sm" variant="ghost" disabled={r.status === 'recusado'} onClick={() => set(r.id, 'recusado')}>Recusar</Button></div>
     </div> })}</div>
     {!list.length && <Empty text="Nenhum comprovante recebido" icon={FileText} />}
   </section>
@@ -73,7 +73,7 @@ export function CustomersView({ orders, sessions, search, openOrder, openSession
       <div className="flex gap-2"><select aria-label="Filtrar clientes" value={filter} onChange={e => setFilter(e.target.value)} className="h-9 rounded-md border bg-card px-3 text-xs"><option value="all">Todos</option><option value="buyers">Compraram</option><option value="leads">Ainda não compraram</option></select><Button size="sm" variant="outline" onClick={exportCsv}><Download />CSV</Button></div></div>
     <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[720px] text-left text-xs"><thead className="text-[10px] uppercase text-muted-foreground"><tr className="border-b"><th className="py-3 pr-3">Cliente</th><th className="pr-3">Contato</th><th className="pr-3">Cidade</th><th className="pr-3">Pedidos</th><th className="pr-3">Total pago</th><th className="pr-3">Última atividade</th><th /></tr></thead>
       <tbody className="divide-y">{list.map(c => { const wa = whatsappLink(c.phone, c.name); return <tr key={c.key}><td className="py-3 pr-3 font-semibold">{c.name || '—'}</td><td className="pr-3"><p className="break-all">{c.email || '—'}</p><p className="text-muted-foreground">{c.phone || '—'}</p></td><td className="pr-3">{c.city || '—'}</td><td className="pr-3">{c.orders.length} {c.paid > 0 && <span className="text-success">({c.paid} pago{c.paid > 1 ? 's' : ''})</span>}</td><td className="pr-3 font-semibold">{formatBRL(c.spent)}</td><td className="pr-3">{adminDate(c.last)}</td>
-        <td className="whitespace-nowrap text-right">{wa && <Button asChild size="icon" variant="ghost" aria-label="Chamar no WhatsApp"><a href={wa} target="_blank" rel="noreferrer"><MessageCircle /></a></Button>}<Button size="sm" variant="outline" onClick={() => c.orders[0] ? openOrder(c.orders[0]) : c.session && openSession(c.session)}>Ver</Button></td></tr> })}</tbody></table></div>
+        <td className="whitespace-nowrap text-right">{wa && <a className={buttonVariants({ size: 'icon', variant: 'ghost' })} aria-label="Chamar no WhatsApp" href={wa} target="_blank" rel="noreferrer"><MessageCircle /></a>}<Button size="sm" variant="outline" onClick={() => c.orders[0] ? openOrder(c.orders[0]) : c.session && openSession(c.session)}>Ver</Button></td></tr> })}</tbody></table></div>
     {!list.length && <Empty text="Nenhum cliente encontrado" icon={Users} />}
   </section>
 }
@@ -97,7 +97,7 @@ function ShippingRow({ order, open }: { order: AdminOrder; open: (o: AdminOrder)
       <input aria-label={`Código de rastreio do pedido ${order.order_ref}`} value={code} onChange={e => setCode(e.target.value)} placeholder="Código de rastreio" maxLength={60} className="h-9 w-44 rounded-md border bg-card px-3 text-xs" />
       <select aria-label={`Status do envio do pedido ${order.order_ref}`} value={status} onChange={e => setStatus(e.target.value)} className="h-9 rounded-md border bg-card px-3 text-xs">{SHIPPING_STATUSES.map(s => <option key={s} value={s}>{SHIPPING_LABELS[s]}</option>)}</select>
       <Button size="sm" disabled={!dirty || state === 'Salvando…'} onClick={submit}>Salvar</Button>
-      {wa && order.tracking_code && <Button asChild size="sm" variant="outline"><a href={`${wa.split('?')[0]}?text=${encodeURIComponent(`Olá ${order.customer_name.split(' ')[0]}! Seu pedido ${order.order_ref} da IcedCar foi enviado. Código de rastreio: ${order.tracking_code}`)}`} target="_blank" rel="noreferrer"><MessageCircle />Enviar código</a></Button>}
+      {wa && order.tracking_code && <a className={buttonVariants({ size: 'sm', variant: 'outline' })} href={`${wa.split('?')[0]}?text=${encodeURIComponent(`Olá ${order.customer_name.split(' ')[0]}! Seu pedido ${order.order_ref} da IcedCar foi enviado. Código de rastreio: ${order.tracking_code}`)}`} target="_blank" rel="noreferrer"><MessageCircle />Enviar código</a>}
       {state && <span className="text-[11px] text-muted-foreground">{state}</span>}
     </div>
   </div>
