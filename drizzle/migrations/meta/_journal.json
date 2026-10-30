@@ -78,6 +78,13 @@
       "when": 1793243526591,
       "tag": "0010_store_product_content",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793362743457,
+      "tag": "0011_add_invictus_gateway",
+      "breakpoints": true
     }
   ]
 }
