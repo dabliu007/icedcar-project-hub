@@ -94,9 +94,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
         <div className="w-full rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-center">
           <p className="text-xs text-neutral-500">Beneficiário</p>
-          <p className="text-sm font-semibold text-ink">PRIME SOLUÇÕES CORPORATIVAS</p>
+          <p className="text-sm font-semibold text-ink">PAGAR ME</p>
           <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-            A Prime Soluções Corporativas é a empresa responsável por reter o seu pagamento até a entrega do produto, levando segurança para o comprador e o vendedor.
+            A Pagar Me é a empresa responsável por reter o seu pagamento até a entrega do produto, levando segurança para o comprador e o vendedor.
           </p>
         </div>
 
