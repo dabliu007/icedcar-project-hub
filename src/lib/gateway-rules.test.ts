@@ -12,7 +12,8 @@ it('accepts selected priority and rejects duplicates, empty lists and unsupporte
 it('requires both keys for Asset Pay and Codefy, one API key for Umbrella', () => {
   for (const gateway of ['assetpay', 'codefy'] as const) expect(() => validateCredentials(gateway, { publicKey: 'test' })).toThrow()
   expect(validateCredentials('umbrella', { apiKey: 'test' })).toEqual({ apiKey: 'test' })
-})it('Invictus Pay uses a single API key', () => {
+})
+it('Invictus Pay uses a single API key', () => {
   expect(validateCredentials('invictus', { apiKey: ' sk_x ' })).toEqual({ apiKey: 'sk_x' })
   expect(() => validateCredentials('invictus', { publicKey: 'a', secretKey: 'b' })).toThrow()
 })
