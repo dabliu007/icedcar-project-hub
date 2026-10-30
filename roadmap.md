@@ -1,5 +1,5 @@
 # Google Merchant Center
-- [ ] Prepare and validate a live XML feed URL for all 24 existing models with stable product-photo URLs; no storefront/payment changes.
+- [x] Prepare live XML feed for all 24 existing models with stable photo URLs; 12 tests passed, XML and all 24 images returned HTTP 200 anonymously, invalid photos 404, build OK; storefront/payment unchanged.
 - [ ] Import products into Merchant Center (user chose scheduled file URL; requires publishing and pasting the URL in Merchant Center).
 
 # Current requested price and gateway update
