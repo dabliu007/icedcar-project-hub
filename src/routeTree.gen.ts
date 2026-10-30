@@ -45,6 +45,7 @@ import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
+import { Route as ApiWebhooksInvictusRouteImport } from './routes/api/webhooks.invictus'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicProductImageSlugPhotoRouteImport } from './routes/api/public/product-image.$slug.$photo'
@@ -238,6 +239,11 @@ const ApiWebhooksCodefyRoute = ApiWebhooksCodefyRouteImport.update({
   path: '/api/webhooks/codefy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebhooksInvictusRoute = ApiWebhooksInvictusRouteImport.update({
+  id: '/api/webhooks/invictus',
+  path: '/api/webhooks/invictus',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
   id: '/api/webhooks/umbrella',
   path: '/api/webhooks/umbrella',
@@ -291,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -330,6 +337,7 @@ export interface FileRoutesByTo {
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -372,6 +380,7 @@ export interface FileRoutesById {
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
+  '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
+    | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
     | '/admin/'
     | '/lovable/email/transactional/preview'
@@ -453,6 +463,7 @@ export interface FileRouteTypes {
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
+    | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
     | '/admin'
     | '/lovable/email/transactional/preview'
@@ -494,6 +505,7 @@ export interface FileRouteTypes {
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
+    | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
     | '/_authenticated/admin/'
     | '/lovable/email/transactional/preview'
@@ -526,6 +538,7 @@ export interface RootRouteChildren {
   ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
+  ApiWebhooksInvictusRoute: typeof ApiWebhooksInvictusRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiPublicProductImageSlugPhotoRoute: typeof ApiPublicProductImageSlugPhotoRoute
@@ -785,6 +798,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksCodefyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/webhooks/invictus': {
+      id: '/api/webhooks/invictus'
+      path: '/api/webhooks/invictus'
+      fullPath: '/api/webhooks/invictus'
+      preLoaderRoute: typeof ApiWebhooksInvictusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/umbrella': {
       id: '/api/webhooks/umbrella'
       path: '/api/webhooks/umbrella'
@@ -884,6 +904,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
+  ApiWebhooksInvictusRoute: ApiWebhooksInvictusRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiPublicProductImageSlugPhotoRoute: ApiPublicProductImageSlugPhotoRoute,

@@ -1,5 +1,5 @@
 import { createServerOnlyFn } from '@tanstack/react-start'
-import { GATEWAYS, validatePriority, type Gateway, type GatewayCredentials } from './gateway-rules'
+import { GATEWAYS, GATEWAY_PREFIX, validatePriority, type Gateway, type GatewayCredentials } from './gateway-rules'
 
 const encryptionKey = createServerOnlyFn(async () => {
   const secret = process.env.PIX_CREDENTIALS_ENCRYPTION_KEY
@@ -27,7 +27,7 @@ export async function getGatewayPriority() {
 export async function resolveCredentials(gateway: Gateway, transactionId?: string) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   if (transactionId) {
-    const prefix = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_' }[gateway]
+    const prefix = GATEWAY_PREFIX[gateway]
     const { data, error } = await supabaseAdmin.from('store_payment_credentials').select('encrypted_value').eq('transaction_id', prefix + transactionId).maybeSingle()
     if (error) throw new Error('Chaves do pagamento indisponíveis.')
     if (data) return decryptCredentials(data.encrypted_value, gateway)
@@ -40,7 +40,7 @@ export async function resolveCredentials(gateway: Gateway, transactionId?: strin
 }
 export async function rememberCredentials(gateway: Gateway, id: string, credentials: GatewayCredentials) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-  const prefix = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_' }[gateway]
+  const prefix = GATEWAY_PREFIX[gateway]
   const { error } = await supabaseAdmin.from('store_payment_credentials').upsert({ transaction_id: prefix + id, gateway, encrypted_value: await encryptCredentials(credentials, gateway) })
   if (error) throw new Error('Não foi possível proteger as chaves do pagamento.')
 }
