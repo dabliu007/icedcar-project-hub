@@ -5,14 +5,14 @@ import { ShieldCheck } from 'lucide-react'
 
 const STEPS = [
   'Você efetua o pagamento do Cooler Ice Car',
-  'A Pagar Me recebe o seu pagamento e retém o valor até o produto ser entregue.',
+  'A intermediadora de pagamentos recebe o seu pagamento e retém o valor até o produto ser entregue.',
   'O cliente confirma recebimento do Produto na plataforma',
-  'A Pagar Me libera o dinheiro para o lojista.',
+  'A intermediadora de pagamentos libera o dinheiro para o lojista.',
 ]
 
 /**
  * Aviso exibido antes de qualquer Pix ser gerado: explica que o pagamento é
- * assegurado pela Pagar.me (conta interna Hubflux), o fluxo de retenção até a
+ * assegurado pela intermediadora de pagamentos, o fluxo de retenção até a
  * entrega, o direito de reembolso integral e as garantias da loja.
  */
 export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
@@ -47,7 +47,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
         <div className="flex items-start gap-3 bg-checkout-dark px-5 py-4">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-checkout-star" aria-hidden="true" />
           <h2 id="pix-security-title" className="text-base font-bold uppercase leading-snug text-checkout-dark-foreground">
-            Atenção: SEU PAGAMENTO É ASSEGURADO POR PAGAR ME.
+            Atenção: SEU PAGAMENTO FICA PROTEGIDO PELA INTERMEDIADORA DE PAGAMENTOS.
           </h2>
         </div>
 

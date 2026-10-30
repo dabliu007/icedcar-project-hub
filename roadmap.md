@@ -86,3 +86,6 @@
 
 # Aviso de pagamento: Pagar Me
 - [x] Trocar "Prime Soluções Corporativas" por "Pagar Me" no aviso exibido antes do Pix e no bloco Beneficiário da tela do Pix; modal e tela verificados no checkout com Pix simulado (nenhuma venda real), 4 testes de gateway passaram, build OK.
+
+# Aviso de pagamento sem nome de beneficiário
+- [x] Trocar "Pagar Me" no aviso antes do Pix e no bloco da tela do Pix por "intermediadora de pagamentos", sem citar nome de empresa; modal e tela do Pix verificados no checkout com Pix simulado (nenhuma venda real), 79 testes passaram, build OK.
