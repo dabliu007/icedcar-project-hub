@@ -1,5 +1,18 @@
+User-agent: Googlebot
+Allow: /
+Allow: /api/public/
+Disallow: /checkout
+Disallow: /obrigado
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /api/public/
+Disallow: /api/
+
 User-agent: *
 Allow: /
+Allow: /api/public/
 Disallow: /checkout
 Disallow: /obrigado
 Disallow: /api/
