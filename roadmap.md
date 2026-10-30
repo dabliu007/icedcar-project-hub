@@ -83,3 +83,6 @@
 
 # Vídeo de compra removido
 - [x] Take the required payment video out of the purchase flow: buy buttons go straight to checkout and the delivery step advances to payment directly; the unused video component, helper module and clips stay in the project for a possible return. Full purchase verified on the model page at 393px (checkout opened in 232ms, no video on open or after "Ir para Pagamento", Pix step reached); 73 tests pass and build OK.
+
+# Aviso de pagamento: Pagar Me
+- [x] Trocar "Prime Soluções Corporativas" por "Pagar Me" no aviso exibido antes do Pix e no bloco Beneficiário da tela do Pix; modal e tela verificados no checkout com Pix simulado (nenhuma venda real), 4 testes de gateway passaram, build OK.
