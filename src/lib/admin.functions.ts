@@ -24,7 +24,7 @@ export const getGatewaySettings = createServerFn({ method: 'GET' }).middleware([
   const saved = await supabaseAdmin.from('store_gateway_credentials').select('gateway')
   if (saved.error) throw new Error('Não foi possível carregar os gateways.')
   return { priority: data ? validatePriority(data.priority) : [...GATEWAYS], updatedAt: data?.updated_at ?? null,
-    configured: { assetpay: Boolean(process.env.ASSETPAY_PUBLIC_KEY && process.env.ASSETPAY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'assetpay')), codefy: Boolean(process.env.CODEFY_PUBLIC_KEY && process.env.CODEFY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'codefy')), umbrella: Boolean(process.env.UMBRELLA_API_KEY) || Boolean(saved.data?.some(g => g.gateway === 'umbrella')) } }
+    configured: { assetpay: Boolean(process.env.ASSETPAY_PUBLIC_KEY && process.env.ASSETPAY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'assetpay')), codefy: Boolean(process.env.CODEFY_PUBLIC_KEY && process.env.CODEFY_SECRET_KEY) || Boolean(saved.data?.some(g => g.gateway === 'codefy')), umbrella: Boolean(process.env.UMBRELLA_API_KEY) || Boolean(saved.data?.some(g => g.gateway === 'umbrella')), invictus: Boolean(process.env.INVICTUS_API_KEY) || Boolean(saved.data?.some(g => g.gateway === 'invictus')) } }
 })
 
 export const saveProductContent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])

@@ -6,6 +6,7 @@ import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbre
 import { CARD_PIX_DISCOUNT, VALID_PRODUCT_PRICES } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
+import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 
 const TRACKING_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
@@ -153,6 +154,24 @@ async function POST(request: Request) {
       console.error('[assetpay] transaction without pix code', tx.id, tx.status)
     } catch (error) {
       console.error('[pix] gateway failed: assetpay')
+    }
+  }
+
+  if (gateway === 'invictus') {
+    try {
+      const credentials = await resolveCredentials('invictus')
+      if (!credentials && !isInvictusConfigured()) continue
+      const invItems = items.map((i) => ({ title: i.title, unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price), quantity: i.quantity, externalRef: i.externalRef }))
+      if (shippingFeeCents > 0) invItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
+      const tx = await createInvictusPix({ amountCents: itemsCents + shippingFeeCents, customer: { name, email, phone, cpf }, items: invItems, postbackUrl: `${origin}/api/webhooks/invictus` }, credentials)
+      if (tx.pixCode) {
+        const total = invItems.reduce((s, i) => s + i.unitPriceCents * i.quantity, 0) / 100
+        await persistOrder(`inv_${tx.id}`, tx.status, tx.pixCode, tx.expiresAt)
+        return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount: total, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
+      }
+      console.error('[invictus] transaction without pix code', tx.id, tx.status)
+    } catch {
+      console.error('[pix] gateway failed: invictus')
     }
   }
 
