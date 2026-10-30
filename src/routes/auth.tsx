@@ -20,7 +20,7 @@ function AuthPage() {
     if (!allowedHost) return
     void supabase.auth.getUser().then(({ data }) => {
       if (data.user && isAdminIdentity(data.user.email, data.user.app_metadata.provider)) void navigate({ to: '/admin' })
-      else if (data.user) setMessage('Acesso exclusivo a magokplays@gmail.com pelo Lovable.')
+      else if (data.user) setMessage('Aqui você não entra, fraco.')
     })
   }, [navigate])
   async function social() {
@@ -33,5 +33,5 @@ function AuthPage() {
     } catch (e) { setMessage(e instanceof Error ? e.message : 'Não foi possível entrar.') }
     finally { setBusy(false) }
   }
-  return <main className="admin-theme flex min-h-dvh items-center justify-center bg-background px-5 text-foreground"><div className="w-full max-w-sm py-16"><img src="/brand/icedcar-logo.svg" alt="IcedCar" className="mb-10 h-10" /><LockKeyhole className="mb-4 size-7 text-primary" /><h1 className="text-2xl font-bold">Painel administrativo</h1><p className="mt-2 text-sm text-muted-foreground">{preview ? 'Acesso exclusivo a magokplays@gmail.com.' : 'Acesso disponível somente na prévia do Lovable.'}</p>{message && <p role="status" className="mt-4 text-sm">{message}</p>}{preview && <Button disabled={busy} onClick={social} className="lovable-auth-button mt-6 w-full">Sign in with Lovable</Button>}<Link to="/" className="mt-5 block text-center text-xs text-muted-foreground">Voltar para a loja</Link></div></main>
+  return <main className="admin-theme flex min-h-dvh items-center justify-center bg-background px-5 text-foreground"><div className="w-full max-w-sm py-16"><img src="/brand/icedcar-logo.svg" alt="IcedCar" className="mb-10 h-10" /><LockKeyhole className="mb-4 size-7 text-primary" /><h1 className="text-2xl font-bold">Painel administrativo</h1><p className="mt-2 text-sm text-muted-foreground">Aqui você não entra, fraco.</p>{message && <p role="status" className="mt-4 text-sm">{message}</p>}{preview && <Button disabled={busy} onClick={social} className="lovable-auth-button mt-6 w-full">Sign in with Lovable</Button>}<Link to="/" className="mt-5 block text-center text-xs text-muted-foreground">Voltar para a loja</Link></div></main>
 }
