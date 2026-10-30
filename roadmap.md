@@ -1,6 +1,6 @@
 # Google Merchant Center
-- [ ] Prepare and validate an import file for the existing product catalog (blocked: current product photo links expire; durable public image links are needed).
-- [ ] Import products into Merchant Center (blocked: user declined Google Cloud connection; awaiting preferred next step).
+- [x] Prepare live XML feed for all 24 existing models with stable photo URLs; 12 tests passed, XML and all 24 images returned HTTP 200 anonymously, invalid photos 404, build OK; storefront/payment unchanged.
+- [ ] Import products into Merchant Center (user chose scheduled file URL; requires publishing and pasting the URL in Merchant Center).
 
 # Current requested price and gateway update
 - [x] Change main cooler price to R$ 169,90, retaining reference price and optional offers; pricing and Pix tests pass.
