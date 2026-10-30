@@ -4,7 +4,7 @@ import Image from '@/lib/shims/image'
 import { Plus, ShoppingBag, X } from 'lucide-react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
-import { requestCheckout } from '@/lib/purchase-video'
+import { requestCheckout } from '@/lib/checkout'
 
 export function CartDrawer() {
   const { items, isOpen, setOpen, removeItem, subtotal, count } = useCart()

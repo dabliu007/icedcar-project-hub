@@ -15,6 +15,14 @@ export function getCheckoutUrl(tracking: Tracking): string {
 export function openCheckout() {
   window.location.assign('/checkout')
 }
+
+export const CHECKOUT_NAVIGATE_EVENT = 'icedcar:checkout-navigate'
+
+/** Leva direto ao checkout (navegação interna, sem recarregar o site). */
+export function requestCheckout() {
+  if (typeof window === 'undefined') return
+  window.dispatchEvent(new Event(CHECKOUT_NAVIGATE_EVENT))
+}
 export type CheckoutStep = 'informacoes' | 'envio' | 'pagamento'
 
 export const CHECKOUT_STEPS: { id: CheckoutStep; label: string }[] = [
