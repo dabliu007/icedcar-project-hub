@@ -42,10 +42,12 @@ import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
 import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
+import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ApiPublicProductImageSlugPhotoRouteImport } from './routes/api/public/product-image.$slug.$photo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -220,6 +222,12 @@ const ApiPixIdRoute = ApiPixIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPixRoute,
 } as any)
+const ApiPublicMerchantFeedDotxmlRoute =
+  ApiPublicMerchantFeedDotxmlRouteImport.update({
+    id: '/api/public/merchant-feed.xml',
+    path: '/api/public/merchant-feed.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiWebhooksAssetpayRoute = ApiWebhooksAssetpayRouteImport.update({
   id: '/api/webhooks/assetpay',
   path: '/api/webhooks/assetpay',
@@ -239,6 +247,12 @@ const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
     path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicProductImageSlugPhotoRoute =
+  ApiPublicProductImageSlugPhotoRouteImport.update({
+    id: '/api/public/product-image/$slug/$photo',
+    path: '/api/public/product-image/$slug/$photo',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -274,11 +288,13 @@ export interface FileRoutesByFullPath {
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/product-image/$slug/$photo': typeof ApiPublicProductImageSlugPhotoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -311,11 +327,13 @@ export interface FileRoutesByTo {
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/product-image/$slug/$photo': typeof ApiPublicProductImageSlugPhotoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -351,11 +369,13 @@ export interface FileRoutesById {
   '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/product-image/$slug/$photo': typeof ApiPublicProductImageSlugPhotoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -391,11 +411,13 @@ export interface FileRouteTypes {
     | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/admin/'
     | '/lovable/email/transactional/preview'
+    | '/api/public/product-image/$slug/$photo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -428,11 +450,13 @@ export interface FileRouteTypes {
     | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/admin'
     | '/lovable/email/transactional/preview'
+    | '/api/public/product-image/$slug/$photo'
   id:
     | '__root__'
     | '/'
@@ -467,11 +491,13 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/rastreio'
     | '/_authenticated/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/codefy'
     | '/api/webhooks/umbrella'
     | '/_authenticated/admin/'
     | '/lovable/email/transactional/preview'
+    | '/api/public/product-image/$slug/$photo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -497,10 +523,12 @@ export interface RootRouteChildren {
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
+  ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiPublicProductImageSlugPhotoRoute: typeof ApiPublicProductImageSlugPhotoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -736,6 +764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixIdRouteImport
       parentRoute: typeof ApiPixRoute
     }
+    '/api/public/merchant-feed.xml': {
+      id: '/api/public/merchant-feed.xml'
+      path: '/api/public/merchant-feed.xml'
+      fullPath: '/api/public/merchant-feed.xml'
+      preLoaderRoute: typeof ApiPublicMerchantFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/assetpay': {
       id: '/api/webhooks/assetpay'
       path: '/api/webhooks/assetpay'
@@ -762,6 +797,13 @@ declare module '@tanstack/react-router' {
       path: '/lovable/email/transactional/preview'
       fullPath: '/lovable/email/transactional/preview'
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/product-image/$slug/$photo': {
+      id: '/api/public/product-image/$slug/$photo'
+      path: '/api/public/product-image/$slug/$photo'
+      fullPath: '/api/public/product-image/$slug/$photo'
+      preLoaderRoute: typeof ApiPublicProductImageSlugPhotoRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -839,10 +881,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
+  ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiPublicProductImageSlugPhotoRoute: ApiPublicProductImageSlugPhotoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
