@@ -15,6 +15,7 @@ describe('external checkout', () => {
     expect(url.searchParams.get('gclid')).toBe('test-click')
     expect(url.searchParams.has('referrer')).toBe(false)
     expect(url.searchParams.has('origem')).toBe(false)
+  })
 })
 
 describe('compra sem vídeo obrigatório', () => {
