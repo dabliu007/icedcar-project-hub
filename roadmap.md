@@ -74,3 +74,6 @@
 
 # Retorno à Codefy
 - [x] Codefy principal, Umbrella e Asset Pay de reserva, mantendo Pagar Me; dois testes passaram e API gerou Pix Codefy de R$ 228,09, sem pagamento.
+
+# Vídeo de compra removido
+- [x] Take the required payment video out of the purchase flow: buy buttons go straight to checkout and the delivery step advances to payment directly; the unused video component, helper module and clips stay in the project for a possible return. Full purchase verified on the model page at 393px (checkout opened in 232ms, no video on open or after "Ir para Pagamento", Pix step reached); 73 tests pass and build OK.

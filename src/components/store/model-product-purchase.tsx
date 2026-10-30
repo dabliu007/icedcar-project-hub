@@ -3,7 +3,7 @@ import { ArrowRight, Check, Gift, ShieldCheck, ShoppingBag, Truck, Video, CarFro
 import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
 import { usePricing } from '@/lib/pricing'
-import { requestCheckout } from '@/lib/purchase-video'
+import { requestCheckout } from '@/lib/checkout'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from './cart-context'
