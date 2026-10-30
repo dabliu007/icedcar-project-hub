@@ -6,18 +6,19 @@ import videoAsset from '@/assets/comprar-video.mp4.asset.json'
 import posterAsset from '@/assets/comprar-video-poster.webp.asset.json'
 import { useRouter } from '@tanstack/react-router'
 import { cn } from '@/lib/utils'
+import { CHECKOUT_NAVIGATE_EVENT } from '@/lib/checkout'
 import {
   isPurchaseVideoComplete,
   purchaseVideoProgress,
-  CHECKOUT_NAVIGATE_EVENT,
   PURCHASE_VIDEO_EVENT,
   PURCHASE_VIDEO_HEADLINE,
 } from '@/lib/purchase-video'
 
 /**
- * Vídeo exibido quando o cliente clica em comprar: ele só segue para o
- * checkout depois de assistir ao vídeo inteiro. Renderizado uma única vez na
- * raiz do app; os botões de compra disparam PURCHASE_VIDEO_EVENT.
+ * Vídeo de pagamento seguro. NÃO está montado: o cliente não precisa mais
+ * assistir (fora do fluxo desde 30/10/2026). Mantido no projeto, junto com
+ * src/lib/purchase-video.ts e os vídeos em src/assets, para poder voltar a
+ * usá-lo: basta montar <PurchaseVideoGate /> em src/routes/__root.tsx.
  */
 export function PurchaseVideoGate() {
   const [open, setOpen] = useState(false)
