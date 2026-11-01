@@ -89,3 +89,6 @@
 
 # Aviso de pagamento sem nome de beneficiário
 - [x] Trocar "Pagar Me" no aviso antes do Pix e no bloco da tela do Pix por "intermediadora de pagamentos", sem citar nome de empresa; modal e tela do Pix verificados no checkout com Pix simulado (nenhuma venda real), 79 testes passaram, build OK.
+
+# Preço do cooler em R$ 197,90
+- [x] Mudar o preço do cooler de R$ 169,90 para R$ 197,90, mantendo o preço de referência R$ 319,90; home, produto e catálogo mostram R$ 197,90 e o checkout fecha em R$ 226,09 com frete expresso; 79 testes passam, build OK.
