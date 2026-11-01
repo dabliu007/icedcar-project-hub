@@ -61,7 +61,7 @@ function CustomsFeePage() {
             </section>
             <dl className="grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 sm:p-6">
               <div className="flex items-start gap-3"><User className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Nome</dt><dd className="mt-1 text-base font-semibold break-words">{session.name}</dd></div></div>
-              <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Data de nascimento</dt><dd className="mt-1 text-base font-semibold">{session.birthDate}</dd></div></div>
+              <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">CPF</dt><dd className="mt-1 text-base font-semibold">{session.cpf}</dd></div></div>
               <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Local atual da encomenda</dt><dd className="mt-1 text-base font-semibold">Alfândega de Curitiba (PR)</dd></div></div>
             </dl>
             <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 sm:p-5">
