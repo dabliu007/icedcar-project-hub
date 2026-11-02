@@ -99,11 +99,13 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:py-8">
           <ProductGallery />
-          <HomeHero />
+          <div className="min-w-0">
+            <HomeHero />
+            <BlackNovemberKits className="px-5 py-8 md:px-0 md:py-2" />
+          </div>
         </section>
-        <BlackNovemberKits />
         <TrustMarquee />
         <HowItWorks />
         <TechSpecs />
