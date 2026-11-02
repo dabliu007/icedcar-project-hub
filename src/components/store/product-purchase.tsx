@@ -264,8 +264,8 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
-            <fieldset className="min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
-              <legend className="w-full pt-4">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+              <legend>
                 <StepTitle n={1} done={carDone}>{manual ? 'Informe seu carro' : 'Seu carro'}</StepTitle>
               </legend>
               {!manual ? (
@@ -320,10 +320,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               >
                 {manual ? 'Voltar para a lista de modelos' : 'Não encontrou seu carro? Digite aqui'}
               </button>
-            </fieldset>
+            </fieldset></div>
 
-            <fieldset className="mt-3 min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
-              <legend className="w-full pt-4">
+            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+              <legend>
                 <StepTitle n={2} done={!!carView}>Parte do carro</StepTitle>
               </legend>
               <div className="grid grid-cols-2 gap-2">
@@ -345,10 +345,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   </OptionButton>
                 ))}
               </div>
-            </fieldset>
+            </fieldset></div>
 
-            <fieldset className="mt-3 min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
-              <legend className="w-full pt-4">
+            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+              <legend>
                 <StepTitle n={3} done={!!color}>
                   Cor do carro{color && <span className="font-normal text-neutral-500">: {color}</span>}
                 </StepTitle>
@@ -376,7 +376,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   )
                 })}
               </div>
-            </fieldset>
+            </fieldset></div>
 
             <div className="mt-3 px-1"><ProductColorNotice /></div>
             <ul className="mt-4 space-y-2.5 rounded-2xl bg-success/5 p-4 text-sm text-ink">
