@@ -8,7 +8,8 @@ import { Stars } from './stars'
 import { formatBRL, useCart } from './cart-context'
 import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
-import { usePricing } from '@/lib/pricing'
+import { kitTotal, usePricing } from '@/lib/pricing'
+import { KitSelector, UnitTabs } from './kit-selector'
 import { requestCheckout } from '@/lib/checkout'
 import { ProductColorNotice } from './product-color-notice'
 
@@ -111,19 +112,50 @@ function OptionButton({
   )
 }
 
+type Unit = {
+  car: CarSelection
+  manual: boolean
+  custom: { brand: string; model: string; year: string }
+  carView: string
+  color: string
+}
+const emptyUnit = (manual = false): Unit => ({ car: { brand: null, model: null, year: '' }, manual, custom: { brand: '', model: '', year: '' }, carView: '', color: '' })
+const carModelLabel = (car: CarSelection) =>
+  car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
+const isCustomComplete = (c: Unit['custom']) => !!(c.brand.trim() && c.model.trim() && c.year.length === 4)
+const customText = (c: Unit['custom']) => [c.brand, c.model, c.year].map((v) => v.trim()).filter(Boolean).join(' ')
+function unitError(u: Unit): string | null {
+  if (u.manual && !isCustomComplete(u.custom)) return 'Preencha a marca, o modelo e o ano do seu carro.'
+  if (!u.manual && !u.car.brand) return 'Escolha a marca do seu carro.'
+  if (!u.manual && !u.car.model) return 'Escolha o modelo do seu carro.'
+  if (!u.manual && (!u.car.year || u.car.year.length !== 4)) return 'Digite o ano do seu carro (4 números).'
+  if (!u.carView) return 'Escolha se deseja a parte frontal ou traseira do carro.'
+  if (!u.color) return 'Escolha a cor do seu carro.'
+  return null
+}
+
 export function ProductPurchase({ mode = 'home', initialManual = false }: { mode?: 'home' | 'customize'; initialManual?: boolean }) {
-  const [car, setCar] = useState<CarSelection>({ brand: null, model: null, year: '' })
-  const model =
-    car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
-  const [manual, setManual] = useState(initialManual)
-  const [custom, setCustom] = useState({ brand: '', model: '', year: '' })
-  const customComplete = !!(custom.brand.trim() && custom.model.trim() && custom.year.length === 4)
-  const customLabel = [custom.brand, custom.model, custom.year].map((v) => v.trim()).filter(Boolean).join(' ')
-  const carLabel = manual ? (customComplete ? customLabel : '') : model
-  const [carView, setCarView] = useState('')
-  const [color, setColor] = useState('')
+  // Uma personalização por unidade do kit; o formulário edita a unidade ativa.
+  const [units, setUnits] = useState<Unit[]>(() => [emptyUnit(initialManual)])
+  const [active, setActive] = useState(0)
+  const u = units[active] ?? units[0]
+  const patch = (p: Partial<Unit>) => setUnits((prev) => prev.map((x, i) => (i === active ? { ...x, ...p } : x)))
+  const { car, manual, custom, carView, color } = u
+  const setCar = (car: CarSelection) => patch({ car })
+  const setManual = (f: (v: boolean) => boolean) => patch({ manual: f(u.manual) })
+  const setCustom = (f: (c: Unit['custom']) => Unit['custom']) => patch({ custom: f(u.custom) })
+  const setCarView = (carView: string) => patch({ carView })
+  const setColor = (color: string) => patch({ color })
+  const model = carModelLabel(car)
+  const customComplete = isCustomComplete(custom)
+  const customLabel = customText(custom)
   const [error, setError] = useState<string | null>(null)
 
+  function setKit(n: number) {
+    setUnits((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? emptyUnit(initialManual)))
+    setActive((a) => Math.min(a, n - 1))
+    setError(null)
+  }
 
   const carDone = manual ? customComplete : !!model
 
@@ -145,29 +177,29 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
   }
 
   function handleAdd() {
-    let message: string | null = null
-    if (manual && !customComplete) message = 'Preencha a marca, o modelo e o ano do seu carro.'
-    else if (!manual && !car.brand) message = 'Escolha a marca do seu carro.'
-    else if (!manual && !car.model) message = 'Escolha o modelo do seu carro.'
-    else if (!manual && (!car.year || car.year.length !== 4)) message = 'Digite o ano do seu carro (4 números).'
-    else if (!carView) message = 'Escolha se deseja a parte frontal ou traseira do carro.'
-    else if (!color) message = 'Escolha a cor do seu carro.'
-    if (message) {
-      setError(message)
-      document.getElementById('personalizar')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-      return
+    for (let i = 0; i < units.length; i++) {
+      const message = unitError(units[i])
+      if (message) {
+        setActive(i)
+        setError(units.length > 1 ? `Cooler ${i + 1}: ${message}` : message)
+        document.getElementById('personalizar')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        return
+      }
     }
     setError(null)
+    const total = kitTotal(units.length)
     trackEvent('AddToCart', {
-      ...productParams([{ price: PRICE, quantity: 1 }], PRICE),
+      ...productParams([{ price: total / units.length, quantity: units.length }], total),
       content_name: PRODUCT_TITLE,
     })
-    addItem({
-      title: PRODUCT_TITLE,
-      description: [manual ? customLabel : model, carView, `Cor ${color}`].filter(Boolean).join(' · '),
-      price: PRICE,
-      customModel: manual,
-    })
+    for (const unit of units) {
+      addItem({
+        title: PRODUCT_TITLE,
+        description: [unit.manual ? customText(unit.custom) : carModelLabel(unit.car), unit.carView, `Cor ${unit.color}`].filter(Boolean).join(' · '),
+        price: PRICE,
+        customModel: unit.manual,
+      })
+    }
     requestCheckout()
   }
 
@@ -215,9 +247,11 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
             className={cn('scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4', mode === 'home' && 'mt-6')}
           >
             <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
-              <h2 className="text-base font-semibold text-ink">Personalize o seu</h2>
+              <h2 className="text-base font-semibold text-ink">{units.length > 1 ? `Personalize seus ${units.length} coolers` : 'Personalize o seu'}</h2>
               <span className="text-xs text-neutral-500">3 passos rápidos</span>
             </div>
+            <div className="mb-5"><KitSelector value={units.length} onChange={setKit} /></div>
+            <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
             <fieldset className="min-w-0">
               <legend>
@@ -338,7 +372,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
             <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
               <p className="text-sm leading-snug text-ink">
-                <strong>A PLACA É BRINDE!</strong> Você escolhe o nome que vai nela no checkout, antes de pagar.
+                <strong>A PLACA É BRINDE!</strong> {units.length > 1 ? `Uma placa para cada cooler — você escolhe os ${units.length} nomes no checkout, antes de pagar.` : 'Você escolhe o nome que vai nela no checkout, antes de pagar.'}
               </p>
             </div>
 
