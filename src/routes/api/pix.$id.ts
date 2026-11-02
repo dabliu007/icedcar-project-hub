@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { getCodefyTransaction } from '@/lib/codefy'
 import { getTransaction, isPaidStatus } from '@/lib/umbrella'
 import { getAssetPayTransaction, isAssetPayPaid } from '@/lib/assetpay'
+import { isTransactionNotFound } from '@/lib/gateway-errors'
 
 async function GET(_request: Request, params: { id: string }) {
   const { id } = params
@@ -42,7 +43,10 @@ async function GET(_request: Request, params: { id: string }) {
       paid: String(tx.status).toLowerCase() === 'paid',
       paidAt: tx.paid_at ?? null,
     })
-  } catch {
+  } catch (error) {
+    // O gateway não conhece esta transação: ela nunca vai aparecer, então
+    // avisar o cliente em vez de devolver um erro genérico de comunicação.
+    if (isTransactionNotFound(error)) return Response.json({ status: 'not_found', paid: false, paidAt: null }, { status: 404 })
     return Response.json({ error: 'Não foi possível consultar o pagamento' }, { status: 502 })
   }
 }

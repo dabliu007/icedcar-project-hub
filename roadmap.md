@@ -92,3 +92,6 @@
 
 # Preço do cooler em R$ 197,90
 - [x] Mudar o preço do cooler de R$ 169,90 para R$ 197,90, mantendo o preço de referência R$ 319,90; home, produto e catálogo mostram R$ 197,90 e o checkout fecha em R$ 226,09 com frete expresso; 79 testes passam, build OK.
+
+# Aviso de pagamento: beneficiário PAGCRED BRASIL LTDA
+- [x] Mostrar "PAGCRED BRASIL LTDA" no aviso antes do Pix e no bloco da tela do Pix, no lugar de "intermediadora de pagamentos"; modal e tela verificados no checkout com Pix simulado (nenhuma venda real), testes e build OK.

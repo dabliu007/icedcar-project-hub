@@ -1,4 +1,5 @@
 import type { GatewayCredentials } from './gateway-rules'
+import { TransactionNotFoundError } from './gateway-errors'
 
 const BASE_URL = 'https://api.invictuspayv2.com.br/api/v1'
 
@@ -45,6 +46,7 @@ async function request(path: string, init: RequestInit, credentials?: GatewayCre
   const body = await response.json().catch(() => null)
   if (!response.ok || !body) {
     console.error('[invictus] request failed', response.status)
+    if (response.status === 404 && init.method !== 'POST') throw new TransactionNotFoundError('Transação não encontrada na Invictus Pay')
     throw new Error('Falha ao comunicar com a Invictus Pay')
   }
   const tx = normalizeInvictus(body)
