@@ -211,7 +211,7 @@ export function CheckoutFlow() {
     goToStep(3)
   }
 
-  // O aviso de pagamento assegurado pela Pagar.me abre antes de qualquer Pix ser gerado.
+  // O aviso de pagamento assegurado pela PAGCRED BRASIL LTDA abre antes de qualquer Pix ser gerado.
   const submitCheckout = () => {
     setPixNotice(true)
     void handlePay('pix')
