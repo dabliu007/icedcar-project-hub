@@ -391,17 +391,6 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             </ul>
           </div>
 
-            <div className="mt-3 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
-              <Video className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-snug text-ink">
-                Após a confirmação da sua compra você acompanha o processo de montagem do seu cooler através do
-                WhatsApp seja por envio de vídeos ou vídeo chamada. O produto só é despachado após confirmação de
-                que ele está personalizado da forma como o cliente gostaria.
-              </p>
-            </div>
-
-          </div>
-
 
           {error && (
             <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
