@@ -1,11 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { formatBRL } from './cart-context'
-import { usePricing } from '@/lib/pricing'
 
 export function MobileStickyCta() {
-  const { price } = usePricing()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -23,10 +20,9 @@ export function MobileStickyCta() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] md:hidden">
       <a
         href="/personalizar"
-        className="flex h-12 w-full items-center justify-between rounded-md bg-cta px-4 text-sm font-bold uppercase tracking-wide text-white"
+        className="flex h-12 w-full items-center justify-center rounded-md bg-cta px-4 text-sm font-bold uppercase tracking-wide text-white"
       >
-        <span>Personalizar o meu</span>
-        <span className="tabular-nums">{formatBRL(price)}</span>
+        Quero personalizar
       </a>
     </div>
   )
