@@ -65,3 +65,27 @@ export function usePricing() {
     discount: Math.round((1 - price / pricing.compareAt) * 100),
   }
 }
+
+/** Kits de unidades do cooler: total cobrado por quantidade de unidades personalizadas. */
+export const KITS = [
+  { units: 1, total: 197.9 },
+  { units: 2, total: 369.9 },
+  { units: 3, total: 529.9 },
+] as const
+
+/** Total do produto principal para N unidades; acima do maior kit, cada unidade extra sai pelo preço cheio. */
+export function kitTotal(units: number): number {
+  if (units <= 0) return 0
+  const top = KITS[KITS.length - 1]
+  const kit = KITS.find((k) => k.units === units)
+  const total = kit ? kit.total : top.total + (units - top.units) * PRICE
+  return Math.round(total * 100) / 100
+}
+
+/** Divide o total do kit em preços por unidade (centavos que sobram vão nas primeiras), somando exatamente o total. */
+export function kitUnitPrices(units: number): number[] {
+  const cents = Math.round(kitTotal(units) * 100)
+  const base = Math.floor(cents / units)
+  const rest = cents - base * units
+  return Array.from({ length: units }, (_, i) => (base + (i < rest ? 1 : 0)) / 100)
+}
