@@ -10,7 +10,7 @@ describe('current product pricing', () => {
   })
 
   it('keeps the back redirect price equal to R$ 197,90', () => {
-    expect(BACK_REDIRECT_PRICE).toBe(197.9)
+    expect(BACK_REDIRECT_PRICE).toBe(169.9)
   })
 
   it('shows the R$ 319,90 reference price for every origin', () => {

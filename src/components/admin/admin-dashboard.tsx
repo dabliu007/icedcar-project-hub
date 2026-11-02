@@ -31,6 +31,7 @@ export function AdminDashboard({ view = 'home' }: { view?: View }) {
   const [search, setSearch] = useState('')
   const [period, setPeriod] = useState('today')
   const [status, setStatus] = useState('all')
+  const [kind, setKind] = useState('all')
   const [selected, setSelected] = useState<Order | null>(null)
   const [selectedSession, setSelectedSession] = useState<AdminSession | null>(null)
   const [liveFilter, setLiveFilter] = useState('all')
