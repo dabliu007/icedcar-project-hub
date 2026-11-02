@@ -8,6 +8,7 @@ import { Field } from './field'
 import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
 import { OrderBumps } from './order-bumps'
+import { CouponField } from './coupon-field'
 import { PlatePreview } from '@/components/store/plate-preview'
 import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
@@ -25,9 +26,11 @@ type StepPaymentProps = {
   plates: { id: string; label: string; value: string }[]
   onPlateChange: (id: string, value: string) => void
   onToggleBump: (id: OrderBumpId) => void
+  coupon: string | null
+  onCouponChange: (code: string | null) => void
 }
 
-export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump, plates, onPlateChange }: StepPaymentProps) {
+export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, loading, error, onBack, selectedBumps, onToggleBump, plates, onPlateChange, coupon, onCouponChange }: StepPaymentProps) {
   const [cardNotice, setCardNotice] = useState(false)
   const [errors, setErrors] = useState<CustomerErrors>({})
 
@@ -124,6 +127,8 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           {error}
         </p>
       )}
+
+      <CouponField value={coupon} onChange={onCouponChange} />
 
       <OrderBumps selected={selectedBumps} onToggle={onToggleBump} disabled={loading} />
 
