@@ -9,7 +9,7 @@ describe('current product pricing', () => {
     expect(PRICE).toBe(197.9)
   })
 
-  it('keeps the back redirect price equal to R$ 197,90', () => {
+  it('offers R$ 169,90 for one unit on the exit offer', () => {
     expect(BACK_REDIRECT_PRICE).toBe(169.9)
   })
 
@@ -20,9 +20,9 @@ describe('current product pricing', () => {
     expect(COMPARE_AT).toBe(319.9)
   })
 
-  it('accepts only R$ 197,90 and rejects previous prices', () => {
-    expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([197.9])
-    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 169.9, 199.9, 279.9, 297, 197]) {
+  it('accepts only R$ 197,90 and the R$ 169,90 exit offer, rejecting previous prices', () => {
+    expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([169.9, 197.9])
+    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 199.9, 279.9, 297, 197]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
