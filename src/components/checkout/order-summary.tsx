@@ -3,6 +3,7 @@ import Image from '@/lib/shims/image'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
 import { pixDiscount } from '@/lib/pricing'
+import { couponDiscount } from '@/lib/coupons'
 
 type OrderSummaryProps = {
   items: CartItem[]
@@ -11,11 +12,14 @@ type OrderSummaryProps = {
   /** 5% de desconto no Pix só depois de o cliente tentar pagar no cartão. */
   cardAttempted?: boolean
   compact?: boolean
+  coupon?: string | null
 }
 
-export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact }: OrderSummaryProps) {
+export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact, coupon }: OrderSummaryProps) {
   const discount = pixDiscount(subtotal, cardAttempted)
-  const total = subtotal - discount + (shipping?.price ?? 0)
+  const beforeCoupon = subtotal - discount + (shipping?.price ?? 0)
+  const couponOff = couponDiscount(beforeCoupon, coupon)
+  const total = beforeCoupon - couponOff
 
   return (
     <div className="flex flex-col gap-4">
@@ -65,6 +69,12 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
             {!shipping ? '—' : shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)}
           </dd>
         </div>
+        {couponOff > 0 && (
+          <div className="flex justify-between">
+            <dt className="text-muted-foreground">Cupom {coupon}</dt>
+            <dd className="font-medium text-success">-{formatBRL(couponOff)}</dd>
+          </div>
+        )}
         <div className="mt-2 flex items-baseline justify-between border-t border-border pt-3">
           <dt className="text-base font-bold text-foreground">Total do pedido</dt>
           <dd className="text-2xl font-bold text-foreground">{formatBRL(total)}</dd>
