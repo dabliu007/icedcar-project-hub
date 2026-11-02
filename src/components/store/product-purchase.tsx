@@ -264,8 +264,8 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
-            <fieldset className="min-w-0 rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm">
-              <legend className="float-left w-full">
+            <fieldset className="min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
+              <legend className="w-full pt-4">
                 <StepTitle n={1} done={carDone}>{manual ? 'Informe seu carro' : 'Seu carro'}</StepTitle>
               </legend>
               {!manual ? (
@@ -322,11 +322,11 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               </button>
             </fieldset>
 
-            <fieldset className="mt-3 min-w-0 rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm">
-              <legend className="float-left w-full">
+            <fieldset className="mt-3 min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
+              <legend className="w-full pt-4">
                 <StepTitle n={2} done={!!carView}>Parte do carro</StepTitle>
               </legend>
-              <div className="clear-both grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {[
                   { v: 'Frontal', d: 'Faróis e grade' },
                   { v: 'Traseira', d: 'Lanternas e placa' },
@@ -347,13 +347,13 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               </div>
             </fieldset>
 
-            <fieldset className="mt-3 min-w-0 rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm">
-              <legend className="float-left w-full">
+            <fieldset className="mt-3 min-w-0 rounded-2xl bg-white px-4 pb-4 pt-0 shadow-sm ring-1 ring-neutral-100">
+              <legend className="w-full pt-4">
                 <StepTitle n={3} done={!!color}>
                   Cor do carro{color && <span className="font-normal text-neutral-500">: {color}</span>}
                 </StepTitle>
               </legend>
-              <div className="clear-both flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3">
                 {carColors.map((c) => {
                   const selected = color === c.name
                   return (
