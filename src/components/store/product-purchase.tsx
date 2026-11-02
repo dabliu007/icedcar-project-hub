@@ -51,11 +51,11 @@ const infoItems = [
 
 function StepTitle({ n, done, children }: { n: number; done: boolean; children: React.ReactNode }) {
   return (
-    <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
+    <span className="mb-3 flex items-center gap-2.5 text-base font-bold text-ink">
       <span
         className={cn(
-          'flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold transition-colors',
-          done ? 'bg-success text-white' : 'bg-neutral-100 text-neutral-500',
+          'flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors',
+          done ? 'bg-success text-white' : 'bg-cta text-white',
         )}
         aria-hidden="true"
       >
@@ -264,7 +264,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
-            <fieldset className="min-w-0">
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={1} done={carDone}>{manual ? 'Informe seu carro' : 'Seu carro'}</StepTitle>
               </legend>
@@ -320,9 +320,9 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               >
                 {manual ? 'Voltar para a lista de modelos' : 'Não encontrou seu carro? Digite aqui'}
               </button>
-            </fieldset>
+            </fieldset></div>
 
-            <fieldset className="mt-5 min-w-0">
+            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={2} done={!!carView}>Parte do carro</StepTitle>
               </legend>
@@ -345,15 +345,15 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   </OptionButton>
                 ))}
               </div>
-            </fieldset>
+            </fieldset></div>
 
-            <fieldset className="mt-5 min-w-0">
+            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={3} done={!!color}>
                   Cor do carro{color && <span className="font-normal text-neutral-500">: {color}</span>}
                 </StepTitle>
               </legend>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-3">
                 {carColors.map((c) => {
                   const selected = color === c.name
                   return (
@@ -376,10 +376,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   )
                 })}
               </div>
-            </fieldset>
+            </fieldset></div>
 
-            <div className="mt-3"><ProductColorNotice /></div>
-            <ul className="mt-6 space-y-2.5 border-t border-neutral-200 pt-5 text-sm text-ink">
+            <div className="mt-3 px-1"><ProductColorNotice /></div>
+            <ul className="mt-4 space-y-2.5 rounded-2xl bg-success/5 p-4 text-sm text-ink">
               <li className="flex items-start gap-2.5">
                 <Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
                 <span><strong>Placa de brinde</strong> {units.length > 1 ? '— uma para cada cooler, ' : '— '}nome escolhido no checkout.</span>
