@@ -45,6 +45,7 @@ async function request(path: string, init: RequestInit, credentials?: GatewayCre
   const body = await response.json().catch(() => null)
   if (!response.ok || !body || body.success === false) {
     console.error('[blackcat] request failed', response.status, body?.error ?? body?.message)
+    if (response.status === 404 && init.method !== 'POST') throw new TransactionNotFoundError('Transação não encontrada na Blackcat')
     throw new Error('Falha ao comunicar com a Blackcat')
   }
   const tx = normalizeBlackcat(body)
