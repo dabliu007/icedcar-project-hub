@@ -7,6 +7,7 @@ vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: otherGatew
 vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy }))
 vi.mock('@/lib/umbrella', () => ({ createPixTransaction: otherGateways.umbrella }))
 vi.mock('@/lib/assetpay', () => ({ createAssetPayPix: otherGateways.assetpay }))
+vi.mock('@/lib/blackcat', () => ({ createBlackcatPix: vi.fn(), isBlackcatConfigured: () => false }))
 vi.mock('@/lib/invictus', () => ({
   createInvictusPix: invictus.create,
   isInvictusConfigured: () => true,
