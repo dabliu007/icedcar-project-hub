@@ -1,4 +1,5 @@
 import type { GatewayCredentials } from './gateway-rules'
+import { TransactionNotFoundError } from './gateway-errors'
 
 const BASE_URL = 'https://api.blackcatoficial.com/api'
 
