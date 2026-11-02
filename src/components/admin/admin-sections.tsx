@@ -40,6 +40,7 @@ export function buildCustomers(orders: AdminOrder[], sessions: AdminSession[]) {
   const map = new Map<string, Customer>()
   const keyOf = (email: string, phone: string) => (email.trim().toLowerCase() || phone.replace(/\D/g, ''))
   for (const o of orders) {
+    if (o.kind === 'taxa') continue
     const key = keyOf(o.email, o.phone); if (!key) continue
     const c = map.get(key) ?? { key, name: o.customer_name, email: o.email, phone: o.phone, orders: [], paid: 0, spent: 0, last: o.created_at, city: '' }
     c.orders.push(o); if (o.status === 'paid') { c.paid++; c.spent += Number(o.amount) }
@@ -113,7 +114,7 @@ function ShippingRow({ order, open }: { order: AdminOrder; open: (o: AdminOrder)
 
 export function ShippingView({ orders, search, open }: { orders: AdminOrder[]; search: string; open: (o: AdminOrder) => void }) {
   const [filter, setFilter] = useState('pending')
-  const paid = orders.filter(o => o.status === 'paid')
+  const paid = orders.filter(o => o.status === 'paid' && o.kind !== 'taxa')
   const list = paid.filter(o => (filter === 'all' || (filter === 'pending' ? o.shipping_status !== 'entregue' && !o.tracking_code : o.shipping_status === filter)) && `${o.order_ref} ${o.customer_name} ${o.tracking_code}`.toLowerCase().includes(search.toLowerCase()))
   return <section className="admin-panel p-5">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-sm font-bold">Rastreio dos pedidos pagos</h2><p className="mt-1 text-xs text-muted-foreground">{paid.filter(o => !o.tracking_code).length} sem código · {paid.filter(o => o.shipping_status === 'entregue').length} entregues</p></div>

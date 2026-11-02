@@ -86,7 +86,8 @@ export function CheckoutFlow() {
   // Back redirect: ao tentar voltar, oferece o cooler pelo preço especial (uma vez).
   const [backOffer, setBackOffer] = useState(false)
   const backUsedRef = useRef(false)
-  const hasCooler = items.some((item) => !item.productId)
+  // Oferta só para pedido de 1 unidade.
+  const hasCooler = items.filter((item) => !item.productId).reduce((n, item) => n + item.quantity, 0) === 1
   useEffect(() => {
     if (!hasCooler || backUsedRef.current) return
     window.history.pushState({ backOffer: true }, '')

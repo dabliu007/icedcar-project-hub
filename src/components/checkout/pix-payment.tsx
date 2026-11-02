@@ -50,6 +50,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
   }, [data?.paid, onPaid])
 
   const copy = async () => {
+    void fetch('/api/pix-copied', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: charge.transactionId }), keepalive: true }).catch(() => {})
     await navigator.clipboard.writeText(charge.pixCode)
     setCopied(true)
     setTimeout(() => setCopied(false), 2500)

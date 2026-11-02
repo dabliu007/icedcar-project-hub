@@ -6,7 +6,7 @@ type OrderInsert = Database['public']['Tables']['store_orders']['Insert']
 export async function saveStoreOrder(order: OrderInsert) {
   const { data, error } = await supabaseAdmin.from('store_orders').upsert(order, { onConflict: 'transaction_id', ignoreDuplicates: true }).select('*').maybeSingle()
   if (error) console.error('[orders] persistence failed', error.code)
-  if (data && !error) await notifyOrder('order-created', data)
+  if (data && !error && data.kind !== 'taxa') await notifyOrder('order-created', data)
 }
 export async function updateStorePayment(id: string, status: string, paid: boolean, paidAt?: string | null) {
   const { error } = await supabaseAdmin.from('store_orders').update({ status: paymentState(status, paid), provider_status: status, ...(paid ? { paid_at: paidAt ?? new Date().toISOString() } : {}) }).eq('transaction_id', id).neq('status', 'paid')
@@ -14,7 +14,7 @@ export async function updateStorePayment(id: string, status: string, paid: boole
   if (paid) {
     const result = await supabaseAdmin.from('store_orders').select('*').eq('transaction_id', id).eq('status', 'paid').maybeSingle()
     // Replayed verified notifications retry a failed send; the stable API key deduplicates successful sends.
-    if (result.data && !result.error) {
+    if (result.data && !result.error && result.data.kind !== 'taxa') {
       await notifyOrder('order-confirmed', result.data)
       try { const { markRecoveryPaid } = await import('./brevo.server'); await markRecoveryPaid(result.data.email) } catch { console.error('[Brevo] payment sync failed') }
     }
