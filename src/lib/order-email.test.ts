@@ -4,7 +4,7 @@ vi.mock('./email-templates/send-email', () => ({ sendTemplateEmail: send }))
 import { notifyOrder } from './order-email.server'
 import type { Database } from '@/integrations/supabase/types'
 type Order = Database['public']['Tables']['store_orders']['Row']
-const order: Order = { id: 'test', transaction_id: 'asp_test', order_ref: 'ICTEST', customer_name: 'Cliente Teste', email: 'test@example.com', phone: '11999999999', amount: 198.09, status: 'paid', provider_status: 'paid', paid_at: '2026-10-29T01:00:00Z', created_at: '2026-10-29T00:00:00Z', shipping_status: 'enviado', shipping_updated_at: null, tracking_code: 'TEST123', session_id: null, address: {}, tracking: {}, items: [{ title: 'Cooler', quantity: 1 }] }
+const order: Order = { kind: 'produto', pix_copied_at: null, pix_copy_count: 0, id: 'test', transaction_id: 'asp_test', order_ref: 'ICTEST', customer_name: 'Cliente Teste', email: 'test@example.com', phone: '11999999999', amount: 198.09, status: 'paid', provider_status: 'paid', paid_at: '2026-10-29T01:00:00Z', created_at: '2026-10-29T00:00:00Z', shipping_status: 'enviado', shipping_updated_at: null, tracking_code: 'TEST123', session_id: null, address: {}, tracking: {}, items: [{ title: 'Cooler', quantity: 1 }] }
 afterEach(() => vi.resetAllMocks())
 it('uses persisted customer and real amount with a transaction-stable send key', async () => {
   send.mockResolvedValue({ sent: true })
