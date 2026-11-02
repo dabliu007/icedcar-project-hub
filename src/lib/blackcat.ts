@@ -13,6 +13,7 @@ export type BlackcatTransaction = {
 
 type Raw = Record<string, any>
 const str = (v: unknown) => (typeof v === 'string' && v.length > 0 ? v : null)
+const validDate = (v: string | null) => (v && /^20\d\d-/.test(v) && !Number.isNaN(Date.parse(v)) ? v : null)
 
 export function normalizeBlackcat(body: Raw): BlackcatTransaction {
   const tx: Raw = body?.data ?? body ?? {}
@@ -23,7 +24,7 @@ export function normalizeBlackcat(body: Raw): BlackcatTransaction {
     amount: Number(tx.amount ?? 0),
     paidAt: str(tx.paidAt),
     pixCode: str(pd.copyPaste) ?? str(pd.qrCode),
-    expiresAt: str(pd.expiresAt),
+    expiresAt: validDate(str(pd.expiresAt)),
   }
 }
 
