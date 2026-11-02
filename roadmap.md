@@ -95,3 +95,6 @@
 
 # Aviso de pagamento: beneficiário PAGCRED BRASIL LTDA
 - [x] Mostrar "PAGCRED BRASIL LTDA" no aviso antes do Pix e no bloco da tela do Pix, no lugar de "intermediadora de pagamentos"; modal e tela verificados no checkout com Pix simulado (nenhuma venda real), testes e build OK.
+
+# Notificações Pushcut desativadas
+- [x] Desligar o envio de notificações Pushcut de venda aprovada nos avisos de pagamento da Blackcat, Invictus Pay, Umbrella e Asset Pay; o registro do status do pedido continua igual e nenhum uso de Pushcut sobra no projeto; 82 testes passam e os avisos respondem 200 sem quebrar.
