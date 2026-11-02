@@ -34,7 +34,7 @@ export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
 }
 
 /** Preço da oferta de saída (back redirect) do checkout. */
-export const BACK_REDIRECT_PRICE = 197.9
+export const BACK_REDIRECT_PRICE = 169.9
 
 export function getPricing(origin?: string): Pricing {
   return origin === 'tiktok' ? PRICING_BY_ORIGIN.tiktok : PRICING_BY_ORIGIN.default
