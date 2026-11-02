@@ -7,8 +7,6 @@ Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
-Allow: /api/public/
-Disallow: /api/
 
 User-agent: *
 Allow: /
