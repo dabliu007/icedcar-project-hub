@@ -44,6 +44,7 @@ import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_auth
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
+import { Route as ApiWebhooksBlackcatRouteImport } from './routes/api/webhooks.blackcat'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksInvictusRouteImport } from './routes/api/webhooks.invictus'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
@@ -234,6 +235,11 @@ const ApiWebhooksAssetpayRoute = ApiWebhooksAssetpayRouteImport.update({
   path: '/api/webhooks/assetpay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebhooksBlackcatRoute = ApiWebhooksBlackcatRouteImport.update({
+  id: '/api/webhooks/blackcat',
+  path: '/api/webhooks/blackcat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksCodefyRoute = ApiWebhooksCodefyRouteImport.update({
   id: '/api/webhooks/codefy',
   path: '/api/webhooks/codefy',
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
@@ -379,6 +387,7 @@ export interface FileRoutesById {
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/api/pix/$id'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
@@ -462,6 +472,7 @@ export interface FileRouteTypes {
     | '/api/pix/$id'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
@@ -504,6 +515,7 @@ export interface FileRouteTypes {
     | '/api/pix/$id'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/umbrella'
@@ -537,6 +549,7 @@ export interface RootRouteChildren {
   PoliticasSlugRoute: typeof PoliticasSlugRoute
   ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
+  ApiWebhooksBlackcatRoute: typeof ApiWebhooksBlackcatRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksInvictusRoute: typeof ApiWebhooksInvictusRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
@@ -791,6 +804,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksAssetpayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/webhooks/blackcat': {
+      id: '/api/webhooks/blackcat'
+      path: '/api/webhooks/blackcat'
+      fullPath: '/api/webhooks/blackcat'
+      preLoaderRoute: typeof ApiWebhooksBlackcatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/codefy': {
       id: '/api/webhooks/codefy'
       path: '/api/webhooks/codefy'
@@ -903,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticasSlugRoute: PoliticasSlugRoute,
   ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
+  ApiWebhooksBlackcatRoute: ApiWebhooksBlackcatRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksInvictusRoute: ApiWebhooksInvictusRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
