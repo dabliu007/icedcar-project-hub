@@ -98,3 +98,4 @@
 
 # Notificações Pushcut desativadas
 - [x] Desligar o envio de notificações Pushcut de venda aprovada nos avisos de pagamento da Blackcat, Invictus Pay, Umbrella e Asset Pay; o registro do status do pedido continua igual e nenhum uso de Pushcut sobra no projeto; 82 testes passam e os avisos respondem 200 sem quebrar.
+- [x] Kits 1/2/3 unidades (R$ 197,90 / 369,90 / 529,90) com personalização e placa por unidade
