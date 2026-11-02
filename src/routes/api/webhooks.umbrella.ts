@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getTransaction, isPaidStatus } from '@/lib/umbrella'
 
-const PUSHCUT_URL = 'https://api.pushcut.io/Q55plQFuQOwtrkMVnP75n/notifications/CLT%20-%20Castro'
 
 async function POST(request: Request) {
   const payload = await request.json().catch(() => null)
