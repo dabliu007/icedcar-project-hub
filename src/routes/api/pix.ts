@@ -265,9 +265,7 @@ async function POST(request: Request) {
       },
       items: items.map((i) => ({
         title: i.title,
-        unitPriceCents: cardAttempted
-          ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT))
-          : toCents(i.price),
+        unitPriceCents: unitCents(i.price),
         quantity: i.quantity,
         externalRef: i.externalRef,
       })),

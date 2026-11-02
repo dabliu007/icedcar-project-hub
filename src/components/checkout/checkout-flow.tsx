@@ -18,6 +18,7 @@ import {
   type PaymentMethod,
 } from '@/lib/checkout'
 import { OrderSummary } from './order-summary'
+import { couponDiscount } from '@/lib/coupons'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
 import { StepPayment } from './step-payment'
@@ -60,6 +61,7 @@ export function CheckoutFlow() {
   const [payError, setPayError] = useState<string | null>(null)
   // Desconto de 5% no Pix só depois de o cliente tentar pagar no cartão.
   const [cardAttempted, setCardAttempted] = useState(false)
+  const [coupon, setCoupon] = useState<string | null>(null)
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
 
@@ -173,6 +175,7 @@ export function CheckoutFlow() {
           info,
           shippingId: shipping.id,
           cardAttempted,
+          coupon,
           tracking: getTracking(),
           items: items.map(({ id, title, description, price, quantity, productId }) => ({
             productId,
@@ -194,7 +197,8 @@ export function CheckoutFlow() {
     }
   }
 
-  const displayTotal = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
+  const beforeCoupon = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
+  const displayTotal = beforeCoupon - couponDiscount(beforeCoupon, coupon)
 
   const goToStep = (next: 1 | 2 | 3) => {
     setStep(next)
@@ -318,7 +322,7 @@ export function CheckoutFlow() {
               </button>
               {summaryOpen && (
                 <div id="order-summary" className="border-t border-border p-4">
-                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} />
+                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} coupon={coupon} />
                 </div>
               )}
             </section>
@@ -343,6 +347,8 @@ export function CheckoutFlow() {
                 info={info}
                 onChange={setInfo}
                 total={displayTotal}
+                coupon={coupon}
+                onCouponChange={setCoupon}
                 plates={items.filter((item) => !item.productId).map((item, n, all) => ({ id: item.id, label: all.length > 1 ? `Cooler ${n + 1}: ${item.description.split(' • ')[0]}` : item.description.split(' • ')[0], value: plates[item.id] ?? '' }))}
                 onPlateChange={(id, value) => setPlates((prev) => ({ ...prev, [id]: value }))}
                 selectedBumps={items.flatMap((item) => item.productId ? [item.productId] : [])}
