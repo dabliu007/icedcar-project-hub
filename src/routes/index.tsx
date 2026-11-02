@@ -103,7 +103,7 @@ function Page() {
           <ProductGallery />
           <div className="min-w-0">
             <HomeHero />
-            <BlackNovemberKits className="px-5 py-8 md:px-0 md:py-2" />
+            <BlackNovemberKits className="pb-8 md:pb-2" />
           </div>
         </section>
         <TrustMarquee />
