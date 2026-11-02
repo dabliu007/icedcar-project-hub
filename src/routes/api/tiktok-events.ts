@@ -25,6 +25,10 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
         const tx = await getAssetPayTransaction(id.slice(4))
         paid = isAssetPayPaid(tx.status); amount = tx.amount / 100
         paidAt = tx.paidAt ?? null
+      } else if (id.startsWith('bkc_')) {
+        const { getBlackcatTransaction, isBlackcatPaid } = await import('@/lib/blackcat')
+        const tx = await getBlackcatTransaction(id.slice(4))
+        paid = isBlackcatPaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
       } else if (id.startsWith('inv_')) {
         const { getInvictusTransaction, isInvictusPaid } = await import('@/lib/invictus')
         const tx = await getInvictusTransaction(id.slice(4))

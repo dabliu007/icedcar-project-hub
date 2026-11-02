@@ -14,6 +14,13 @@ async function GET(_request: Request, params: { id: string }) {
       await updateStorePayment(id, tx.status, isAssetPayPaid(tx.status))
       return Response.json({ status: tx.status, paid: isAssetPayPaid(tx.status), paidAt: null })
     }
+    if (id.startsWith('bkc_')) {
+      const { getBlackcatTransaction, isBlackcatPaid } = await import('@/lib/blackcat')
+      const tx = await getBlackcatTransaction(id.slice(4))
+      const { updateStorePayment } = await import('@/lib/orders.server')
+      await updateStorePayment(id, tx.status, isBlackcatPaid(tx.status), tx.paidAt)
+      return Response.json({ status: tx.status, paid: isBlackcatPaid(tx.status), paidAt: tx.paidAt })
+    }
     if (id.startsWith('inv_')) {
       const { getInvictusTransaction, isInvictusPaid } = await import('@/lib/invictus')
       const tx = await getInvictusTransaction(id.slice(4))
