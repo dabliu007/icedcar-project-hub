@@ -25,6 +25,7 @@ import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
+import { Route as ApiPixCopiedRouteImport } from './routes/api/pix-copied'
 import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
 import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-capture'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
@@ -128,6 +129,11 @@ const ApiMetaCapiRoute = ApiMetaCapiRouteImport.update({
 const ApiPixRoute = ApiPixRouteImport.update({
   id: '/api/pix',
   path: '/api/pix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPixCopiedRoute = ApiPixCopiedRouteImport.update({
+  id: '/api/pix-copied',
+  path: '/api/pix-copied',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiReceiptsRoute = ApiReceiptsRouteImport.update({
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/pix-copied': typeof ApiPixCopiedRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/pix-copied': typeof ApiPixCopiedRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -369,6 +377,7 @@ export interface FileRoutesById {
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
+  '/api/pix-copied': typeof ApiPixCopiedRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -413,6 +422,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/pix-copied'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/pix-copied'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -497,6 +508,7 @@ export interface FileRouteTypes {
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
+    | '/api/pix-copied'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -540,6 +552,7 @@ export interface RootRouteChildren {
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
+  ApiPixCopiedRoute: typeof ApiPixCopiedRoute
   ApiReceiptsRoute: typeof ApiReceiptsRoute
   ApiRecoveryCaptureRoute: typeof ApiRecoveryCaptureRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
@@ -669,6 +682,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pix'
       fullPath: '/api/pix'
       preLoaderRoute: typeof ApiPixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pix-copied': {
+      id: '/api/pix-copied'
+      path: '/api/pix-copied'
+      fullPath: '/api/pix-copied'
+      preLoaderRoute: typeof ApiPixCopiedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/receipts': {
@@ -914,6 +934,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
+  ApiPixCopiedRoute: ApiPixCopiedRoute,
   ApiReceiptsRoute: ApiReceiptsRoute,
   ApiRecoveryCaptureRoute: ApiRecoveryCaptureRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,

@@ -4,6 +4,13 @@ import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
 
+async function record(transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string) {
+  try {
+    const { saveStoreOrder } = await import('@/lib/orders.server')
+    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, items: [{ title: 'Taxa alfandegária', price: amount, quantity: 1 }] })
+  } catch { console.error('[taxa] order persistence failed') }
+}
+
 const toCents = (value: number) => Math.round(value * 100)
 const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '')
 const text = (value: unknown, max = 120) => String(value ?? '').trim().slice(0, max)
@@ -38,7 +45,7 @@ async function POST(request: Request) {
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
+      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending')); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
       console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
     } catch {
       console.error('[blackcat] taxa pix failed')
@@ -57,6 +64,7 @@ async function POST(request: Request) {
       console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
       return Response.json({ error: 'O gateway não retornou o código Pix' }, { status: 502 })
     }
+    await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'))
     return Response.json({
       transactionId: `inv_${tx.id}`,
       orderRef,
