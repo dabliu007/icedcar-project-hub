@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const CART_KEY = 'icecar-cart-v1'
+import { kitUnitPrices } from '@/lib/pricing'
 import {
   CUSTOM_MODEL_EXTRA_DAYS,
   DEFAULT_SHIPPING_ID,
@@ -43,7 +44,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null)
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([])
+  const [rawItems, setItems] = useState<CartItem[]>([])
   const [isOpen, setOpen] = useState(false)
   const [shippingId, setShipping] = useState<ShippingOptionId>(DEFAULT_SHIPPING_ID)
   const [cep, setCep] = useState('')
@@ -65,10 +66,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return
-    const raw = JSON.stringify({ items, cep, shippingId })
+    const raw = JSON.stringify({ items: rawItems, cep, shippingId })
     try { window.sessionStorage.setItem(CART_KEY, raw) } catch {}
     try { window.localStorage.setItem(CART_KEY, raw) } catch {}
-  }, [hydrated, items, cep, shippingId])
+  }, [hydrated, rawItems, cep, shippingId])
 
   const addItem = useCallback((item: Omit<CartItem, 'id' | 'quantity'>) => {
     setItems((prev) => [...prev, { ...item, id: crypto.randomUUID(), quantity: 1 }])
@@ -79,7 +80,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const incrementItem = useCallback((id: string) => {
-    setItems((prev) => prev.map((i) => (i.id === id ? { ...i, quantity: i.quantity + 1 } : i)))
+    // Cada cooler é uma unidade personalizada (com sua própria placa): duplica a linha em vez de somar quantidade.
+    setItems((prev) => {
+      const item = prev.find((i) => i.id === id)
+      if (item && !item.productId) return [...prev, { ...item, id: crypto.randomUUID(), quantity: 1 }]
+      return prev.map((i) => (i.id === id ? { ...i, quantity: i.quantity + 1 } : i))
+    })
   }, [])
   const decrementItem = useCallback((id: string) => {
     setItems((prev) => prev.map((i) => (i.id === id && i.quantity > 1 ? { ...i, quantity: i.quantity - 1 } : i)))
@@ -91,6 +97,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   const value = useMemo(() => {
+    // Preço do kit: o total do produto principal depende de quantas unidades há no carrinho.
+    const mainCount = rawItems.filter((i) => !i.productId).length
+    const unitPrices = kitUnitPrices(mainCount)
+    let n = 0
+    const items = rawItems.map((i) => (i.productId ? i : { ...i, quantity: 1, price: unitPrices[n++] }))
     const shipping = getShippingOption(shippingId)
     const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
     return {
@@ -113,7 +124,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       total: subtotal > 0 ? subtotal + shipping.price : 0,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
     }
-  }, [items, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
+  }, [rawItems, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
