@@ -142,8 +142,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
   const patch = (p: Partial<Unit>) => setUnits((prev) => prev.map((x, i) => (i === active ? { ...x, ...p } : x)))
   const { car, manual, custom, carView, color } = u
   const setCar = (car: CarSelection) => patch({ car })
-  const setManual = (f: (v: boolean) => boolean) => patch({ manual: f(u.manual) })
-  const setCustom = (f: (c: Unit['custom']) => Unit['custom']) => patch({ custom: f(u.custom) })
+    const setCustom = (f: (c: Unit['custom']) => Unit['custom']) => patch({ custom: f(u.custom) })
   const setCarView = (carView: string) => patch({ carView })
   const setColor = (color: string) => patch({ color })
   const model = carModelLabel(car)
@@ -259,6 +258,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
               </legend>
               {!manual ? (
                 <CarPicker
+                  key={active}
                   value={car}
                   onChange={(next) => {
                     setCar(next)
@@ -302,9 +302,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
               <button
                 type="button"
                 onClick={() => {
-                  setManual((v) => !v)
-                  setCar({ brand: null, model: null, year: '' })
-                  setCustom({ brand: '', model: '', year: '' })
+                  patch({ manual: !manual, car: { brand: null, model: null, year: '' }, custom: { brand: '', model: '', year: '' } })
                 }}
                 className="mt-2 text-left text-xs font-medium text-cta underline underline-offset-2"
               >
