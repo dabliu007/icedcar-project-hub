@@ -21,10 +21,10 @@ export function BlackNovemberNotice({ className }: { className?: string }) {
 }
 
 /** Seção da página inicial: escolha do kit que leva à personalização. */
-export function BlackNovemberKits() {
+export function BlackNovemberKits({ className }: { className?: string }) {
   const [units, setUnits] = useState(2)
   return (
-    <section id="kits" className="mx-auto max-w-2xl scroll-mt-24 px-5 py-8 md:px-6">
+    <section id="kits" className={cn('mx-auto max-w-2xl scroll-mt-24', className)}>
       <h2 className="text-center text-2xl font-extrabold uppercase tracking-tight text-foreground">Queima de estoque Black November! 🔥</h2>
       <BlackNovemberNotice className="mt-4" />
       <div className="mt-5"><KitSelector value={units} onChange={setUnits} /></div>
