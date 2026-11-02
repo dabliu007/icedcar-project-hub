@@ -1,3 +1,4 @@
+import { couponRate } from '@/lib/coupons'
 import { createFileRoute } from '@tanstack/react-router'
 import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
@@ -83,8 +84,12 @@ async function POST(request: Request) {
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
   // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
   const cardAttempted = body.cardAttempted === true
-  const itemsCents = cardAttempted ? Math.round(fullItemsCents * (1 - CARD_PIX_DISCOUNT)) : fullItemsCents
-  const shippingFeeCents = toCents(shipping.price)
+  const couponFactor = 1 - couponRate(body.coupon)
+  // Cada valor é descontado item a item para que a soma enviada ao gateway feche com o total.
+  const unitCents = (price: number) => Math.round((cardAttempted ? Math.round(toCents(price) * (1 - CARD_PIX_DISCOUNT)) : toCents(price)) * couponFactor)
+  void fullItemsCents
+  const itemsCents = items.reduce((sum, i) => sum + unitCents(i.price) * i.quantity, 0)
+  const shippingFeeCents = Math.round(toCents(shipping.price) * couponFactor)
   const orderRef = `IC${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'
@@ -128,7 +133,7 @@ async function POST(request: Request) {
     try {
       const assetItems = items.map((i) => ({
         title: i.title,
-        unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price),
+        unitPriceCents: unitCents(i.price),
         quantity: i.quantity,
         externalRef: i.externalRef,
       }))
@@ -168,7 +173,7 @@ async function POST(request: Request) {
     try {
       const credentials = await resolveCredentials('blackcat')
       if (!credentials && !isBlackcatConfigured()) continue
-      const bkItems = items.map((i) => ({ title: i.title, unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price), quantity: i.quantity }))
+      const bkItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
       if (shippingFeeCents > 0) bkItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1 })
       const tx = await createBlackcatPix({ amountCents: itemsCents + shippingFeeCents, customer: { name, email, phone, cpf }, items: bkItems, postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef, utm: trackingParameters as Record<string, string> }, credentials)
       if (tx.pixCode) {
@@ -186,7 +191,7 @@ async function POST(request: Request) {
     try {
       const credentials = await resolveCredentials('invictus')
       if (!credentials && !isInvictusConfigured()) continue
-      const invItems = items.map((i) => ({ title: i.title, unitPriceCents: cardAttempted ? Math.round(toCents(i.price) * (1 - CARD_PIX_DISCOUNT)) : toCents(i.price), quantity: i.quantity, externalRef: i.externalRef }))
+      const invItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity, externalRef: i.externalRef }))
       if (shippingFeeCents > 0) invItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1, externalRef: 'frete' })
       const tx = await createInvictusPix({ amountCents: itemsCents + shippingFeeCents, customer: { name, email, phone, cpf }, items: invItems, postbackUrl: `${origin}/api/webhooks/invictus` }, credentials)
       if (tx.pixCode) {
