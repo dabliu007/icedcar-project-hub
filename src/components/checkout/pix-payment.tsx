@@ -23,14 +23,21 @@ const PIX_STEPS = [
   'Pronto! Esta página confirma seu pedido automaticamente em poucos segundos.',
 ]
 
-const fetcher = (url: string) => fetch(url).then((r) => r.json() as Promise<PixStatus>)
+// Uma resposta ruim do gateway (corpo inválido, indisponível) não pode quebrar a tela:
+// devolve um objeto vazio para a consulta simplesmente não confirmar nada ainda.
+const fetcher = async (url: string): Promise<PixStatus> => {
+  const response = await fetch(url)
+  const body = await response.json().catch(() => null)
+  return (body && typeof body === 'object' ? body : {}) as PixStatus
+}
 
 export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () => void }) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
 
   const { data } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
-    refreshInterval: (latest) => (latest?.paid ? 0 : 5000),
+    // "not_found" não muda nunca: parar de perguntar em vez de rodar para sempre.
+    refreshInterval: (latest) => (latest?.paid || latest?.status === 'not_found' ? 0 : 5000),
     revalidateOnFocus: true,
   })
 
@@ -119,10 +126,16 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
         </ol>
       </div>
 
-      <p role="status" className="flex items-center justify-center gap-2 text-sm text-neutral-500">
-        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-        Aguardando confirmação do pagamento
-      </p>
+      {data?.status === 'not_found' ? (
+        <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-center text-sm text-amber-900">
+          Não encontramos este pagamento no banco. Volte ao carrinho e tente comprar de novo.
+        </p>
+      ) : (
+        <p role="status" className="flex items-center justify-center gap-2 text-sm text-neutral-500">
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+          Aguardando confirmação do pagamento
+        </p>
+      )}
     </section>
   )
 }
