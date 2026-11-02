@@ -239,19 +239,29 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
         </>
       )}
       {mode === 'customize' && (
-        <h1 className="mb-4 text-xl font-bold leading-tight text-ink">Personalize seu IcedCar</h1>
+        <div className="mb-5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
+            🔥 Black November · 38% OFF + copo brinde
+          </span>
+          <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
+          <p className="mt-1 text-sm text-neutral-500">3 passos rápidos · válido enquanto durarem os estoques</p>
+        </div>
       )}
         <>
           <div
             id="personalizar"
-            className={cn('scroll-mt-24 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4', mode === 'home' && 'mt-6')}
+            className={cn('scroll-mt-24', mode === 'home' && 'mt-6 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4')}
           >
-            <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
-              <h2 className="text-base font-semibold text-ink">{units.length > 1 ? `Personalize seus ${units.length} coolers` : 'Personalize o seu'}</h2>
-              <span className="text-xs text-neutral-500">3 passos rápidos</span>
-            </div>
-            <BlackNovemberNotice className="mb-4" />
-            <div className="mb-5"><KitSelector value={units.length} onChange={setKit} /></div>
+            {mode === 'home' && (
+              <>
+                <div className="mb-4 flex items-center justify-between border-b border-neutral-200 pb-3">
+                  <h2 className="text-base font-semibold text-ink">{units.length > 1 ? `Personalize seus ${units.length} coolers` : 'Personalize o seu'}</h2>
+                  <span className="text-xs text-neutral-500">3 passos rápidos</span>
+                </div>
+                <BlackNovemberNotice className="mb-4" />
+              </>
+            )}
+            <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
             <fieldset className="min-w-0">
@@ -369,12 +379,17 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             </fieldset>
 
             <div className="mt-3"><ProductColorNotice /></div>
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
-              <Gift className="size-6 shrink-0 text-success" aria-hidden="true" />
-              <p className="text-sm leading-snug text-ink">
-                <strong>A PLACA É BRINDE!</strong> {units.length > 1 ? `Uma placa para cada cooler — você escolhe os ${units.length} nomes no checkout, antes de pagar.` : 'Você escolhe o nome que vai nela no checkout, antes de pagar.'}
-              </p>
-            </div>
+            <ul className="mt-6 space-y-2.5 border-t border-neutral-200 pt-5 text-sm text-ink">
+              <li className="flex items-start gap-2.5">
+                <Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                <span><strong>Placa de brinde</strong> {units.length > 1 ? '— uma para cada cooler, ' : '— '}nome escolhido no checkout.</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Video className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                <span><strong>Acompanhe a montagem</strong> pelo WhatsApp; só enviamos após sua aprovação.</span>
+              </li>
+            </ul>
+          </div>
 
             <div className="mt-3 flex items-start gap-3 rounded-xl border border-success/30 bg-success/5 p-3">
               <Video className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
