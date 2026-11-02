@@ -10,6 +10,7 @@ import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { kitTotal, usePricing } from '@/lib/pricing'
 import { KitSelector, UnitTabs } from './kit-selector'
+import { BlackNovemberNotice } from './black-november'
 import { requestCheckout } from '@/lib/checkout'
 import { ProductColorNotice } from './product-color-notice'
 
@@ -134,9 +135,9 @@ function unitError(u: Unit): string | null {
   return null
 }
 
-export function ProductPurchase({ mode = 'home', initialManual = false }: { mode?: 'home' | 'customize'; initialManual?: boolean }) {
+export function ProductPurchase({ mode = 'home', initialManual = false, initialUnits = 1 }: { mode?: 'home' | 'customize'; initialManual?: boolean; initialUnits?: number }) {
   // Uma personalização por unidade do kit; o formulário edita a unidade ativa.
-  const [units, setUnits] = useState<Unit[]>(() => [emptyUnit(initialManual)])
+  const [units, setUnits] = useState<Unit[]>(() => Array.from({ length: initialUnits }, () => emptyUnit(initialManual)))
   const [active, setActive] = useState(0)
   const u = units[active] ?? units[0]
   const patch = (p: Partial<Unit>) => setUnits((prev) => prev.map((x, i) => (i === active ? { ...x, ...p } : x)))
@@ -249,6 +250,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false }: { mode
               <h2 className="text-base font-semibold text-ink">{units.length > 1 ? `Personalize seus ${units.length} coolers` : 'Personalize o seu'}</h2>
               <span className="text-xs text-neutral-500">3 passos rápidos</span>
             </div>
+            <BlackNovemberNotice className="mb-4" />
             <div className="mb-5"><KitSelector value={units.length} onChange={setKit} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 

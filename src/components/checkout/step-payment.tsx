@@ -67,7 +67,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
       {plates.length > 0 && (
         <div className="rounded-lg border border-success/30 bg-success/5 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-foreground">
-            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Qual nome vai nela?
+            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Qual nome vai nela?</p><p className="mb-3 text-xs text-muted-foreground">🔥 Black November: você também ganha um copo personalizado com a marca do seu carro e o nome da placa.
           </p>
           <div className="mt-3 flex flex-col gap-4">
             {plates.map((p) => (
