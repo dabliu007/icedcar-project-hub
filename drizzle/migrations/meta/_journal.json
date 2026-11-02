@@ -92,6 +92,13 @@
       "when": 1793625600000,
       "tag": "0012_add_blackcat_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793642668156,
+      "tag": "0013_migration",
+      "breakpoints": true
     }
   ]
 }

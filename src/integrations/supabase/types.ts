@@ -92,9 +92,12 @@ export type Database = {
           email: string
           id: string
           items: Json
+          kind: string
           order_ref: string
           paid_at: string | null
           phone: string
+          pix_copied_at: string | null
+          pix_copy_count: number
           provider_status: string
           session_id: string | null
           shipping_status: string
@@ -112,9 +115,12 @@ export type Database = {
           email: string
           id?: string
           items?: Json
+          kind?: string
           order_ref: string
           paid_at?: string | null
           phone: string
+          pix_copied_at?: string | null
+          pix_copy_count?: number
           provider_status?: string
           session_id?: string | null
           shipping_status?: string
@@ -132,9 +138,12 @@ export type Database = {
           email?: string
           id?: string
           items?: Json
+          kind?: string
           order_ref?: string
           paid_at?: string | null
           phone?: string
+          pix_copied_at?: string | null
+          pix_copy_count?: number
           provider_status?: string
           session_id?: string | null
           shipping_status?: string
