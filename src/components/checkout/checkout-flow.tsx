@@ -176,7 +176,7 @@ export function CheckoutFlow() {
           tracking: getTracking(),
           items: items.map(({ id, title, description, price, quantity, productId }) => ({
             productId,
-            title: `${title} – ${description}${!productId && plates[id]?.trim() ? ` • Placa (brinde): ${plates[id].trim().toUpperCase()}` : ''}`,
+            title: `${title} – ${description}${!productId && plates[id]?.trim() ? ` • Placa (brinde): ${plates[id].trim().toUpperCase()}` : ''}${!productId ? ' • Brinde Black November: copo personalizado' : ''}`,
             price,
             quantity,
           })),

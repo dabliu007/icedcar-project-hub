@@ -34,8 +34,7 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
   return (
     <>
       <div className="flex items-center justify-center gap-2 bg-store-dark px-4 py-2.5 text-[11px] text-store-on-dark sm:text-xs">
-        <Gift className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
-        <span><strong>A PLACA É BRINDE!</strong> Seu nome, seu carro, seu IcedCar.</span>
+        <span><strong>QUEIMA DE ESTOQUE BLACK NOVEMBER! 🔥</strong></span>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">

@@ -13,6 +13,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { PRICE } from '@/lib/pricing'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
+import { BlackNovemberKits } from '@/components/store/black-november'
 import { StoreCatalog } from '@/components/store/store-catalog'
 import { productContentQuery } from '@/lib/product-content.functions'
 
@@ -102,6 +103,7 @@ function Page() {
           <ProductGallery />
           <HomeHero />
         </section>
+        <BlackNovemberKits />
         <TrustMarquee />
         <HowItWorks />
         <TechSpecs />
