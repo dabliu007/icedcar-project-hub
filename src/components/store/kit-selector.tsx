@@ -32,7 +32,9 @@ export function KitSelector({ value, onChange }: { value: number; onChange: (uni
                   {kit.units} {kit.units === 1 ? 'Unidade' : 'Unidades'}
                   {kit.units === 2 && <span className="rounded-full bg-cta px-2 py-0.5 text-[10px] font-bold text-primary-foreground">Mais vendido</span>}
                 </span>
+                <span className="block text-xs text-muted-foreground line-through">{formatBRL(COMPARE_AT * kit.units)}</span>
                 <span className="block text-base font-bold text-foreground">{formatBRL(kit.total)}</span>
+
               </span>
               <span className="shrink-0 rounded-md bg-success/10 px-2 py-1 text-xs font-bold text-success">{off}% OFF</span>
             </button>
