@@ -99,3 +99,8 @@
 # Notificações Pushcut desativadas
 - [x] Desligar o envio de notificações Pushcut de venda aprovada nos avisos de pagamento da Blackcat, Invictus Pay, Umbrella e Asset Pay; o registro do status do pedido continua igual e nenhum uso de Pushcut sobra no projeto; 82 testes passam e os avisos respondem 200 sem quebrar.
 - [x] Kits 1/2/3 unidades (R$ 197,90 / 369,90 / 529,90) com personalização e placa por unidade
+
+# Home: card do hero removido e preços dos kits
+- [x] Tirar o card branco do hero da home (preço, "+600 clientes", itens com ✓, botão laranja e selos); o hero ficou com selo, título, texto e a nota 4,9 · 661 avaliações.
+- [x] No "Escolha seu kit e economize", mostrar o valor original riscado acima do valor com desconto em cada opção (1 un ~~R$ 319,90~~ R$ 197,90; 2 un ~~R$ 639,80~~ R$ 369,90; 3 un ~~R$ 959,70~~ R$ 529,90), mantendo o selo de % OFF.
+- [x] Mover a seção de kits para a coluna direita do hero no computador (preenche o vazio que ficou) e manter abaixo da foto no celular; 86 testes passam, build OK.
