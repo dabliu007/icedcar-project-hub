@@ -46,7 +46,7 @@ export function BlackNovemberPopup() {
           <button type="button" onClick={copy} className="flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-dashed border-cta text-base font-extrabold tracking-widest text-cta">
             {copied ? <><Check className="size-5" /> CUPOM COPIADO</> : <><Copy className="size-5" /> NOVEMBRO</>}
           </button>
-          <Link to="/personalizar" onClick={close} className="flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
+          <Link to="/" onClick={close} className="flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
             Quero aproveitar
           </Link>
           <p className="text-center text-[11px] text-store-on-dark/70">Use o cupom no pagamento. Válido enquanto durarem os estoques.</p>
