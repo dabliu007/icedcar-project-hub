@@ -3,7 +3,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { CARD_PIX_DISCOUNT, VALID_PRODUCT_PRICES } from '@/lib/pricing'
+import { CARD_PIX_DISCOUNT, PRICE, VALID_PRODUCT_PRICES, kitTotal } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
@@ -35,7 +35,7 @@ async function POST(request: Request) {
     const price = Number(item.price)
     const quantity = Number(item.quantity)
     const bump = ORDER_BUMPS.find((product) => product.id === item.productId)
-    const validProduct = item.productId == null ? VALID_PRODUCT_PRICES.includes(price) : Boolean(bump && price === bump.price && quantity === 1)
+    const validProduct = item.productId == null ? (VALID_PRODUCT_PRICES.includes(price) || (quantity === 1 && price > 0 && price <= PRICE)) : Boolean(bump && price === bump.price && quantity === 1)
     return {
       title: text(item.title, 200) || 'IcedCar personalizado',
       price,
@@ -44,12 +44,18 @@ async function POST(request: Request) {
       valid: validProduct && Number.isInteger(quantity) && quantity > 0,
     }
   })
+  // Kits: unidades abaixo do preço cheio só valem se o total do produto principal fechar com o kit.
+  const mainItems = rawItems.map((raw, i) => ({ raw, item: items[i] })).filter(({ raw }) => raw.productId == null).map(({ item }) => item)
+  const mainUnits = mainItems.reduce((sum, i) => sum + (Number.isInteger(i.quantity) ? i.quantity : 0), 0)
+  const mainCents = mainItems.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
+  const kitOk = mainItems.every((i) => VALID_PRODUCT_PRICES.includes(i.price)) || mainCents === toCents(kitTotal(mainUnits))
   const totalQuantity = items.reduce((sum, i) => sum + (i.valid ? i.quantity : 0), 0)
 
   if (
     !shipping ||
     items.length === 0 ||
     items.some((i) => !i.valid) ||
+    !kitOk ||
     !rawItems.some((item) => item.productId == null) ||
     ORDER_BUMPS.some((bump) => rawItems.filter((item) => item.productId === bump.id).length > 1) ||
     totalQuantity > MAX_TOTAL_QUANTITY

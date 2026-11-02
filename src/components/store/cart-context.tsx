@@ -56,7 +56,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const raw = window.sessionStorage.getItem(CART_KEY) ?? window.localStorage.getItem(CART_KEY)
       if (raw) {
         const saved = JSON.parse(raw)
-        if (Array.isArray(saved?.items)) setItems(saved.items)
+        if (Array.isArray(saved?.items)) setItems((saved.items as CartItem[]).flatMap((i) =>
+          i.productId || !(i.quantity > 1) ? [i] : Array.from({ length: i.quantity }, (_, n) => ({ ...i, id: n ? crypto.randomUUID() : i.id, quantity: 1 }))))
         if (typeof saved?.cep === 'string') setCep(saved.cep)
         if (typeof saved?.shippingId === 'string') setShipping(saved.shippingId)
       }
