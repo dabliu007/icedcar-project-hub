@@ -31,7 +31,7 @@ export function deliveryDate(option: ShippingOption, extraDays = 0, today = new 
 
 export function formatEta(option: ShippingOption, extraDays = 0, today = new Date()) {
   const label = deliveryDate(option, extraDays, today).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' })
-  return `Receba em ${label}`
+  return `Receba até ${label}`
 }
 
 export function formatCep(value: string) {
