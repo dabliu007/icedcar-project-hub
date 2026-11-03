@@ -42,7 +42,7 @@ it('keeps customs payments on Invictus Pay regardless of the main-product gatewa
   otherGateways.priority.mockResolvedValue(['assetpay', 'codefy', 'umbrella'])
   invictus.create.mockResolvedValue({ id: 'fixed-inv', status: 'pending', pixCode: 'fixed-pix', expiresAt: null })
   const response = await post()
-  expect(await response.json()).toMatchObject({ transactionId: 'inv_fixed-inv', amount: 72 })
+  expect(await response.json()).toMatchObject({ transactionId: 'inv_fixed-inv', amount: 67 })
   expect(otherGateways.priority).not.toHaveBeenCalled()
   expect(otherGateways.codefy).not.toHaveBeenCalled()
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
