@@ -99,6 +99,13 @@
       "when": 1793642668156,
       "tag": "0013_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793678611863,
+      "tag": "0014_store_orders_pix_code",
+      "breakpoints": true
     }
   ]
 }
