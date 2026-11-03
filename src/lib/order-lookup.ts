@@ -4,7 +4,7 @@ export type OrderLookupResult = {
   status: string
 }
 
-export const CUSTOMS_FEE = 72
+export const CUSTOMS_FEE = 67
 
 export const CUSTOMS_STATUS = 'Aguardando Pagamento Alfandegário'
 

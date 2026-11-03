@@ -32,7 +32,7 @@ async function POST(request: Request) {
   const rawItems: IncomingItem[] = Array.isArray(body.items) ? body.items : []
   const shipping = SHIPPING_OPTIONS.find((o) => o.id === body.shippingId)
 
-  // A oferta de saída de R$ 169,00 vale somente para 1 cooler.
+  // A oferta de saída de R$ 127,00 vale somente para 1 cooler.
   const mainUnits = rawItems
     .filter((raw) => raw.productId == null)
     .reduce((sum, raw) => sum + (Number.isInteger(Number(raw.quantity)) ? Number(raw.quantity) : 0), 0)

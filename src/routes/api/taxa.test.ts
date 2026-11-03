@@ -34,7 +34,7 @@ it('sends the customs fee to Invictus Pay as "Entrega Cooler Personalizado"', as
   expect(response.status).toBe(200)
   const [payload] = invictus.create.mock.calls[0]
   expect(payload.items).toEqual([
-    { title: 'Entrega Cooler Personalizado', unitPriceCents: 7200, quantity: 1, externalRef: 'taxa' },
+    { title: 'Entrega Cooler Personalizado', unitPriceCents: 6700, quantity: 1, externalRef: 'taxa' },
   ])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/invictus')
 })
@@ -42,7 +42,7 @@ it('keeps customs payments on Invictus Pay regardless of the main-product gatewa
   otherGateways.priority.mockResolvedValue(['assetpay', 'codefy', 'umbrella'])
   invictus.create.mockResolvedValue({ id: 'fixed-inv', status: 'pending', pixCode: 'fixed-pix', expiresAt: null })
   const response = await post()
-  expect(await response.json()).toMatchObject({ transactionId: 'inv_fixed-inv', amount: 72 })
+  expect(await response.json()).toMatchObject({ transactionId: 'inv_fixed-inv', amount: 67 })
   expect(otherGateways.priority).not.toHaveBeenCalled()
   expect(otherGateways.codefy).not.toHaveBeenCalled()
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
