@@ -104,6 +104,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        // Runs before the app bundle: if a stale tab requests a chunk that no longer exists
+        // (after a deploy/restart), reload once to fetch fresh files instead of blanking.
+        children:
+          '(function(){var k="icecar-chunk-reload";function r(e){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(_){/* still reload */}if(e&&e.preventDefault)e.preventDefault();location.reload();}function m(x){return String((x&&x.message)||x||"");}window.addEventListener("vite:preloadError",r);window.addEventListener("unhandledrejection",function(e){if(/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(m(e.reason)))r(e);});window.addEventListener("error",function(e){if(/Failed to fetch dynamically imported module|Importing a module script failed/i.test(m(e.error)||m(e.message)))r(e);},true);setTimeout(function(){try{sessionStorage.removeItem(k);}catch(_){/* ignore */}},10000);})();',
+      },
+      {
         children:
           'window.pixelId="6ad12e069cd6b4c48d96a855";(function(){var s=document.createElement("script");s.src="https://cdn.utmify.com.br/scripts/pixel/pixel.js";s.async=true;s.defer=true;document.head.appendChild(s);})();',
       },
