@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { getTracking } from '@/lib/utm'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
-  CHECKOUT_STEPS,
+  validateIdentification,
   EMPTY_CUSTOMER,
   type CustomerInfo,
   type PaymentMethod,
