@@ -33,7 +33,6 @@ export const orderFollowUpMessage = (name: string) => {
     'Se tiver alguma dúvida, não hesite em nos contatar. ✅',
     '',
     'Atenciosamente,',
-    '',
     'Iced Car Brasil',
   ].join('\n')
 }
@@ -49,7 +48,6 @@ export const cartRecoveryMessage = (name: string) => {
     'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅',
     '',
     'Atenciosamente,',
-    '',
     'Iced Car Brasil',
   ].join('\n')
 }

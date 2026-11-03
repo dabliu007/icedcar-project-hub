@@ -27,7 +27,6 @@ it('greets the lead by first name only in the follow-up message', () => {
     'Se tiver alguma dúvida, não hesite em nos contatar. ✅\n' +
     '\n' +
     'Atenciosamente,\n' +
-    '\n' +
     'Iced Car Brasil'
   )
 })
@@ -51,7 +50,6 @@ it('greets the lead by first name only in the cart recovery message', () => {
     'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅\n' +
     '\n' +
     'Atenciosamente,\n' +
-    '\n' +
     'Iced Car Brasil'
   )
 })
