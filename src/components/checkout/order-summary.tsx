@@ -66,7 +66,7 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Frete{shipping && ` (${shipping.name})`}</dt>
           <dd className={shipping?.price === 0 ? 'font-medium text-success' : 'text-foreground'}>
-            {!shipping ? '—' : shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)}
+            {!shipping ? 'Calculado na entrega' : shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)}
           </dd>
         </div>
         {couponOff > 0 && (

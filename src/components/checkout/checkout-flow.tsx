@@ -21,8 +21,8 @@ import { OrderSummary } from './order-summary'
 import { couponDiscount } from '@/lib/coupons'
 import { StepDelivery, StepIdentification } from './step-information'
 import { StepShipping } from './step-shipping'
+import { CheckoutTestimonials } from './checkout-testimonials'
 import { StepPayment } from './step-payment'
-import { UnboxingCarousel } from './unboxing-carousel'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { trackTikTok } from '@/lib/tiktok'
@@ -237,7 +237,7 @@ export function CheckoutFlow() {
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
           <p className="text-xs opacity-80">
-            {shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {step === 1 ? 'Finalize em poucos passos.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
@@ -317,13 +317,13 @@ export function CheckoutFlow() {
                   Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
                 </span>
                 <span className="flex items-center gap-2">
-                  {!summaryOpen && <span className="text-sm font-bold">{formatBRL(displayTotal)}</span>}
+                  {!summaryOpen && <span className="text-sm font-bold">{formatBRL(step === 1 ? displayTotal - shipping.price : displayTotal)}</span>}
                   <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
                 </span>
               </button>
               {summaryOpen && (
                 <div id="order-summary" className="border-t border-border p-4">
-                  <OrderSummary compact items={items} subtotal={subtotal} shipping={shipping} cardAttempted={cardAttempted} coupon={coupon} />
+                  <OrderSummary compact items={items} subtotal={subtotal} shipping={step === 1 ? null : shipping} cardAttempted={cardAttempted} coupon={coupon} />
                 </div>
               )}
             </section>
@@ -331,7 +331,7 @@ export function CheckoutFlow() {
             {step === 1 && (
               <>
                 <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} recoveryConsent={recoveryConsent} onRecoveryConsent={setRecoveryConsent} />
-                <UnboxingCarousel />
+                <CheckoutTestimonials />
               </>
             )}
             {step === 2 && (
