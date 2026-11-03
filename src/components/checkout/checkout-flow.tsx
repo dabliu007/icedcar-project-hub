@@ -338,8 +338,14 @@ export function CheckoutFlow() {
                 aria-controls="order-summary"
                 className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
               >
-                <span className="text-xs font-bold uppercase tracking-wide text-foreground">
-                  Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
+                <span className="flex min-w-0 items-center gap-3">
+                  {coverImage && !summaryOpen && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={coverImage} alt="" className="size-11 shrink-0 rounded-md border border-border object-cover" />
+                  )}
+                  <span className="text-xs font-bold uppercase tracking-wide text-foreground">
+                    Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
+                  </span>
                 </span>
                 <span className="flex items-center gap-2">
                   {!summaryOpen && <span className="text-sm font-bold">{formatBRL(step === 1 && !identified ? displayTotal - shipping.price : displayTotal)}</span>}
@@ -374,6 +380,11 @@ export function CheckoutFlow() {
                 onValid={submitDelivery}
                 shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
               />
+                {helpLink && (
+                  <a href={helpLink} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-lg border border-border bg-card text-sm font-semibold text-foreground">
+                    Dúvidas? Finalize com ajuda no WhatsApp
+                  </a>
+                )}
                 <CheckoutTestimonials />
               </>
             )}
