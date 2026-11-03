@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { attribution, cartRecoveryMessage, checkoutStage, firstName, orderFollowUpMessage, whatsappLink } from './admin-insights'
+import { attribution, cartRecoveryMessage, checkoutStage, firstName, orderFollowUpMessage, pixCodeMessage, whatsappLink } from './admin-insights'
 it('never infers a Google campaign or network from only a click ID', () => {
   expect(attribution({ gclid:'click' })).toMatchObject({origin:'google',campaign:'Não registrada',network:'Não registrada'})
 })
@@ -56,4 +56,12 @@ it('greets the lead by first name only in the cart recovery message', () => {
 it('keeps the cart recovery message readable when the lead has no recorded name', () => {
   expect(cartRecoveryMessage('')).toContain('Olá, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥')
   expect(cartRecoveryMessage('   ')).toContain('Olá, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥')
+})
+it('builds the pre-code Pix message with the first name and the code after a blank line', () => {
+  expect(pixCodeMessage('Gabriel Ferreira', 'pix-123')).toBe(
+    'Gabriel, segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\npix-123'
+  )
+  expect(pixCodeMessage('', 'pix-123')).toBe(
+    'Olá, segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\npix-123'
+  )
 })

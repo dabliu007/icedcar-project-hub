@@ -36,6 +36,10 @@ export const orderFollowUpMessage = (name: string) => {
     'Iced Car Brasil',
   ].join('\n')
 }
+export const pixCodeMessage = (name: string, code: string) => {
+  const first = firstName(name)
+  return `${first ? `${first},` : 'Olá,'} segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\n${code}`
+}
 export const cartRecoveryMessage = (name: string) => {
   const first = firstName(name)
   return [

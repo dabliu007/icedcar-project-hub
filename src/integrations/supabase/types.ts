@@ -96,6 +96,7 @@ export type Database = {
           order_ref: string
           paid_at: string | null
           phone: string
+          pix_code: string | null
           pix_copied_at: string | null
           pix_copy_count: number
           provider_status: string
@@ -119,6 +120,7 @@ export type Database = {
           order_ref: string
           paid_at?: string | null
           phone: string
+          pix_code?: string | null
           pix_copied_at?: string | null
           pix_copy_count?: number
           provider_status?: string
@@ -142,6 +144,7 @@ export type Database = {
           order_ref?: string
           paid_at?: string | null
           phone?: string
+          pix_code?: string | null
           pix_copied_at?: string | null
           pix_copy_count?: number
           provider_status?: string

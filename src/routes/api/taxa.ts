@@ -4,10 +4,10 @@ import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
 
-async function record(transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string) {
+async function record(transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
   try {
     const { saveStoreOrder } = await import('@/lib/orders.server')
-    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, items: [{ title: 'Taxa alfandegária', price: amount, quantity: 1 }] })
+    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, pix_code: pixCode, items: [{ title: 'Taxa alfandegária', price: amount, quantity: 1 }] })
   } catch { console.error('[taxa] order persistence failed') }
 }
 
@@ -51,7 +51,7 @@ async function POST(request: Request) {
         postbackUrl: `${origin}/api/webhooks/invictus`,
       })
       if (tx.pixCode) {
-        await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'))
+        await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
         return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
       }
       console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
@@ -63,7 +63,7 @@ async function POST(request: Request) {
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending')); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
+      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
       console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
     } catch {
       console.error('[blackcat] taxa pix failed')
