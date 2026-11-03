@@ -5,6 +5,8 @@ import useSWR from 'swr'
 import QRCode from 'qrcode'
 import { Check, Copy, Loader2 } from 'lucide-react'
 import { formatBRL } from '@/components/store/cart-context'
+import { formatClock, useCountdown } from './countdown'
+import { storeWhatsappLink } from '@/lib/store-contact'
 
 export type PixCharge = {
   transactionId: string
@@ -56,17 +58,39 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
     setTimeout(() => setCopied(false), 2500)
   }
 
+  const left = useCountdown(`icecar-pix-${charge.transactionId}`, 15)
+  const elapsedMs = left === null ? 0 : 15 * 60_000 - left
+  const helpLink = elapsedMs > 3 * 60_000 ? storeWhatsappLink(`Olá! Gerei o Pix do pedido #${charge.orderRef} (${formatBRL(charge.amount)}) e preciso de ajuda para pagar.`) : null
+
+  const copyButton = (extra = '') => (
+    <button
+      type="button"
+      onClick={copy}
+      className={`flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-cta text-base font-bold text-white transition-opacity hover:opacity-90 ${extra}`}
+    >
+      {copied ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
+      {copied ? 'Código copiado! Cole no app do banco' : 'Copiar código Pix'}
+    </button>
+  )
+
   return (
-    <section aria-labelledby="pix-title" className="flex flex-col gap-5">
+    <section aria-labelledby="pix-title" className="flex flex-col gap-5 pb-20 sm:pb-0">
       <div>
         <p className="text-xs text-neutral-500">Pedido #{charge.orderRef}</p>
         <h1 id="pix-title" className="text-xl font-semibold text-ink">
           Pague {formatBRL(charge.amount)} com Pix
         </h1>
-        <p className="mt-1 text-sm leading-relaxed text-neutral-600">
-          Abra o app do seu banco, escolha Pix e escaneie o QR Code ou use o código copia e cola.
+        {left !== null && left > 0 && (
+          <p className="mt-2 rounded-lg bg-neutral-900 px-3 py-2 text-center text-sm font-semibold text-white">
+            Pague em até <span className="tabular-nums">{formatClock(left)}</span> para garantir o preço Black November
+          </p>
+        )}
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          Copie o código, abra o app do seu banco e escolha <strong>Pix Copia e Cola</strong>. A aprovação é na hora.
         </p>
       </div>
+
+      {copyButton()}
 
       <div className="flex flex-col items-center gap-4 rounded-lg border border-neutral-200 p-5">
         <div className="flex size-56 items-center justify-center">
@@ -91,14 +115,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           />
         </div>
 
-        <button
-          type="button"
-          onClick={copy}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-cta text-sm font-semibold text-white transition-opacity hover:opacity-90"
-        >
-          {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-          {copied ? 'Código copiado' : 'Copiar código Pix'}
-        </button>
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white p-3 sm:hidden">
+          {copyButton()}
+        </div>
 
         <div className="w-full rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-center">
           <p className="text-xs text-neutral-500">Pagamento protegido</p>
@@ -126,6 +145,12 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           ))}
         </ol>
       </div>
+
+      {helpLink && (
+        <a href={helpLink} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-lg border border-neutral-300 text-sm font-semibold text-ink">
+          Precisa de ajuda para pagar? Fale no WhatsApp
+        </a>
+      )}
 
       {data?.status === 'not_found' ? (
         <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-center text-sm text-amber-900">

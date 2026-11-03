@@ -1,7 +1,23 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Loader2, Search } from 'lucide-react'
+import { ArrowRight, Loader2, LockKeyhole, Search, Star } from 'lucide-react'
+
+export function TrustStrip() {
+  return (
+    <div className="flex flex-col items-center gap-1 text-center">
+      <p className="flex items-center gap-1 text-xs text-muted-foreground">
+        <LockKeyhole className="size-3.5" aria-hidden="true" /> Compra 100% segura · Pagamento protegido até a entrega
+      </p>
+      <p className="flex items-center gap-1 text-xs font-semibold text-foreground">
+        <span className="flex" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-3 fill-checkout-star text-checkout-star" />)}
+        </span>
+        +600 clientes já receberam o seu IcedCar
+      </p>
+    </div>
+  )
+}
 import { cn } from '@/lib/utils'
 import { Field } from './field'
 import { SectionCard } from './section-card'
@@ -70,11 +86,11 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
 
   return (
     <form id="checkout-form-step1" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={1} id="identificacao-title" title="Identificação" subtitle="Seus dados pessoais para emissão do pedido.">
+      <SectionCard number={1} id="identificacao-title" title="Seus dados" subtitle="Leva menos de 1 minuto.">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field id="name" label="Nome completo" autoComplete="name" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
-          <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
-          <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
+          <Field id="name" label="Nome completo" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
+          <Field id="phone" label="WhatsApp com DDD" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
+          <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" enterKeyHint="next" placeholder="seu@email.com" className="sm:col-span-2" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
         </div>
       </SectionCard>
     </form>
@@ -93,6 +109,9 @@ export function StepDelivery({
 }: StepProps & { onValid: () => void; shipping: React.ReactNode; onBack?: () => void; locked?: boolean }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
   const [loadingCep, setLoadingCep] = useState(false)
+  const [editAddress, setEditAddress] = useState(false)
+  // Endereço completo veio do CEP: mostra só um resumo, sem campos para digitar.
+  const autoFilled = !editAddress && !!(info.street.trim() && info.district.trim() && info.city.trim() && info.state.trim())
 
   const update = (field: keyof CustomerInfo, value: string) => {
     onChange({ ...info, [field]: value })
@@ -142,33 +161,49 @@ export function StepDelivery({
     <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
       <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
         <fieldset disabled={locked} aria-disabled={locked} className={cn('flex min-w-0 flex-col gap-4', locked && 'pointer-events-none select-none opacity-50')}>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[150px_minmax(0,1fr)_90px_minmax(0,1fr)]">
-          <div className="relative col-span-2 sm:col-span-1">
-            <Field id="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={info.cep} onChange={(e) => handleCep(e.target.value)} error={errors.cep} />
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+          <div className="relative min-w-0">
+            <Field id="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" enterKeyHint="next" placeholder="00000-000" value={info.cep} onChange={(e) => handleCep(e.target.value)} error={errors.cep} />
             <span className="pointer-events-none absolute right-3 top-[38px] text-primary">
               {loadingCep ? <Loader2 className="size-4 animate-spin" aria-label="Buscando endereço" /> : <Search className="size-4" aria-hidden="true" />}
             </span>
           </div>
-          <Field id="street" label="Endereço" autoComplete="address-line1" placeholder="Rua, Avenida, etc." className="col-span-2 sm:col-span-1" value={info.street} onChange={(e) => update('street', e.target.value)} error={errors.street} />
-          <Field id="number" label="Número" inputMode="numeric" placeholder="123" value={info.number} onChange={(e) => update('number', e.target.value)} error={errors.number} />
-          <Field id="complement" label="Complemento (opcional)" autoComplete="address-line2" placeholder="Apto, bloco, etc." value={info.complement} onChange={(e) => update('complement', e.target.value)} />
+          <Field id="number" label="Número" inputMode="numeric" enterKeyHint="next" placeholder="123" value={info.number} onChange={(e) => update('number', e.target.value)} error={errors.number} />
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_88px] gap-x-3 gap-y-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_160px]">
-          <Field id="district" label="Bairro" placeholder="Seu bairro" className="col-span-2 sm:col-span-1" value={info.district} onChange={(e) => update('district', e.target.value)} error={errors.district} />
-          <Field id="city" label="Cidade" autoComplete="address-level2" placeholder="Sua cidade" value={info.city} onChange={(e) => update('city', e.target.value)} error={errors.city} />
-          <Field id="state" label="Estado" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
-        </div>
+        {autoFilled ? (
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-border bg-muted px-4 py-3">
+            <p className="min-w-0 text-sm leading-snug text-foreground">
+              <span className="font-semibold">{info.street}</span>
+              <br />
+              <span className="text-muted-foreground">{info.district} · {info.city}/{info.state.toUpperCase()}</span>
+            </p>
+            <button type="button" onClick={() => setEditAddress(true)} className="shrink-0 text-xs font-semibold text-primary underline">
+              Alterar
+            </button>
+          </div>
+        ) : info.cep.replace(/\D/g, '').length === 8 && !loadingCep ? (
+          <>
+            <Field id="street" label="Endereço" autoComplete="address-line1" placeholder="Rua, Avenida, etc." value={info.street} onChange={(e) => update('street', e.target.value)} error={errors.street} />
+            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_72px] gap-x-3 gap-y-4">
+              <Field id="district" label="Bairro" placeholder="Seu bairro" value={info.district} onChange={(e) => update('district', e.target.value)} error={errors.district} />
+              <Field id="city" label="Cidade" autoComplete="address-level2" placeholder="Sua cidade" value={info.city} onChange={(e) => update('city', e.target.value)} error={errors.city} />
+              <Field id="state" label="UF" autoComplete="address-level1" placeholder="UF" maxLength={2} value={info.state} onChange={(e) => update('state', e.target.value.toUpperCase())} error={errors.state} />
+            </div>
+          </>
+        ) : null}
+        <Field id="complement" label="Complemento (opcional)" autoComplete="address-line2" placeholder="Apto, bloco, etc." value={info.complement} onChange={(e) => update('complement', e.target.value)} />
         {info.cep.replace(/\D/g, '').length === 8 ? (
           shipping
         ) : (
           <p className="rounded-lg border border-border bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-            Digite seu CEP acima para ver as opções de frete.
+            Digite seu CEP: o endereço é preenchido automaticamente.
           </p>
         )}
         <div className="flex gap-3">
           {onBack && <BackButton onClick={onBack} />}
           <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex" />
         </div>
+        <TrustStrip />
         </fieldset>
       </SectionCard>
     </form>

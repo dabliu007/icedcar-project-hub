@@ -34,6 +34,8 @@ import { ORDER_BUMP_IMAGES } from './order-bumps'
 import { getStoreSessionId } from '@/lib/store-session'
 import { sendPresence } from '@/lib/presence-client'
 import { HEARTBEAT_MS } from '@/lib/admin-rules'
+import { formatClock, useCountdown } from './countdown'
+import { storeWhatsappLink } from '@/lib/store-contact'
 
 const STEP_LABELS = ['Dados e entrega', 'Pagamento']
 
@@ -223,6 +225,9 @@ export function CheckoutFlow() {
   }
 
   const identified = Object.keys(validateIdentification(info)).length === 0
+  const reserveLeft = useCountdown('icecar-reserve-start', 10)
+  const helpLink = storeWhatsappLink(`Olá! Estou finalizando meu pedido do IcedCar${info.name ? ` (${info.name.split(' ')[0]})` : ''} e preciso de ajuda.`)
+  const coverImage = items.find((item) => !item.productId)?.image
 
   const submitDelivery = () => {
     setCep(info.cep)
@@ -251,9 +256,13 @@ export function CheckoutFlow() {
       </header>
       {!confirmed && !pixCharge && items.length > 0 && (
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
-          <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
+          <p className="text-sm font-bold">
+            {reserveLeft !== null && reserveLeft > 0
+              ? <>Seu IcedCar está reservado por <span className="tabular-nums text-primary">{formatClock(reserveLeft)}</span></>
+              : 'Seu pedido está quase pronto!'}
+          </p>
           <p className="text-xs opacity-80">
-            {step === 1 && !identified ? 'Finalize em poucos passos.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {step === 1 && !identified ? 'Preço Black November garantido enquanto durar a reserva.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
@@ -329,8 +338,14 @@ export function CheckoutFlow() {
                 aria-controls="order-summary"
                 className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
               >
-                <span className="text-xs font-bold uppercase tracking-wide text-foreground">
-                  Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
+                <span className="flex min-w-0 items-center gap-3">
+                  {coverImage && !summaryOpen && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={coverImage} alt="" className="size-11 shrink-0 rounded-md border border-border object-cover" />
+                  )}
+                  <span className="text-xs font-bold uppercase tracking-wide text-foreground">
+                    Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
+                  </span>
                 </span>
                 <span className="flex items-center gap-2">
                   {!summaryOpen && <span className="text-sm font-bold">{formatBRL(step === 1 && !identified ? displayTotal - shipping.price : displayTotal)}</span>}
@@ -365,6 +380,11 @@ export function CheckoutFlow() {
                 onValid={submitDelivery}
                 shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
               />
+                {helpLink && (
+                  <a href={helpLink} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-lg border border-border bg-card text-sm font-semibold text-foreground">
+                    Dúvidas? Finalize com ajuda no WhatsApp
+                  </a>
+                )}
                 <CheckoutTestimonials />
               </>
             )}
