@@ -18,3 +18,24 @@ export function whatsappLink(phone: string, name: string) {
   if (!/^55\d{10,11}$/.test(digits)) return null
   return `https://wa.me/${digits}?text=${encodeURIComponent(`Olá${name ? `, ${name}` : ''}! Aqui é da IceCar. Posso ajudar você a concluir seu pedido de cooler personalizado?`)}`
 }
+export function firstName(value: string) {
+  return String(value || '').trim().split(/\s+/)[0] || ''
+}
+export const orderFollowUpMessage = (name: string) => {
+  const first = firstName(name)
+  return [
+    '*ATENDIMENTO - LARISSA*',
+    `Olá${first ? `, ${first}` : ''}, ficamos extremamente felizes com o seu pedido. 🔥`,
+    '',
+    '',
+    'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺',
+    '',
+    '',
+    'Se tiver alguma dúvida, não hesite em nos contatar. ✅',
+    '',
+    '',
+    'Atenciosamente,',
+    '',
+    'Iced Car Brasil',
+  ].join('\n')
+}
