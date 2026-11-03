@@ -19,13 +19,15 @@ it('uses only valid Brazilian contact numbers for cart recovery', () => {
 it('greets the lead by first name only in the follow-up message', () => {
   expect(orderFollowUpMessage('Gabriel Ferreira da Silva')).toBe(
     '*ATENDIMENTO - LARISSA*\n' +
+    '\n' +
     'Olá Gabriel, ficamos extremamente felizes com o seu pedido. 🔥\n' +
+    '\n' +
     '\n' +
     '\n' +
     'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺\n' +
     '\n' +
-    '\n' +
     'Se tiver alguma dúvida, não hesite em nos contatar. ✅\n' +
+    '\n' +
     '\n' +
     '\n' +
     'Atenciosamente,\n' +
