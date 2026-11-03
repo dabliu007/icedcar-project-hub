@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { getTracking } from '@/lib/utm'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
-  CHECKOUT_STEPS,
+  validateIdentification,
   EMPTY_CUSTOMER,
   type CustomerInfo,
   type PaymentMethod,
@@ -35,7 +35,7 @@ import { getStoreSessionId } from '@/lib/store-session'
 import { sendPresence } from '@/lib/presence-client'
 import { HEARTBEAT_MS } from '@/lib/admin-rules'
 
-const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
+const STEP_LABELS = ['Dados e entrega', 'Pagamento']
 
 export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, applyOffer, hydrated } = useCart()
@@ -52,7 +52,7 @@ export function CheckoutFlow() {
     }, 1000)
     return () => clearTimeout(timer)
   }, [hydrated, info.name, info.email, info.phone, items, shipping.id, recoveryConsent])
-  const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [step, setStep] = useState<1 | 2>(1)
   const [summaryOpen, setSummaryOpen] = useState(false)
   const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
@@ -217,19 +217,19 @@ export function CheckoutFlow() {
   const beforeCoupon = subtotal - pixDiscount(subtotal, cardAttempted) + shipping.price
   const displayTotal = beforeCoupon - couponDiscount(beforeCoupon, coupon)
 
-  const goToStep = (next: 1 | 2 | 3) => {
+  const goToStep = (next: 1 | 2) => {
     setStep(next)
     window.scrollTo({ top: 0 })
   }
 
-  const submitIdentification = () => goToStep(2)
+  const identified = Object.keys(validateIdentification(info)).length === 0
 
   const submitDelivery = () => {
     setCep(info.cep)
     setUserData({ email: info.email, phone: info.phone, name: info.name, cep: info.cep, city: info.city, state: info.state })
     trackEvent('Lead', { value: Number(subtotal.toFixed(2)), currency: 'BRL' })
     trackCustomEvent('AddShippingInfo', { ...productParams(pixelItems(), subtotal + shipping.price), shipping_tier: shipping.name })
-    goToStep(3)
+    goToStep(2)
   }
 
   // O aviso de pagamento assegurado pela PAGCRED BRASIL LTDA abre antes de qualquer Pix ser gerado.
@@ -253,7 +253,7 @@ export function CheckoutFlow() {
         <div className="bg-checkout-dark px-4 py-3 text-center text-checkout-dark-foreground">
           <p className="text-sm font-bold">Seu pedido está quase pronto!</p>
           <p className="text-xs opacity-80">
-            {step === 1 ? 'Finalize em poucos passos.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {step === 1 && !identified ? 'Finalize em poucos passos.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
@@ -291,18 +291,18 @@ export function CheckoutFlow() {
       ) : (
         <>
           <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-5">
-            <ol aria-label="Etapas do checkout" className="relative grid grid-cols-3 px-2">
-              <span aria-hidden="true" className="absolute left-[16.6%] right-[16.6%] top-4 h-0.5 bg-border" />
+            <ol aria-label="Etapas do checkout" className="relative grid grid-cols-2 px-2">
+              <span aria-hidden="true" className="absolute left-[25%] right-[25%] top-4 h-0.5 bg-border" />
               <span
                 aria-hidden="true"
-                className="absolute left-[16.6%] top-4 h-0.5 bg-checkout-dark transition-all"
-                style={{ width: `${(step - 1) * 33.3}%` }}
+                className="absolute left-[25%] top-4 h-0.5 bg-checkout-dark transition-all"
+                style={{ width: `${(step - 1) * 50}%` }}
               />
-              {CHECKOUT_STEPS.map((s, i) => {
-                const n = (i + 1) as 1 | 2 | 3
+              {STEP_LABELS.map((label, i) => {
+                const n = (i + 1) as 1 | 2
                 const done = n <= step
                 return (
-                  <li key={s.id} className="relative flex flex-col items-center gap-1.5 text-center">
+                  <li key={label} className="relative flex flex-col items-center gap-1.5 text-center">
                     <button
                       type="button"
                       disabled={n >= step}
@@ -333,7 +333,7 @@ export function CheckoutFlow() {
                   Resumo ({items.reduce((n, it) => n + it.quantity, 0)})
                 </span>
                 <span className="flex items-center gap-2">
-                  {!summaryOpen && <span className="text-sm font-bold">{formatBRL(step === 1 ? displayTotal - shipping.price : displayTotal)}</span>}
+                  {!summaryOpen && <span className="text-sm font-bold">{formatBRL(step === 1 && !identified ? displayTotal - shipping.price : displayTotal)}</span>}
                   <ChevronDown className={cn('size-4 transition-transform', summaryOpen && 'rotate-180')} aria-hidden="true" />
                 </span>
               </button>
@@ -343,7 +343,7 @@ export function CheckoutFlow() {
                     compact
                     items={items}
                     subtotal={subtotal}
-                    shipping={step === 1 ? null : shipping}
+                    shipping={step === 1 && !identified ? null : shipping}
                     cardAttempted={cardAttempted}
                     coupon={coupon}
                     mainQuantity={coolerCount}
@@ -357,20 +357,18 @@ export function CheckoutFlow() {
 
             {step === 1 && (
               <>
-                <StepIdentification info={info} onChange={setInfo} onValid={submitIdentification} recoveryConsent={recoveryConsent} onRecoveryConsent={setRecoveryConsent} />
+                <StepIdentification info={info} onChange={setInfo} onValid={() => document.getElementById('cep')?.focus()} recoveryConsent={recoveryConsent} onRecoveryConsent={setRecoveryConsent} />
+              <StepDelivery
+                locked={!identified}
+                info={info}
+                onChange={setInfo}
+                onValid={submitDelivery}
+                shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
+              />
                 <CheckoutTestimonials />
               </>
             )}
             {step === 2 && (
-              <StepDelivery
-                info={info}
-                onChange={setInfo}
-                onValid={submitDelivery}
-                onBack={() => goToStep(1)}
-                shipping={<StepShipping selectedId={shipping.id} extraDays={extraDays} onSelect={setShipping} />}
-              />
-            )}
-            {step === 3 && (
               <StepPayment
                 info={info}
                 onChange={setInfo}
@@ -383,7 +381,7 @@ export function CheckoutFlow() {
                 onToggleBump={toggleBump}
                 onCardAttempted={() => setCardAttempted(true)}
                 onSubmit={submitCheckout}
-                onBack={() => goToStep(2)}
+                onBack={() => goToStep(1)}
                 loading={paying}
                 error={payError}
               />

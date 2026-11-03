@@ -76,7 +76,6 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" placeholder="seu@email.com" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
           <Field id="phone" label="Celular com DDD" type="tel" autoComplete="tel-national" inputMode="tel" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
         </div>
-        <ContinueButton formId="checkout-form-step1" label="Ir para Entrega" className="flex" />
       </SectionCard>
     </form>
   )
@@ -90,7 +89,8 @@ export function StepDelivery({
   onValid,
   shipping,
   onBack,
-}: StepProps & { onValid: () => void; shipping: React.ReactNode; onBack?: () => void }) {
+  locked = false,
+}: StepProps & { onValid: () => void; shipping: React.ReactNode; onBack?: () => void; locked?: boolean }) {
   const [errors, setErrors] = useState<CustomerErrors>({})
   const [loadingCep, setLoadingCep] = useState(false)
 
@@ -140,7 +140,8 @@ export function StepDelivery({
 
   return (
     <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle="Informe o endereço de entrega.">
+      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
+        <fieldset disabled={locked} aria-disabled={locked} className={cn('flex min-w-0 flex-col gap-4', locked && 'pointer-events-none select-none opacity-50')}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-[150px_minmax(0,1fr)_90px_minmax(0,1fr)]">
           <div className="relative col-span-2 sm:col-span-1">
             <Field id="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" placeholder="00000-000" value={info.cep} onChange={(e) => handleCep(e.target.value)} error={errors.cep} />
@@ -168,6 +169,7 @@ export function StepDelivery({
           {onBack && <BackButton onClick={onBack} />}
           <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex" />
         </div>
+        </fieldset>
       </SectionCard>
     </form>
   )
