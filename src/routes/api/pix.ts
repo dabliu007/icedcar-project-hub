@@ -116,7 +116,7 @@ async function POST(request: Request) {
 
   const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null) => {
     const { saveStoreOrder } = await import('@/lib/orders.server')
-    await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
     try {
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
       if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {
