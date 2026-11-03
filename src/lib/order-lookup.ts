@@ -15,7 +15,7 @@ export async function lookupOrder(cpf: string): Promise<OrderLookupResult> {
     body: JSON.stringify({ cpf }),
   })
   const data = (await response.json()) as { name?: string; birthDate?: string; error?: string }
-  if (!response.ok) throw new Error(data.error ?? 'Não foi possível consultar seu pedido.')
+  if (!response.ok || data.error || !data.name) throw new Error(data.error ?? 'Não foi possível consultar seu pedido.')
   return {
     name: data.name ?? '',
     birthDate: data.birthDate ?? '',

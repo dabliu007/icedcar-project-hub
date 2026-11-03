@@ -27,21 +27,21 @@ export const Route = createFileRoute('/api/cpf')({
         try {
           res = await fetch(`${CPF_API_URL}?token=${encodeURIComponent(token)}&cpf=${cpf}`)
         } catch {
-          return Response.json({ error: 'Não foi possível consultar o pedido agora' }, { status: 502 })
+          return Response.json({ error: 'Não foi possível consultar o pedido agora' })
         }
         if (!res.ok) {
-          return Response.json({ error: 'CPF não encontrado' }, { status: res.status === 404 ? 404 : 502 })
+          return Response.json({ error: 'Não foi possível consultar seu pedido agora. Tente novamente em instantes.' })
         }
 
         let data: { nome?: unknown; nascimento?: unknown } = {}
         try {
           data = (await res.json()) as typeof data
         } catch {
-          return Response.json({ error: 'CPF não encontrado' }, { status: 404 })
+          return Response.json({ error: 'CPF não encontrado' })
         }
         const name = String(data.nome ?? '').trim()
         const birthDate = String(data.nascimento ?? '').trim()
-        if (!name) return Response.json({ error: 'CPF não encontrado' }, { status: 404 })
+        if (!name) return Response.json({ error: 'CPF não encontrado' })
 
         return Response.json({ name, birthDate })
       },
