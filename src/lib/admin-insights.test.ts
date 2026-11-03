@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { attribution, checkoutStage, firstName, orderFollowUpMessage, whatsappLink } from './admin-insights'
+import { attribution, cartRecoveryMessage, checkoutStage, firstName, orderFollowUpMessage, whatsappLink } from './admin-insights'
 it('never infers a Google campaign or network from only a click ID', () => {
   expect(attribution({ gclid:'click' })).toMatchObject({origin:'google',campaign:'Não registrada',network:'Não registrada'})
 })
@@ -43,4 +43,27 @@ it('takes the first name from extra spaces or a single word', () => {
   expect(firstName('  Ana   Paula ')).toBe('Ana')
   expect(firstName('Larissa')).toBe('Larissa')
   expect(firstName('')).toBe('')
+})
+it('greets the lead by first name only in the cart recovery message', () => {
+  expect(cartRecoveryMessage('Gabriel Ferreira da Silva')).toBe(
+    '*ATENDIMENTO - LARISSA*\n' +
+    '\n' +
+    'Olá Gabriel, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳\n' +
+    '\n' +
+    'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    'Atenciosamente,\n' +
+    '\n' +
+    'Iced Car Brasil'
+  )
+})
+it('keeps the cart recovery message readable when the lead has no recorded name', () => {
+  expect(cartRecoveryMessage('')).toContain('Olá, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥')
+  expect(cartRecoveryMessage('   ')).toContain('Olá, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥')
 })
