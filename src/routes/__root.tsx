@@ -105,9 +105,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         // Runs before the app bundle: if a stale tab requests a chunk that no longer exists
-        // (after a deploy/restart), reload once to fetch fresh files instead of blanking.
+        // (after a deploy/restart), reload with a short backoff (up to 4 tries per minute) so a
+        // reload that lands mid-restart retries instead of leaving a blank screen.
+        // The app clears the counter once it has mounted successfully.
         children:
-          '(function(){var k="icecar-chunk-reload";function r(e){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1");}catch(_){/* still reload */}if(e&&e.preventDefault)e.preventDefault();location.reload();}function m(x){return String((x&&x.message)||x||"");}window.addEventListener("vite:preloadError",r);window.addEventListener("unhandledrejection",function(e){if(/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(m(e.reason)))r(e);});window.addEventListener("error",function(e){if(/Failed to fetch dynamically imported module|Importing a module script failed/i.test(m(e.error)||m(e.message)))r(e);},true);setTimeout(function(){try{sessionStorage.removeItem(k);}catch(_){/* ignore */}},10000);})();',
+          '(function(){var k="icecar-chunk-reload",busy=false;function g(){try{var v=JSON.parse(sessionStorage.getItem(k)||"null");if(v&&Date.now()-v.t<60000)return v;}catch(_){/* ignore */}return{n:0,t:Date.now()};}function r(e){if(e&&e.preventDefault)e.preventDefault();if(busy)return;var s=g();if(s.n>=4)return;busy=true;s.n++;try{sessionStorage.setItem(k,JSON.stringify(s));}catch(_){/* still reload */}setTimeout(function(){location.reload();},600*s.n);}function m(x){return String((x&&x.message)||x||"");}var re=/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i;window.addEventListener("vite:preloadError",r);window.addEventListener("unhandledrejection",function(e){if(re.test(m(e.reason)))r(e);});window.addEventListener("error",function(e){if(re.test(m(e.error)||m(e.message)))r(e);},true);})();',
       },
       {
         children:
@@ -146,28 +148,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   useEffect(() => {
-    // After a new deploy/restart, old cached chunks vanish; reload once to fetch fresh files.
-    const reloadOnce = (event: Event) => {
-      const key = 'icecar-chunk-reload';
-      try {
-        if (sessionStorage.getItem(key)) return;
-        sessionStorage.setItem(key, '1');
-      } catch { /* storage blocked: still reload */ }
-      event.preventDefault?.();
-      window.location.reload();
-    };
-    const onRejection = (event: PromiseRejectionEvent) => {
-      const msg = String((event.reason as Error)?.message ?? event.reason ?? '');
-      if (/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module/i.test(msg)) reloadOnce(event);
-    };
-    window.addEventListener('vite:preloadError', reloadOnce);
-    window.addEventListener('unhandledrejection', onRejection);
-    const clear = window.setTimeout(() => { try { sessionStorage.removeItem('icecar-chunk-reload'); } catch { /* ignore */ } }, 10000);
-    return () => {
-      window.removeEventListener('vite:preloadError', reloadOnce);
-      window.removeEventListener('unhandledrejection', onRejection);
-      window.clearTimeout(clear);
-    };
+    // The app mounted, so the stale-chunk reload counter (inline head script) can reset.
+    const clear = window.setTimeout(() => { try { sessionStorage.removeItem('icecar-chunk-reload'); } catch { /* ignore */ } }, 5000);
+    return () => window.clearTimeout(clear);
   }, []);
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(event => {
