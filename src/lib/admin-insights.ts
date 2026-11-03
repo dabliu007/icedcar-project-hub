@@ -25,7 +25,7 @@ export const orderFollowUpMessage = (name: string) => {
   const first = firstName(name)
   return [
     '*ATENDIMENTO - LARISSA*',
-    `Olá${first ? `, ${first}` : ''}, ficamos extremamente felizes com o seu pedido. 🔥`,
+    `Olá${first ? ` ${first}` : ''}, ficamos extremamente felizes com o seu pedido. 🔥`,
     '',
     '',
     'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺',
