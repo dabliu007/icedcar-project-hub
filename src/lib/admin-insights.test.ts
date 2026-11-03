@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { attribution, cartRecoveryMessage, checkoutStage, firstName, orderFollowUpMessage, whatsappLink } from './admin-insights'
+import { attribution, cartRecoveryMessage, checkoutStage, firstName, orderFollowUpMessage, pixCodeMessage, whatsappLink } from './admin-insights'
 it('never infers a Google campaign or network from only a click ID', () => {
   expect(attribution({ gclid:'click' })).toMatchObject({origin:'google',campaign:'Não registrada',network:'Não registrada'})
 })

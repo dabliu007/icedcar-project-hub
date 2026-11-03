@@ -58,8 +58,6 @@ function CopyQrButton({ code }: { code: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const copy = async () => {
     try {
-      const blob = await QRCode.toBlob ? null : null
-      void blob
       const dataUrl = await QRCode.toDataURL(code, { margin: 1, width: 440 })
       const png = await (await fetch(dataUrl)).blob()
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
