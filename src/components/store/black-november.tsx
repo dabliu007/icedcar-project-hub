@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { COMPARE_AT, DISCOUNT_PERCENT, usePricing } from '@/lib/pricing'
+import { DISCOUNT_PERCENT, usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 /** Card de preço da home: a única unidade à venda, com o valor de referência riscado e o selo de desconto. */
