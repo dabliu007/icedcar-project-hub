@@ -41,3 +41,23 @@ export const orderFollowUpMessage = (name: string) => {
     'Iced Car Brasil',
   ].join('\n')
 }
+export const cartRecoveryMessage = (name: string) => {
+  const first = firstName(name)
+  return [
+    '*ATENDIMENTO - LARISSA*',
+    '',
+    `Olá${first ? ` ${first}` : ''}, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥`,
+    '',
+    '',
+    '',
+    'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳',
+    '',
+    'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅',
+    '',
+    '',
+    '',
+    'Atenciosamente,',
+    '',
+    'Iced Car Brasil',
+  ].join('\n')
+}
