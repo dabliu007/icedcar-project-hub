@@ -26,7 +26,7 @@ type Review = {
   text: string
 }
 
-const reviews: Review[] = [
+export const reviews: Review[] = [
   {
     name: 'Aldair Rodrigues',
     car: 'Toyota Hilux',
