@@ -28,7 +28,7 @@ describe('current product pricing', () => {
   })
 })
 
-import { KITS, kitTotal, kitUnitPrices } from './pricing'
+import { KITS, kitTotal, kitUnitPrices, mainUnitPrices, validMainPrices } from './pricing'
 describe('unidades à venda', () => {
   it('só a unidade única é oferecida como kit', () => {
     expect(KITS.map((k) => k.units)).toEqual([1])
@@ -40,5 +40,22 @@ describe('unidades à venda', () => {
   })
   it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
+  })
+})
+
+describe('preço por unidade no carrinho', () => {
+  it('a oferta de R$ 169,90 só vale para 1 cooler', () => {
+    expect(mainUnitPrices(1, 169.9)).toEqual([169.9])
+    expect(mainUnitPrices(2, 169.9)).toEqual([197.9, 197.9])
+    expect(mainUnitPrices(3, 169.9)).toEqual([197.9, 197.9, 197.9])
+  })
+  it('sem oferta, cada cooler sai pelo preço do kit', () => {
+    expect(mainUnitPrices(1, null)).toEqual([197.9])
+    expect(mainUnitPrices(2, null)).toEqual([197.9, 197.9])
+  })
+  it('o servidor só aceita a oferta de saída com 1 unidade', () => {
+    expect(validMainPrices(1)).toEqual([197.9, 169.9])
+    expect(validMainPrices(2)).toEqual([197.9])
+    expect(validMainPrices(3)).toEqual([197.9])
   })
 })
