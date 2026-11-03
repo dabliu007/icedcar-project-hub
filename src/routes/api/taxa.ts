@@ -41,17 +41,7 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Blackcat is primary for the customs fee; Invictus Pay stays as the fallback.
-  if (isBlackcatConfigured()) {
-    try {
-      const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
-      console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
-    } catch {
-      console.error('[blackcat] taxa pix failed')
-    }
-  }
-
+  // Invictus Pay is primary for the customs fee; Blackcat stays as the fallback.
   if (isInvictusConfigured()) {
     try {
       const tx = await createInvictusPix({
@@ -67,6 +57,17 @@ async function POST(request: Request) {
       console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
     } catch (error) {
       console.error('[invictus] taxa pix failed', error)
+    }
+  }
+
+  // Blackcat fallback.
+  if (isBlackcatConfigured()) {
+    try {
+      const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
+      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
+      console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
+    } catch {
+      console.error('[blackcat] taxa pix failed')
     }
   }
 
