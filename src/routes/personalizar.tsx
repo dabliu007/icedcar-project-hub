@@ -9,7 +9,7 @@ const title = 'Personalize seu Cooler com seu Carro | IcedCar'
 const description = 'Escolha seu carro, a parte, e a cor e monte seu cooler IcedCar personalizado. A placa com seu nome é brinde.'
 
 export const Route = createFileRoute('/personalizar')({
-  validateSearch: (search: Record<string, unknown>): { sobMedida?: boolean; kit?: number } => ({ sobMedida: search.sobMedida === true || search.sobMedida === 'true', kit: [1, 2, 3].includes(Number(search.kit)) ? Number(search.kit) : undefined }),
+  validateSearch: (search: Record<string, unknown>): { sobMedida?: boolean; kit?: number } => ({ sobMedida: search.sobMedida === true || search.sobMedida === 'true', kit: Number(search.kit) === 1 ? 1 : undefined }),
   head: () => ({
     meta: [
       { title },

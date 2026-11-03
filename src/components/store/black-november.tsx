@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { DISCOUNT_PERCENT } from '@/lib/pricing'
-import { KitSelector } from './kit-selector'
 
 /** Aviso da campanha de novembro: desconto, copo brinde e validade por estoque. */
 export function BlackNovemberNotice({ className }: { className?: string }) {
@@ -20,19 +18,16 @@ export function BlackNovemberNotice({ className }: { className?: string }) {
   )
 }
 
-/** Seção da página inicial: escolha do kit que leva à personalização. */
+/** Seção da página inicial: aviso da campanha que leva à personalização. */
 export function BlackNovemberKits({ className }: { className?: string }) {
-  const [units, setUnits] = useState(2)
   return (
     <section id="kits" className={cn('min-w-0 scroll-mt-24', className)}>
       <BlackNovemberNotice />
-      <div className="mt-5"><KitSelector value={units} onChange={setUnits} /></div>
       <Link
         to="/personalizar"
-        search={{ kit: units }}
         className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover"
       >
-        Personalizar {units > 1 ? `meus ${units} coolers` : 'o meu'} <ArrowRight className="size-5" aria-hidden="true" />
+        Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
       </Link>
     </section>
   )

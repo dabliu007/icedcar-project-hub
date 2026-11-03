@@ -5,6 +5,8 @@ import { formatBRL } from './cart-context'
 
 /** Escolha de quantidade (1, 2 ou 3 unidades) com o preço de cada kit. */
 export function KitSelector({ value, onChange, compact }: { value: number; onChange: (units: number) => void; compact?: boolean }) {
+  // Só existe 1 unidade à venda: nada para escolher.
+  if (KITS.length < 2) return null
   if (compact) return (
     <fieldset className="min-w-0">
       <legend className="mb-2 text-sm font-semibold text-foreground">Escolha seu kit</legend>
@@ -24,7 +26,6 @@ export function KitSelector({ value, onChange, compact }: { value: number; onCha
                 selected ? 'border-cta bg-cta/5 ring-1 ring-cta' : 'border-border hover:border-muted-foreground',
               )}
             >
-              {kit.units === 2 && <span className="absolute -top-2 rounded-full bg-cta px-2 py-0.5 text-[9px] font-bold uppercase text-primary-foreground">Mais vendido</span>}
               <span className="text-xs font-semibold text-foreground">{kit.units} {kit.units === 1 ? 'unidade' : 'unidades'}</span>
               <span className="mt-1 text-[10px] text-muted-foreground line-through">{formatBRL(COMPARE_AT * kit.units)}</span>
               <span className="text-sm font-extrabold text-foreground">{formatBRL(kit.total)}</span>
@@ -60,7 +61,6 @@ export function KitSelector({ value, onChange, compact }: { value: number; onCha
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-1.5 text-sm text-foreground">
                   {kit.units} {kit.units === 1 ? 'Unidade' : 'Unidades'}
-                  {kit.units === 2 && <span className="rounded-full bg-cta px-2 py-0.5 text-[10px] font-bold text-primary-foreground">Mais vendido</span>}
                 </span>
                 <span className="block text-xs text-muted-foreground line-through">{formatBRL(COMPARE_AT * kit.units)}</span>
                 <span className="block text-base font-bold text-foreground">{formatBRL(kit.total)}</span>

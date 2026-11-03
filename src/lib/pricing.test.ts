@@ -28,12 +28,17 @@ describe('current product pricing', () => {
   })
 })
 
-import { kitTotal, kitUnitPrices } from './pricing'
-describe('kits de unidades', () => {
+import { KITS, kitTotal, kitUnitPrices } from './pricing'
+describe('unidades à venda', () => {
+  it('só a unidade única é oferecida como kit', () => {
+    expect(KITS.map((k) => k.units)).toEqual([1])
+  })
   it('1 unidade custa R$ 197,90', () => expect(kitTotal(1)).toBe(197.9))
-  it('2 unidades custam R$ 369,90', () => expect(kitTotal(2)).toBe(369.9))
-  it('3 unidades custam R$ 529,90', () => expect(kitTotal(3)).toBe(529.9))
-  it('preços por unidade somam exatamente o kit', () => {
+  it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
+    expect(kitTotal(2)).toBe(395.8)
+    expect(kitTotal(3)).toBe(593.7)
+  })
+  it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
   })
 })
