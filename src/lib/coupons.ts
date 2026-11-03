@@ -12,7 +12,9 @@ export function couponRate(code: unknown): number {
   return c ? COUPONS[c] : 0
 }
 
-/** Valor do desconto do cupom sobre o total informado (em reais). */
+/** Desconto do cupom: o total com desconto é arredondado ao real cheio mais próximo (a adquirente não aceita centavos). */
 export function couponDiscount(total: number, code: unknown): number {
-  return Math.round(total * couponRate(code) * 100) / 100
+  const rate = couponRate(code)
+  if (!rate) return 0
+  return Math.round((total - Math.round(total * (1 - rate))) * 100) / 100
 }
