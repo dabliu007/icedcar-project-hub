@@ -67,6 +67,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
         }}
         error={errors.cpf}
       />
+      <p className="-mt-2 text-xs text-muted-foreground">Seu CPF é necessário para geração do Pedido.</p>
       {plates.length > 0 && (
         <div className="rounded-lg border border-success/30 bg-success/5 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-foreground">
@@ -97,7 +98,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           </span>
           <Image src="/payments/pix.svg" alt="" width={24} height={24} className="size-6 shrink-0" />
           <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
-            Pix {cardNotice && <span className="ml-1 text-xs font-bold text-success">5% OFF</span>}
+            Pix <span className="ml-1 rounded bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">38% OFF</span>
           </span>
           <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
         </div>
@@ -105,7 +106,6 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           type="button"
           onClick={() => {
             setCardNotice(true)
-            onCardAttempted()
           }}
           aria-expanded={cardNotice}
           className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-3 py-3.5 text-left"
@@ -118,7 +118,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
 
       {cardNotice && (
         <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-          Ops, essa forma de pagamento está indisponível no momento. Finalize sua compra no Pix com 5% de desconto.
+          Opção indisponível para esta promoção. Por ser uma queima de estoque, pagamentos com cartão de crédito não são válidos: a promoção vale somente no Pix.
         </p>
       )}
 
