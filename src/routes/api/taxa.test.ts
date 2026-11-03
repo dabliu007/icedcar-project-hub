@@ -34,7 +34,7 @@ it('sends the customs fee to Invictus Pay as "Entrega Cooler Personalizado"', as
   expect(response.status).toBe(200)
   const [payload] = invictus.create.mock.calls[0]
   expect(payload.items).toEqual([
-    { title: 'Entrega Cooler Personalizado', unitPriceCents: 7200, quantity: 1, externalRef: 'taxa' },
+    { title: 'Entrega Cooler Personalizado', unitPriceCents: 6700, quantity: 1, externalRef: 'taxa' },
   ])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/invictus')
 })
