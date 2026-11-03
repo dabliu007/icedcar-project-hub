@@ -2,6 +2,14 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { ADMIN_KEY_HEADER, storedAdminKey } from "@/lib/admin-access";
+
+// Sends the owner's private admin-link code (if saved on this device) so admin server
+// functions work outside the preview; they still verify login and admin role.
+const attachAdminKey = createMiddleware({ type: "function" }).client(async ({ next }) => {
+  const key = storedAdminKey();
+  return next(key ? { headers: { [ADMIN_KEY_HEADER]: key } } : undefined);
+});
 
 const errorMiddleware = createMiddleware().server(async ({ next, request }) => {
   if (new URL(request.url).pathname.startsWith("/lovable/")) {
@@ -29,6 +37,6 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  functionMiddleware: [attachSupabaseAuth, attachAdminKey],
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

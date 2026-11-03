@@ -104,6 +104,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
+        // Private admin link (/admin?CODE): keep the code on this device and strip it from the
+        // address bar before analytics scripts can read the URL. The server still requires login.
+        children:
+          '(function(){try{var p=location.pathname,q=location.search.slice(1);if(/^\\/(admin|auth)(\\/|$)/.test(p)&&/^[a-f0-9]{24}$/.test(q)){localStorage.setItem("icecar-admin-key",q);history.replaceState(history.state,"",p+location.hash);}}catch(_){/* ignore */}})();',
+      },
+      {
         // Runs before the app bundle: if a stale tab requests a chunk that no longer exists
         // (after a deploy/restart), reload with a short backoff (up to 4 tries per minute) so a
         // reload that lands mid-restart retries instead of leaving a blank screen.
