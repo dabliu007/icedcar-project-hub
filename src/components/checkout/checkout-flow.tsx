@@ -38,7 +38,7 @@ import { HEARTBEAT_MS } from '@/lib/admin-rules'
 const STEP_LABELS = ['Identificação', 'Entrega', 'Pagamento']
 
 export function CheckoutFlow() {
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, setMainPrice, hydrated } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, applyOffer, hydrated } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [recoveryConsent, setRecoveryConsent] = useState(false)
@@ -65,6 +65,22 @@ export function CheckoutFlow() {
 
   const pixelItems = () => items.map(({ price, quantity }) => ({ price, quantity }))
 
+  // Quantidade de coolers no pedido: cada unidade é personalizada e tem sua própria placa.
+  const coolerItems = items.filter((item) => !item.productId)
+  const coolerCount = coolerItems.reduce((n, item) => n + item.quantity, 0)
+  // A oferta de saída vale para 1 cooler: enquanto ela está ativa o pedido fica travado em 1 unidade.
+  const offerActive = coolerItems.some((item) => item.price === BACK_REDIRECT_PRICE)
+  const maxUnits = 10
+  const atUnitLimit = items.reduce((n, item) => n + item.quantity, 0) >= maxUnits
+  const addUnit = () => {
+    const last = coolerItems[coolerItems.length - 1]
+    if (last) incrementItem(last.id)
+  }
+  const removeUnit = () => {
+    const last = coolerItems[coolerItems.length - 1]
+    if (last) removeItem(last.id)
+  }
+
   const toggleBump = (id: OrderBumpId) => {
     const existing = items.find((item) => item.productId === id)
     if (existing) {
@@ -87,7 +103,7 @@ export function CheckoutFlow() {
   const [backOffer, setBackOffer] = useState(false)
   const backUsedRef = useRef(false)
   // Oferta só para pedido de 1 unidade.
-  const hasCooler = items.filter((item) => !item.productId).reduce((n, item) => n + item.quantity, 0) === 1
+  const hasCooler = coolerCount === 1
   useEffect(() => {
     if (!hasCooler || backUsedRef.current) return
     window.history.pushState({ backOffer: true }, '')
@@ -246,7 +262,7 @@ export function CheckoutFlow() {
           price={items.find((item) => !item.productId)?.price ?? BACK_REDIRECT_PRICE}
           offerPrice={BACK_REDIRECT_PRICE}
           onAccept={() => {
-            setMainPrice(BACK_REDIRECT_PRICE)
+            applyOffer(BACK_REDIRECT_PRICE)
             setBackOffer(false)
           }}
           onLeave={() => {
@@ -323,7 +339,18 @@ export function CheckoutFlow() {
               </button>
               {summaryOpen && (
                 <div id="order-summary" className="border-t border-border p-4">
-                  <OrderSummary compact items={items} subtotal={subtotal} shipping={step === 1 ? null : shipping} cardAttempted={cardAttempted} coupon={coupon} />
+                  <OrderSummary
+                    compact
+                    items={items}
+                    subtotal={subtotal}
+                    shipping={step === 1 ? null : shipping}
+                    cardAttempted={cardAttempted}
+                    coupon={coupon}
+                    mainQuantity={coolerCount}
+                    onAddUnit={!offerActive && !atUnitLimit ? addUnit : undefined}
+                    onRemoveUnit={!offerActive ? removeUnit : undefined}
+                    maxUnits={maxUnits}
+                  />
                 </div>
               )}
             </section>
