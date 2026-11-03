@@ -39,7 +39,8 @@ export function BlackNovemberNotice({ className }: { className?: string }) {
 export function BlackNovemberKits({ className }: { className?: string }) {
   return (
     <section id="kits" className={cn('min-w-0 scroll-mt-24', className)}>
-      <BlackNovemberNotice />
+      <HomeKitCard />
+      <BlackNovemberNotice className="mt-4" />
       <Link
         to="/personalizar"
         className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover"
