@@ -22,13 +22,9 @@ it('greets the lead by first name only in the follow-up message', () => {
     '\n' +
     'Olá Gabriel, ficamos extremamente felizes com o seu pedido. 🔥\n' +
     '\n' +
-    '\n' +
-    '\n' +
     'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺\n' +
     '\n' +
     'Se tiver alguma dúvida, não hesite em nos contatar. ✅\n' +
-    '\n' +
-    '\n' +
     '\n' +
     'Atenciosamente,\n' +
     '\n' +
@@ -50,13 +46,9 @@ it('greets the lead by first name only in the cart recovery message', () => {
     '\n' +
     'Olá Gabriel, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥\n' +
     '\n' +
-    '\n' +
-    '\n' +
     'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳\n' +
     '\n' +
     'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅\n' +
-    '\n' +
-    '\n' +
     '\n' +
     'Atenciosamente,\n' +
     '\n' +
