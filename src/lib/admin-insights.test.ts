@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { attribution, checkoutStage, whatsappLink } from './admin-insights'
+import { attribution, checkoutStage, firstName, orderFollowUpMessage, whatsappLink } from './admin-insights'
 it('never infers a Google campaign or network from only a click ID', () => {
   expect(attribution({ gclid:'click' })).toMatchObject({origin:'google',campaign:'Não registrada',network:'Não registrada'})
 })
@@ -15,4 +15,30 @@ it('identifies visitors at the three checkout stages', () => {
 it('uses only valid Brazilian contact numbers for cart recovery', () => {
   expect(whatsappLink('(62) 99999-9999','João')).toContain('https://wa.me/5562999999999?text=')
   expect(whatsappLink('abc','João')).toBeNull()
+})
+it('greets the lead by first name only in the follow-up message', () => {
+  expect(orderFollowUpMessage('Gabriel Ferreira da Silva')).toBe(
+    '*ATENDIMENTO - LARISSA*\n' +
+    'Olá Gabriel, ficamos extremamente felizes com o seu pedido. 🔥\n' +
+    '\n' +
+    '\n' +
+    'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺\n' +
+    '\n' +
+    '\n' +
+    'Se tiver alguma dúvida, não hesite em nos contatar. ✅\n' +
+    '\n' +
+    '\n' +
+    'Atenciosamente,\n' +
+    '\n' +
+    'Iced Car Brasil'
+  )
+})
+it('keeps the message readable when the lead has no recorded name', () => {
+  expect(orderFollowUpMessage('')).toContain('Olá, ficamos extremamente felizes com o seu pedido. 🔥')
+  expect(orderFollowUpMessage('   ')).toContain('Olá, ficamos extremamente felizes com o seu pedido. 🔥')
+})
+it('takes the first name from extra spaces or a single word', () => {
+  expect(firstName('  Ana   Paula ')).toBe('Ana')
+  expect(firstName('Larissa')).toBe('Larissa')
+  expect(firstName('')).toBe('')
 })
