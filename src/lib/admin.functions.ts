@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
 import { getRequest } from '@tanstack/react-start/server'
-import { isAdminIdentity, isAdminPreviewHost } from './admin-access'
+import { isAdminIdentity, isAdminPreviewHost, isAdminLinkKey, ADMIN_KEY_HEADER } from './admin-access'
 import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 import { validateProductContent, type ProductContent } from './product-content'
@@ -9,7 +9,8 @@ import { getCarPage } from './car-pages'
 
 type Ctx = { supabase: any; userId: string }
 async function assertAdmin(context: Ctx) {
-  if (!isAdminPreviewHost(new URL(getRequest().url).hostname)) throw new Error('Painel disponível somente na prévia do Lovable.')
+  const request = getRequest()
+  if (!isAdminPreviewHost(new URL(request.url).hostname) && !(await isAdminLinkKey(request.headers.get(ADMIN_KEY_HEADER)))) throw new Error('Painel disponível somente na prévia do Lovable.')
   const { data: identity, error: identityError } = await context.supabase.auth.getUser()
   if (identityError || !identity.user || !isAdminIdentity(identity.user.email, identity.user.app_metadata.provider)) throw new Error('Acesso restrito ao administrador.')
   const { data: allowed, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' })

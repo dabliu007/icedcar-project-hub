@@ -5,7 +5,7 @@ import { lovable } from '@/integrations/lovable'
 import '@lovable.dev/cloud-auth-js/styles.css'
 import { Button } from '@/components/ui/button'
 import { LockKeyhole } from 'lucide-react'
-import { isAdminIdentity, isAdminPreviewHost } from '@/lib/admin-access'
+import { isAdminIdentity, isAdminAllowedHere } from '@/lib/admin-access'
 const title = 'Acesso administrativo | IcedCar'
 const description = 'Acesso seguro ao painel administrativo da IcedCar.'
 export const Route = createFileRoute('/auth')({ head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex,nofollow' }] }), component: AuthPage })
@@ -15,18 +15,19 @@ function AuthPage() {
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   useEffect(() => {
-    const allowedHost = isAdminPreviewHost(window.location.hostname)
-    setPreview(allowedHost)
-    if (!allowedHost) return
-    void supabase.auth.getUser().then(({ data }) => {
-      if (data.user && isAdminIdentity(data.user.email, data.user.app_metadata.provider)) void navigate({ to: '/admin' })
-      else if (data.user) setMessage('Aqui você não entra, fraco.')
+    void isAdminAllowedHere().then((allowedHost) => {
+      setPreview(allowedHost)
+      if (!allowedHost) return
+      void supabase.auth.getUser().then(({ data }) => {
+        if (data.user && isAdminIdentity(data.user.email, data.user.app_metadata.provider)) void navigate({ to: '/admin' })
+        else if (data.user) setMessage('Aqui você não entra, fraco.')
+      })
     })
   }, [navigate])
   async function social() {
     setBusy(true); setMessage('')
     try {
-      if (!isAdminPreviewHost(window.location.hostname)) return
+      if (!(await isAdminAllowedHere())) return
       const result = await lovable.auth.signInWithOAuth('lovable', { redirect_uri: `${window.location.origin}/auth` })
       if (result.error) throw result.error
       if (!result.redirected) await navigate({ to: '/admin' })
