@@ -237,7 +237,7 @@ export function CheckoutFlow() {
     goToStep(2)
   }
 
-  // O aviso de pagamento assegurado pela VYNTRA DIGITAL LTDA abre antes de qualquer Pix ser gerado.
+  // O aviso de pagamento assegurado pela PAGCRED BRASIL LTDA abre antes de qualquer Pix ser gerado.
   const submitCheckout = () => {
     setPixNotice(true)
     void handlePay('pix')
