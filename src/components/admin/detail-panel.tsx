@@ -58,8 +58,10 @@ function CopyQrButton({ code }: { code: string }) {
   const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const copy = async () => {
     try {
-      const dataUrl = await QRCode.toDataURL(code, { margin: 1, width: 440 })
-      const png = await (await fetch(dataUrl)).blob()
+      const canvas = document.createElement('canvas')
+      await QRCode.toCanvas(canvas, code, { margin: 1, width: 440 })
+      const png = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'))
+      if (!png) throw new Error('qr blob failed')
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
       setState('copied')
     } catch {
