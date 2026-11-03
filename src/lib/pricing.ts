@@ -66,11 +66,9 @@ export function usePricing() {
   }
 }
 
-/** Kits de unidades do cooler: total cobrado por quantidade de unidades personalizadas. */
+/** Kits de unidades do cooler: total cobrado por quantidade de unidades personalizadas. Só 1 unidade é vendida. */
 export const KITS = [
   { units: 1, total: 197.9 },
-  { units: 2, total: 369.9 },
-  { units: 3, total: 529.9 },
 ] as const
 
 /** Total do produto principal para N unidades; acima do maior kit, cada unidade extra sai pelo preço cheio. */

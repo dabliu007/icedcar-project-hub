@@ -5,6 +5,8 @@ import { formatBRL } from './cart-context'
 
 /** Escolha de quantidade (1, 2 ou 3 unidades) com o preço de cada kit. */
 export function KitSelector({ value, onChange, compact }: { value: number; onChange: (units: number) => void; compact?: boolean }) {
+  // Só existe 1 unidade à venda: nada para escolher.
+  if (KITS.length < 2) return null
   if (compact) return (
     <fieldset className="min-w-0">
       <legend className="mb-2 text-sm font-semibold text-foreground">Escolha seu kit</legend>
