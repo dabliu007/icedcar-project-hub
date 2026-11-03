@@ -87,3 +87,15 @@ export function kitUnitPrices(units: number): number[] {
   const rest = cents - base * units
   return Array.from({ length: units }, (_, i) => (base + (i < rest ? 1 : 0)) / 100)
 }
+
+/** Preço cobrado por cooler: a oferta de saída só vale quando há exatamente 1 unidade no carrinho. */
+export function mainUnitPrices(units: number, offerPrice: number | null): number[] {
+  if (units === 1 && offerPrice != null && offerPrice < PRICE) return [offerPrice]
+  return kitUnitPrices(units)
+}
+
+/** Preços aceitos para o cooler conforme a quantidade: a oferta de saída vale só para 1 unidade. */
+export function validMainPrices(units: number): number[] {
+  const prices = [...new Set(VALID_PRODUCT_PRICES)]
+  return units === 1 ? prices : prices.filter((price) => price !== BACK_REDIRECT_PRICE)
+}

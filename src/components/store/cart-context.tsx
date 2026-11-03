@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const CART_KEY = 'icecar-cart-v1'
-import { kitUnitPrices } from '@/lib/pricing'
+import { mainUnitPrices } from '@/lib/pricing'
 import {
   CUSTOM_MODEL_EXTRA_DAYS,
   DEFAULT_SHIPPING_ID,
@@ -36,7 +36,8 @@ type CartContextValue = {
   incrementItem: (id: string) => void
   decrementItem: (id: string) => void
   clear: () => void
-  setMainPrice: (price: number) => void
+  /** Registra o preço da oferta de saída; vale somente enquanto houver 1 cooler no carrinho. */
+  applyOffer: (price: number) => void
   setOpen: (open: boolean) => void
   hydrated: boolean
 }
@@ -48,6 +49,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setOpen] = useState(false)
   const [shippingId, setShipping] = useState<ShippingOptionId>(DEFAULT_SHIPPING_ID)
   const [cep, setCep] = useState('')
+  const [offerPrice, setOfferPrice] = useState<number | null>(null)
   const [hydrated, setHydrated] = useState(false)
 
   // O carrinho sobrevive ao recarregamento da página (ex.: ida para /checkout).
@@ -60,6 +62,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           i.productId || !(i.quantity > 1) ? [i] : Array.from({ length: i.quantity }, (_, n) => ({ ...i, id: n ? crypto.randomUUID() : i.id, quantity: 1 }))))
         if (typeof saved?.cep === 'string') setCep(saved.cep)
         if (typeof saved?.shippingId === 'string') setShipping(saved.shippingId)
+        if (typeof saved?.offerPrice === 'number') setOfferPrice(saved.offerPrice)
       }
     } catch {}
     setHydrated(true)
@@ -67,10 +70,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return
-    const raw = JSON.stringify({ items: rawItems, cep, shippingId })
+    const raw = JSON.stringify({ items: rawItems, cep, shippingId, offerPrice })
     try { window.sessionStorage.setItem(CART_KEY, raw) } catch {}
     try { window.localStorage.setItem(CART_KEY, raw) } catch {}
-  }, [hydrated, rawItems, cep, shippingId])
+  }, [hydrated, rawItems, cep, shippingId, offerPrice])
 
   const addItem = useCallback((item: Omit<CartItem, 'id' | 'quantity'>) => {
     setItems((prev) => [...prev, { ...item, id: crypto.randomUUID(), quantity: 1 }])
@@ -92,17 +95,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.map((i) => (i.id === id && i.quantity > 1 ? { ...i, quantity: i.quantity - 1 } : i)))
   }, [])
 
-  const clear = useCallback(() => setItems([]), [])
-  const setMainPrice = useCallback((price: number) => {
-    setItems((prev) => prev.map((i) => (i.productId ? i : { ...i, price })))
+  const clear = useCallback(() => {
+    setItems([])
+    setOfferPrice(null)
   }, [])
+  const applyOffer = useCallback((price: number) => setOfferPrice(price), [])
 
   const value = useMemo(() => {
-    // Preço do kit: o total do produto principal depende de quantas unidades há no carrinho.
+    // Preço do cooler: depende de quantas unidades há no carrinho; a oferta de saída só vale para 1 unidade.
     const mainCount = rawItems.filter((i) => !i.productId).length
-    const unitPrices = kitUnitPrices(mainCount)
+    const unitPrices = mainUnitPrices(mainCount, offerPrice)
     let n = 0
-    const items = rawItems.map((i) => (i.productId ? i : { ...i, quantity: 1, price: unitPrices[n++] }))
+    const items = rawItems.map((i) => (i.productId ? i : { ...i, quantity: 1, price: unitPrices[n++] ?? i.price }))
     const shipping = getShippingOption(shippingId)
     const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0)
     return {
@@ -115,7 +119,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       incrementItem,
       decrementItem,
       clear,
-      setMainPrice,
+      applyOffer,
       shipping,
       extraDays: items.some((i) => i.customModel) ? CUSTOM_MODEL_EXTRA_DAYS : 0,
       setShipping,
@@ -125,7 +129,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       total: subtotal > 0 ? subtotal + shipping.price : 0,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
     }
-  }, [rawItems, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, setMainPrice, shippingId, cep])
+  }, [rawItems, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, applyOffer, shippingId, cep, offerPrice])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
@@ -146,7 +150,7 @@ const EMPTY_CART: CartContextValue = {
   incrementItem: () => {},
   decrementItem: () => {},
   clear: () => {},
-  setMainPrice: () => {},
+  applyOffer: () => {},
   setOpen: () => {},
   hydrated: true,
 }

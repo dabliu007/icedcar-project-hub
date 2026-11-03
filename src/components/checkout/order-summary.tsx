@@ -1,4 +1,4 @@
-import { Settings } from 'lucide-react'
+import { Minus, Plus, Settings } from 'lucide-react'
 import Image from '@/lib/shims/image'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
@@ -13,13 +13,40 @@ type OrderSummaryProps = {
   cardAttempted?: boolean
   compact?: boolean
   coupon?: string | null
+  /** Unidades do cooler no pedido. */
+  mainQuantity?: number
+  /** Adiciona uma unidade personalizada ao pedido. */
+  onAddUnit?: () => void
+  /** Remove uma unidade do pedido. */
+  onRemoveUnit?: () => void
+  /** Limite de unidades no pedido. */
+  maxUnits?: number
 }
 
-export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact, coupon }: OrderSummaryProps) {
+export function OrderSummary({
+  items,
+  subtotal,
+  shipping,
+  cardAttempted,
+  compact,
+  coupon,
+  mainQuantity,
+  onAddUnit,
+  onRemoveUnit,
+  maxUnits = 10,
+}: OrderSummaryProps) {
   const discount = pixDiscount(subtotal, cardAttempted)
   const beforeCoupon = subtotal - discount + (shipping?.price ?? 0)
   const couponOff = couponDiscount(beforeCoupon, coupon)
   const total = beforeCoupon - couponOff
+
+  const coolers = items.filter((item) => !item.productId)
+  const extras = items.filter((item) => item.productId)
+  const units = mainQuantity ?? coolers.reduce((n, item) => n + item.quantity, 0)
+  const coolerTotal = coolers.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const atLimit = items.reduce((n, item) => n + item.quantity, 0) >= maxUnits
+  const descriptions = Array.from(new Set(coolers.map((item) => item.description).filter(Boolean)))
+  const stepper = compact && Boolean(onAddUnit || onRemoveUnit)
 
   return (
     <div className="flex flex-col gap-4">
@@ -29,28 +56,52 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
           <p className="text-xs text-muted-foreground">Confira os detalhes do seu cooler personalizado.</p>
         </div>
       )}
-      {items.map((item) => (
-        <div key={item.id} className="flex flex-col gap-3">
-          {!compact && (
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
-              <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="400px" className="object-cover" />
-            </div>
-          )}
-          <div className="flex items-start gap-3">
-            {compact && (
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-                <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
-              </div>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="text-base font-bold leading-snug text-foreground">{item.title}</p>
-              <p className="mt-0.5 break-words text-xs text-muted-foreground">{item.description}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">Quantidade: {item.quantity} unidade{item.quantity > 1 ? 's' : ''}</p>
-            </div>
-            <p className="shrink-0 text-base font-bold text-foreground">{formatBRL(item.price * item.quantity)}</p>
+
+      {stepper && coolers.length > 0 && (
+        <div className="flex items-start gap-3">
+          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+            <Image src={coolers[0].image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
           </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-base font-bold leading-snug text-foreground">{coolers[0].title}</p>
+            {descriptions.map((description) => (
+              <p key={description} className="mt-0.5 break-words text-xs text-muted-foreground">
+                {description}
+              </p>
+            ))}
+            <div className="mt-2 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
+              <button
+                type="button"
+                onClick={onRemoveUnit}
+                disabled={!onRemoveUnit}
+                aria-label="Remover uma unidade"
+                className="flex size-7 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+              >
+                <Minus className="size-3.5" aria-hidden="true" />
+              </button>
+              <span className="min-w-7 text-center text-sm font-bold text-foreground" aria-live="polite">
+                {units}
+              </span>
+              <button
+                type="button"
+                onClick={onAddUnit}
+                disabled={!onAddUnit || atLimit}
+                aria-label="Adicionar uma unidade"
+                className="flex size-7 items-center justify-center rounded-full bg-checkout-dark text-checkout-dark-foreground transition-opacity hover:opacity-85 disabled:opacity-40"
+              >
+                <Plus className="size-3.5" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+              Cada unidade é personalizada e tem sua própria placa.
+            </p>
+          </div>
+          <p className="shrink-0 text-base font-bold text-foreground">{formatBRL(coolerTotal)}</p>
         </div>
-      ))}
+      )}
+
+      {!stepper && coolers.map((item) => <ItemRow key={item.id} item={item} compact={compact} />)}
+      {extras.map((item) => <ItemRow key={item.id} item={item} compact={compact} />)}
 
       <dl className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
         <div className="flex justify-between">
@@ -92,6 +143,33 @@ export function OrderSummary({ items, subtotal, shipping, cardAttempted, compact
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+function ItemRow({ item, compact }: { item: CartItem; compact?: boolean }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {!compact && (
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+          <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="400px" className="object-cover" />
+        </div>
+      )}
+      <div className="flex items-start gap-3">
+        {compact && (
+          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+            <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="text-base font-bold leading-snug text-foreground">{item.title}</p>
+          <p className="mt-0.5 break-words text-xs text-muted-foreground">{item.description}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">
+            Quantidade: {item.quantity} unidade{item.quantity > 1 ? 's' : ''}
+          </p>
+        </div>
+        <p className="shrink-0 text-base font-bold text-foreground">{formatBRL(item.price * item.quantity)}</p>
+      </div>
     </div>
   )
 }
