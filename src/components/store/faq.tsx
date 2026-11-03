@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 const faqs = [
   {
     q: 'Qual o prazo de entrega?',
-    a: 'Frete Grátis em cerca de 7 dias úteis ou Expresso (R$ 28,19) em até 3 dias úteis. Calcule pelo seu CEP na página do produto.',
+    a: 'Frete Grátis em cerca de 7 dias úteis ou Expresso (R$ 28,00) em até 3 dias úteis. Calcule pelo seu CEP na página do produto.',
   },
   {
     q: 'Vocês entregam em todo o Brasil?',

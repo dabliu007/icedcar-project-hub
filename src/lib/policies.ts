@@ -284,7 +284,7 @@ export const policies: Policy[] = [
         heading: 'Formas de envio',
         items: [
           'Frete Grátis: sem custo, com prazo de cerca de 7 dias úteis.',
-          'Expresso: R$ 28,19, com prazo de até 3 dias úteis.',
+          'Expresso: R$ 28,00, com prazo de até 3 dias úteis.',
         ],
         paragraphs: ['Você escolhe a forma de envio no checkout, onde também aparece o prazo calculado para o seu CEP.'],
       },

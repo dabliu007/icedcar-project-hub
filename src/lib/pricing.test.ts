@@ -22,7 +22,7 @@ describe('current product pricing', () => {
 
   it('accepts only R$ 197,00 and the R$ 169,00 exit offer, rejecting previous prices', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([169, 197])
-    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 199.9, 279.9, 297, 197]) {
+    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 199.9, 279.9, 297, 197.9]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
@@ -35,8 +35,8 @@ describe('unidades à venda', () => {
   })
   it('1 unidade custa R$ 197,00', () => expect(kitTotal(1)).toBe(197))
   it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
-    expect(kitTotal(2)).toBe(395.8)
-    expect(kitTotal(3)).toBe(593.7)
+    expect(kitTotal(2)).toBe(394)
+    expect(kitTotal(3)).toBe(591)
   })
   it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))

@@ -39,7 +39,7 @@ const infoItems = [
     icon: Package,
     title: 'Informações do envio',
     content:
-      'Frete Grátis em cerca de 7 dias úteis ou Expresso por R$ 28,19 em até 3 dias úteis. Modelos fora da lista têm +7 dias úteis de produção. Você receberá o código de rastreio por e-mail.',
+      'Frete Grátis em cerca de 7 dias úteis ou Expresso por R$ 28,00 em até 3 dias úteis. Modelos fora da lista têm +7 dias úteis de produção. Você receberá o código de rastreio por e-mail.',
   },
   {
     icon: Undo2,
