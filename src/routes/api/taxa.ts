@@ -40,6 +40,7 @@ async function POST(request: Request) {
   const orderRef = `TX${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
+  const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
   // Invictus Pay is primary for the customs fee; Blackcat stays as the fallback.
   if (isInvictusConfigured()) {
     try {
@@ -59,7 +60,7 @@ async function POST(request: Request) {
     }
   }
 
-  // Blackcat is primary for the customs fee; Invictus Pay stays as the fallback.
+  // Blackcat fallback.
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
