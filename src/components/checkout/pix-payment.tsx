@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import QRCode from 'qrcode'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { Check, ChevronDown, Clock, Copy, Loader2, QrCode, ShieldCheck, Smartphone, Zap } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import { formatBRL } from '@/components/store/cart-context'
 import { formatClock, useCountdown } from './countdown'
 import { storeWhatsappLink } from '@/lib/store-contact'
@@ -17,12 +18,13 @@ export type PixCharge = {
 
 type PixStatus = { status: string; paid: boolean }
 
+const PIX_MINUTES = 15
+
 const PIX_STEPS = [
-  'Toque em "Copiar código Pix" acima.',
-  'Abra o app do seu banco e entre na área Pix.',
-  'Escolha "Pix Copia e Cola" e cole o código. Se preferir, escaneie o QR Code.',
-  'Confira o valor e confirme o pagamento.',
-  'Pronto! Esta página confirma seu pedido automaticamente em poucos segundos.',
+  { icon: Copy, text: 'Toque em "Copiar código Pix".' },
+  { icon: Smartphone, text: 'Abra o app do seu banco e vá em Pix → "Pix Copia e Cola".' },
+  { icon: Check, text: 'Cole o código, confira o valor e confirme.' },
+  { icon: Zap, text: 'Pronto! Seu pedido é confirmado aqui automaticamente.' },
 ]
 
 // Uma resposta ruim do gateway (corpo inválido, indisponível) não pode quebrar a tela:
@@ -36,10 +38,12 @@ const fetcher = async (url: string): Promise<PixStatus> => {
 export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () => void }) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [showQr, setShowQr] = useState(false)
+  const [checking, setChecking] = useState(false)
 
-  const { data } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
+  const { data, mutate } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
     // "not_found" não muda nunca: parar de perguntar em vez de rodar para sempre.
-    refreshInterval: (latest) => (latest?.paid || latest?.status === 'not_found' ? 0 : 5000),
+    refreshInterval: (latest) => (latest?.paid || latest?.status === 'not_found' ? 0 : 4000),
     revalidateOnFocus: true,
   })
 
@@ -53,115 +57,168 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
   const copy = async () => {
     void fetch('/api/pix-copied', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: charge.transactionId }), keepalive: true }).catch(() => {})
-    await navigator.clipboard.writeText(charge.pixCode)
+    try {
+      await navigator.clipboard.writeText(charge.pixCode)
+    } catch {
+      const el = document.getElementById('pix-code') as HTMLTextAreaElement | null
+      el?.select()
+      document.execCommand?.('copy')
+    }
     setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
+    setTimeout(() => setCopied(false), 4000)
   }
 
-  const left = useCountdown(`icecar-pix-${charge.transactionId}`, 15)
-  const elapsedMs = left === null ? 0 : 15 * 60_000 - left
+  const checkNow = async () => {
+    setChecking(true)
+    await mutate()
+    setTimeout(() => setChecking(false), 1500)
+  }
+
+  const left = useCountdown(`icecar-pix-${charge.transactionId}`, PIX_MINUTES)
+  const total = PIX_MINUTES * 60_000
+  const elapsedMs = left === null ? 0 : total - left
   const helpLink = elapsedMs > 3 * 60_000 ? storeWhatsappLink(`Olá! Gerei o Pix do pedido #${charge.orderRef} (${formatBRL(charge.amount)}) e preciso de ajuda para pagar.`) : null
 
-  const copyButton = (extra = '') => (
+  const copyButton = (
     <button
       type="button"
       onClick={copy}
-      className={`flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-cta text-base font-bold text-white transition-opacity hover:opacity-90 ${extra}`}
+      className={cn(
+        'flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-extrabold uppercase tracking-wide shadow-md transition-colors',
+        copied ? 'bg-checkout-dark text-checkout-dark-foreground' : 'bg-primary text-primary-foreground hover:bg-checkout-accent-hover',
+      )}
     >
       {copied ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
-      {copied ? 'Código copiado! Cole no app do banco' : 'Copiar código Pix'}
+      {copied ? 'Copiado! Agora cole no banco' : 'Copiar código Pix'}
     </button>
   )
 
+  if (data?.status === 'not_found') {
+    return (
+      <p role="status" className="rounded-xl border border-border bg-card px-4 py-6 text-center text-sm text-foreground">
+        Não encontramos este pagamento no banco. Volte ao carrinho e tente comprar de novo.
+      </p>
+    )
+  }
+
   return (
-    <section aria-labelledby="pix-title" className="flex flex-col gap-5 pb-20 sm:pb-0">
-      <div>
-        <p className="text-xs text-neutral-500">Pedido #{charge.orderRef}</p>
-        <h1 id="pix-title" className="text-xl font-semibold text-ink">
-          Pague {formatBRL(charge.amount)} com Pix
-        </h1>
-        {left !== null && left > 0 && (
-          <p className="mt-2 rounded-lg bg-neutral-900 px-3 py-2 text-center text-sm font-semibold text-white">
-            Pague em até <span className="tabular-nums">{formatClock(left)}</span> para garantir o preço Black November
-          </p>
-        )}
-        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-          Copie o código, abra o app do seu banco e escolha <strong>Pix Copia e Cola</strong>. A aprovação é na hora.
-        </p>
-      </div>
+    <section aria-labelledby="pix-title" className="flex flex-col gap-4 pb-24 sm:pb-0">
+      {/* Cabeçalho: pedido reservado + valor */}
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div className="flex items-center gap-3 bg-checkout-dark px-4 py-3 text-checkout-dark-foreground">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <Check className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold">Pedido #{charge.orderRef} reservado!</p>
+            <p className="text-xs opacity-80">Falta só o pagamento para iniciarmos a produção.</p>
+          </div>
+        </div>
+        <div className="px-4 py-5 text-center">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Valor a pagar</p>
+          <h1 id="pix-title" className="mt-1 text-4xl font-extrabold tabular-nums text-foreground">{formatBRL(charge.amount)}</h1>
+          <p className="mt-1 text-xs text-muted-foreground">Pix · aprovação na hora</p>
 
-      {copyButton()}
-
-      <div className="flex flex-col items-center gap-4 rounded-lg border border-neutral-200 p-5">
-        <div className="flex size-56 items-center justify-center">
-          {qrDataUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={qrDataUrl} alt="QR Code Pix para pagamento" className="size-56" />
-          ) : (
-            <Loader2 className="size-6 animate-spin text-neutral-400" aria-hidden="true" />
+          {left !== null && (
+            <div className="mt-4">
+              <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-foreground">
+                <Clock className="size-4 text-primary" aria-hidden="true" />
+                {left > 0 ? <>Preço Black November garantido por <span className="tabular-nums text-primary">{formatClock(left)}</span></> : 'Pague agora para garantir seu pedido'}
+              </p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                <div className="h-full rounded-full bg-primary transition-[width] duration-1000" style={{ width: `${Math.max(0, (left / total) * 100)}%` }} />
+              </div>
+            </div>
           )}
         </div>
-
-        <div className="w-full">
-          <label htmlFor="pix-code" className="text-xs font-medium text-neutral-600">
-            Pix copia e cola
-          </label>
-          <input
-            id="pix-code"
-            readOnly
-            value={charge.pixCode}
-            onFocus={(e) => e.target.select()}
-            className="mt-1 h-11 w-full truncate rounded-lg border border-neutral-300 bg-neutral-50 px-3 font-mono text-xs text-neutral-600"
-          />
-        </div>
-
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white p-3 sm:hidden">
-          {copyButton()}
-        </div>
-
-        <div className="w-full rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-center">
-          <p className="text-xs text-neutral-500">Pagamento protegido</p>
-          <p className="text-sm font-semibold text-ink">PAGCRED BRASIL LTDA</p>
-          <p className="mt-1 text-xs leading-relaxed text-neutral-600">
-            Seu pagamento fica protegido pela PAGCRED BRASIL LTDA até a entrega do produto, levando segurança para o comprador e o vendedor.
-          </p>
-        </div>
-
       </div>
 
-      <div className="rounded-lg bg-neutral-50 p-5">
-        <h2 className="text-sm font-semibold text-ink">Como pagar</h2>
-        <ol className="mt-4 flex flex-col gap-4">
-          {PIX_STEPS.map((text, index) => (
-            <li key={text} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white"
-              >
+      {/* Ação principal */}
+      <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 shadow-sm">
+        <label htmlFor="pix-code" className="text-sm font-bold text-foreground">Pix Copia e Cola</label>
+        <textarea
+          id="pix-code"
+          readOnly
+          rows={3}
+          value={charge.pixCode}
+          onFocus={(e) => e.target.select()}
+          className="w-full resize-none break-all rounded-lg border border-border bg-muted px-3 py-2 font-mono text-xs leading-relaxed text-muted-foreground"
+        />
+        {copyButton}
+
+        <button
+          type="button"
+          onClick={() => setShowQr((v) => !v)}
+          aria-expanded={showQr}
+          className="flex items-center justify-center gap-1.5 text-sm font-semibold text-foreground underline sm:hidden"
+        >
+          <QrCode className="size-4" aria-hidden="true" /> {showQr ? 'Esconder QR Code' : 'Pagar com QR Code em outro aparelho'}
+          <ChevronDown className={cn('size-4 transition-transform', showQr && 'rotate-180')} aria-hidden="true" />
+        </button>
+        <div className={cn('flex-col items-center gap-2 pt-1', showQr ? 'flex' : 'hidden sm:flex')}>
+          <div className="flex size-52 items-center justify-center rounded-lg border border-border bg-background p-2">
+            {qrDataUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={qrDataUrl} alt="QR Code Pix para pagamento" className="size-full" />
+            ) : (
+              <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">Escaneie com a câmera do app do banco</p>
+        </div>
+      </div>
+
+      {/* Status ao vivo */}
+      <div role="status" className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm">
+        <span className="flex items-center gap-2.5 text-sm text-foreground">
+          <span className="relative flex size-2.5">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
+          </span>
+          Aguardando pagamento…
+        </span>
+        <button type="button" onClick={checkNow} disabled={checking} className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-60">
+          {checking ? 'Verificando…' : 'Já paguei'}
+        </button>
+      </div>
+
+      {/* Como pagar */}
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <h2 className="text-sm font-bold text-foreground">Como pagar em 30 segundos</h2>
+        <ol className="mt-3 flex flex-col gap-3">
+          {PIX_STEPS.map(({ icon: Icon, text }, index) => (
+            <li key={text} className="flex items-start gap-3">
+              <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full bg-checkout-dark text-xs font-bold text-checkout-dark-foreground">
                 {index + 1}
               </span>
-              <p className="pt-0.5 text-sm leading-relaxed text-neutral-700">{text}</p>
+              <p className="flex-1 pt-1 text-sm leading-snug text-foreground">{text}</p>
+              <Icon className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             </li>
           ))}
         </ol>
       </div>
 
+      {/* Segurança */}
+      <div className="flex gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
+        <div className="min-w-0">
+          <p className="text-sm font-bold text-foreground">Pagamento protegido · PAGCRED BRASIL LTDA</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Seu pagamento fica protegido pela PAGCRED BRASIL LTDA até a entrega do produto. Esse é o nome que aparece no app do seu banco.
+          </p>
+        </div>
+      </div>
+
       {helpLink && (
-        <a href={helpLink} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-lg border border-neutral-300 text-sm font-semibold text-ink">
+        <a href={helpLink} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-xl border border-border bg-card text-sm font-semibold text-foreground">
           Precisa de ajuda para pagar? Fale no WhatsApp
         </a>
       )}
 
-      {data?.status === 'not_found' ? (
-        <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-center text-sm text-amber-900">
-          Não encontramos este pagamento no banco. Volte ao carrinho e tente comprar de novo.
-        </p>
-      ) : (
-        <p role="status" className="flex items-center justify-center gap-2 text-sm text-neutral-500">
-          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-          Aguardando confirmação do pagamento
-        </p>
-      )}
+      {/* Botão fixo no celular */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] sm:hidden">
+        {copyButton}
+      </div>
     </section>
   )
 }
