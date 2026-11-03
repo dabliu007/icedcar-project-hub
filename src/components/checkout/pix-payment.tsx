@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import useSWR from 'swr'
 import QRCode from 'qrcode'
-import { Check, ChevronDown, Clock, Copy, Loader2, QrCode, ShieldCheck, Smartphone, Zap } from 'lucide-react'
+import { Check, Clock, Copy, Loader2, ShieldCheck, Smartphone, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { formatBRL } from '@/components/store/cart-context'
 import { formatClock, useCountdown } from './countdown'
@@ -38,7 +38,6 @@ const fetcher = async (url: string): Promise<PixStatus> => {
 export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () => void }) {
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-  const [showQr, setShowQr] = useState(false)
   const [checking, setChecking] = useState(false)
 
   const { data, mutate } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
@@ -135,6 +134,17 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
       {/* Ação principal */}
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 shadow-sm">
+        <div className="flex flex-col items-center gap-2">
+          <div className="flex size-52 items-center justify-center rounded-lg border border-border bg-background p-2">
+            {qrDataUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={qrDataUrl} alt="QR Code Pix para pagamento" className="size-full" />
+            ) : (
+              <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
+            )}
+          </div>
+          <p className="text-xs text-muted-foreground">Escaneie com a câmera do app do banco</p>
+        </div>
         <label htmlFor="pix-code" className="text-sm font-bold text-foreground">Pix Copia e Cola</label>
         <textarea
           id="pix-code"
@@ -146,26 +156,6 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
         />
         {copyButton}
 
-        <button
-          type="button"
-          onClick={() => setShowQr((v) => !v)}
-          aria-expanded={showQr}
-          className="flex items-center justify-center gap-1.5 text-sm font-semibold text-foreground underline sm:hidden"
-        >
-          <QrCode className="size-4" aria-hidden="true" /> {showQr ? 'Esconder QR Code' : 'Pagar com QR Code em outro aparelho'}
-          <ChevronDown className={cn('size-4 transition-transform', showQr && 'rotate-180')} aria-hidden="true" />
-        </button>
-        <div className={cn('flex-col items-center gap-2 pt-1', showQr ? 'flex' : 'hidden sm:flex')}>
-          <div className="flex size-52 items-center justify-center rounded-lg border border-border bg-background p-2">
-            {qrDataUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={qrDataUrl} alt="QR Code Pix para pagamento" className="size-full" />
-            ) : (
-              <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />
-            )}
-          </div>
-          <p className="text-xs text-muted-foreground">Escaneie com a câmera do app do banco</p>
-        </div>
       </div>
 
       {/* Status ao vivo */}
