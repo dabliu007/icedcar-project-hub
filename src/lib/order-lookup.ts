@@ -6,8 +6,11 @@ export type OrderLookupResult = {
 
 export const CUSTOMS_FEE = 72.18
 
-const CUSTOMS_STATUS = 'Aguardando Pagamento Alfandegário'
+export const CUSTOMS_STATUS = 'Aguardando Pagamento Alfandegário'
 
+// STAND-BY: the Magma Data Hub plan is expired (403 "Plano expirado"), so the
+// tracking form asks the customer for name and CPF again. Keep this helper and
+// the /api/cpf route: when the plan is renewed, point order-tracking back here.
 export async function lookupOrder(cpf: string): Promise<OrderLookupResult> {
   const response = await fetch('/api/cpf', {
     method: 'POST',
