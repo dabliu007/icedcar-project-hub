@@ -11,6 +11,8 @@ export async function saveStoreOrder(order: OrderInsert) {
 export async function updateStorePayment(id: string, status: string, paid: boolean, paidAt?: string | null) {
   const { data: changed, error } = await supabaseAdmin.from('store_orders').update({ status: paymentState(status, paid), provider_status: status, ...(paid ? { paid_at: paidAt ?? new Date().toISOString() } : {}) }).eq('transaction_id', id).neq('status', 'paid').select('amount, kind')
   if (error) throw new Error('Não foi possível atualizar o pedido.')
+  // Only the update that turns an order paid notifies, so replayed webhooks never duplicate the alert.
+  if (paid && changed?.length) await notifyPushcut(Number(changed[0].amount), changed[0].kind === 'taxa')
   if (paid) {
     const result = await supabaseAdmin.from('store_orders').select('*').eq('transaction_id', id).eq('status', 'paid').maybeSingle()
     // Replayed verified notifications retry a failed send; the stable API key deduplicates successful sends.
@@ -19,4 +21,11 @@ export async function updateStorePayment(id: string, status: string, paid: boole
       try { const { markRecoveryPaid } = await import('./brevo.server'); await markRecoveryPaid(result.data.email) } catch { console.error('[Brevo] payment sync failed') }
     }
   }
+}
+const PUSHCUT_URL = 'https://api.pushcut.io/Q55plQFuQOwtrkMVnP75n/notifications/CLT%20-%20Castro'
+async function notifyPushcut(amount: number, taxa: boolean) {
+  const valor = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  try {
+    await fetch(PUSHCUT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Venda Aprovada! 🔥', text: `Valor: ${valor}${taxa ? ' (Taxa alfandegária)' : ''}` }) })
+  } catch { console.error('[pushcut] notification failed') }
 }
