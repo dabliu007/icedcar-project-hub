@@ -1,0 +1,1 @@
+update public.store_gateway_settings set priority = '{blackcat,umbrella,invictus,assetpay,codefy}' where id = true;
