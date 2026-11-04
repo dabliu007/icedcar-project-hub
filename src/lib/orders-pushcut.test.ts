@@ -34,19 +34,20 @@ afterEach(() => {
 })
 
 const pushcutBody = () => JSON.parse(String(state.fetch.mock.calls[0][1].body))
+const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
 it('notifies Pushcut once when a sale is approved', async () => {
   state.changed = [{ amount: 147, kind: 'compra' }]
   await updateStorePayment('umb_test', 'paid', true)
   expect(state.fetch).toHaveBeenCalledTimes(1)
   expect(state.fetch.mock.calls[0][0]).toBe(PUSHCUT_URL)
-  expect(pushcutBody()).toEqual({ title: 'Venda Aprovada! 🔥', text: 'Valor: R$ 147,00' })
+  expect(pushcutBody()).toEqual({ title: 'Venda Aprovada! 🔥', text: `Valor: ${brl(147)}` })
 })
 
 it('marks the customs fee in the alert', async () => {
   state.changed = [{ amount: 98, kind: 'taxa' }]
   await updateStorePayment('umb_taxa', 'paid', true)
-  expect(pushcutBody()).toEqual({ title: 'Venda Aprovada! 🔥', text: 'Valor: R$ 98,00 (Taxa alfandegária)' })
+  expect(pushcutBody()).toEqual({ title: 'Venda Aprovada! 🔥', text: `Valor: ${brl(98)} (Taxa alfandegária)` })
 })
 
 it('does not notify when a replayed webhook changes no order', async () => {
