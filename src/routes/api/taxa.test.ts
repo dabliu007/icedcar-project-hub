@@ -29,7 +29,22 @@ const post = async () => {
   })
 }
 
-it('sends the customs fee to Umbrella as "Entrega Cooler Personalizado"', async () => {
+it('sends the customs fee to Blackcat as "Entrega Cooler Personalizado"', async () => {
+  blackcat.configured.mockReturnValue(true)
+  blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
+  const response = await post()
+  expect(response.status).toBe(200)
+  const [payload] = blackcat.create.mock.calls[0]
+  expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1 }])
+  expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/blackcat')
+  expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 68 })
+  expect(otherGateways.umbrella).not.toHaveBeenCalled()
+  expect(invictus.create).not.toHaveBeenCalled()
+})
+
+it('falls back to Umbrella before Invictus Pay when Blackcat fails', async () => {
+  blackcat.configured.mockReturnValue(true)
+  blackcat.create.mockRejectedValue(new Error('blackcat down'))
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.umbrella.mockResolvedValue({ id: 'umb-test', status: 'pending', pix: { expirationDate: null } })
   otherGateways.extract.mockReturnValue('umbrella-pix')
@@ -41,21 +56,10 @@ it('sends the customs fee to Umbrella as "Entrega Cooler Personalizado"', async 
   ])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/umbrella')
   expect(await response.json()).toMatchObject({ transactionId: 'umb_umb-test', amount: 68 })
-  expect(blackcat.create).not.toHaveBeenCalled()
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
-it('falls back to Blackcat before Invictus Pay when Umbrella fails', async () => {
-  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
-  otherGateways.umbrella.mockRejectedValue(new Error('umbrella down'))
-  blackcat.configured.mockReturnValue(true)
-  blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
-  const response = await post()
-  expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 68 })
-  expect(invictus.create).not.toHaveBeenCalled()
-})
-
-it('uses Invictus Pay when Umbrella and Blackcat are unavailable', async () => {
+it('uses Invictus Pay when Blackcat and Umbrella are unavailable', async () => {
   const savedKey = process.env.UMBRELLA_API_KEY
   delete process.env.UMBRELLA_API_KEY
   otherGateways.credentials.mockResolvedValue(undefined)
