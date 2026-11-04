@@ -43,7 +43,17 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Umbrella is primary for the customs fee; Blackcat and Invictus Pay stay as fallbacks.
+  // Blackcat is primary for the customs fee; Umbrella and Invictus Pay stay as fallbacks.
+  if (isBlackcatConfigured()) {
+    try {
+      const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
+      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
+      console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
+    } catch {
+      console.error('[blackcat] taxa pix failed')
+    }
+  }
+
   try {
     const credentials = await resolveCredentials('umbrella')
     if (credentials || process.env.UMBRELLA_API_KEY) {
@@ -63,16 +73,6 @@ async function POST(request: Request) {
     }
   } catch {
     console.error('[umbrella] taxa pix failed')
-  }
-
-  if (isBlackcatConfigured()) {
-    try {
-      const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
-      console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
-    } catch {
-      console.error('[blackcat] taxa pix failed')
-    }
   }
 
   // Invictus Pay fallback.
