@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 const state = vi.hoisted(() => ({
   notify: vi.fn(),
-  fetch: vi.fn(async () => ({ ok: true })),
+  fetch: vi.fn(async (_url: string, _init: { body?: string }) => ({ ok: true })),
   changed: [] as unknown,
   row: null as unknown,
 }))
