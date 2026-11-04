@@ -22,3 +22,8 @@ export function validateTrackingForm(name: string, cpf: string): string | undefi
   if (!isValidCpf(cpf)) return 'Informe um CPF válido para consultar seu pedido'
   return undefined
 }
+
+// Buyer data for the post-purchase NF upsell; memory only, like the tracking session.
+let upsell: { name: string; cpf: string } | null = null
+export function setUpsellSession(value: { name: string; cpf: string }) { upsell = value }
+export function getUpsellSession() { return upsell }

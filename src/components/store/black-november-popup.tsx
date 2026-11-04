@@ -4,7 +4,7 @@ import { Check, Copy, X } from 'lucide-react'
 import banner from '@/assets/black-november-popup.webp.asset.json'
 
 const KEY = 'bn-popup-seen'
-const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio', '/taxa-alfandegaria']
+const HIDDEN = ['/admin', '/checkout', '/obrigado', '/nota-fiscal', '/rastreio', '/taxa-alfandegaria']
 
 /** Modal da Black November exibido uma vez por sessão ao abrir a loja. */
 export function BlackNovemberPopup() {

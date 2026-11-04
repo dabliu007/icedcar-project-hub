@@ -2,11 +2,13 @@
 
 import { useState, type FormEvent } from 'react'
 import { Loader2, Lock, PackageCheck, Truck } from 'lucide-react'
-import { CUSTOMS_FEE } from '@/lib/order-lookup'
+import { CUSTOMS_FEE, NF_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
 import { PixPayment, type PixCharge } from '@/components/checkout/pix-payment'
 
-export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) {
+export function CustomsFeePayment({ cpf, name, kind = 'taxa', onPaid }: { cpf: string; name: string; kind?: 'taxa' | 'nf'; onPaid?: () => void }) {
+  const isNf = kind === 'nf'
+  const fee = isNf ? NF_FEE : CUSTOMS_FEE
   const [error, setError] = useState<string | undefined>()
   const [loading, setLoading] = useState(false)
   const [charge, setCharge] = useState<PixCharge | null>(null)
@@ -20,7 +22,7 @@ export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) 
       const response = await fetch('/api/taxa', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cpf, name }),
+        body: JSON.stringify({ cpf, name, kind }),
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error ?? 'Não foi possível gerar o Pix.')
@@ -39,28 +41,27 @@ export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) 
         <PackageCheck className="mx-auto size-10 text-success" aria-hidden="true" />
         <h2 className="mt-4 text-xl font-bold">Pagamento confirmado!</h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Sua taxa foi paga e a encomenda foi liberada na alfândega. O pedido será despachado para seguir viagem e ser
-          entregue no seu endereço.
+          {isNf ? 'Sua nota fiscal de importação foi emitida e o seu pedido foi liberado para envio imediato.' : 'Sua taxa foi paga e a encomenda foi liberada na alfândega. O pedido será despachado para seguir viagem e ser entregue no seu endereço.'}
         </p>
       </div>
     )
   }
 
   if (charge) {
-    return <PixPayment charge={charge} onPaid={() => setPaid(true)} />
+    return <PixPayment charge={charge} onPaid={() => { setPaid(true); onPaid?.() }} />
   }
 
   return (
     <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Taxa de liberação alfandegária</p>
-          <p className="mt-2 text-3xl font-bold">{formatBRL(CUSTOMS_FEE)}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{isNf ? 'Taxa de emissão da NF de importação' : 'Taxa de liberação alfandegária'}</p>
+          <p className="mt-2 text-3xl font-bold">{formatBRL(fee)}</p>
         </div>
         <Truck className="size-6 shrink-0 text-cta" aria-hidden="true" />
       </div>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        Pague a taxa via Pix para liberar sua encomenda na alfândega e ela seguir viagem até você.
+        {isNf ? 'Pague a taxa via Pix para liberar o envio imediato do seu pedido.' : 'Pague a taxa via Pix para liberar sua encomenda na alfândega e ela seguir viagem até você.'}
       </p>
       <p className="mt-3 rounded-lg bg-success/10 p-3 text-sm font-semibold text-success">
         Após o pagamento em até 48h úteis o produto é entregue ao destinatário final.
@@ -78,7 +79,7 @@ export function CustomsFeePayment({ cpf, name }: { cpf: string; name: string }) 
           className="flex h-14 w-full items-center justify-center gap-2 rounded-lg bg-cta text-sm font-bold uppercase text-white transition-colors hover:bg-cta-hover disabled:opacity-70"
         >
           {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
-          {loading ? 'Gerando Pix...' : 'Pagar tarifa de liberação'}
+          {loading ? 'Gerando Pix...' : isNf ? 'Pagar taxa da nota fiscal' : 'Pagar tarifa de liberação'}
         </button>
       </form>
     </div>

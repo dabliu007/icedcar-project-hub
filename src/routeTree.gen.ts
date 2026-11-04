@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CategoriasRouteImport } from './routes/categorias'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as NotaFiscalRouteImport } from './routes/nota-fiscal'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
@@ -74,6 +75,11 @@ const CategoriasRoute = CategoriasRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotaFiscalRoute = NotaFiscalRouteImport.update({
+  id: '/nota-fiscal',
+  path: '/nota-fiscal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -279,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/categorias': typeof CategoriasRoute
   '/checkout': typeof CheckoutRoute
+  '/nota-fiscal': typeof NotaFiscalRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
@@ -322,6 +329,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/categorias': typeof CategoriasRoute
   '/checkout': typeof CheckoutRoute
+  '/nota-fiscal': typeof NotaFiscalRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
@@ -366,6 +374,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/categorias': typeof CategoriasRoute
   '/checkout': typeof CheckoutRoute
+  '/nota-fiscal': typeof NotaFiscalRoute
   '/obrigado': typeof ObrigadoRoute
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
@@ -411,6 +420,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/categorias'
     | '/checkout'
+    | '/nota-fiscal'
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
@@ -454,6 +464,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/categorias'
     | '/checkout'
+    | '/nota-fiscal'
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
@@ -497,6 +508,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/categorias'
     | '/checkout'
+    | '/nota-fiscal'
     | '/obrigado'
     | '/personalizar'
     | '/rastreio'
@@ -542,6 +554,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CategoriasRoute: typeof CategoriasRoute
   CheckoutRoute: typeof CheckoutRoute
+  NotaFiscalRoute: typeof NotaFiscalRoute
   ObrigadoRoute: typeof ObrigadoRoute
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
@@ -605,6 +618,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nota-fiscal': {
+      id: '/nota-fiscal'
+      path: '/nota-fiscal'
+      fullPath: '/nota-fiscal'
+      preLoaderRoute: typeof NotaFiscalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -924,6 +944,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CategoriasRoute: CategoriasRoute,
   CheckoutRoute: CheckoutRoute,
+  NotaFiscalRoute: NotaFiscalRoute,
   ObrigadoRoute: ObrigadoRoute,
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,

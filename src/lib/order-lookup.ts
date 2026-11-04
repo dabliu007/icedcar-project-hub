@@ -5,6 +5,8 @@ export type OrderLookupResult = {
 }
 
 export const CUSTOMS_FEE = 98
+// Post-purchase upsell: NF import issuance fee shown on /nota-fiscal.
+export const NF_FEE = 74
 
 export const CUSTOMS_STATUS = 'Aguardando Pagamento Alfandegário'
 

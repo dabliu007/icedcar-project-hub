@@ -1,4 +1,5 @@
 'use client'
+import { setUpsellSession } from '@/lib/tracking-session'
 
 import { useNavigate } from '@tanstack/react-router'
 import { BACK_REDIRECT_PRICE, pixDiscount } from '@/lib/pricing'
@@ -140,8 +141,9 @@ export function CheckoutFlow() {
     setConfirmed(true)
     setPixCharge(null)
     clear()
+    setUpsellSession({ name: info.name, cpf: info.cpf })
     void navigate({
-      to: '/obrigado',
+      to: '/nota-fiscal',
       search: {
         pedido: number,
         nome: info.name,
