@@ -56,10 +56,13 @@ it('falls back to Blackcat before Invictus Pay when Umbrella fails', async () =>
 })
 
 it('uses Invictus Pay when Umbrella and Blackcat are unavailable', async () => {
+  const savedKey = process.env.UMBRELLA_API_KEY
+  delete process.env.UMBRELLA_API_KEY
   otherGateways.credentials.mockResolvedValue(undefined)
   invictus.configured.mockReturnValue(true)
   invictus.create.mockResolvedValue({ id: 'inv-test', status: 'pending', pixCode: 'invictus-pix', expiresAt: null })
   const response = await post()
+  process.env.UMBRELLA_API_KEY = savedKey
   expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 98 })
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(blackcat.create).not.toHaveBeenCalled()
