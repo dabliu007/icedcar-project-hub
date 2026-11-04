@@ -7,7 +7,7 @@ import { getUpsellSession } from '@/lib/tracking-session'
 import { NF_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
 
-type Search = { pedido?: string; nome?: string; email?: string; valor?: string; entrega?: string }
+type Search = { pedido: string | undefined; nome: string | undefined; email: string | undefined; valor: string | undefined; entrega: string | undefined }
 const str = (v: unknown) => (typeof v === 'string' ? v : undefined)
 const title = 'Nota fiscal de importação | IcedCar'
 const description = 'Pague a taxa de emissão da nota fiscal de importação para liberar o envio imediato do seu IcedCar.'
