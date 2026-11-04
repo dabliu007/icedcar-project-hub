@@ -4,7 +4,7 @@ export type OrderLookupResult = {
   status: string
 }
 
-export const CUSTOMS_FEE = 98
+export const CUSTOMS_FEE = 68
 // Post-purchase upsell: NF import issuance fee shown on /nota-fiscal.
 export const NF_FEE = 74
 
