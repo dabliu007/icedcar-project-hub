@@ -43,7 +43,25 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Blackcat is primary for the customs fee; Umbrella and Invictus Pay stay as fallbacks.
+  // Invictus Pay is primary for the customs fee; Blackcat and Umbrella stay as fallbacks.
+  if (isInvictusConfigured()) {
+    try {
+      const tx = await createInvictusPix({
+        amountCents: toCents(amount),
+        customer: { name, email, phone, cpf },
+        items: [{ ...item, externalRef: 'taxa' }],
+        postbackUrl: `${origin}/api/webhooks/invictus`,
+      })
+      if (tx.pixCode) {
+        await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
+        return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
+      }
+      console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
+    } catch (error) {
+      console.error('[invictus] taxa pix failed', error)
+    }
+  }
+
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
@@ -73,25 +91,6 @@ async function POST(request: Request) {
     }
   } catch {
     console.error('[umbrella] taxa pix failed')
-  }
-
-  // Invictus Pay fallback.
-  if (isInvictusConfigured()) {
-    try {
-      const tx = await createInvictusPix({
-        amountCents: toCents(amount),
-        customer: { name, email, phone, cpf },
-        items: [{ ...item, externalRef: 'taxa' }],
-        postbackUrl: `${origin}/api/webhooks/invictus`,
-      })
-      if (tx.pixCode) {
-        await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
-        return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
-      }
-      console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
-    } catch (error) {
-      console.error('[invictus] taxa pix failed', error)
-    }
   }
 
   return Response.json({ error: 'Não foi possível gerar o Pix agora. Tente novamente.' }, { status: 502 })

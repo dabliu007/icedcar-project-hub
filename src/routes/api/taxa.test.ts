@@ -7,7 +7,8 @@ vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: otherGatew
 vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy }))
 vi.mock('@/lib/umbrella', () => ({ createPixTransaction: otherGateways.umbrella }))
 vi.mock('@/lib/assetpay', () => ({ createAssetPayPix: otherGateways.assetpay }))
-vi.mock('@/lib/blackcat', () => ({ createBlackcatPix: vi.fn(), isBlackcatConfigured: () => false }))
+const blackcat = vi.hoisted(() => ({ create: vi.fn(), configured: vi.fn(() => false) }))
+vi.mock('@/lib/blackcat', () => ({ createBlackcatPix: blackcat.create, isBlackcatConfigured: () => blackcat.configured() }))
 vi.mock('@/lib/invictus', () => ({
   createInvictusPix: invictus.create,
   isInvictusConfigured: () => true,
@@ -47,4 +48,12 @@ it('keeps customs payments on Invictus Pay regardless of the main-product gatewa
   expect(otherGateways.codefy).not.toHaveBeenCalled()
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(otherGateways.assetpay).not.toHaveBeenCalled()
+})
+it('sends the customs fee to Invictus Pay before Blackcat', async () => {
+  blackcat.configured.mockReturnValue(true)
+  blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
+  invictus.create.mockResolvedValue({ id: 'inv-first', status: 'pending', pixCode: 'invictus-pix', expiresAt: null })
+  const response = await post()
+  expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-first', amount: 98 })
+  expect(blackcat.create).not.toHaveBeenCalled()
 })
