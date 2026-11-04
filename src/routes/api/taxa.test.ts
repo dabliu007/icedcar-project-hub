@@ -49,11 +49,11 @@ it('keeps customs payments on Invictus Pay regardless of the main-product gatewa
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(otherGateways.assetpay).not.toHaveBeenCalled()
 })
-it('sends the customs fee to Invictus Pay before Blackcat', async () => {
+it('sends the customs fee to Blackcat before Invictus Pay', async () => {
   blackcat.configured.mockReturnValue(true)
   blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
   invictus.create.mockResolvedValue({ id: 'inv-first', status: 'pending', pixCode: 'invictus-pix', expiresAt: null })
   const response = await post()
-  expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-first', amount: 98 })
-  expect(blackcat.create).not.toHaveBeenCalled()
+  expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 98 })
+  expect(invictus.create).not.toHaveBeenCalled()
 })
