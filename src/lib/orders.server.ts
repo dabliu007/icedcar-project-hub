@@ -20,10 +20,3 @@ export async function updateStorePayment(id: string, status: string, paid: boole
     }
   }
 }
-const PUSHCUT_URL = 'https://api.pushcut.io/Q55plQFuQOwtrkMVnP75n/notifications/CLT%20-%20Castro'
-async function notifyPushcut(amount: number, taxa: boolean) {
-  const valor = amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-  try {
-    await fetch(PUSHCUT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Venda Aprovada! 🔥', text: `Valor: ${valor}${taxa ? ' (Taxa alfandegária)' : ''}` }) })
-  } catch { console.error('[pushcut] notification failed') }
-}
