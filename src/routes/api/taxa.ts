@@ -3,6 +3,8 @@ import { isValidCpf } from '@/lib/checkout'
 import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
+import { createPixTransaction, extractPixCode } from '@/lib/umbrella'
+import { resolveCredentials } from '@/lib/gateway-settings.server'
 
 async function record(transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
   try {
@@ -32,7 +34,7 @@ async function POST(request: Request) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
 
-  if (!isBlackcatConfigured() && !isInvictusConfigured()) {
+  if (!process.env.UMBRELLA_API_KEY && !isBlackcatConfigured() && !isInvictusConfigured()) {
     return Response.json({ error: 'Pagamento indisponível no momento' }, { status: 500 })
   }
 
@@ -41,7 +43,28 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Blackcat is primary for the customs fee; Invictus Pay stays as the fallback.
+  // Umbrella is primary for the customs fee; Blackcat and Invictus Pay stay as fallbacks.
+  try {
+    const credentials = await resolveCredentials('umbrella')
+    if (credentials || process.env.UMBRELLA_API_KEY) {
+      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
+      const tx = await createPixTransaction({
+        amountCents: toCents(amount),
+        shippingFeeCents: 0,
+        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', streetNumber: '100', complement: '', zipCode: '74980970', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO' } },
+        items: [{ ...item, externalRef: 'taxa' }],
+        postbackUrl: `${origin}/api/webhooks/umbrella`,
+        ip,
+        orderRef,
+      }, credentials)
+      const pixCode = extractPixCode(tx)
+      if (pixCode) { await record(`umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
+      console.error('[umbrella] taxa transaction without pix code', tx.id, tx.status)
+    }
+  } catch {
+    console.error('[umbrella] taxa pix failed')
+  }
+
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
