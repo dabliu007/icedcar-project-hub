@@ -1,15 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { isValidCpf } from '@/lib/checkout'
-import { CUSTOMS_FEE } from '@/lib/order-lookup'
+import { CUSTOMS_FEE, NF_FEE } from '@/lib/order-lookup'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
 import { createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { resolveCredentials } from '@/lib/gateway-settings.server'
 
-async function record(transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
+async function record(label: string, transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
   try {
     const { saveStoreOrder } = await import('@/lib/orders.server')
-    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, pix_code: pixCode, items: [{ title: 'Taxa alfandegária', price: amount, quantity: 1 }] })
+    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, pix_code: pixCode, items: [{ title: label, price: amount, quantity: 1 }] })
   } catch { console.error('[taxa] order persistence failed') }
 }
 
@@ -38,8 +38,10 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento' }, { status: 500 })
   }
 
-  const amount = CUSTOMS_FEE
-  const orderRef = `TX${Date.now().toString(36).toUpperCase()}`
+  const isNf = body.kind === 'nf'
+  const amount = isNf ? NF_FEE : CUSTOMS_FEE
+  const label = isNf ? 'Taxa de emissão NF de importação' : 'Taxa alfandegária'
+  const orderRef = `${isNf ? 'NF' : 'TX'}${Date.now().toString(36).toUpperCase()}`
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
@@ -58,7 +60,7 @@ async function POST(request: Request) {
         orderRef,
       }, credentials)
       const pixCode = extractPixCode(tx)
-      if (pixCode) { await record(`umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
+      if (pixCode) { await record(label, `umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
       console.error('[umbrella] taxa transaction without pix code', tx.id, tx.status)
     }
   } catch {
@@ -68,7 +70,7 @@ async function POST(request: Request) {
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) { await record(`bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
+      if (tx.pixCode) { await record(label, `bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
       console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
     } catch {
       console.error('[blackcat] taxa pix failed')
@@ -84,7 +86,7 @@ async function POST(request: Request) {
         postbackUrl: `${origin}/api/webhooks/invictus`,
       })
       if (tx.pixCode) {
-        await record(`inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
+        await record(label, `inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
         return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
       }
       console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)

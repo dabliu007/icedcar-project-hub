@@ -1,3 +1,4 @@
+import { setUpsellSession } from '@/lib/tracking-session'
 'use client'
 
 import { useNavigate } from '@tanstack/react-router'
@@ -140,8 +141,9 @@ export function CheckoutFlow() {
     setConfirmed(true)
     setPixCharge(null)
     clear()
+    setUpsellSession({ name: info.name, cpf: info.cpf })
     void navigate({
-      to: '/obrigado',
+      to: '/nota-fiscal',
       search: {
         pedido: number,
         nome: info.name,
