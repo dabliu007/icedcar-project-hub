@@ -37,10 +37,10 @@ it('sends the customs fee to Umbrella as "Entrega Cooler Personalizado"', async 
   expect(response.status).toBe(200)
   const [payload] = otherGateways.umbrella.mock.calls[0]
   expect(payload.items).toEqual([
-    { title: 'Entrega Cooler Personalizado', unitPriceCents: 9800, quantity: 1, externalRef: 'taxa' },
+    { title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1, externalRef: 'taxa' },
   ])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/umbrella')
-  expect(await response.json()).toMatchObject({ transactionId: 'umb_umb-test', amount: 98 })
+  expect(await response.json()).toMatchObject({ transactionId: 'umb_umb-test', amount: 68 })
   expect(blackcat.create).not.toHaveBeenCalled()
   expect(invictus.create).not.toHaveBeenCalled()
 })
@@ -51,7 +51,7 @@ it('falls back to Blackcat before Invictus Pay when Umbrella fails', async () =>
   blackcat.configured.mockReturnValue(true)
   blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
   const response = await post()
-  expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 98 })
+  expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 68 })
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
@@ -63,7 +63,7 @@ it('uses Invictus Pay when Umbrella and Blackcat are unavailable', async () => {
   invictus.create.mockResolvedValue({ id: 'inv-test', status: 'pending', pixCode: 'invictus-pix', expiresAt: null })
   const response = await post()
   process.env.UMBRELLA_API_KEY = savedKey
-  expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 98 })
+  expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 68 })
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(blackcat.create).not.toHaveBeenCalled()
 })
