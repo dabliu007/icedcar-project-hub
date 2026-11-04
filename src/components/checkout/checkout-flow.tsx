@@ -1,5 +1,5 @@
-import { setUpsellSession } from '@/lib/tracking-session'
 'use client'
+import { setUpsellSession } from '@/lib/tracking-session'
 
 import { useNavigate } from '@tanstack/react-router'
 import { BACK_REDIRECT_PRICE, pixDiscount } from '@/lib/pricing'
