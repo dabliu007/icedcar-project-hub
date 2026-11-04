@@ -1,0 +1,1 @@
+delete from public.store_orders where transaction_id in ('bkc_TRX1793834947430S1Y8OK','bkc_TRX1793834951749JR60X');
