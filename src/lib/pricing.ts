@@ -29,8 +29,8 @@ export type Pricing = {
 
 /** Preço igual para todas as origens; referências riscadas preservadas. */
 export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
-  tiktok: { price: 97, compareAt: 319.9 },
-  default: { price: 97, compareAt: 319.9 },
+  tiktok: { price: 97, compareAt: 174.9 },
+  default: { price: 97, compareAt: 174.9 },
 }
 
 /** Preço da oferta de saída (back redirect) do checkout. */

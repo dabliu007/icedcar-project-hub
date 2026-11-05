@@ -13,15 +13,15 @@ describe('current product pricing', () => {
     expect(BACK_REDIRECT_PRICE).toBe(88)
   })
 
-  it('shows the R$ 319,90 reference price for every origin', () => {
+  it('shows the R$ 174,90 reference price for every origin', () => {
     for (const origin of [undefined, 'tiktok']) {
-      expect(getPricing(origin).compareAt).toBe(319.9)
+      expect(getPricing(origin).compareAt).toBe(174.9)
     }
-    expect(COMPARE_AT).toBe(319.9)
+    expect(COMPARE_AT).toBe(174.9)
   })
 
-  it('shows 70% OFF, the real discount of R$ 97,00 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(70)
+  it('shows 45% OFF, the real discount of R$ 97,00 over R$ 174,90', () => {
+    expect(DISCOUNT_PERCENT).toBe(45)
   })
 
   it('accepts only R$ 97,00 and the R$ 88,00 exit offer, rejecting previous prices', () => {
