@@ -98,7 +98,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           </span>
           <Image src="/payments/pix.svg" alt="" width={24} height={24} className="size-6 shrink-0" />
           <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
-            Pix <span className="ml-1 rounded bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">38% OFF</span>
+            Pix <span className="ml-1 rounded bg-success/10 px-1.5 py-0.5 text-xs font-bold text-success">17% OFF</span>
           </span>
           <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
         </div>

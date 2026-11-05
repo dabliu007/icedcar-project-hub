@@ -1,6 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
-import { getRequest } from '@tanstack/react-start/server'
 import { isAdminIdentity, isAdminPreviewHost, isAdminLinkKey, ADMIN_KEY_HEADER } from './admin-access'
 import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
@@ -9,6 +8,8 @@ import { getCarPage } from './car-pages'
 
 type Ctx = { supabase: any; userId: string }
 async function assertAdmin(context: Ctx) {
+  // Só no servidor: manter o import estático daqui quebraria o pacote do navegador.
+  const { getRequest } = await import('@tanstack/react-start/server')
   const request = getRequest()
   if (!isAdminPreviewHost(new URL(request.url).hostname) && !(await isAdminLinkKey(request.headers.get(ADMIN_KEY_HEADER)))) throw new Error('Painel disponível somente na prévia do Lovable.')
   const { data: identity, error: identityError } = await context.supabase.auth.getUser()

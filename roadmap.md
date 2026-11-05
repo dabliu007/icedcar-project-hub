@@ -104,3 +104,7 @@
 - [x] Tirar o card branco do hero da home (preço, "+600 clientes", itens com ✓, botão laranja e selos); o hero ficou com selo, título, texto e a nota 4,9 · 661 avaliações.
 - [x] No "Escolha seu kit e economize", mostrar o valor original riscado acima do valor com desconto em cada opção (1 un ~~R$ 319,90~~ R$ 197,90; 2 un ~~R$ 639,80~~ R$ 369,90; 3 un ~~R$ 959,70~~ R$ 529,90), mantendo o selo de % OFF.
 - [x] Mover a seção de kits para a coluna direita do hero no computador (preenche o vazio que ficou) e manter abaixo da foto no celular; 86 testes passam, build OK.
+
+# Preço em R$ 267,00
+- [x] Set the cooler to R$ 267,00 (reference R$ 319,90), raise the exit offer to R$ 199,00 and show the real 17% OFF everywhere; 112 tests pass, build OK, home/model/checkout/Pix badge/coupon (R$ 240,00) verified in the preview.
+- [x] Unstick the checkout, which was frozen on "Carregando seu carrinho…": a static `@tanstack/react-start/server` import in the admin functions broke the browser bundle; now loaded inside the handler. Checkout and admin panel verified signed in.
