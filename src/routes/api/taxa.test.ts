@@ -4,7 +4,7 @@ vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (config: unkno
 const invictus = vi.hoisted(() => ({ create: vi.fn(), configured: vi.fn(() => false) }))
 const otherGateways = vi.hoisted(() => ({ priority: vi.fn(), codefy: vi.fn(), umbrella: vi.fn(), assetpay: vi.fn(), credentials: vi.fn(), extract: vi.fn() }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: otherGateways.priority, resolveCredentials: otherGateways.credentials }))
-vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy }))
+vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy, isCodefyConfigured: () => otherGateways.codefyConfigured() }))
 vi.mock('@/lib/umbrella', () => ({ createPixTransaction: otherGateways.umbrella, extractPixCode: otherGateways.extract }))
 vi.mock('@/lib/assetpay', () => ({ createAssetPayPix: otherGateways.assetpay }))
 const blackcat = vi.hoisted(() => ({ create: vi.fn(), configured: vi.fn(() => false) }))
@@ -29,7 +29,26 @@ const post = async () => {
   })
 }
 
-it('sends the customs fee to Blackcat as "Entrega Cooler Personalizado"', async () => {
+it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', async () => {
+  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
+  otherGateways.codefy.mockResolvedValue({ id: 'cfy-test', status: 'pending', pix_code: 'codefy-pix', expires_at: null })
+  const response = await post()
+  expect(response.status).toBe(200)
+  const [payload] = otherGateways.codefy.mock.calls[0]
+  expect(payload.amount).toBe(68)
+  expect(payload.description).toBe('Entrega Cooler Personalizado')
+  expect(payload.callbackUrl).toBe('https://www.icecar.com.br/api/webhooks/codefy')
+  expect(await response.json()).toMatchObject({ transactionId: 'cfy_cfy-test', amount: 68 })
+  expect(blackcat.create).not.toHaveBeenCalled()
+  expect(otherGateways.umbrella).not.toHaveBeenCalled()
+  expect(invictus.create).not.toHaveBeenCalled()
+})
+
+it('falls back to Blackcat when Codefy fails', async () => {
+  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
+  otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
   blackcat.create.mockResolvedValue({ id: 'bkc-test', status: 'pending', pixCode: 'blackcat-pix', expiresAt: null })
   const response = await post()
@@ -42,10 +61,12 @@ it('sends the customs fee to Blackcat as "Entrega Cooler Personalizado"', async 
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
-it('falls back to Umbrella before Invictus Pay when Blackcat fails', async () => {
+it('falls back to Umbrella before Invictus Pay when Codefy and Blackcat fail', async () => {
+  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
+  otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
   blackcat.create.mockRejectedValue(new Error('blackcat down'))
-  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.umbrella.mockResolvedValue({ id: 'umb-test', status: 'pending', pix: { expirationDate: null } })
   otherGateways.extract.mockReturnValue('umbrella-pix')
   const response = await post()
@@ -59,7 +80,8 @@ it('falls back to Umbrella before Invictus Pay when Blackcat fails', async () =>
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
-it('uses Invictus Pay when Blackcat and Umbrella are unavailable', async () => {
+it('uses Invictus Pay when Codefy, Blackcat and Umbrella are unavailable', async () => {
+  otherGateways.codefyConfigured = vi.fn(() => false)
   const savedKey = process.env.UMBRELLA_API_KEY
   delete process.env.UMBRELLA_API_KEY
   otherGateways.credentials.mockResolvedValue(undefined)

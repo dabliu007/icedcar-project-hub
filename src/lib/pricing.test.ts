@@ -21,7 +21,7 @@ describe('current product pricing', () => {
   })
 
   it('shows 54% OFF, the real discount of R$ 147,00 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(17)
+    expect(DISCOUNT_PERCENT).toBe(54)
   })
 
   it('accepts only R$ 147,00 and the R$ 199,00 exit offer, rejecting previous prices', () => {
@@ -39,8 +39,8 @@ describe('unidades à venda', () => {
   })
   it('1 unidade custa R$ 147,00', () => expect(kitTotal(1)).toBe(147))
   it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
-    expect(kitTotal(2)).toBe(534)
-    expect(kitTotal(3)).toBe(801)
+    expect(kitTotal(2)).toBe(294)
+    expect(kitTotal(3)).toBe(441)
   })
   it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
@@ -48,8 +48,8 @@ describe('unidades à venda', () => {
 })
 
 describe('preço por unidade no carrinho', () => {
-  it('a oferta de R$ 199,00 só vale para 1 cooler', () => {
-    expect(mainUnitPrices(1, 199)).toEqual([199])
+  it('a oferta de R$ 199,00 só vale para 1 cooler e nunca acima do preço cheio', () => {
+    expect(mainUnitPrices(1, 199)).toEqual([147])
     expect(mainUnitPrices(2, 199)).toEqual([147, 147])
     expect(mainUnitPrices(3, 199)).toEqual([147, 147, 147])
   })
