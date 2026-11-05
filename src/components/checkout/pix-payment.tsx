@@ -192,9 +192,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
       <div className="flex gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
         <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-foreground">Pagamento protegido · PAGAR ME</p>
+          <p className="text-sm font-bold text-foreground">Pagamento protegido · INTERMEDIADORA DE PAGAMENTOS</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            A PAGAR ME é responsável por intermediar e proteger o comprador: seu pagamento fica retido até a entrega do produto. Esse é o nome que aparece no app do seu banco.
+            A INTERMEDIADORA DE PAGAMENTOS é responsável por intermediar e proteger o comprador: seu pagamento fica retido até a entrega do produto. 
           </p>
         </div>
       </div>
