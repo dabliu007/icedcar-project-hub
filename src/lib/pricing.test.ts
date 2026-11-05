@@ -26,7 +26,7 @@ describe('current product pricing', () => {
 
   it('accepts only R$ 147,00 and the R$ 199,00 exit offer, rejecting previous prices', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([147, 199])
-    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 199.9, 279.9, 297, 197.9, 197, 169, 147, 127]) {
+    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 199.9, 279.9, 297, 197.9, 197, 169, 127]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
