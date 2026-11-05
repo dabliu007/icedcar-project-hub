@@ -46,7 +46,28 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Codefy is primary for the customs/NF fees; Blackcat, Umbrella and Invictus Pay stay as fallbacks.
+  // Umbrella is primary for the customs/NF fees; Codefy, Blackcat and Invictus Pay stay as fallbacks.
+  try {
+    const credentials = await resolveCredentials('umbrella')
+    if (credentials || process.env.UMBRELLA_API_KEY) {
+      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
+      const tx = await createPixTransaction({
+        amountCents: toCents(amount),
+        shippingFeeCents: 0,
+        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', streetNumber: '100', complement: '', zipCode: '74980970', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO' } },
+        items: [{ ...item, externalRef: 'taxa' }],
+        postbackUrl: `${origin}/api/webhooks/umbrella`,
+        ip,
+        orderRef,
+      }, credentials)
+      const pixCode = extractPixCode(tx)
+      if (pixCode) { await record(label, `umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
+      console.error('[umbrella] taxa transaction without pix code', tx.id, tx.status)
+    }
+  } catch {
+    console.error('[umbrella] taxa pix failed')
+  }
+
   try {
     const credentials = await resolveCredentials('codefy')
     if (credentials || isCodefyConfigured()) {
@@ -73,27 +94,6 @@ async function POST(request: Request) {
     } catch {
       console.error('[blackcat] taxa pix failed')
     }
-  }
-
-  try {
-    const credentials = await resolveCredentials('umbrella')
-    if (credentials || process.env.UMBRELLA_API_KEY) {
-      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1'
-      const tx = await createPixTransaction({
-        amountCents: toCents(amount),
-        shippingFeeCents: 0,
-        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', streetNumber: '100', complement: '', zipCode: '74980970', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO' } },
-        items: [{ ...item, externalRef: 'taxa' }],
-        postbackUrl: `${origin}/api/webhooks/umbrella`,
-        ip,
-        orderRef,
-      }, credentials)
-      const pixCode = extractPixCode(tx)
-      if (pixCode) { await record(label, `umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
-      console.error('[umbrella] taxa transaction without pix code', tx.id, tx.status)
-    }
-  } catch {
-    console.error('[umbrella] taxa pix failed')
   }
 
   if (isInvictusConfigured()) {
