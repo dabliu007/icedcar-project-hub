@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (config: unknown) => config }))
 const invictus = vi.hoisted(() => ({ create: vi.fn(), configured: vi.fn(() => false) }))
-const otherGateways = vi.hoisted(() => ({ priority: vi.fn(), codefy: vi.fn(), umbrella: vi.fn(), assetpay: vi.fn(), credentials: vi.fn(), extract: vi.fn() }))
+const otherGateways = vi.hoisted(() => ({ priority: vi.fn(), codefy: vi.fn(), umbrella: vi.fn(), assetpay: vi.fn(), credentials: vi.fn(), extract: vi.fn(), codefyConfigured: vi.fn(() => false) }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: otherGateways.priority, resolveCredentials: otherGateways.credentials }))
 vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy, isCodefyConfigured: () => otherGateways.codefyConfigured() }))
 vi.mock('@/lib/umbrella', () => ({ createPixTransaction: otherGateways.umbrella, extractPixCode: otherGateways.extract }))
@@ -30,7 +30,7 @@ const post = async () => {
 }
 
 it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', async () => {
-  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.codefyConfigured.mockReturnValue(true)
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockResolvedValue({ id: 'cfy-test', status: 'pending', pix_code: 'codefy-pix', expires_at: null })
   const response = await post()
@@ -46,7 +46,7 @@ it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', as
 })
 
 it('falls back to Blackcat when Codefy fails', async () => {
-  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.codefyConfigured.mockReturnValue(true)
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
@@ -62,7 +62,7 @@ it('falls back to Blackcat when Codefy fails', async () => {
 })
 
 it('falls back to Umbrella before Invictus Pay when Codefy and Blackcat fail', async () => {
-  otherGateways.codefyConfigured = vi.fn(() => true)
+  otherGateways.codefyConfigured.mockReturnValue(true)
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
@@ -81,7 +81,7 @@ it('falls back to Umbrella before Invictus Pay when Codefy and Blackcat fail', a
 })
 
 it('uses Invictus Pay when Codefy, Blackcat and Umbrella are unavailable', async () => {
-  otherGateways.codefyConfigured = vi.fn(() => false)
+  otherGateways.codefyConfigured.mockReturnValue(false)
   const savedKey = process.env.UMBRELLA_API_KEY
   delete process.env.UMBRELLA_API_KEY
   otherGateways.credentials.mockResolvedValue(undefined)
