@@ -46,7 +46,24 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Umbrella is primary for the customs/NF fees; Codefy, Blackcat and Invictus Pay stay as fallbacks.
+  // Codefy is primary for the customs/NF fees; Umbrella, Blackcat and Invictus Pay stay as fallbacks.
+  try {
+    const credentials = await resolveCredentials('codefy')
+    if (credentials || isCodefyConfigured()) {
+      const tx = await createCodefyPix({
+        amount,
+        description: 'Entrega Cooler Personalizado',
+        originUrl: origin,
+        externalId: orderRef,
+        callbackUrl: `${origin}/api/webhooks/codefy`,
+        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', number: '100', complement: '', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO', zip: '74980970' } },
+      }, credentials)
+      if (tx.pix_code) { await record(label, `cfy_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pix_code); return Response.json({ transactionId: `cfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pix_code, expiresAt: tx.expires_at ?? null }) }
+      console.error('[codefy] taxa transaction without pix code', tx.id, tx.status)
+    }
+  } catch {
+    console.error('[codefy] taxa pix failed')
+  }
   try {
     const credentials = await resolveCredentials('umbrella')
     if (credentials || process.env.UMBRELLA_API_KEY) {
@@ -68,23 +85,6 @@ async function POST(request: Request) {
     console.error('[umbrella] taxa pix failed')
   }
 
-  try {
-    const credentials = await resolveCredentials('codefy')
-    if (credentials || isCodefyConfigured()) {
-      const tx = await createCodefyPix({
-        amount,
-        description: 'Entrega Cooler Personalizado',
-        originUrl: origin,
-        externalId: orderRef,
-        callbackUrl: `${origin}/api/webhooks/codefy`,
-        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', number: '100', complement: '', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO', zip: '74980970' } },
-      }, credentials)
-      if (tx.pix_code) { await record(label, `cfy_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pix_code); return Response.json({ transactionId: `cfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pix_code, expiresAt: tx.expires_at ?? null }) }
-      console.error('[codefy] taxa transaction without pix code', tx.id, tx.status)
-    }
-  } catch {
-    console.error('[codefy] taxa pix failed')
-  }
 
   if (isBlackcatConfigured()) {
     try {
