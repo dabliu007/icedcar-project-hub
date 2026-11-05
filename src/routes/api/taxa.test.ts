@@ -93,7 +93,7 @@ it('uses Invictus Pay when Codefy, Blackcat and Umbrella are unavailable', async
   const response = await post()
   process.env.UMBRELLA_API_KEY = savedKey
   expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 68 })
-  expect(otherGateways.umbrella).toHaveBeenCalledTimes(1)
+  expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(blackcat.create).not.toHaveBeenCalled()
 })
 
