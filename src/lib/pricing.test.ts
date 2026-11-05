@@ -43,7 +43,7 @@ describe('unidades à venda', () => {
     expect(kitTotal(3)).toBe(299.7)
   })
   it('preços por unidade somam exatamente o total', () => {
-    for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 99.9)).toBe(Math.round(kitTotal(n) * 99.9))
+    for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
   })
 })
 
