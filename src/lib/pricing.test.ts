@@ -10,7 +10,7 @@ describe('current product pricing', () => {
   })
 
   it('offers R$ 88,00 for one unit on the exit offer', () => {
-    expect(BACK_REDIRECT_PRICE).toBe(130)
+    expect(BACK_REDIRECT_PRICE).toBe(88)
   })
 
   it('shows the R$ 319,90 reference price for every origin', () => {
