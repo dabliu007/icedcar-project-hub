@@ -47,7 +47,7 @@ it('greets the lead by first name only in the cart recovery message', () => {
     '\n' +
     'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳\n' +
     '\n' +
-    'Finalize agora e garanta 45% OFF + a placa com seu nome de BRINDE. ✅\n' +
+    'Finalize agora e garanta 38% OFF + a placa com seu nome de BRINDE. ✅\n' +
     '\n' +
     'Atenciosamente,\n' +
     'Iced Car Brasil'
