@@ -29,8 +29,9 @@ const post = async () => {
   })
 }
 
-it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', async () => {
+it('sends the customs fee to Codefy when Umbrella fails as "Entrega Cooler Personalizado"', async () => {
   otherGateways.codefyConfigured.mockReturnValue(true)
+  otherGateways.umbrella.mockRejectedValue(new Error('umbrella down'))
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockResolvedValue({ id: 'cfy-test', status: 'pending', pix_code: 'codefy-pix', expires_at: null })
   const response = await post()
@@ -41,12 +42,13 @@ it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', as
   expect(payload.callbackUrl).toBe('https://www.icecar.com.br/api/webhooks/codefy')
   expect(await response.json()).toMatchObject({ transactionId: 'cfy_cfy-test', amount: 68 })
   expect(blackcat.create).not.toHaveBeenCalled()
-  expect(otherGateways.umbrella).not.toHaveBeenCalled()
+  expect(otherGateways.umbrella).toHaveBeenCalledTimes(1)
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
 it('falls back to Blackcat when Codefy fails', async () => {
   otherGateways.codefyConfigured.mockReturnValue(true)
+  otherGateways.umbrella.mockRejectedValue(new Error('umbrella down'))
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
@@ -57,12 +59,13 @@ it('falls back to Blackcat when Codefy fails', async () => {
   expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1 }])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/blackcat')
   expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 68 })
-  expect(otherGateways.umbrella).not.toHaveBeenCalled()
+  expect(otherGateways.umbrella).toHaveBeenCalledTimes(1)
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
 it('falls back to Umbrella before Invictus Pay when Codefy and Blackcat fail', async () => {
   otherGateways.codefyConfigured.mockReturnValue(true)
+  otherGateways.umbrella.mockRejectedValue(new Error('umbrella down'))
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
   otherGateways.codefy.mockRejectedValue(new Error('codefy down'))
   blackcat.configured.mockReturnValue(true)
@@ -90,6 +93,15 @@ it('uses Invictus Pay when Codefy, Blackcat and Umbrella are unavailable', async
   const response = await post()
   process.env.UMBRELLA_API_KEY = savedKey
   expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 68 })
-  expect(otherGateways.umbrella).not.toHaveBeenCalled()
+  expect(otherGateways.umbrella).toHaveBeenCalledTimes(1)
   expect(blackcat.create).not.toHaveBeenCalled()
+})
+
+it('sends the customs fee to Umbrella first', async () => {
+  otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
+  otherGateways.umbrella.mockResolvedValue({ id: 'umb-test', status: 'pending' })
+  otherGateways.extract.mockReturnValue('umbrella-pix')
+  const response = await post()
+  expect(await response.json()).toMatchObject({ transactionId: 'umb_umb-test', pixCode: 'umbrella-pix' })
+  expect(otherGateways.codefy).not.toHaveBeenCalled()
 })
