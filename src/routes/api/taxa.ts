@@ -5,6 +5,7 @@ import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
 import { createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { resolveCredentials } from '@/lib/gateway-settings.server'
+import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 
 async function record(label: string, transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
   try {
@@ -34,7 +35,7 @@ async function POST(request: Request) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
 
-  if (!process.env.UMBRELLA_API_KEY && !isBlackcatConfigured() && !isInvictusConfigured()) {
+  if (!isCodefyConfigured() && !process.env.UMBRELLA_API_KEY && !isBlackcatConfigured() && !isInvictusConfigured()) {
     return Response.json({ error: 'Pagamento indisponível no momento' }, { status: 500 })
   }
 
@@ -45,7 +46,25 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
-  // Blackcat is primary for the customs fee; Umbrella and Invictus Pay stay as fallbacks.
+  // Codefy is primary for the customs/NF fees; Blackcat, Umbrella and Invictus Pay stay as fallbacks.
+  try {
+    const credentials = await resolveCredentials('codefy')
+    if (credentials || isCodefyConfigured()) {
+      const tx = await createCodefyPix({
+        amount,
+        description: 'Entrega Cooler Personalizado',
+        originUrl: origin,
+        externalId: orderRef,
+        callbackUrl: `${origin}/api/webhooks/codefy`,
+        customer: { name, email, phone, cpf, address: { street: 'Rua Principal', number: '100', complement: '', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO', zip: '74980970' } },
+      }, credentials)
+      if (tx.pix_code) { await record(label, `cfy_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pix_code); return Response.json({ transactionId: `cfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pix_code, expiresAt: tx.expires_at ?? null }) }
+      console.error('[codefy] taxa transaction without pix code', tx.id, tx.status)
+    }
+  } catch {
+    console.error('[codefy] taxa pix failed')
+  }
+
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
