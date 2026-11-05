@@ -21,7 +21,7 @@ describe('current product pricing', () => {
   })
 
   it('shows 38% OFF, the real discount of R$ 197,00 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(54)
+    expect(DISCOUNT_PERCENT).toBe(38)
   })
 
   it('accepts only R$ 197,00 and the R$ 169,00 exit offer, rejecting previous prices', () => {
