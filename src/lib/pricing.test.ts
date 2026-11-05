@@ -20,13 +20,13 @@ describe('current product pricing', () => {
     expect(COMPARE_AT).toBe(319.9)
   })
 
-  it('shows 38% OFF, the real discount of R$ 147,00 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(38)
+  it('shows 54% OFF, the real discount of R$ 147,00 over R$ 319,90', () => {
+    expect(DISCOUNT_PERCENT).toBe(54)
   })
 
   it('accepts only R$ 147,00 and the R$ 130,00 exit offer, rejecting previous prices', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)].sort()).toEqual([130, 147])
-    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 147, 199, 127]) {
+    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 197, 199, 169, 127]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
