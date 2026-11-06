@@ -49,7 +49,7 @@ export const cartRecoveryMessage = (name: string) => {
     '',
     'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳',
     '',
-    'Finalize agora e garanta 69% OFF + a placa com seu nome de BRINDE. ✅',
+    'Finalize agora e garanta 22% OFF + a placa com seu nome de BRINDE. ✅',
     '',
     'Atenciosamente,',
     'Iced Car Brasil',
