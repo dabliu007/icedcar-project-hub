@@ -1,6 +1,6 @@
 export const LIVE_WINDOW_MS = 45_000
 export const HEARTBEAT_MS = 15_000
-export const ABANDONED_WINDOW_MS = 30 * 60_000
+export const ABANDONED_WINDOW_MS = 60_000
 export function isLive(lastSeen: string, now = Date.now(), visible = true) {
   const elapsed = now - Date.parse(lastSeen)
   return visible && elapsed >= 0 && elapsed < LIVE_WINDOW_MS
