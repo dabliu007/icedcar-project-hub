@@ -2,14 +2,14 @@ export const STORE_INFO = {
   name: 'IcedCar',
   email: 'atendimento@icedcar.com.br',
   hours: 'Segunda a sexta, das 9h às 18h (exceto feriados)',
-  legalName: 'ICE CAR LTDA',
-  cnpj: '53.588.833/0001-81',
+  legalName: 'MARTINS & RODRIGUES CENTRO AUTOMOTIVO LTDA',
+  cnpj: '41.720.239/0001-13',
   address: {
-    street: 'Av. V 8, s/n, Quadra 010, Lote 0001',
-    district: 'Ilda',
-    city: 'Aparecida de Goiânia',
-    state: 'GO',
-    zip: '74935-840',
+    street: 'Rua Brasil, 1141',
+    district: 'Centro Histórico',
+    city: 'Londrina',
+    state: 'PR',
+    zip: '86010-200',
   },
   updatedAt: '17 de outubro de 2026',
 }
@@ -47,7 +47,7 @@ export const policies: Policy[] = [
       {
         heading: 'Quem é o responsável pelos seus dados',
         paragraphs: [
-          'O controlador dos dados pessoais tratados neste site é a ICE CAR LTDA, inscrita no CNPJ 53.588.833/0001-81, com sede na Av. V 8, s/n, Quadra 010, Lote 0001, Bairro Ilda, Aparecida de Goiânia - GO, CEP 74935-840.',
+          'O controlador dos dados pessoais tratados neste site é a MARTINS & RODRIGUES CENTRO AUTOMOTIVO LTDA (nome fantasia Icecar), inscrita no CNPJ 41.720.239/0001-13, com sede na Rua Brasil, 1141, Centro Histórico, Londrina - PR, CEP 86010-200.',
         ],
       },
       {
