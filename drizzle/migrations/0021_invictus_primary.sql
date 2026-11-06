@@ -1,0 +1,1 @@
+update public.store_gateway_settings set priority = array['invictus','blackcat','codefy','umbrella','assetpay'], updated_at = now() where id = true;
