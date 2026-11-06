@@ -114,24 +114,6 @@ async function POST(request: Request) {
   }
 
 
-  if (isInvictusConfigured()) {
-    try {
-      const tx = await createInvictusPix({
-        amountCents: toCents(amount),
-        customer: { name, email, phone, cpf },
-        items: [{ ...item, externalRef: 'taxa' }],
-        postbackUrl: `${origin}/api/webhooks/invictus`,
-      })
-      if (tx.pixCode) {
-        await record(label, `inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
-        return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
-      }
-      console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
-    } catch (error) {
-      console.error('[invictus] taxa pix failed', error)
-    }
-  }
-
   return Response.json({ error: 'Não foi possível gerar o Pix agora. Tente novamente.' }, { status: 502 })
 }
 
