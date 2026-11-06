@@ -35,29 +35,37 @@ export function FraudWarningPopup() {
         <button type="button" onClick={close} aria-label="Fechar" className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full bg-store-dark/70 text-store-on-dark">
           <X className="size-5" />
         </button>
-        <div className="flex flex-col gap-3 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 p-5 sm:p-7">
           <div className="flex items-center gap-3">
             <ShieldAlert className="size-9 shrink-0 text-destructive" />
-            <h2 className="text-lg font-extrabold uppercase leading-tight text-store-on-dark sm:text-xl">
-              Atenção: golpistas estão se passando por nós
-            </h2>
+            <div className="flex flex-col gap-1">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-store-on-dark/60">
+                Comunicado oficial
+              </p>
+              <h2 className="text-lg font-extrabold uppercase leading-tight text-store-on-dark sm:text-xl">
+                Aviso importante de segurança
+              </h2>
+            </div>
           </div>
-          <ul className="flex flex-col gap-2 text-sm leading-snug text-store-on-dark/90">
+          <ul className="flex flex-col gap-3 border-t border-store-on-dark/15 pt-4 text-sm leading-relaxed text-store-on-dark/90">
             <li>
-              • <strong>Pedimos pagamentos por WhatsApp, sim.</strong> A única atendente oficial da nossa equipe pelo
-              WhatsApp é a <strong>Larissa</strong>. Qualquer outro tipo de contato é golpe.
+              A única atendente oficial da nossa equipe pelo WhatsApp é a <strong>Larissa</strong>. Qualquer outro
+              contato em nome da IcedCar deve ser tratado como golpe.
             </li>
             <li>
-              • Nossos produtos <strong>não custam menos que R$ 150</strong>. Qualquer valor abaixo disso é golpe,
-              desconfie.
+              Nossos produtos não são vendidos por menos de <strong>R$ 150</strong>. Qualquer oferta abaixo desse valor
+              é fraude.
             </li>
             <li>
-              • Compre somente no <strong>www.icecar.com.br</strong>.
+              Realize suas compras somente pelo site oficial <strong>www.icecar.com.br</strong>.
             </li>
           </ul>
           <button type="button" onClick={close} className="mt-1 flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
             Entendi, estou no site oficial
           </button>
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-store-on-dark/45">
+            Equipe IcedCar Brasil
+          </p>
         </div>
       </div>
     </div>
