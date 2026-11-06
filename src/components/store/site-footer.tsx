@@ -125,7 +125,7 @@ export function SiteFooter() {
         <div className="mt-8 border-t border-white/15 pt-6 text-xs text-white/60">
           <address className="not-italic leading-relaxed">
             <p className="font-semibold text-white/80">
-              {STORE_INFO.legalName} · CNPJ {STORE_INFO.cnpj}
+              ICE CAR LTDA · CNPJ {STORE_INFO.cnpj}
             </p>
             <p className="mt-1">{STORE_ADDRESS_LINE}</p>
             <p className="mt-1">
