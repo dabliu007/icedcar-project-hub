@@ -43,10 +43,17 @@ export function FraudWarningPopup() {
             </h2>
           </div>
           <ul className="flex flex-col gap-2 text-sm leading-snug text-store-on-dark/90">
-            <li>• Compre <strong>somente neste site oficial</strong>. Não temos vendedores nem representantes.</li>
-            <li>• <strong>Nunca pedimos pagamento por WhatsApp</strong>, links externos ou outras páginas.</li>
-            <li>• O único pagamento válido é o <strong>Pix gerado aqui no site</strong>, no seu pedido.</li>
-            <li>• Desconfie de preços muito abaixo do nosso e de perfis falsos nas redes sociais.</li>
+            <li>
+              • <strong>Pedimos pagamentos por WhatsApp, sim.</strong> A única atendente oficial da nossa equipe pelo
+              WhatsApp é a <strong>Larissa</strong>. Qualquer outro tipo de contato é golpe.
+            </li>
+            <li>
+              • Nossos produtos <strong>não custam menos que R$ 150</strong>. Qualquer valor abaixo disso é golpe,
+              desconfie.
+            </li>
+            <li>
+              • Compre somente no <strong>www.icecar.com.br</strong>.
+            </li>
           </ul>
           <button type="button" onClick={close} className="mt-1 flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
             Entendi, estou no site oficial
