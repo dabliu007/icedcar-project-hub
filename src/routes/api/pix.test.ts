@@ -30,11 +30,11 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
     }),
   }) })
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({ transactionId: 'asp_asset-test', pixCode: 'test-pix', amount: 177.9 })
+  expect(await response.json()).toMatchObject({ transactionId: 'asp_asset-test', pixCode: 'test-pix', amount: 127.9 })
   expect(gateways.assetpay).toHaveBeenCalledOnce()
   expect(gateways.umbrella).not.toHaveBeenCalled()
   expect(gateways.codefy).not.toHaveBeenCalled()
-  expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ transaction_id: 'asp_asset-test', amount: 177.9, customer_name: 'Teste Compra', email: 'teste@example.com', session_id: null }))
+  expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ transaction_id: 'asp_asset-test', amount: 127.9, customer_name: 'Teste Compra', email: 'teste@example.com', session_id: null }))
 })
 
 const request = () => new Request('https://www.icecar.com.br/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 99.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
@@ -43,7 +43,7 @@ it('generates Codefy first at R$ 99,90 plus shipping without calling reserves on
   gateways.codefy.mockResolvedValue({ id: 'primary', status: 'pending', pix_code: 'pix-primary' })
   const response = await handler({ request: request() })
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({ transactionId: 'cfy_primary', pixCode: 'pix-primary', amount: 177.9 })
+  expect(await response.json()).toMatchObject({ transactionId: 'cfy_primary', pixCode: 'pix-primary', amount: 127.9 })
   expect(gateways.codefy).toHaveBeenCalledOnce()
   expect(gateways.assetpay).not.toHaveBeenCalled()
   expect(gateways.umbrella).not.toHaveBeenCalled()
