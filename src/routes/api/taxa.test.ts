@@ -55,7 +55,7 @@ it('uses Invictus Pay when Codefy fails', async () => {
   const response = await post()
   expect(response.status).toBe(200)
   const [payload] = invictus.create.mock.calls[0]
-  expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1, externalRef: 'taxa' }])
+  expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 8700, quantity: 1, externalRef: 'taxa' }])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/invictus')
   expect(await response.json()).toMatchObject({ transactionId: 'inv_inv-test', amount: 87 })
   expect(blackcat.create).not.toHaveBeenCalled()
@@ -73,7 +73,7 @@ it('uses Blackcat when Codefy and Invictus Pay fail', async () => {
   const response = await post()
   expect(response.status).toBe(200)
   const [payload] = blackcat.create.mock.calls[0]
-  expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1 }])
+  expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 8700, quantity: 1 }])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/blackcat')
   expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 87 })
   expect(otherGateways.umbrella).not.toHaveBeenCalled()
@@ -93,7 +93,7 @@ it('falls back to Umbrella when Codefy, Invictus Pay and Blackcat fail', async (
   expect(response.status).toBe(200)
   const [payload] = otherGateways.umbrella.mock.calls[0]
   expect(payload.items).toEqual([
-    { title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1, externalRef: 'taxa' },
+    { title: 'Entrega Cooler Personalizado', unitPriceCents: 8700, quantity: 1, externalRef: 'taxa' },
   ])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/umbrella')
   expect(await response.json()).toMatchObject({ transactionId: 'umb_umb-test', amount: 87 })
