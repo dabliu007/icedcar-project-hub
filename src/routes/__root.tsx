@@ -19,7 +19,7 @@ import { captureUtms } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
 import { CheckoutNavigator } from '@/components/store/checkout-navigator';
-import { BlackNovemberPopup } from '@/components/store/black-november-popup';
+import { FraudWarningPopup } from '@/components/store/fraud-warning-popup';
 import { supabase } from '@/integrations/supabase/client';
 
 function NotFoundComponent() {
@@ -178,7 +178,7 @@ function RootComponent() {
         <StorePresence />
         <Outlet />
         <CheckoutNavigator />
-        <BlackNovemberPopup />
+        <FraudWarningPopup />
       </CartProvider>
       <MetaPixel />
       <GoogleAdsTag />
