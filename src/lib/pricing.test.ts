@@ -21,12 +21,12 @@ describe('current product pricing', () => {
   })
 
   it('shows 22% OFF, the real discount of R$ 249,90 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(69)
+    expect(DISCOUNT_PERCENT).toBe(22)
   })
 
   it('accepts only R$ 249,90 and the R$ 199,90 exit offer, rejecting previous prices', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)].sort((a, b) => a - b)).toEqual([199.9, 249.9])
-    for (const oldPrice of [249.9, 199.9, 197, 167, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 150, 100, 90, 149.9, 139.9]) {
+    for (const oldPrice of [99.9, 89.9, 197, 167, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 150, 100, 90, 149.9, 139.9]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
@@ -39,8 +39,8 @@ describe('unidades à venda', () => {
   })
   it('1 unidade custa R$ 249,90', () => expect(kitTotal(1)).toBe(249.9))
   it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
-    expect(kitTotal(2)).toBe(199.8)
-    expect(kitTotal(3)).toBe(299.7)
+    expect(kitTotal(2)).toBe(499.8)
+    expect(kitTotal(3)).toBe(749.7)
   })
   it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
