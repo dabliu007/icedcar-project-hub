@@ -27,6 +27,7 @@ import { StepPayment } from './step-payment'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { trackTikTok } from '@/lib/tiktok'
+import bannerCarrinho from '@/assets/banner-carrinho.webp.asset.json'
 import { PixPayment, type PixCharge } from './pix-payment'
 import { PixSecurityModal } from './pix-security-modal'
 import { SiteFooter } from '@/components/store/site-footer'
@@ -331,6 +332,15 @@ export function CheckoutFlow() {
                 )
               })}
             </ol>
+
+            <img
+              src={bannerCarrinho.url}
+              alt="Seu IcedCar está quase garantido! Finalize seu pedido agora."
+              width={1200}
+              height={628}
+              fetchPriority="high"
+              className="w-full rounded-xl border border-border object-cover shadow-sm"
+            />
 
             <section aria-label="Resumo do pedido" className="rounded-xl border border-border bg-card shadow-sm">
               <button
