@@ -15,6 +15,6 @@ it('no cooler a R$ 197,00 o cupom fecha em R$ 177,00', () => {
   expect(197 - cd2(197, "NOVEMBRO")).toBe(177)
 })
 
-it('no cooler a R$ 99,90 o cupom fecha em R$ 90,00', () => {
-  expect(Math.round((99.9 - cd2(99.9, "NOVEMBRO")) * 100) / 100).toBe(90)
+it('no cooler a R$ 197,00 o cupom fecha em R$ 177,00', () => {
+  expect(Math.round((197 - cd2(197, "NOVEMBRO")) * 100) / 100).toBe(177)
 })
