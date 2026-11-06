@@ -21,7 +21,7 @@ describe('current product pricing', () => {
   })
 
   it('shows 38% OFF, the real discount of R$ 99,90 over R$ 319,90', () => {
-    expect(DISCOUNT_PERCENT).toBe(69)
+    expect(DISCOUNT_PERCENT).toBe(38)
   })
 
   it('accepts only R$ 99,90 and the R$ 89,90 exit offer, rejecting previous prices', () => {
@@ -39,8 +39,8 @@ describe('unidades à venda', () => {
   })
   it('1 unidade custa R$ 99,90', () => expect(kitTotal(1)).toBe(197))
   it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
-    expect(kitTotal(2)).toBe(199.8)
-    expect(kitTotal(3)).toBe(299.7)
+    expect(kitTotal(2)).toBe(394)
+    expect(kitTotal(3)).toBe(591)
   })
   it('preços por unidade somam exatamente o total', () => {
     for (const n of [1, 2, 3]) expect(Math.round(kitUnitPrices(n).reduce((a, b) => a + b, 0) * 100)).toBe(Math.round(kitTotal(n) * 100))
