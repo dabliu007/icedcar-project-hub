@@ -45,7 +45,7 @@ it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', as
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
-it('falls back to Blackcat when Codefy fails', async () => {
+it('uses Blackcat first for the fees', async () => {
   otherGateways.codefyConfigured.mockReturnValue(true)
   otherGateways.umbrella.mockRejectedValue(new Error('umbrella down'))
   otherGateways.credentials.mockResolvedValue({ apiKey: 'test-key' })
@@ -58,7 +58,8 @@ it('falls back to Blackcat when Codefy fails', async () => {
   expect(payload.items).toEqual([{ title: 'Entrega Cooler Personalizado', unitPriceCents: 6800, quantity: 1 }])
   expect(payload.postbackUrl).toBe('https://www.icecar.com.br/api/webhooks/blackcat')
   expect(await response.json()).toMatchObject({ transactionId: 'bkc_bkc-test', amount: 68 })
-  expect(otherGateways.umbrella).toHaveBeenCalledTimes(1)
+  expect(otherGateways.codefy).not.toHaveBeenCalled()
+  expect(otherGateways.umbrella).not.toHaveBeenCalled()
   expect(invictus.create).not.toHaveBeenCalled()
 })
 
