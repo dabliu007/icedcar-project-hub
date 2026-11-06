@@ -8,13 +8,13 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const facts = [
   {
     icon: Clock,
-    title: 'Mais de 4 anos no mercado',
+    title: 'Desde 2021 no mercado',
     text: 'Fabricação e venda direta, sem revendedor no meio do caminho.',
   },
   {
     icon: MapPin,
-    title: 'Aparecida de Goiânia (GO)',
-    text: 'Nossa sede e oficina ficam em Goiás. Daqui sai pedido para todo o Brasil.',
+    title: 'Londrina (PR)',
+    text: 'Nossa sede fica em Londrina, no Paraná. Daqui sai pedido para todo o Brasil.',
   },
   {
     icon: PackageCheck,
@@ -34,7 +34,7 @@ export function WhoWeAre() {
       <div className="mx-auto max-w-5xl">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Quem somos</p>
         <h2 className="mt-3 text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">
-          Mais de 4 anos fazendo carro virar resenha
+          Mais de 5 anos fazendo carro virar resenha
         </h2>
 
         <div className="mt-8 flex flex-col gap-8 md:items-center md:gap-12">
@@ -49,13 +49,13 @@ export function WhoWeAre() {
           </div>
           <div className="flex flex-col gap-4 md:flex-1">
             <p className="leading-relaxed text-neutral-700">
-              A <strong className="text-ink">IcedCar</strong> nasceu em Aparecida de Goiânia (GO) de uma ideia simples:
+              A <strong className="text-ink">IcedCar</strong> nasceu em 2021, em Londrina (PR), de uma ideia simples:
               transformar a paixão por carros em algo que a gente pudesse levar para o churrasco, para a praia e para o
               encontro com os amigos. O que começou com poucas unidades montadas na oficina virou uma linha de produção
               própria.
             </p>
             <p className="leading-relaxed text-neutral-700">
-              Há mais de 4 anos no mercado, seguimos fazendo cada peça do nosso jeito: a carroceria é moldada no formato
+              Desde 2021 no mercado, seguimos fazendo cada peça do nosso jeito: a carroceria é moldada no formato
               da parte do carro que você escolher, recebe a pintura, os detalhes e a personalização — inclusive o nome
               na placa — e passa por conferência antes de sair para envio.
             </p>
@@ -87,7 +87,7 @@ export function WhoWeAre() {
           <address className="mt-2 text-sm not-italic leading-relaxed text-white/80">
             <p>{STORE_ADDRESS_LINE}</p>
             <p className="mt-2">
-              {STORE_INFO.legalName} · CNPJ {STORE_INFO.cnpj}
+              ICE CAR LTDA · CNPJ {STORE_INFO.cnpj}
             </p>
             <p className="mt-2">Atendimento: {STORE_INFO.hours}</p>
           </address>

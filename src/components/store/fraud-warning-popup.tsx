@@ -57,6 +57,9 @@ export function FraudWarningPopup() {
               é fraude.
             </li>
             <li>
+              O Reclame Aqui da Ice Car não condiz com nossa empresa: as reclamações são referentes a golpes do produto em outro CNPJ. Qualquer dúvida, acione o nosso suporte.
+            </li>
+            <li>
               Realize suas compras somente pelo site oficial <strong>www.icecar.com.br</strong>.
             </li>
           </ul>

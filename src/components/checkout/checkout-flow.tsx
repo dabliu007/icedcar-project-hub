@@ -431,7 +431,7 @@ export function CheckoutFlow() {
 const TRUST_ITEMS = [
   { icon: ShieldCheck, title: 'Conexão protegida', text: 'Dados transmitidos por conexão criptografada. Pagamento via Pix.' },
   { icon: Truck, title: 'Entrega com rastreio', text: 'Acompanhe seu pedido; opções de frete e prazos são informados na compra.' },
-  { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria em Aparecida de Goiânia (GO).' },
+  { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria.' },
   { icon: Headphones, title: 'Atendimento Humanizado', text: 'Nossa equipe está pronta para te atender antes, durante e depois da compra.' },
 ]
 
