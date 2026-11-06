@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { BACK_REDIRECT_PRICE, COMPARE_AT, DISCOUNT_PERCENT, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
 
 describe('current product pricing', () => {
-  it('charges R$ 99,90 for every origin', () => {
+  it('charges R$ 197,00 for every origin', () => {
     for (const origin of [undefined, 'tiktok', 'facebook', 'google', 'youtube', 'organic']) {
       expect(getPricing(origin).price).toBe(197)
     }
     expect(PRICE).toBe(197)
   })
 
-  it('offers R$ 89,90 for one unit on the exit offer', () => {
+  it('offers R$ 167,00 for one unit on the exit offer', () => {
     expect(BACK_REDIRECT_PRICE).toBe(167)
   })
 
@@ -20,13 +20,13 @@ describe('current product pricing', () => {
     expect(COMPARE_AT).toBe(319.9)
   })
 
-  it('shows 38% OFF, the real discount of R$ 99,90 over R$ 319,90', () => {
+  it('shows 38% OFF, the real discount of R$ 197,00 over R$ 319,90', () => {
     expect(DISCOUNT_PERCENT).toBe(38)
   })
 
-  it('accepts only R$ 99,90 and the R$ 89,90 exit offer, rejecting previous prices', () => {
+  it('accepts only R$ 197,00 and the R$ 167,00 exit offer, rejecting previous prices', () => {
     expect([...new Set(VALID_PRODUCT_PRICES)].sort((a, b) => a - b)).toEqual([167, 197])
-    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 197, 150, 100, 90]) {
+    for (const oldPrice of [249.9, 149.9, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 99.9, 89.9, 150, 100, 90]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
@@ -37,7 +37,7 @@ describe('unidades à venda', () => {
   it('só a unidade única é oferecida como kit', () => {
     expect(KITS.map((k) => k.units)).toEqual([1])
   })
-  it('1 unidade custa R$ 99,90', () => expect(kitTotal(1)).toBe(197))
+  it('1 unidade custa R$ 197,00', () => expect(kitTotal(1)).toBe(197))
   it('2 e 3 unidades não têm preço de kit: saem pelo preço cheio', () => {
     expect(kitTotal(2)).toBe(394)
     expect(kitTotal(3)).toBe(591)
@@ -48,7 +48,7 @@ describe('unidades à venda', () => {
 })
 
 describe('preço por unidade no carrinho', () => {
-  it('a oferta de R$ 89,90 só vale para 1 cooler e nunca acima do preço cheio', () => {
+  it('a oferta de R$ 167,00 só vale para 1 cooler e nunca acima do preço cheio', () => {
     expect(mainUnitPrices(1, 167)).toEqual([167])
     expect(mainUnitPrices(2, 167)).toEqual([197, 197])
     expect(mainUnitPrices(3, 167)).toEqual([197, 197, 197])
