@@ -162,6 +162,13 @@
       "when": 1793975920638,
       "tag": "0022_codefy_primary_invictus_second",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1794010564476,
+      "tag": "0023_global_store_pricing",
+      "breakpoints": true
     }
   ]
 }

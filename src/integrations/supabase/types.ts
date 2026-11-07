@@ -179,6 +179,27 @@ export type Database = {
         }
         Relationships: []
       }
+      store_pricing_settings: {
+        Row: {
+          exit_price: number
+          id: boolean
+          price: number
+          updated_at: string
+        }
+        Insert: {
+          exit_price?: number
+          id?: boolean
+          price?: number
+          updated_at?: string
+        }
+        Update: {
+          exit_price?: number
+          id?: boolean
+          price?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       store_product_content: {
         Row: {
           description: string
