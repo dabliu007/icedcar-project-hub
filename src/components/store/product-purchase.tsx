@@ -187,7 +187,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
       }
     }
     setError(null)
-    const total = kitTotal(units.length)
+    const total = kitTotal(units.length, PRICE)
     trackEvent('AddToCart', {
       ...productParams([{ price: total / units.length, quantity: units.length }], total),
       content_name: PRODUCT_TITLE,
@@ -241,7 +241,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
       {mode === 'customize' && (
         <div className="mb-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
-            🔥 Black November · 22% OFF + copo brinde
+            🔥 Black November · {discount}% OFF + copo brinde
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
           <p className="mt-1 text-sm text-neutral-500">3 passos rápidos · válido enquanto durarem os estoques</p>

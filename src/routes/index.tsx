@@ -10,7 +10,7 @@ import { Reviews } from '@/components/store/reviews'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
-import { PRICE } from '@/lib/pricing'
+import { storePricingQuery } from '@/lib/pricing.functions'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
 import { BlackNovemberKits } from '@/components/store/black-november'
@@ -24,8 +24,11 @@ const description =
 const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
-  loader: ({ context }) => context.queryClient.ensureQueryData(productContentQuery()),
-  head: () => ({
+  loader: async ({ context }) => {
+    const [products, pricing] = await Promise.all([context.queryClient.ensureQueryData(productContentQuery()), context.queryClient.ensureQueryData(storePricingQuery())])
+    return { products, pricing }
+  },
+  head: ({ loaderData }) => ({
     meta: [
       { title },
       { name: 'description', content: description },
@@ -76,7 +79,7 @@ export const Route = createFileRoute('/')({
                 '@type': 'Offer',
                 url: `${SITE}/`,
                 priceCurrency: 'BRL',
-                price: PRICE.toFixed(2),
+                price: loaderData?.pricing.price.toFixed(2),
                 availability: 'https://schema.org/InStock',
                 itemCondition: 'https://schema.org/NewCondition',
                 shippingDetails: {

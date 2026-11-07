@@ -12,7 +12,7 @@ export function merchantImagePath(slug: string, path: string) {
 const xml = (value: string) => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[<>&"']/g, char => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[char] ?? char)
 const tag = (name: string, value: string) => `<g:${name}>${xml(value)}</g:${name}>`
 
-export function buildMerchantFeed(contents: ProductContent[]) {
+export function buildMerchantFeed(contents: ProductContent[], price = PRICE) {
   const items = CAR_PAGES.map(car => {
     const content = contents.find(row => row.slug === car.slug)
     // Never submit a generic/placeholder photograph in place of the actual model.
@@ -27,7 +27,7 @@ export function buildMerchantFeed(contents: ProductContent[]) {
       tag('image_link', images[0] ?? ''),
       ...images.slice(1).map(image => tag('additional_image_link', image)),
       tag('availability', 'in_stock'), tag('condition', 'new'),
-      tag('price', `${PRICE.toFixed(2)} BRL`), tag('brand', 'IcedCar'),
+      tag('price', `${price.toFixed(2)} BRL`), tag('brand', 'IcedCar'),
       // Personalized products have no assigned GTIN/MPN; never invent identifiers.
       tag('identifier_exists', 'no'),
     ].join('')}</item>`

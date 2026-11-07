@@ -5,8 +5,10 @@ export const Route = createFileRoute('/api/public/merchant-feed.xml')({
   server: { handlers: { GET: async () => {
     try {
       const { readMerchantCatalog } = await import('@/lib/merchant-catalog.server')
-      return new Response(buildMerchantFeed(await readMerchantCatalog()), {
-        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' },
+      const { readStorePricing } = await import('@/lib/pricing-settings.server')
+      const [catalog, pricing] = await Promise.all([readMerchantCatalog(), readStorePricing()])
+      return new Response(buildMerchantFeed(catalog, pricing.price), {
+        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
       })
     } catch (error) {
       console.error('Merchant catalog unavailable', error)

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const CART_KEY = 'icecar-cart-v1'
-import { mainUnitPrices } from '@/lib/pricing'
+import { mainUnitPrices, usePricing } from '@/lib/pricing'
 import {
   CUSTOM_MODEL_EXTRA_DAYS,
   DEFAULT_SHIPPING_ID,
@@ -45,6 +45,7 @@ type CartContextValue = {
 const CartContext = createContext<CartContextValue | null>(null)
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
+  const pricing = usePricing()
   const [rawItems, setItems] = useState<CartItem[]>([])
   const [isOpen, setOpen] = useState(false)
   const [shippingId, setShipping] = useState<ShippingOptionId>(DEFAULT_SHIPPING_ID)
@@ -104,7 +105,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(() => {
     // Preço do cooler: depende de quantas unidades há no carrinho; a oferta de saída só vale para 1 unidade.
     const mainCount = rawItems.filter((i) => !i.productId).length
-    const unitPrices = mainUnitPrices(mainCount, offerPrice)
+    const unitPrices = mainUnitPrices(mainCount, offerPrice, pricing)
     let n = 0
     const items = rawItems.map((i) => (i.productId ? i : { ...i, quantity: 1, price: unitPrices[n++] ?? i.price }))
     const shipping = getShippingOption(shippingId)
@@ -129,7 +130,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       total: subtotal > 0 ? subtotal + shipping.price : 0,
       count: items.reduce((sum, i) => sum + i.quantity, 0),
     }
-  }, [rawItems, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, applyOffer, shippingId, cep, offerPrice])
+  }, [rawItems, hydrated, isOpen, addItem, removeItem, incrementItem, decrementItem, clear, applyOffer, shippingId, cep, offerPrice, pricing.price, pricing.exitPrice])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

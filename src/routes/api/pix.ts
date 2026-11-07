@@ -4,7 +4,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { CARD_PIX_DISCOUNT, PRICE, kitTotal, validMainPrices } from '@/lib/pricing'
+import { CARD_PIX_DISCOUNT, kitTotal, validMainPrices } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
@@ -27,6 +27,11 @@ type IncomingItem = { title?: unknown; price?: unknown; quantity?: unknown; prod
 async function POST(request: Request) {
   const body = await request.json().catch(() => null)
   if (!body) return Response.json({ error: 'Requisição inválida' }, { status: 400 })
+  const { readStorePricing } = await import('@/lib/pricing-settings.server')
+  let pricing: Awaited<ReturnType<typeof readStorePricing>>
+  try { pricing = await readStorePricing() } catch {
+    return Response.json({ error: 'Não foi possível consultar o preço. Tente novamente.' }, { status: 503 })
+  }
 
   const info = body.info ?? {}
   const rawItems: IncomingItem[] = Array.isArray(body.items) ? body.items : []
@@ -36,13 +41,13 @@ async function POST(request: Request) {
   const mainUnits = rawItems
     .filter((raw) => raw.productId == null)
     .reduce((sum, raw) => sum + (Number.isInteger(Number(raw.quantity)) ? Number(raw.quantity) : 0), 0)
-  const allowedMainPrices = validMainPrices(mainUnits)
+  const allowedMainPrices = validMainPrices(mainUnits, pricing)
 
   const items = rawItems.map((item, index) => {
     const price = Number(item.price)
     const quantity = Number(item.quantity)
     const bump = ORDER_BUMPS.find((product) => product.id === item.productId)
-    const validProduct = item.productId == null ? (allowedMainPrices.includes(price) || (quantity === 1 && price > 0 && price <= PRICE)) : Boolean(bump && price === bump.price && quantity === 1)
+    const validProduct = item.productId == null ? allowedMainPrices.includes(price) : Boolean(bump && price === bump.price && quantity === 1)
     return {
       title: text(item.title, 200) || 'IcedCar personalizado',
       price,
@@ -54,7 +59,7 @@ async function POST(request: Request) {
   // Kits: unidades abaixo do preço cheio só valem se o total do produto principal fechar com o kit.
   const mainItems = rawItems.map((raw, i) => ({ raw, item: items[i] })).filter(({ raw }) => raw.productId == null).map(({ item }) => item)
   const mainCents = mainItems.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
-  const kitOk = mainItems.every((i) => allowedMainPrices.includes(i.price)) || mainCents === toCents(kitTotal(mainUnits))
+  const kitOk = mainItems.every((i) => allowedMainPrices.includes(i.price)) || mainCents === toCents(kitTotal(mainUnits, pricing.price))
   const totalQuantity = items.reduce((sum, i) => sum + (i.valid ? i.quantity : 0), 0)
 
   if (

@@ -10,6 +10,7 @@ import { productContentQuery } from '@/lib/product-content.functions'
 import { prepareProductUpload, saveProductContent } from '@/lib/admin.functions'
 import { optimizeProductImage } from '@/lib/product-image'
 import { supabase } from '@/integrations/supabase/client'
+import { PricingSettings } from './pricing-settings'
 
 export function ProductManager() {
   const query = useQuery(productContentQuery())
@@ -70,6 +71,7 @@ export function ProductManager() {
     updatePhotos(photos)
   }
   return <section>
+    <PricingSettings />
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h2 className="text-sm font-bold">Catálogo <span className="ml-2 text-muted-foreground">{CAR_PAGES.length} produtos</span></h2><div className="flex min-w-0 flex-wrap gap-3"><label className="flex h-10 items-center gap-2 rounded-md border bg-card px-3"><Search className="size-4 text-muted-foreground" /><input aria-label="Buscar produtos" placeholder="Marca ou modelo" value={search} onChange={event => setSearch(event.target.value)} className="min-w-0 w-40 bg-transparent text-sm outline-none" /></label><select aria-label="Filtrar produtos por marca" value={brand} onChange={event => setBrand(event.target.value)} className="h-10 rounded-md border bg-card px-3 text-sm"><option value="">Todas as marcas</option>{[...new Set(CAR_PAGES.map(car => car.brand))].map(value => <option key={value}>{value}</option>)}</select></div></div>
     {notice && <p role="status" className="mb-4 flex items-center gap-2 text-sm text-success"><Check className="size-4" />{notice}</p>}
     {query.isPending ? <p role="status">Carregando produtos…</p> : query.isError ? <div role="alert"><p>{query.error.message}</p><Button variant="outline" onClick={() => query.refetch()}>Tentar novamente</Button></div> : <div className="divide-y border-y">

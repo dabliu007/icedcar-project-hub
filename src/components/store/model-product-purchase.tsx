@@ -68,7 +68,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
     }
     setError('')
     setAdding(true)
-    const total = kitTotal(units.length)
+    const total = kitTotal(units.length, PRICE)
     trackEvent('CustomizeProduct', { content_name: label })
     trackEvent('AddToCart', { ...productParams([{ price: total / units.length, quantity: units.length }], total), content_name: `IcedCar personalizado ${label}` })
     for (const unit of units) {

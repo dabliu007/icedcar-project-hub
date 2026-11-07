@@ -2,7 +2,7 @@
 import { setUpsellSession } from '@/lib/tracking-session'
 
 import { useNavigate } from '@tanstack/react-router'
-import { BACK_REDIRECT_PRICE, pixDiscount } from '@/lib/pricing'
+import { usePricing, pixDiscount } from '@/lib/pricing'
 import { BackRedirectModal } from './back-redirect-modal'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
@@ -42,6 +42,7 @@ import { storeWhatsappLink } from '@/lib/store-contact'
 const STEP_LABELS = ['Dados e entrega', 'Pagamento']
 
 export function CheckoutFlow() {
+  const { exitPrice: BACK_REDIRECT_PRICE } = usePricing()
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, applyOffer, hydrated } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
