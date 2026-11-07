@@ -1,4 +1,5 @@
 # Google Merchant Center
+- [ ] Add admin global cooler and exit-offer pricing, persist settings, apply to storefront/cart/Pix/feed, and verify authenticated save/readback.
 - [x] Prepare live XML feed for all 24 existing models with stable photo URLs; 12 tests passed, XML and all 24 images returned HTTP 200 anonymously, invalid photos 404, build OK; storefront/payment unchanged.
 - [ ] Import products into Merchant Center (user chose scheduled file URL; requires publishing and pasting the URL in Merchant Center).
 
