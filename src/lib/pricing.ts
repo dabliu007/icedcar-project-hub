@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
-import { getTracking } from '@/lib/utm'
+import { createContext, useContext } from 'react'
+import { DEFAULT_STORE_PRICING, type StorePricing } from './pricing-settings'
+
+export const PricingContext = createContext<StorePricing>(DEFAULT_STORE_PRICING)
 
 export const MAX_INSTALLMENTS = 3
 export const INSTALLMENT_INTEREST = 0.1
@@ -54,15 +56,13 @@ export const DISCOUNT_PERCENT = Math.round((1 - PRICE / COMPARE_AT) * 100)
 
 /** Preços da origem do visitante (TikTok ou padrão), sem oferta de saída. */
 export function usePricing() {
-  const [pricing, setPricing] = useState<Pricing>(PRICING_BY_ORIGIN.default)
-  useEffect(() => {
-    setPricing(getPricing(getTracking().origem))
-  }, [])
+  const pricing = useContext(PricingContext)
   const price = pricing.price
   return {
     price,
+    exitPrice: pricing.exitPrice,
     compareAt: pricing.compareAt,
-    discount: Math.round((1 - price / pricing.compareAt) * 100),
+    discount: Math.max(0, Math.round((1 - price / pricing.compareAt) * 100)),
   }
 }
 
@@ -72,30 +72,27 @@ export const KITS = [
 ] as const
 
 /** Total do produto principal para N unidades; acima do maior kit, cada unidade extra sai pelo preço cheio. */
-export function kitTotal(units: number): number {
+export function kitTotal(units: number, price = PRICE): number {
   if (units <= 0) return 0
-  const top = KITS[KITS.length - 1]
-  const kit = KITS.find((k) => k.units === units)
-  const total = kit ? kit.total : top.total + (units - top.units) * PRICE
+  const total = units * price
   return Math.round(total * 100) / 100
 }
 
 /** Divide o total do kit em preços por unidade (centavos que sobram vão nas primeiras), somando exatamente o total. */
-export function kitUnitPrices(units: number): number[] {
-  const cents = Math.round(kitTotal(units) * 100)
+export function kitUnitPrices(units: number, price = PRICE): number[] {
+  const cents = Math.round(kitTotal(units, price) * 100)
   const base = Math.floor(cents / units)
   const rest = cents - base * units
   return Array.from({ length: units }, (_, i) => (base + (i < rest ? 1 : 0)) / 100)
 }
 
 /** Preço cobrado por cooler: a oferta de saída só vale quando há exatamente 1 unidade no carrinho. */
-export function mainUnitPrices(units: number, offerPrice: number | null): number[] {
-  if (units === 1 && offerPrice != null && offerPrice < PRICE) return [offerPrice]
-  return kitUnitPrices(units)
+export function mainUnitPrices(units: number, offerPrice: number | null, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
+  if (units === 1 && offerPrice != null) return [pricing.exitPrice]
+  return kitUnitPrices(units, pricing.price)
 }
 
 /** Preços aceitos para o cooler conforme a quantidade: a oferta de saída vale só para 1 unidade. */
-export function validMainPrices(units: number): number[] {
-  const prices = [...new Set(VALID_PRODUCT_PRICES)]
-  return units === 1 ? prices : prices.filter((price) => price !== BACK_REDIRECT_PRICE)
+export function validMainPrices(units: number, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
+  return units === 1 ? [pricing.price, pricing.exitPrice] : [pricing.price]
 }

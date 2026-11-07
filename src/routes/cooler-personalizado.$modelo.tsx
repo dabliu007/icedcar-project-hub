@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { ArrowRight, ChevronRight, Package, RotateCcw, ShieldCheck, Snowflake, Gift, Video } from 'lucide-react'
 import { CAR_PAGES, getCarPage } from '@/lib/car-pages'
-import { PRICE } from '@/lib/pricing'
+import { storePricingQuery } from '@/lib/pricing.functions'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { SiteHeader } from '@/components/store/site-header'
@@ -22,13 +22,14 @@ export const Route = createFileRoute('/cooler-personalizado/$modelo')({
   loader: async ({ params, context }) => {
     const car = getCarPage(params.modelo)
     if (!car) throw notFound()
-    const products = await context.queryClient.ensureQueryData(productContentQuery())
-    return { car, content: products.find(item => item.slug === car.slug) }
+    const [products, pricing] = await Promise.all([context.queryClient.ensureQueryData(productContentQuery()), context.queryClient.ensureQueryData(storePricingQuery())])
+    return { car, pricing, content: products.find(item => item.slug === car.slug) }
   },
   head: ({ loaderData }) => {
     const car = loaderData?.car
     if (!car) return { meta: [{ title: 'Modelo indisponível | IcedCar' }, { name: 'description', content: 'Este modelo de cooler IcedCar não está disponível.' }, { property: 'og:title', content: 'Modelo indisponível | IcedCar' }, { property: 'og:description', content: 'Este modelo de cooler IcedCar não está disponível.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex' }] }
     const label = productLabel(car)
+    const PRICE = loaderData.pricing.price
     const url = `${SITE}/cooler-personalizado/${car.slug}`
     const title = loaderData?.content?.title ? `${loaderData.content.title} | IcedCar` : `Cooler Personalizado ${label} 45L com Nome na Placa | IcedCar`
     const description = loaderData?.content?.summary || `Compre seu cooler personalizado ${label} por R$ ${PRICE.toFixed(2).replace('.', ',')}. Escolha ano, parte frontal ou traseira, cor e nome na placa. 45 litros, até 60 latas e opção de frete grátis.`

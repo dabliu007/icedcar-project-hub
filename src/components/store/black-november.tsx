@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight, Flame } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { DISCOUNT_PERCENT, usePricing } from '@/lib/pricing'
+import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 /** Card de preço da home: a única unidade à venda, com o valor de referência riscado e o selo de desconto. */
@@ -22,6 +22,7 @@ export function HomeKitCard({ className }: { className?: string }) {
 
 /** Aviso da campanha de novembro: desconto, copo brinde e validade por estoque. */
 export function BlackNovemberNotice({ className }: { className?: string }) {
+  const { discount: DISCOUNT_PERCENT } = usePricing()
   return (
     <div className={cn('rounded-xl border border-store-dark bg-store-dark p-3 text-store-on-dark', className)}>
       <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide">

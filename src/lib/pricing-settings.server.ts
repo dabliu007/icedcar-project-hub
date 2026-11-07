@@ -1,0 +1,19 @@
+import { createClient } from '@supabase/supabase-js'
+import { DEFAULT_STORE_PRICING, validateStorePricing, type StorePricing } from './pricing-settings'
+
+/** Read on every request: prices must not rely on per-worker mutable caches. */
+export async function readStorePricing(): Promise<StorePricing> {
+  const key = process.env['SUPABASE_PUBLISHABLE_KEY']!
+  const client = createClient(process.env['SUPABASE_URL']!, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: (input, init) => {
+      const headers = new Headers(init?.headers)
+      if (key.startsWith('sb_') && headers.get('Authorization') === `Bearer ${key}`) headers.delete('Authorization')
+      headers.set('apikey', key)
+      return fetch(input, { ...init, headers })
+    } },
+  })
+  const { data, error } = await client.from('store_pricing_settings').select('price,exit_price').eq('id', true).maybeSingle()
+  if (error) throw new Error('Não foi possível carregar os preços. Tente novamente.')
+  return data ? { ...validateStorePricing({ price: data.price, exitPrice: data.exit_price }), compareAt: DEFAULT_STORE_PRICING.compareAt } : DEFAULT_STORE_PRICING
+}

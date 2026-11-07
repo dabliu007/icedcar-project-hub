@@ -21,6 +21,8 @@ import { StorePresence } from '@/components/store/store-presence';
 import { CheckoutNavigator } from '@/components/store/checkout-navigator';
 import { FraudWarningPopup } from '@/components/store/fraud-warning-popup';
 import { supabase } from '@/integrations/supabase/client';
+import { storePricingQuery } from '@/lib/pricing.functions';
+import { PricingProvider } from '@/components/store/pricing-provider';
 
 function NotFoundComponent() {
   return (
@@ -83,6 +85,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(storePricingQuery()),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -174,12 +177,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CartProvider>
+      <PricingProvider><CartProvider>
         <StorePresence />
         <Outlet />
         <CheckoutNavigator />
         <FraudWarningPopup />
-      </CartProvider>
+      </CartProvider></PricingProvider>
       <MetaPixel />
       <GoogleAdsTag />
     </QueryClientProvider>

@@ -5,6 +5,16 @@ import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 import { validateProductContent, type ProductContent } from './product-content'
 import { getCarPage } from './car-pages'
+import { validateStorePricing } from './pricing-settings'
+
+export const saveStorePricing = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { price: unknown; exitPrice: unknown }) => validateStorePricing(input))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { error } = await context.supabase.from('store_pricing_settings').upsert({ id: true, price: data.price, exit_price: data.exitPrice, updated_at: new Date().toISOString() })
+    if (error) throw new Error('Não foi possível salvar os preços.')
+    return { ok: true }
+  })
 
 type Ctx = { supabase: any; userId: string }
 async function assertAdmin(context: Ctx) {
