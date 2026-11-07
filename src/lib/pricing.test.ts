@@ -33,6 +33,24 @@ describe('current product pricing', () => {
 })
 
 import { KITS, kitTotal, kitUnitPrices, mainUnitPrices, validMainPrices } from './pricing'
+import { validateStorePricing } from './pricing-settings'
+
+describe('admin global prices', () => {
+  const pricing = { price: 99.9, exitPrice: 89.9, compareAt: 319.9 }
+  it('keeps exact cents entered by the administrator', () => {
+    expect(validateStorePricing(pricing)).toEqual({ price: 99.9, exitPrice: 89.9 })
+    expect(kitTotal(2, pricing.price)).toBe(199.8)
+  })
+  it('recalculates old cart offers using the current exit price', () => {
+    expect(mainUnitPrices(1, 199.9, pricing)).toEqual([89.9])
+    expect(mainUnitPrices(2, 199.9, pricing)).toEqual([99.9, 99.9])
+    expect(validMainPrices(1, pricing)).toEqual([99.9, 89.9])
+    expect(validMainPrices(2, pricing)).toEqual([99.9])
+  })
+  it('rejects invalid amounts and an exit price not below the full price', () => {
+    for (const input of [{ price: 0, exitPrice: 1 }, { price: 99.901, exitPrice: 89.9 }, { price: 99.9, exitPrice: 99.9 }, { price: 99.9, exitPrice: -1 }]) expect(() => validateStorePricing(input)).toThrow()
+  })
+})
 describe('unidades à venda', () => {
   it('só a unidade única é oferecida como kit', () => {
     expect(KITS.map((k) => k.units)).toEqual([1])

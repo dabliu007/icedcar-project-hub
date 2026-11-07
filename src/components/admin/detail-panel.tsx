@@ -5,17 +5,20 @@ import { X, MessageCircle, Mail, Phone, Copy, Check, QrCode } from 'lucide-react
 import { formatBRL } from '@/components/store/cart-context'
 import { attribution, cartRecoveryMessage, checkoutStage, orderFollowUpMessage, pixCodeMessage, record, whatsappLink } from '@/lib/admin-insights'
 import type { getAdminData } from '@/lib/admin.functions'
+import { usePricing } from '@/lib/pricing'
 type Data = Awaited<ReturnType<typeof getAdminData>>
 export type AdminOrder = Data['orders'][number]
 export type AdminSession = Data['sessions'][number]
 export const adminDate = (value: string) => new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' })
 export function DetailPanel({ order, session, orders, close }: { order?: AdminOrder; session?: AdminSession; orders: AdminOrder[]; close: () => void }) {
+  const { discount } = usePricing()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => { ref.current?.showModal(); return () => ref.current?.close() }, [])
   const name = order?.customer_name || session?.customer_name || 'Visitante não identificado'
   const phone = order?.phone || session?.phone || ''
   const email = order?.email || session?.email || ''
   const contact = whatsappLink(phone, name === 'Visitante não identificado' ? '' : name)
+  const followUp = (value: string) => order ? orderFollowUpMessage(value) : cartRecoveryMessage(value, discount)
   const tracking = order?.tracking || session?.tracking
   const source = attribution(tracking)
   const items = order?.items || session?.cart

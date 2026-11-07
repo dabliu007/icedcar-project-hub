@@ -40,7 +40,7 @@ export const pixCodeMessage = (name: string, code: string) => {
   const first = firstName(name)
   return `${first ? `${first},` : 'Olá,'} segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\n${code}`
 }
-export const cartRecoveryMessage = (name: string) => {
+export const cartRecoveryMessage = (name: string, discount = 22) => {
   const first = firstName(name)
   return [
     '*ATENDIMENTO - LARISSA*',
@@ -49,7 +49,7 @@ export const cartRecoveryMessage = (name: string) => {
     '',
     'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳',
     '',
-    'Finalize agora e garanta 22% OFF + a placa com seu nome de BRINDE. ✅',
+    `Finalize agora e garanta ${discount}% OFF + a placa com seu nome de BRINDE. ✅`,
     '',
     'Atenciosamente,',
     'Iced Car Brasil',

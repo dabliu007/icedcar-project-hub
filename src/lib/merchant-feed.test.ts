@@ -6,6 +6,9 @@ import { defaultProductTitle } from './product-content'
 const contents = CAR_PAGES.map(car => ({ slug: car.slug, title: defaultProductTitle(car), summary: '', description: '', images: [{ path: `${car.slug}/1234-abcd.webp`, alt: 'Traseira' }] }))
 
 describe('Merchant product data', () => {
+  it('applies the administrator price to all 24 models', () => {
+    expect(buildMerchantFeed(contents, 99.9).match(/<g:price>99.90 BRL<\/g:price>/g)).toHaveLength(24)
+  })
   it('includes all 24 existing models exactly once with the current R$ 249,90 price', () => {
     const feed = buildMerchantFeed(contents)
     expect(feed.match(/<item>/g)).toHaveLength(24)

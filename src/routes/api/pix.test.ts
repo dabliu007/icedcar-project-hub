@@ -3,6 +3,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (config: unknown) => config }))
 const gateways = vi.hoisted(() => ({ umbrella: vi.fn(), codefy: vi.fn(), assetpay: vi.fn() }))
 const config = vi.hoisted(() => ({ priority: vi.fn() }))
+const pricing = vi.hoisted(() => ({ read: vi.fn() }))
+vi.mock('@/lib/pricing-settings.server', () => ({ readStorePricing: pricing.read }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: config.priority, resolveCredentials: vi.fn().mockResolvedValue({ apiKey: 'test-only' }) }))
 vi.mock('@/lib/umbrella', () => ({
   createPixTransaction: gateways.umbrella,
@@ -17,7 +19,10 @@ import { Route } from './pix'
 import { saveStoreOrder } from '@/lib/orders.server'
 
 afterEach(() => vi.resetAllMocks())
-beforeEach(() => { config.priority.mockResolvedValue(['codefy', 'assetpay', 'umbrella']) })
+beforeEach(() => {
+  config.priority.mockResolvedValue(['codefy', 'assetpay', 'umbrella'])
+  pricing.read.mockResolvedValue({ price: 249.9, exitPrice: 199.9, compareAt: 319.9 })
+})
 
 it('uses Asset Pay first and keeps its provider ID for payment confirmation', async () => {
   config.priority.mockResolvedValue(['assetpay', 'codefy', 'umbrella'])
@@ -71,4 +76,38 @@ it('never tries disabled gateways', async () => {
   expect((await handler({ request: request() })).status).toBe(502)
   expect(gateways.assetpay).not.toHaveBeenCalled()
   expect(gateways.umbrella).not.toHaveBeenCalled()
+})
+
+it('charges the admin price with exact cents and rejects a stale price', async () => {
+  pricing.read.mockResolvedValue({ price: 99.9, exitPrice: 89.9, compareAt: 319.9 })
+  gateways.codefy.mockResolvedValue({ id: 'new-price', status: 'pending', pix_code: 'new-pix' })
+  const body = await request().json()
+  body.items[0].price = 99.9
+  const response = await handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  expect(await response.json()).toMatchObject({ amount: 127.9 })
+  expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ amount: 127.9 }))
+  expect((await handler({ request: request() })).status).toBe(400)
+  expect(gateways.codefy).toHaveBeenCalledOnce()
+})
+
+it('charges current exit price only for one cooler and rejects arbitrary discounts', async () => {
+  pricing.read.mockResolvedValue({ price: 99.9, exitPrice: 89.9, compareAt: 319.9 })
+  gateways.codefy.mockResolvedValue({ id: 'offer', status: 'pending', pix_code: 'offer-pix' })
+  const body = await request().json()
+  body.shippingId = 'gratis'
+  body.items[0].price = 89.9
+  const send = () => handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  expect(await (await send()).json()).toMatchObject({ amount: 89.9 })
+  body.items[0].quantity = 2
+  expect((await send()).status).toBe(400)
+  body.items[0].quantity = 1
+  body.items[0].price = 1
+  expect((await send()).status).toBe(400)
+  expect(gateways.codefy).toHaveBeenCalledOnce()
+})
+
+it('never generates a payment when current pricing cannot be read', async () => {
+  pricing.read.mockRejectedValue(new Error('unavailable'))
+  expect((await handler({ request: request() })).status).toBe(503)
+  expect(gateways.codefy).not.toHaveBeenCalled()
 })
