@@ -1,0 +1,2 @@
+ALTER TABLE public.store_gateway_settings DROP CONSTRAINT store_gateway_settings_priority_check;
+ALTER TABLE public.store_gateway_settings ADD CONSTRAINT store_gateway_settings_priority_check CHECK (cardinality(priority) >= 1 AND cardinality(priority) <= 6 AND priority <@ ARRAY['blackcat','assetpay','codefy','umbrella','invictus','venuspay']::text[]);
