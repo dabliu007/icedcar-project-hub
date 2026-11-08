@@ -16,10 +16,21 @@ it('sends exactly the three fields in the provider example, excluding optional c
   vi.stubGlobal('fetch', mock)
   await createVenusPayPix({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com', description: 'Cooler', document: '00000000000', phone: '11999999999', metadata: { pedido_interno: 'TEST' } }, { apiKey: 'synthetic-key' })
   expect(JSON.parse(mock.mock.calls[0][1].body)).toEqual({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com' })
+  expect(mock.mock.calls[0][1].headers['Idempotency-Key']).toBe('venuspay-TEST')
 })
 it('accepts the minimal input without a description', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ transaction_id: id, status: 'pending', pix_copy_paste: 'test-emv' })))
   await expect(createVenusPayPix({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com' }, { apiKey: 'synthetic-key' })).resolves.toMatchObject({ pixCode: 'test-emv' })
+})
+it('reuses the same idempotency header for the same internal order', async () => {
+  const mock = vi.fn().mockResolvedValue(Response.json({ transaction_id: id, status: 'pending', pix_copy_paste: 'test-emv' }))
+  vi.stubGlobal('fetch', mock)
+  const input = { amount: 199, name: 'Teste', email: 'teste@example.com', metadata: { pedido_interno: 'IC-TEST-199' } }
+  await createVenusPayPix(input, { apiKey: 'synthetic-key' })
+  mock.mockResolvedValue(Response.json({ transaction_id: id, status: 'pending', pix_copy_paste: 'test-emv' }))
+  await createVenusPayPix(input, { apiKey: 'synthetic-key' })
+  expect(mock.mock.calls[0][1].headers['Idempotency-Key']).toBe('venuspay-IC-TEST-199')
+  expect(mock.mock.calls[1][1].headers['Idempotency-Key']).toBe('venuspay-IC-TEST-199')
 })
 it('enforces VenusPay amount limits R$ 5 through R$ 1.000.000', async () => {
   await expect(createVenusPayPix({ amount: 4.99, name: 'Teste', email: 'teste@example.com', description: '' })).rejects.toThrow()

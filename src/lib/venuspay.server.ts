@@ -24,8 +24,10 @@ export async function createVenusPayPix(input: VenusPayInput, credentials?: Gate
   const selected = credentials ?? await resolveCredentials('venuspay')
   const key = selected?.apiKey ?? process.env.VENUSPAY_SECRET_KEY
   if (!key) throw new Error('VenusPay não configurada.')
+  const orderRef = data.metadata?.pedido_interno
+  const idempotencyKey = orderRef && /^[A-Za-z0-9_-]{1,100}$/.test(orderRef) ? `venuspay-${orderRef}` : crypto.randomUUID()
   const response = await fetch(`${BASE_URL}/process-payment`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key },
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'Idempotency-Key': idempotencyKey },
     // Use the provider's confirmed minimal request; order details remain in our store.
     body: JSON.stringify({ amount: data.amount, name: data.name, email: data.email }), signal: AbortSignal.timeout(20000), cache: 'no-store',
   })
