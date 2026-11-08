@@ -23,6 +23,7 @@ import { FraudWarningPopup } from '@/components/store/fraud-warning-popup';
 import { supabase } from '@/integrations/supabase/client';
 import { storePricingQuery } from '@/lib/pricing.functions';
 import { PricingProvider } from '@/components/store/pricing-provider';
+import { AdCookieNotice } from '@/components/store/ad-cookie-notice';
 
 function NotFoundComponent() {
   return (
@@ -182,6 +183,7 @@ function RootComponent() {
         <Outlet />
         <CheckoutNavigator />
         <FraudWarningPopup />
+        <AdCookieNotice />
       </CartProvider></PricingProvider>
       <MetaPixel />
       <GoogleAdsTag />
