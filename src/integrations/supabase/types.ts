@@ -159,6 +159,7 @@ export type Database = {
       }
       store_orders: {
         Row: {
+          ad_collection_permission: Json | null
           ad_consent_id: string | null
           ad_conversion_permission: Json | null
           address: Json
@@ -185,6 +186,7 @@ export type Database = {
           transaction_id: string
         }
         Insert: {
+          ad_collection_permission?: Json | null
           ad_consent_id?: string | null
           ad_conversion_permission?: Json | null
           address?: Json
@@ -211,6 +213,7 @@ export type Database = {
           transaction_id: string
         }
         Update: {
+          ad_collection_permission?: Json | null
           ad_consent_id?: string | null
           ad_conversion_permission?: Json | null
           address?: Json

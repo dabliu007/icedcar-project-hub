@@ -1,0 +1,2 @@
+ALTER TABLE public.store_orders ADD COLUMN ad_collection_permission jsonb;
+COMMENT ON COLUMN public.store_orders.ad_collection_permission IS 'Advertising permission at order creation; historical orders without evidence are ineligible for advertising export.';

@@ -45,6 +45,8 @@ import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
 import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
+import { Route as ApiPublicAdConsentRouteImport } from './routes/api/public/ad-consent'
+import { Route as ApiPublicGoogleAdsPurchasesDotcsvRouteImport } from './routes/api/public/google-ads-purchases[.]csv'
 import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksBlackcatRouteImport } from './routes/api/webhooks.blackcat'
@@ -243,6 +245,17 @@ const ApiPixIdRoute = ApiPixIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPixRoute,
 } as any)
+const ApiPublicAdConsentRoute = ApiPublicAdConsentRouteImport.update({
+  id: '/api/public/ad-consent',
+  path: '/api/public/ad-consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGoogleAdsPurchasesDotcsvRoute =
+  ApiPublicGoogleAdsPurchasesDotcsvRouteImport.update({
+    id: '/api/public/google-ads-purchases.csv',
+    path: '/api/public/google-ads-purchases.csv',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMerchantFeedDotxmlRoute =
   ApiPublicMerchantFeedDotxmlRouteImport.update({
     id: '/api/public/merchant-feed.xml',
@@ -328,6 +341,8 @@ export interface FileRoutesByFullPath {
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
+  '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -373,6 +388,8 @@ export interface FileRoutesByTo {
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
+  '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -421,6 +438,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
   '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
+  '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
+  '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -469,6 +488,8 @@ export interface FileRouteTypes {
     | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/ad-consent'
+    | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/blackcat'
@@ -514,6 +535,8 @@ export interface FileRouteTypes {
     | '/admin/rastreio'
     | '/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/ad-consent'
+    | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/blackcat'
@@ -561,6 +584,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/rastreio'
     | '/_authenticated/admin/visitantes'
     | '/api/pix/$id'
+    | '/api/public/ad-consent'
+    | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/blackcat'
@@ -599,6 +624,8 @@ export interface RootRouteChildren {
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
+  ApiPublicAdConsentRoute: typeof ApiPublicAdConsentRoute
+  ApiPublicGoogleAdsPurchasesDotcsvRoute: typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksBlackcatRoute: typeof ApiWebhooksBlackcatRoute
@@ -864,6 +891,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPixIdRouteImport
       parentRoute: typeof ApiPixRoute
     }
+    '/api/public/ad-consent': {
+      id: '/api/public/ad-consent'
+      path: '/api/public/ad-consent'
+      fullPath: '/api/public/ad-consent'
+      preLoaderRoute: typeof ApiPublicAdConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/google-ads-purchases.csv': {
+      id: '/api/public/google-ads-purchases.csv'
+      path: '/api/public/google-ads-purchases.csv'
+      fullPath: '/api/public/google-ads-purchases.csv'
+      preLoaderRoute: typeof ApiPublicGoogleAdsPurchasesDotcsvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/merchant-feed.xml': {
       id: '/api/public/merchant-feed.xml'
       path: '/api/public/merchant-feed.xml'
@@ -1005,6 +1046,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
+  ApiPublicAdConsentRoute: ApiPublicAdConsentRoute,
+  ApiPublicGoogleAdsPurchasesDotcsvRoute:
+    ApiPublicGoogleAdsPurchasesDotcsvRoute,
   ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksBlackcatRoute: ApiWebhooksBlackcatRoute,
