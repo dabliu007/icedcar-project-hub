@@ -5,7 +5,9 @@ export const Route = createFileRoute('/api/public/google-ads-purchases.csv')({ s
   const headers = { 'Cache-Control': 'no-store, private', 'X-Robots-Tag': 'noindex, nofollow', 'X-Content-Type-Options': 'nosniff' }
   const user = process.env.GOOGLE_ADS_EXPORT_USER
   const password = process.env.GOOGLE_ADS_EXPORT_PASSWORD
-  if (!user || !password) return new Response('Export not configured', { status: 503, headers })
+  // Disabled until credentials are configured: this is not a service outage.
+  // Do not return an empty successful feed or read private orders in this state.
+  if (!user || !password) return new Response('Export not enabled', { status: 404, headers })
   if (!await basicExportAuthorized(request.headers.get('authorization'), user, password)) return new Response('Unauthorized', { status: 401, headers: { ...headers, 'WWW-Authenticate': 'Basic realm="Google Ads purchases"' } })
   try {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
