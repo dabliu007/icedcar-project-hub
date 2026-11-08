@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+const permission = vi.hoisted(() => ({ allowed:true }))
+vi.mock('./google-ad-consent', () => ({ googleAdsAllowed: () => permission.allowed }))
 
 describe('campaign capture', () => {
   beforeEach(() => {
     vi.resetModules()
+    permission.allowed = true
     localStorage.clear()
     window.history.replaceState({}, '', '/')
   })
