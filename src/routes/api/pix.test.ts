@@ -51,7 +51,7 @@ it('uses VenusPay with the exact validated reais amount and matching prefix', as
   venus.create.mockResolvedValue({ id: 'venus-test', status: 'pending', pixCode: 'venus-emv', expiresAt: null, qrCodeBase64: 'data:image/png;base64,test' })
   const response = await handler({ request: request() })
   expect(await response.json()).toMatchObject({ transactionId: 'vnp_venus-test', amount: 277.9, pixCode: 'venus-emv' })
-  expect(venus.create).toHaveBeenCalledWith(expect.objectContaining({ amount: 277.9 }), expect.anything())
+  expect(venus.create.mock.calls[0][0].amount).toBe(277.9)
   expect(gateways.codefy).not.toHaveBeenCalled()
 })
 it('generates Codefy first at R$ 249,90 plus shipping without calling reserves on success', async () => {

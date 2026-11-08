@@ -1,7 +1,10 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (config: unknown) => config }))
 const invictus = vi.hoisted(() => ({ create: vi.fn(), configured: vi.fn(() => false) }))
+const venus = vi.hoisted(() => ({ create: vi.fn() }))
+vi.mock('@/lib/venuspay.server', () => ({ createVenusPayPix: venus.create }))
+vi.mock('@/lib/orders.server', () => ({ saveStoreOrder: vi.fn() }))
 const otherGateways = vi.hoisted(() => ({ priority: vi.fn(), codefy: vi.fn(), umbrella: vi.fn(), assetpay: vi.fn(), credentials: vi.fn(), extract: vi.fn(), codefyConfigured: vi.fn(() => false) }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: otherGateways.priority, resolveCredentials: otherGateways.credentials }))
 vi.mock('@/lib/codefy', () => ({ createCodefyPix: otherGateways.codefy, isCodefyConfigured: () => otherGateways.codefyConfigured() }))
@@ -17,6 +20,7 @@ vi.mock('@/lib/invictus', () => ({
 import { Route } from './taxa'
 
 afterEach(() => vi.resetAllMocks())
+beforeEach(() => otherGateways.priority.mockResolvedValue(['codefy']))
 
 const post = async () => {
   const route = Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }
@@ -28,6 +32,16 @@ const post = async () => {
     }),
   })
 }
+it('uses VenusPay for the R$ 87 customs fee when selected as principal', async () => {
+  vi.stubEnv('VENUSPAY_SECRET_KEY', 'synthetic-only')
+  otherGateways.priority.mockResolvedValue(['venuspay', 'codefy'])
+  venus.create.mockResolvedValue({ id: 'venus-fee', status: 'pending', pixCode: 'venus-code', expiresAt: null })
+  try {
+    expect(await (await post()).json()).toMatchObject({ amount: 87, transactionId: 'vnp_venus-fee' })
+    expect(venus.create.mock.calls[0][0].amount).toBe(87)
+    expect(otherGateways.codefy).not.toHaveBeenCalled()
+  } finally { vi.unstubAllEnvs() }
+})
 
 it('sends the customs fee to Codefy first as "Entrega Cooler Personalizado"', async () => {
   otherGateways.codefyConfigured.mockReturnValue(true)
