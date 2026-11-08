@@ -12,6 +12,15 @@ function permittedTracking(data: Tracking): Tracking {
   for (const key of googleKeys) delete copy[key]
   return copy
 }
+export function updateTrackingPermission() {
+  const saved = read()
+  if (saved) {
+    memory = { ...saved, data: permittedTracking(saved.data) }
+    try { localStorage.setItem(KEY, JSON.stringify(memory)) } catch { /* in-memory fallback */ }
+  }
+  capturedUrl = ''
+  captureUtms()
+}
 
 export const UTM_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',

@@ -3,6 +3,16 @@ const permission = vi.hoisted(() => ({ allowed:true }))
 vi.mock('./google-ad-consent', () => ({ googleAdsAllowed: () => permission.allowed }))
 
 describe('campaign capture', () => {
+  it('does not capture or forward Google click identifiers before permission', async () => {
+    permission.allowed = false
+    const { captureUtms, getTracking } = await import('./utm')
+    window.history.replaceState({}, '', '/?utm_source=google&gclid=blocked&gbraid=blocked&wbraid=blocked')
+    captureUtms()
+    expect(getTracking().gclid).toBeUndefined()
+    expect(getTracking().gbraid).toBeUndefined()
+    expect(getTracking().wbraid).toBeUndefined()
+    expect(localStorage.getItem('icedcar-utm')).not.toContain('blocked')
+  })
   beforeEach(() => {
     vi.resetModules()
     permission.allowed = true

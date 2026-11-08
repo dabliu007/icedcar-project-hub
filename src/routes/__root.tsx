@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
-import { captureUtms } from "@/lib/utm";
+import { captureUtms, updateTrackingPermission } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
 import { CheckoutNavigator } from '@/components/store/checkout-navigator';
@@ -174,6 +174,10 @@ function RootComponent() {
   useEffect(() => {
     captureUtms();
   }, [locationHref]);
+  useEffect(() => {
+    window.addEventListener('icecar-ad-consent-change', updateTrackingPermission);
+    return () => window.removeEventListener('icecar-ad-consent-change', updateTrackingPermission);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
