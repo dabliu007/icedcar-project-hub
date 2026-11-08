@@ -169,6 +169,13 @@
       "when": 1794010564476,
       "tag": "0023_global_store_pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794102434184,
+      "tag": "0024_venuspay_verified_events",
+      "breakpoints": true
     }
   ]
 }

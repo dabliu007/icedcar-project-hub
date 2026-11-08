@@ -383,6 +383,33 @@ export type Database = {
         }
         Relationships: []
       }
+      store_venuspay_events: {
+        Row: {
+          amount: number
+          event: string
+          occurred_at: string
+          processed_at: string
+          status: string
+          transaction_id: string
+        }
+        Insert: {
+          amount: number
+          event: string
+          occurred_at: string
+          processed_at?: string
+          status: string
+          transaction_id: string
+        }
+        Update: {
+          amount?: number
+          event?: string
+          occurred_at?: string
+          processed_at?: string
+          status?: string
+          transaction_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -406,6 +433,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_venuspay_event: {
+        Args: {
+          p_amount: number
+          p_event: string
+          p_occurred_at: string
+          p_status: string
+          p_transaction_id: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
