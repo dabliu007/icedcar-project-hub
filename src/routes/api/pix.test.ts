@@ -4,6 +4,8 @@ vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (config: unkno
 const gateways = vi.hoisted(() => ({ umbrella: vi.fn(), codefy: vi.fn(), assetpay: vi.fn() }))
 const config = vi.hoisted(() => ({ priority: vi.fn() }))
 const pricing = vi.hoisted(() => ({ read: vi.fn() }))
+const venus = vi.hoisted(() => ({ create: vi.fn() }))
+vi.mock('@/lib/venuspay.server', () => ({ createVenusPayPix: venus.create }))
 vi.mock('@/lib/pricing-settings.server', () => ({ readStorePricing: pricing.read }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: config.priority, resolveCredentials: vi.fn().mockResolvedValue({ apiKey: 'test-only' }) }))
 vi.mock('@/lib/umbrella', () => ({
@@ -44,6 +46,14 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
 
 const request = () => new Request('https://www.icecar.com.br/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 249.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
 const handler = (Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }).server.handlers.POST
+it('uses VenusPay with the exact validated reais amount and matching prefix', async () => {
+  config.priority.mockResolvedValue(['venuspay', 'codefy'])
+  venus.create.mockResolvedValue({ id: 'venus-test', status: 'pending', pixCode: 'venus-emv', expiresAt: null, qrCodeBase64: 'data:image/png;base64,test' })
+  const response = await handler({ request: request() })
+  expect(await response.json()).toMatchObject({ transactionId: 'vnp_venus-test', amount: 277.9, pixCode: 'venus-emv' })
+  expect(venus.create).toHaveBeenCalledWith(expect.objectContaining({ amount: 277.9 }), expect.anything())
+  expect(gateways.codefy).not.toHaveBeenCalled()
+})
 it('generates Codefy first at R$ 249,90 plus shipping without calling reserves on success', async () => {
   gateways.codefy.mockResolvedValue({ id: 'primary', status: 'pending', pix_code: 'pix-primary' })
   const response = await handler({ request: request() })
