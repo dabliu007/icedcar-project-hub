@@ -47,6 +47,80 @@ export type Database = {
         }
         Relationships: []
       }
+      store_ad_consent: {
+        Row: {
+          allowed: boolean
+          country: string
+          created_at: string
+          explicit_choice: boolean
+          id: string
+          notice_version: string
+          token_hash: string
+          updated_at: string
+        }
+        Insert: {
+          allowed?: boolean
+          country?: string
+          created_at?: string
+          explicit_choice?: boolean
+          id?: string
+          notice_version: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          allowed?: boolean
+          country?: string
+          created_at?: string
+          explicit_choice?: boolean
+          id?: string
+          notice_version?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      store_ad_consent_events: {
+        Row: {
+          allowed: boolean
+          consent_id: string
+          country: string
+          explicit_choice: boolean
+          id: string
+          notice: Json
+          notice_version: string
+          recorded_at: string
+        }
+        Insert: {
+          allowed: boolean
+          consent_id: string
+          country: string
+          explicit_choice: boolean
+          id?: string
+          notice: Json
+          notice_version: string
+          recorded_at?: string
+        }
+        Update: {
+          allowed?: boolean
+          consent_id?: string
+          country?: string
+          explicit_choice?: boolean
+          id?: string
+          notice?: Json
+          notice_version?: string
+          recorded_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_ad_consent_events_consent_id_fkey"
+            columns: ["consent_id"]
+            isOneToOne: false
+            referencedRelation: "store_ad_consent"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       store_gateway_credentials: {
         Row: {
           encrypted_value: string
@@ -85,6 +159,8 @@ export type Database = {
       }
       store_orders: {
         Row: {
+          ad_consent_id: string | null
+          ad_conversion_permission: Json | null
           address: Json
           amount: number
           created_at: string
@@ -109,6 +185,8 @@ export type Database = {
           transaction_id: string
         }
         Insert: {
+          ad_consent_id?: string | null
+          ad_conversion_permission?: Json | null
           address?: Json
           amount: number
           created_at?: string
@@ -133,6 +211,8 @@ export type Database = {
           transaction_id: string
         }
         Update: {
+          ad_consent_id?: string | null
+          ad_conversion_permission?: Json | null
           address?: Json
           amount?: number
           created_at?: string
@@ -156,7 +236,15 @@ export type Database = {
           tracking_code?: string
           transaction_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "store_orders_ad_consent_id_fkey"
+            columns: ["ad_consent_id"]
+            isOneToOne: false
+            referencedRelation: "store_ad_consent"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       store_payment_credentials: {
         Row: {
@@ -449,6 +537,32 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      record_store_ad_choice: {
+        Args: {
+          p_allowed: boolean
+          p_country: string
+          p_explicit: boolean
+          p_hash: string
+          p_notice: Json
+          p_version: string
+        }
+        Returns: {
+          allowed: boolean
+          country: string
+          created_at: string
+          explicit_choice: boolean
+          id: string
+          notice_version: string
+          token_hash: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "store_ad_consent"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {
