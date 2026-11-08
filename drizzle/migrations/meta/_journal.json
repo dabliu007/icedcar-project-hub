@@ -176,6 +176,13 @@
       "when": 1794102434184,
       "tag": "0024_venuspay_verified_events",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1794103000962,
+      "tag": "0025_allow_venuspay_gateway_priority",
+      "breakpoints": true
     }
   ]
 }
