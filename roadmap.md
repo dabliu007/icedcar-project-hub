@@ -1,4 +1,7 @@
 # Google Merchant Center
+- [x] Add VenusPay to existing checkout/gateway selector, exact reais amounts, QR, status polling and signed atomic idempotent webhook; key saved, admin selector verified without changing priority, 133 tests passed and build OK.
+- [ ] Activate VenusPay after provider fixes HTTP 500 on R$ 5/R$ 19,90 creation; Codefy remains primary. Real VenusPay checkout/payment confirmation remains unverified.
+- [ ] Publish /api/public/webhooks/venuspay, register https://www.icecar.com.br/api/public/webhooks/venuspay in VenusPay Dashboard → API → Webhooks and collect VENUSPAY_WEBHOOK_SECRET securely afterwards; blocked on publication/provider setup.
 - [x] Add admin global cooler and exit-offer pricing: authenticated save/reload, all-model storefront/SEO/feed and stale-cart exit price verified; current R$ 249,90 / R$ 199,90 restored. 122 tests pass, including exact Pix totals with mocked gateways; no live charge generated. Publish once to activate on the live store.
 - [x] Prepare live XML feed for all 24 existing models with stable photo URLs; 12 tests passed, XML and all 24 images returned HTTP 200 anonymously, invalid photos 404, build OK; storefront/payment unchanged.
 - [ ] Import products into Merchant Center (user chose scheduled file URL; requires publishing and pasting the URL in Merchant Center).

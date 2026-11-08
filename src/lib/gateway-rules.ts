@@ -1,8 +1,8 @@
-export const GATEWAYS = ['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus'] as const
+export const GATEWAYS = ['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay'] as const
 export type Gateway = typeof GATEWAYS[number]
-export const GATEWAY_LABELS: Record<Gateway, string> = { assetpay: 'Asset Pay', codefy: 'Codefy', umbrella: 'Umbrella', invictus: 'Invictus Pay', blackcat: 'Blackcat' }
-export const GATEWAY_PREFIX: Record<Gateway, string> = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_', invictus: 'inv_', blackcat: 'bkc_' }
-export const usesSingleKey = (gateway: Gateway) => gateway === 'umbrella' || gateway === 'invictus' || gateway === 'blackcat'
+export const GATEWAY_LABELS: Record<Gateway, string> = { assetpay: 'Asset Pay', codefy: 'Codefy', umbrella: 'Umbrella', invictus: 'Invictus Pay', blackcat: 'Blackcat', venuspay: 'VenusPay' }
+export const GATEWAY_PREFIX: Record<Gateway, string> = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_', invictus: 'inv_', blackcat: 'bkc_', venuspay: 'vnp_' }
+export const usesSingleKey = (gateway: Gateway) => gateway === 'umbrella' || gateway === 'invictus' || gateway === 'blackcat' || gateway === 'venuspay'
 export type GatewayCredentials = { publicKey?: string; secretKey?: string; apiKey?: string }
 export function validatePriority(value: unknown): Gateway[] {
   if (!Array.isArray(value) || value.length < 1 || value.length > GATEWAYS.length || new Set(value).size !== value.length || value.some(g => !GATEWAYS.includes(g))) throw new Error('Selecione gateways diferentes, com pelo menos uma opção ativa.')

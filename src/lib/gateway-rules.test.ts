@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { GATEWAYS, validatePriority, validateCredentials } from './gateway-rules'
 it('defaults to Blackcat first with the other gateways as fallbacks', () => {
-  expect([...GATEWAYS]).toEqual(['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus'])
+  expect([...GATEWAYS]).toEqual(['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay'])
 })
 it('accepts selected priority and rejects duplicates, empty lists and unsupported providers', () => {
   expect(validatePriority(['umbrella', 'codefy', 'assetpay'])).toEqual(['umbrella', 'codefy', 'assetpay'])
@@ -16,4 +16,8 @@ it('requires both keys for Asset Pay and Codefy, one API key for Umbrella', () =
 it('Invictus Pay uses a single API key', () => {
   expect(validateCredentials('invictus', { apiKey: ' sk_x ' })).toEqual({ apiKey: 'sk_x' })
   expect(() => validateCredentials('invictus', { publicKey: 'a', secretKey: 'b' })).toThrow()
+})
+it('VenusPay supports a single secret API key and configurable priority', () => {
+  expect(validateCredentials('venuspay', { apiKey: 'test-key' })).toEqual({ apiKey: 'test-key' })
+  expect(validatePriority(['venuspay', 'codefy'])).toEqual(['venuspay', 'codefy'])
 })

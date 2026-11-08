@@ -139,6 +139,19 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'venuspay') {
+    try {
+      const credentials = await resolveCredentials('venuspay')
+      if (!credentials && !process.env.VENUSPAY_SECRET_KEY) continue
+      const { createVenusPayPix } = await import('@/lib/venuspay.server')
+      const tx = await createVenusPayPix({ amount, name, email, document: cpf, phone,
+        description: items.map(i => `${i.quantity}x ${i.title}`).join(', ').slice(0, 250),
+        metadata: { ...trackingParameters, pedido_interno: orderRef } }, credentials)
+      await persistOrder(`vnp_${tx.id}`, tx.status, tx.pixCode, tx.expiresAt)
+      return Response.json({ transactionId: `vnp_${tx.id}`, orderRef, amount, status: tx.status,
+        pixCode: tx.pixCode, qrCodeBase64: tx.qrCodeBase64, expiresAt: tx.expiresAt })
+    } catch { console.error('[pix] gateway failed: venuspay') }
+  }
   if (gateway === 'assetpay') {
     try {
       const assetItems = items.map((i) => ({

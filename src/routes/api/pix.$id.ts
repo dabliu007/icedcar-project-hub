@@ -9,6 +9,10 @@ async function GET(_request: Request, params: { id: string }) {
   if (!/^[\w-]{6,90}$/.test(id)) return Response.json({ error: 'ID inválido' }, { status: 400 })
 
   try {
+    if (id.startsWith('vnp_')) {
+      const { reconcileVenusPayTransaction } = await import('@/lib/venuspay.server')
+      return Response.json(await reconcileVenusPayTransaction(id.slice(4)))
+    }
     if (id.startsWith('asp_')) {
       const tx = await getAssetPayTransaction(id.slice(4))
       const { updateStorePayment } = await import('@/lib/orders.server')

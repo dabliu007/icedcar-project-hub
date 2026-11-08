@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Store imported from a Next.js app: `next/image` and `next/link` are replaced by shims in `src/lib/shims/` — keeps imported components unchanged.
-- Payment/FIPE endpoints live as server routes at their original `/api/*` paths — external gateways (Codefy, Umbrella) post webhooks to those URLs.
+- Legacy APIs retain paths; VenusPay uses `/api/public/webhooks/venuspay`, raw HMAC and atomic event deduplication on store_orders.
 - tsconfig relaxes exactOptionalPropertyTypes / noUncheckedIndexedAccess / noPropertyAccessFromIndexSignature — imported code was written without them.
 - Checkout styling uses a scoped `.checkout-theme` and semantic tokens so checkout presentation can change without recoloring the storefront or changing payment behavior.
 - Global cooler and exit prices are persisted in store_pricing_settings via identity-validated admin saves; request-scoped public reads feed PricingProvider, cart, SEO, Merchant feed and Pix validation without mutable worker state. Constants are initial defaults only; already-generated Pix/orders retain their original amount.

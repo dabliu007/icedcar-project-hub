@@ -8,17 +8,20 @@ import { cn } from '@/lib/utils'
 import { formatBRL } from '@/components/store/cart-context'
 import { formatClock, useCountdown } from './countdown'
 import { storeWhatsappLink } from '@/lib/store-contact'
+import { Button } from '@/components/ui/button'
 
 export type PixCharge = {
   transactionId: string
   orderRef: string
   amount: number
   pixCode: string
+  qrCodeBase64?: string
 }
 
 type PixStatus = { status: string; paid: boolean }
 
 const PIX_MINUTES = 15
+const terminalPixStatuses = new Set(['not_found', 'declined', 'failed', 'expired', 'refunded', 'chargeback'])
 
 const PIX_STEPS = [
   { icon: Copy, text: 'Toque em "Copiar código Pix".' },
@@ -42,13 +45,14 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
 
   const { data, mutate } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
     // "not_found" não muda nunca: parar de perguntar em vez de rodar para sempre.
-    refreshInterval: (latest) => (latest?.paid || latest?.status === 'not_found' ? 0 : 4000),
+    refreshInterval: (latest) => (latest?.paid || terminalPixStatuses.has(latest?.status ?? '') ? 0 : 4000),
     revalidateOnFocus: true,
   })
 
   useEffect(() => {
-    QRCode.toDataURL(charge.pixCode, { margin: 1, width: 440 }).then(setQrDataUrl)
-  }, [charge.pixCode])
+    if (charge.qrCodeBase64?.startsWith('data:image/png;base64,')) { setQrDataUrl(charge.qrCodeBase64); return }
+    QRCode.toDataURL(charge.pixCode, { margin: 1, width: 440 }).then(setQrDataUrl).catch(() => setQrDataUrl(null))
+  }, [charge.pixCode, charge.qrCodeBase64])
 
   useEffect(() => {
     if (data?.paid) onPaid()
@@ -79,7 +83,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
   const helpLink = elapsedMs > 3 * 60_000 ? storeWhatsappLink(`Olá! Gerei o Pix do pedido #${charge.orderRef} (${formatBRL(charge.amount)}) e preciso de ajuda para pagar.`) : null
 
   const copyButton = (
-    <button
+    <Button
       type="button"
       onClick={copy}
       className={cn(
@@ -89,7 +93,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
     >
       {copied ? <Check className="size-5" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
       {copied ? 'Copiado! Agora cole no banco' : 'Copiar código Pix'}
-    </button>
+    </Button>
   )
 
   if (data?.status === 'not_found') {
@@ -98,6 +102,13 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
         Não encontramos este pagamento no banco. Volte ao carrinho e tente comprar de novo.
       </p>
     )
+  }
+  if (terminalPixStatuses.has(data?.status ?? '')) {
+    return <p role="status" className="rounded-lg border border-border bg-card px-4 py-6 text-center text-sm text-foreground">
+      {data?.status === 'expired' ? 'Este Pix expirou. Volte ao carrinho para gerar um novo pagamento.' :
+        data?.status === 'refunded' || data?.status === 'chargeback' ? 'Este pagamento foi estornado ou contestado. Entre em contato com o suporte.' :
+        'Este pagamento não foi aprovado. Volte ao carrinho para tentar novamente.'}
+    </p>
   }
 
   return (
@@ -167,9 +178,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           </span>
           Aguardando pagamento…
         </span>
-        <button type="button" onClick={checkNow} disabled={checking} className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-foreground disabled:opacity-60">
+        <Button variant="outline" size="sm" type="button" onClick={checkNow} disabled={checking} className="shrink-0">
           {checking ? 'Verificando…' : 'Já paguei'}
-        </button>
+        </Button>
       </div>
 
       {/* Como pagar */}

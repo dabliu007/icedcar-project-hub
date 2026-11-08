@@ -35,7 +35,7 @@ async function POST(request: Request) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
 
-  if (!isCodefyConfigured() && !process.env.UMBRELLA_API_KEY && !isBlackcatConfigured() && !isInvictusConfigured()) {
+  if (!process.env.VENUSPAY_SECRET_KEY && !isCodefyConfigured() && !process.env.UMBRELLA_API_KEY && !isBlackcatConfigured() && !isInvictusConfigured()) {
     return Response.json({ error: 'Pagamento indisponível no momento' }, { status: 500 })
   }
 
@@ -46,6 +46,20 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
+  // VenusPay fees are enabled when it is selected as the main provider.
+  if (process.env.VENUSPAY_SECRET_KEY) {
+    try {
+      const { getGatewayPriority } = await import('@/lib/gateway-settings.server')
+      if ((await getGatewayPriority())[0] === 'venuspay') {
+        const { createVenusPayPix } = await import('@/lib/venuspay.server')
+        const tx = await createVenusPayPix({ amount, name, email, document: cpf,
+          description: 'Entrega Cooler Personalizado', metadata: { pedido_interno: orderRef, tipo: isNf ? 'nf' : 'taxa' } })
+        await record(label, `vnp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode)
+        return Response.json({ transactionId: `vnp_${tx.id}`, orderRef, amount, status: tx.status,
+          pixCode: tx.pixCode, qrCodeBase64: tx.qrCodeBase64, expiresAt: tx.expiresAt })
+      }
+    } catch { console.error('[venuspay] taxa pix failed') }
+  }
   // Codefy is primary for the customs/NF fees; Invictus Pay, Blackcat and Umbrella stay as fallbacks.
   try {
     const credentials = await resolveCredentials('codefy')
