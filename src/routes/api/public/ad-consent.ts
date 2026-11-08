@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { z } from 'zod'
 
-const schema = z.object({ choice: z.enum(['accept', 'reject', 'default']), optOut: z.boolean().default(false) }).strict()
+const schema = z.object({ choice: z.enum(['accept', 'reject', 'default']), optOut: z.boolean().default(false), regionBlocked: z.boolean().default(true) }).strict()
 export const Route = createFileRoute('/api/public/ad-consent')({
   server: { handlers: {
     GET: async ({ request }) => {
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/api/public/ad-consent')({
       if (!parsed.success) return new Response('Invalid choice', { status: 400 })
       try {
         const { saveAdConsent } = await import('@/lib/google-ad-consent.server')
-        const result = await saveAdConsent(request, parsed.data.choice, parsed.data.optOut)
+        const result = await saveAdConsent(request, parsed.data.choice, parsed.data.optOut, parsed.data.regionBlocked)
         return Response.json(result.state, { headers: { 'Set-Cookie': result.cookie, 'Cache-Control': 'no-store' } })
       } catch { return Response.json({ error: 'Não foi possível salvar sua escolha.' }, { status: 503 }) }
     },

@@ -2,12 +2,13 @@ import { AD_NOTICE_VERSION, regionNeedsAdChoice, type AdPermission } from './goo
 
 let state: AdPermission | null = null
 let initialization: Promise<AdPermission | null> | null = null
+let regionLookup: Promise<string> | null = null
 const changed = () => window.dispatchEvent(new Event('icecar-ad-consent-change'))
 export function adOptOut() { return typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true }
 export function googleAdsAllowed() { return !adOptOut() && state?.allowed === true && state.notice_version === AD_NOTICE_VERSION }
 export function currentAdConsent() { return state }
 export function openAdSettings() { window.dispatchEvent(new Event('icecar-ad-settings')) }
-export async function traceAdCountry() {
+async function readTraceCountry() {
   try {
     const response = await fetch('/cdn-cgi/trace', { signal: AbortSignal.timeout(2000), cache: 'no-store' })
     if (!response.ok) return 'XX'
@@ -15,11 +16,12 @@ export async function traceAdCountry() {
     return fields.h === location.host && /^[A-Z]{2}$/.test(fields.loc ?? '') ? fields.loc : 'XX'
   } catch { return 'XX' }
 }
+export function traceAdCountry() { regionLookup ??= readTraceCountry(); return regionLookup }
 export async function chooseAdConsent(choice: 'accept' | 'reject' | 'default') {
   // Stop browser reporting before a withdrawal's network request completes.
   const previouslyAllowed = googleAdsAllowed()
   if (choice === 'reject' || adOptOut()) { state = state ? { ...state, allowed: false } : null; changed() }
-  const response = await fetch('/api/public/ad-consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ choice, optOut: adOptOut() }) })
+  const response = await fetch('/api/public/ad-consent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ choice, optOut: adOptOut(), regionBlocked: regionNeedsAdChoice(await traceAdCountry()) }) })
   if (!response.ok) throw new Error('Não foi possível salvar. Tente novamente.')
   state = await response.json() as AdPermission
   changed()
@@ -37,7 +39,11 @@ export function initializeAdConsent() {
       if (adOptOut()) return await chooseAdConsent('reject')
       if (saved.explicit && saved.notice_version === AD_NOTICE_VERSION) { state = { ...saved, country }; changed(); return state }
       // Unknown trace means deny even when a server-side country was available.
-      if (regionNeedsAdChoice(country)) { state = { ...saved, country, allowed: false, explicit: false }; changed(); return state }
+      if (regionNeedsAdChoice(country)) {
+        // Persist the regional block so delayed exports cannot rely on an older default.
+        await chooseAdConsent('default')
+        state = { ...saved, country, allowed: false, explicit: false }; changed(); return state
+      }
       const result = await chooseAdConsent('default')
       state = { ...result, country }; changed(); return state
     } catch { state = null; changed(); return null }

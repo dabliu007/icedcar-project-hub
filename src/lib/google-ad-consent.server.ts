@@ -20,12 +20,13 @@ export async function readAdConsent(request: Request) {
   if (error) throw new Error('Consent lookup unavailable')
   return data
 }
-export async function saveAdConsent(request: Request, choice: 'accept' | 'reject' | 'default', optOut: boolean) {
+export async function saveAdConsent(request: Request, choice: 'accept' | 'reject' | 'default', optOut: boolean, regionBlocked = true) {
   const country = serverAdCountry(request)
   const existing = await readAdConsent(request)
+  optOut ||= request.headers.get('sec-gpc') === '1'
   const explicit = choice !== 'default' || optOut || existing?.explicit_choice === true
   // A regional default never replaces a refusal or an explicit choice.
-  const allowed = optOut || choice === 'reject' ? false : choice === 'accept' ? true : existing?.explicit_choice ? existing.allowed : !regionNeedsAdChoice(country)
+  const allowed = optOut || choice === 'reject' ? false : choice === 'accept' ? true : existing?.explicit_choice ? existing.allowed : !regionBlocked && !regionNeedsAdChoice(country)
   const token = adToken(request) ?? Array.from(crypto.getRandomValues(new Uint8Array(32))).map(n => n.toString(16).padStart(2, '0')).join('')
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   const { data, error } = await supabaseAdmin.rpc('record_store_ad_choice', { p_hash: await hashAdToken(token), p_country: country, p_allowed: allowed, p_explicit: explicit, p_version: AD_NOTICE_VERSION, p_notice: AD_NOTICE })
