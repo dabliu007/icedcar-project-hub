@@ -1,7 +1,8 @@
 # Google Ads HTTPS conversion source
 - [x] Verify Google's HTTPS import requirements: protected CSV/TSV with username/password, scheduled imports, and multi-source website conversion beta required to supplement existing Compra without double counting across actions.
 - [x] Prepare protected paid-order CSV and regional Google advertising choices with private evidence at collection/payment and withdrawal checks; Compra existing-source confirmed by user. Browser rejection/acceptance persistence and exact-money/payment regression tests passed. Existing tags and checkout kept.
-- [ ] Publish consent and HTTPS source, securely collect Google-side Basic username/password, verify authenticated feed read and guide field mapping to existing Compra; blocked on explicit publish approval and credentials. Google receipt/attribution remains unverified; no customer data sent or live payment created.
+- [ ] Review and restrict product-photo storage access before publication, as requested; preserve public catalog photos and admin upload previews.
+- [ ] Publish consent and HTTPS source, securely collect Google-side Basic username/password, verify authenticated feed read and guide field mapping to existing Compra; publication requested, pending photo-access review and credentials. Google receipt/attribution remains unverified; no customer data sent or live payment created.
 
 # Google Merchant Center
 - [x] Add VenusPay to existing checkout/gateway selector, exact reais amounts, QR, status polling and signed atomic idempotent webhook; key saved, admin selector verified without changing priority, 133 tests passed and build OK.
