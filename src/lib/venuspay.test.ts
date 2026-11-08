@@ -11,6 +11,16 @@ it('sends R$ 19,90 in reais, authenticated by x-api-key and returns the QR and c
   expect(fetchMock.mock.calls[0][1].headers['x-api-key']).toBe('synthetic-key')
   expect(tx).toMatchObject({ id, pixCode: 'test-emv', qrCodeBase64: 'data:image/png;base64,test', status: 'pending' })
 })
+it('sends exactly the three fields in the provider example, excluding optional checkout data', async () => {
+  const mock = vi.fn().mockResolvedValue(Response.json({ transaction_id: id, status: 'pending', pix_copy_paste: 'test-emv' }))
+  vi.stubGlobal('fetch', mock)
+  await createVenusPayPix({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com', description: 'Cooler', document: '00000000000', phone: '11999999999', metadata: { pedido_interno: 'TEST' } }, { apiKey: 'synthetic-key' })
+  expect(JSON.parse(mock.mock.calls[0][1].body)).toEqual({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com' })
+})
+it('accepts the minimal input without a description', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ transaction_id: id, status: 'pending', pix_copy_paste: 'test-emv' })))
+  await expect(createVenusPayPix({ amount: 19.90, name: 'Maria Silva', email: 'maria@example.com' }, { apiKey: 'synthetic-key' })).resolves.toMatchObject({ pixCode: 'test-emv' })
+})
 it('enforces VenusPay amount limits R$ 5 through R$ 1.000.000', async () => {
   await expect(createVenusPayPix({ amount: 4.99, name: 'Teste', email: 'teste@example.com', description: '' })).rejects.toThrow()
   await expect(createVenusPayPix({ amount: 1000000.01, name: 'Teste', email: 'teste@example.com', description: '' })).rejects.toThrow()

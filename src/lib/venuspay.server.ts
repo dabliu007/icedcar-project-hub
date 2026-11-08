@@ -14,7 +14,7 @@ const inputSchema = z.object({
   amount: z.number().min(5).max(1000000).refine(v => Math.abs(v * 100 - Math.round(v * 100)) < 0.000001),
   name: z.string().trim().min(2).max(120), email: z.string().email().max(254),
   document: z.string().regex(/^\d{11,14}$/).optional(), phone: z.string().regex(/^\d{10,15}$/).optional(),
-  description: z.string().max(250), metadata: z.record(z.string(), z.string().max(250)).optional(),
+  description: z.string().max(250).optional(), metadata: z.record(z.string(), z.string().max(250)).optional(),
 })
 export type VenusPayInput = z.infer<typeof inputSchema>
 
@@ -26,9 +26,10 @@ export async function createVenusPayPix(input: VenusPayInput, credentials?: Gate
   if (!key) throw new Error('VenusPay não configurada.')
   const response = await fetch(`${BASE_URL}/process-payment`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key },
-    body: JSON.stringify(data), signal: AbortSignal.timeout(20000), cache: 'no-store',
+    // Use the provider's confirmed minimal request; order details remain in our store.
+    body: JSON.stringify({ amount: data.amount, name: data.name, email: data.email }), signal: AbortSignal.timeout(20000), cache: 'no-store',
   })
-  if (!response.ok) throw new Error('Não foi possível gerar o Pix pela VenusPay.')
+  if (!response.ok) throw new Error(`Não foi possível gerar o Pix pela VenusPay (HTTP ${response.status}).`)
   const tx = paymentSchema.parse(await response.json())
   if (tx.status !== 'pending') throw new Error('Resposta inesperada da VenusPay.')
   await rememberCredentials('venuspay', tx.transaction_id, { apiKey: key })
