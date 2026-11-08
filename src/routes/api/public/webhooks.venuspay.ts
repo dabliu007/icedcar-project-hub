@@ -3,11 +3,14 @@ import { createFileRoute } from '@tanstack/react-router'
 export const Route = createFileRoute('/api/public/webhooks/venuspay')({
   server: { handlers: { POST: async ({ request }) => {
     const secret = process.env.VENUSPAY_WEBHOOK_SECRET
-    if (!secret) return Response.json({ error: 'Webhook não configurado' }, { status: 503 })
+    // An unconfigured receiver cannot authenticate callers. Reject it as an
+    // unauthorized request rather than reporting an application outage.
+    const signature = request.headers.get('X-Venuspay-Signature')
+    if (!secret || !signature) return Response.json({ received: false, error: 'Unauthorized' }, { status: 401 })
     const raw = await request.text()
     if (raw.length > 100000) return new Response(null, { status: 413 })
     const { verifyVenusPaySignature, venusPayWebhookSchema, applyVenusPayEvent } = await import('@/lib/venuspay.server')
-    if (!await verifyVenusPaySignature(raw, request.headers.get('X-Venuspay-Signature'), secret)) return new Response(null, { status: 401 })
+    if (!await verifyVenusPaySignature(raw, signature, secret)) return new Response(null, { status: 401 })
     let parsed: unknown
     try { parsed = JSON.parse(raw) } catch { return new Response(null, { status: 400 }) }
     const payload = venusPayWebhookSchema.safeParse(parsed)
