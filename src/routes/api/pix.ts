@@ -121,7 +121,13 @@ async function POST(request: Request) {
 
   const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null) => {
     const { saveStoreOrder } = await import('@/lib/orders.server')
-    await saveStoreOrder({ transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    let permission: { ad_consent_id: string | null; ad_collection_permission: { allowed: boolean; explicit: boolean; country: string; notice_version: string } | null } = { ad_consent_id: null, ad_collection_permission: null }
+    try {
+      const { readAdConsent } = await import('@/lib/google-ad-consent.server')
+      const c = await readAdConsent(request)
+      if (c) permission = { ad_consent_id: c.id, ad_collection_permission: { allowed: c.allowed && body.adPermissionAllowed === true && request.headers.get('sec-gpc') !== '1', explicit: c.explicit_choice, country: c.country, notice_version: c.notice_version } }
+    } catch { /* Consent failure must never interrupt a payment; exclude it from export. */ }
+    await saveStoreOrder({ ...permission, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
     try {
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
       if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {

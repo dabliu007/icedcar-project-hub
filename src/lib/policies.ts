@@ -59,6 +59,7 @@ export const policies: Policy[] = [
           'Endereço de entrega.',
           'Informações de personalização do produto, como modelo do carro e nome da placa.',
           'Dados de navegação, como páginas visitadas e tipo de dispositivo, coletados por cookies.',
+          'Google Ads: cookies e identificadores de clique (GCLID, GBRAID e WBRAID), número do pedido, data do pagamento confirmado, valor e moeda podem ser compartilhados com o Google para medir conversões e otimizar anúncios. A fonte HTTPS protegida complementa a conversão Compra existente; não exportamos nome, CPF, e-mail, telefone ou endereço nessa integração.',
           'TikTok: páginas visitadas sem dados pessoais na URL, produto, valor, moeda, carrinho, início do pagamento e compra confirmada, identificador do evento, IP e navegador são compartilhados com o TikTok por meio do Pixel e da API de Eventos para medir e otimizar anúncios. Não enviamos nome, e-mail, telefone ou CPF ao TikTok nesta integração.',
           'Eventos de navegação e compra (páginas vistas, itens no carrinho, início de checkout e valor do pedido), endereço IP, navegador e identificadores de cookie da Meta (_fbp/_fbc), compartilhados com a Meta Platforms (Facebook/Instagram) pelo Pixel e pela API de Conversões para medir e otimizar nossos anúncios. Você pode se opor a esse uso a qualquer momento pelo nosso atendimento ou bloqueando cookies de terceiros no navegador.',
         ],
@@ -87,12 +88,13 @@ export const policies: Policy[] = [
           'Transportadoras e Correios, para realizar a entrega.',
           'Intermediadores de pagamento, para processar a cobrança.',
           'Autoridades públicas, quando exigido por lei ou ordem judicial.',
-          'TikTok e Meta Platforms para as finalidades publicitárias descritas nesta política. Esses serviços podem tratar dados fora do Brasil; aplicam-se as obrigações de proteção de dados e os mecanismos de transferência internacional cabíveis.',
+          'Google, TikTok e Meta Platforms para as finalidades publicitárias descritas nesta política. Esses serviços podem tratar dados fora do Brasil; aplicam-se as obrigações de proteção de dados e os mecanismos de transferência internacional cabíveis.',
         ],
       },
       {
         heading: 'Cookies',
         paragraphs: [
+          'Google Ads: o aviso de publicidade aparece nas regiões que exigem consentimento e quando a localização não é resolvida. Até uma escolha, a medição fica bloqueada nessas regiões. Nas demais, a medição pode funcionar sem aviso, respeitando recusas e o sinal Global Privacy Control. Configurações de cookies, no rodapé, permite aceitar, recusar ou retirar a autorização sem afetar a compra. Guardamos a versão do aviso, data, região e histórico de escolhas, preservando a evidência de aceitação após uma retirada. A importação verifica a permissão registrada no pedido, no pagamento e a escolha mais recente; não reenvia eventos que foram bloqueados nem exporta pedidos antigos sem esse registro.',
           'O TikTok não é carregado e seus eventos não são enviados em países que exigem autorização prévia ou quando a localização não pode ser confirmada. Sem aviso de consentimento nessas regiões, a medição permanece desativada. Em outras regiões, respeitamos a recusa expressa e o sinal Global Privacy Control quando disponível.',
           'O controle de publicidade TikTok abaixo permite desativar a medição neste navegador sem afetar a compra. A escolha é guardada em cookie por até um ano e pode ser alterada nesta página. Eventos bloqueados não são reenviados após uma alteração de escolha.',
           'Utilizamos cookies para manter seu carrinho, entender como o site é usado e melhorar sua experiência. Você pode desativá-los nas configurações do seu navegador, mas algumas funções podem deixar de funcionar.',

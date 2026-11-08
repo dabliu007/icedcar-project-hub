@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
-import { captureUtms } from "@/lib/utm";
+import { captureUtms, updateTrackingPermission } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
 import { CheckoutNavigator } from '@/components/store/checkout-navigator';
@@ -23,6 +23,7 @@ import { FraudWarningPopup } from '@/components/store/fraud-warning-popup';
 import { supabase } from '@/integrations/supabase/client';
 import { storePricingQuery } from '@/lib/pricing.functions';
 import { PricingProvider } from '@/components/store/pricing-provider';
+import { AdCookieNotice } from '@/components/store/ad-cookie-notice';
 
 function NotFoundComponent() {
   return (
@@ -173,6 +174,10 @@ function RootComponent() {
   useEffect(() => {
     captureUtms();
   }, [locationHref]);
+  useEffect(() => {
+    window.addEventListener('icecar-ad-consent-change', updateTrackingPermission);
+    return () => window.removeEventListener('icecar-ad-consent-change', updateTrackingPermission);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -182,6 +187,7 @@ function RootComponent() {
         <Outlet />
         <CheckoutNavigator />
         <FraudWarningPopup />
+        <AdCookieNotice />
       </CartProvider></PricingProvider>
       <MetaPixel />
       <GoogleAdsTag />

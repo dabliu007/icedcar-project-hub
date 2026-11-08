@@ -7,6 +7,8 @@ import { FooterSeals } from '@/components/store/footer-seals'
 import { STORE_ADDRESS_LINE, STORE_INFO } from '@/lib/policies'
 import { CAR_PAGES } from '@/lib/car-pages'
 import { Link } from '@tanstack/react-router'
+import { Button } from '@/components/ui/button'
+import { openAdSettings } from '@/lib/google-ad-consent'
 
 const mainLinks = [
   { label: 'Comprar agora', href: '/#comprar' },
@@ -136,6 +138,7 @@ export function SiteFooter() {
           </address>
           <p className="mt-4">© 2026, IcedCar. Todos os direitos reservados.</p>
           <nav aria-label="Políticas" className="mt-3">
+            <Button variant="link" className="mb-2 px-0 text-inherit" onClick={openAdSettings}>Configurações de cookies</Button>
             <ul className="flex flex-wrap gap-x-4 gap-y-2">
               {legalLinks.map((l) => (
                 <li key={l.href}>

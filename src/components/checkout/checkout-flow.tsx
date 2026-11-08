@@ -26,6 +26,7 @@ import { CheckoutTestimonials } from './checkout-testimonials'
 import { StepPayment } from './step-payment'
 import { formatEta } from '@/lib/shipping'
 import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
+import { googleAdsAllowed } from '@/lib/google-ad-consent'
 import { trackTikTok } from '@/lib/tiktok'
 import bannerCarrinho from '@/assets/banner-carrinho.webp.asset.json'
 import { PixPayment, type PixCharge } from './pix-payment'
@@ -195,6 +196,7 @@ export function CheckoutFlow() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: getStoreSessionId(),
+          adPermissionAllowed: googleAdsAllowed(),
           info,
           shippingId: shipping.id,
           cardAttempted,

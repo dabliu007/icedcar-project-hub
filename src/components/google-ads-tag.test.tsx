@@ -1,14 +1,24 @@
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { GoogleAdsTag, trackGoogleAdsPurchase } from './google-ads-tag'
+const consent = vi.hoisted(() => ({ allowed: true }))
+vi.mock('@/lib/google-ad-consent', () => ({ googleAdsAllowed: () => consent.allowed, initializeAdConsent: async () => null }))
 
 afterEach(() => {
   cleanup()
+  consent.allowed = true
   vi.unstubAllGlobals()
   document.querySelectorAll('script[src*="googletagmanager.com/gtag/js"]').forEach((script) => script.remove())
 })
 
 describe('Google Ads tags', () => {
+  it('sends no purchase when advertising is refused', () => {
+    consent.allowed = false
+    const gtag = vi.fn()
+    vi.stubGlobal('gtag', gtag)
+    trackGoogleAdsPurchase(249.9, 'BLOCKED-123')
+    expect(gtag).not.toHaveBeenCalled()
+  })
   it('configures the new account while preserving the existing account', () => {
     const gtag = vi.fn()
     vi.stubGlobal('gtag', gtag)

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { googleAdsAllowed, initializeAdConsent } from '@/lib/google-ad-consent'
 
 const GOOGLE_ADS_ID = 'AW-18514126903'
 const NEW_GOOGLE_ADS_ID = 'AW-18476760520'
@@ -25,7 +26,7 @@ function ensureGtag(): GtagFn {
 
 /** Dispara a conversão "Compra" do Google Ads uma única vez por pedido. */
 export function trackGoogleAdsPurchase(value: number, transactionId: string) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !googleAdsAllowed()) return
   const key = `icedcar-gads-${transactionId}`
   try {
     if (localStorage.getItem(key)) return
@@ -46,7 +47,13 @@ export function trackGoogleAdsPurchase(value: number, transactionId: string) {
 
 export function GoogleAdsTag() {
   useEffect(() => {
+    let initialized = false
+    const initialize = () => {
+    if (!googleAdsAllowed() || initialized) return
+    initialized = true
     const gtag = ensureGtag()
+    gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' })
     if (!document.querySelector(`script[src*="googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}"]`)) {
       const script = document.createElement('script')
       script.async = true
@@ -57,6 +64,17 @@ export function GoogleAdsTag() {
     gtag('config', GOOGLE_ADS_ID)
     gtag('config', NEW_GOOGLE_ADS_ID)
     gtag('config', THIRD_GOOGLE_ADS_ID)
+    }
+    const update = () => {
+      if (!googleAdsAllowed()) {
+        const w = window as unknown as GtagWindow
+        w.gtag?.('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+      } else initialize()
+    }
+    window.addEventListener('icecar-ad-consent-change', update)
+    void initializeAdConsent().then(initialize)
+    initialize()
+    return () => window.removeEventListener('icecar-ad-consent-change', update)
   }, [])
 
   return null
