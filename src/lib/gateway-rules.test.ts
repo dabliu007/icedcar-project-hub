@@ -21,3 +21,7 @@ it('VenusPay supports a single secret API key and configurable priority', () => 
   expect(validateCredentials('venuspay', { apiKey: 'test-key' })).toEqual({ apiKey: 'test-key' })
   expect(validatePriority(['venuspay', 'codefy'])).toEqual(['venuspay', 'codefy'])
 })
+it('accepts VenusPay first with all five existing reserves', () => {
+  const priority = ['venuspay', 'codefy', 'blackcat', 'invictus', 'umbrella', 'assetpay']
+  expect(validatePriority(priority)).toEqual(priority)
+})
