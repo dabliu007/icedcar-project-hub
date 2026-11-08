@@ -1,3 +1,7 @@
+# Google Ads HTTPS conversion source
+- [ ] Verify Google's HTTPS import requirements and compatibility with existing Compra before implementing; preserve checkout and existing tags, require protected access and eligible advertising consent, and avoid duplicate purchases.
+- [ ] Prepare and test the agreed paid-order source, then guide Google-side mapping and publication; account connection is currently unavailable.
+
 # Google Merchant Center
 - [x] Add VenusPay to existing checkout/gateway selector, exact reais amounts, QR, status polling and signed atomic idempotent webhook; key saved, admin selector verified without changing priority, 133 tests passed and build OK.
 - [x] Set VenusPay first with Codefy → Blackcat → Invictus → Umbrella → Asset Pay reserves; updated the database gateway allowlist and read back priority. No layout or price changes.
