@@ -1,4 +1,5 @@
 # Google Merchant Center
+- [ ] Integrate VenusPay PIX into the existing checkout and gateway selector, with signed idempotent webhook, status reconciliation and secure credentials; preserve existing orders and prices.
 - [x] Add admin global cooler and exit-offer pricing: authenticated save/reload, all-model storefront/SEO/feed and stale-cart exit price verified; current R$ 249,90 / R$ 199,90 restored. 122 tests pass, including exact Pix totals with mocked gateways; no live charge generated. Publish once to activate on the live store.
 - [x] Prepare live XML feed for all 24 existing models with stable photo URLs; 12 tests passed, XML and all 24 images returned HTTP 200 anonymously, invalid photos 404, build OK; storefront/payment unchanged.
 - [ ] Import products into Merchant Center (user chose scheduled file URL; requires publishing and pasting the URL in Merchant Center).
