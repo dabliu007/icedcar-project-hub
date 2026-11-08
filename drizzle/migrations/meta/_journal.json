@@ -197,6 +197,13 @@
       "when": 1794108714565,
       "tag": "0027_google_ads_collection_permission",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1794109465248,
+      "tag": "0028_restrict_catalog_photo_reads",
+      "breakpoints": true
     }
   ]
 }
