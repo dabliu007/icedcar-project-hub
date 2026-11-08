@@ -6,6 +6,7 @@
 - [ ] Publish consent and HTTPS source, verify live deployment on continuation and guide field mapping to existing Compra; publication requested. Google receipt/attribution remains unverified; no customer data sent or live payment created.
 
 # Google Merchant Center
+- [x] Match VenusPay's confirmed minimal Pix request (amount, name, email only) without changing checkout or gateway priority; regression tests added.
 - [x] Add VenusPay to existing checkout/gateway selector, exact reais amounts, QR, status polling and signed atomic idempotent webhook; key saved, admin selector verified without changing priority, 133 tests passed and build OK.
 - [x] Set VenusPay first with Codefy → Blackcat → Invictus → Umbrella → Asset Pay reserves; updated the database gateway allowlist and read back priority. No layout or price changes.
 - [ ] Verify real VenusPay Pix/payment confirmation: documented minimal request retried on 08/11 still returns provider HTTP 500, with message "Não foi possível processar o pagamento agora. Tente novamente em instantes." Requires VenusPay account/provider fix; generation falls back to reserves meanwhile.
