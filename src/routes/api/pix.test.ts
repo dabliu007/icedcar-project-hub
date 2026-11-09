@@ -23,7 +23,7 @@ import { saveStoreOrder } from '@/lib/orders.server'
 afterEach(() => vi.resetAllMocks())
 beforeEach(() => {
   config.priority.mockResolvedValue(['codefy', 'assetpay', 'umbrella'])
-  pricing.read.mockResolvedValue({ price: 249.9, exitPrice: 199.9, compareAt: 319.9 })
+  pricing.read.mockResolvedValue({ price: 249.9, compareAt: 319.9 })
 })
 
 it('uses Asset Pay first and keeps its provider ID for payment confirmation', async () => {
@@ -89,7 +89,7 @@ it('never tries disabled gateways', async () => {
 })
 
 it('charges the admin price with exact cents and rejects a stale price', async () => {
-  pricing.read.mockResolvedValue({ price: 99.9, exitPrice: 89.9, compareAt: 319.9 })
+  pricing.read.mockResolvedValue({ price: 99.9, compareAt: 319.9 })
   gateways.codefy.mockResolvedValue({ id: 'new-price', status: 'pending', pix_code: 'new-pix' })
   const body = await request().json()
   body.items[0].price = 99.9
@@ -101,7 +101,7 @@ it('charges the admin price with exact cents and rejects a stale price', async (
 })
 
 it('charges current exit price only for one cooler and rejects arbitrary discounts', async () => {
-  pricing.read.mockResolvedValue({ price: 99.9, exitPrice: 89.9, compareAt: 319.9 })
+  pricing.read.mockResolvedValue({ price: 99.9, compareAt: 319.9 })
   gateways.codefy.mockResolvedValue({ id: 'offer', status: 'pending', pix_code: 'offer-pix' })
   const body = await request().json()
   body.shippingId = 'gratis'

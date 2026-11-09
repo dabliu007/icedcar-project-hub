@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BACK_REDIRECT_PRICE, COMPARE_AT, DISCOUNT_PERCENT, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
+import { COMPARE_AT, DISCOUNT_PERCENT, getPricing, PRICE, VALID_PRODUCT_PRICES } from './pricing'
 
 describe('current product pricing', () => {
   it('charges R$ 249,90 for every origin', () => {
@@ -7,10 +7,6 @@ describe('current product pricing', () => {
       expect(getPricing(origin).price).toBe(249.9)
     }
     expect(PRICE).toBe(249.9)
-  })
-
-  it('offers R$ 199,90 for one unit on the exit offer', () => {
-    expect(BACK_REDIRECT_PRICE).toBe(199.9)
   })
 
   it('shows the R$ 319,90 reference price for every origin', () => {
@@ -24,9 +20,9 @@ describe('current product pricing', () => {
     expect(DISCOUNT_PERCENT).toBe(22)
   })
 
-  it('accepts only R$ 249,90 and the R$ 199,90 exit offer, rejecting previous prices', () => {
-    expect([...new Set(VALID_PRODUCT_PRICES)].sort((a, b) => a - b)).toEqual([199.9, 249.9])
-    for (const oldPrice of [99.9, 89.9, 197, 167, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 150, 100, 90, 149.9, 139.9]) {
+  it('accepts only R$ 249,90, rejecting the removed exit offer and previous prices', () => {
+    expect([...new Set(VALID_PRODUCT_PRICES)].sort((a, b) => a - b)).toEqual([249.9])
+    for (const oldPrice of [199.9, 99.9, 89.9, 197, 167, 129.9, 319.9, 130.9, 279.9, 297, 147.9, 97, 88, 199, 169, 127, 147, 130, 150, 100, 90, 149.9, 139.9]) {
       expect(VALID_PRODUCT_PRICES.includes(oldPrice)).toBe(false)
     }
   })
@@ -36,19 +32,19 @@ import { KITS, kitTotal, kitUnitPrices, mainUnitPrices, validMainPrices } from '
 import { validateStorePricing } from './pricing-settings'
 
 describe('admin global prices', () => {
-  const pricing = { price: 99.9, exitPrice: 89.9, compareAt: 319.9 }
+  const pricing = { price: 99.9, compareAt: 319.9 }
   it('keeps exact cents entered by the administrator', () => {
-    expect(validateStorePricing(pricing)).toEqual({ price: 99.9, exitPrice: 89.9 })
+    expect(validateStorePricing(pricing)).toEqual({ price: 99.9 })
     expect(kitTotal(2, pricing.price)).toBe(199.8)
   })
-  it('recalculates old cart offers using the current exit price', () => {
-    expect(mainUnitPrices(1, 199.9, pricing)).toEqual([89.9])
-    expect(mainUnitPrices(2, 199.9, pricing)).toEqual([99.9, 99.9])
-    expect(validMainPrices(1, pricing)).toEqual([99.9, 89.9])
+  it('charges the full price for every unit, with no exit offer', () => {
+    expect(mainUnitPrices(1, pricing)).toEqual([99.9])
+    expect(mainUnitPrices(2, pricing)).toEqual([99.9, 99.9])
+    expect(validMainPrices(1, pricing)).toEqual([99.9])
     expect(validMainPrices(2, pricing)).toEqual([99.9])
   })
-  it('rejects invalid amounts and an exit price not below the full price', () => {
-    for (const input of [{ price: 0, exitPrice: 1 }, { price: 99.901, exitPrice: 89.9 }, { price: 99.9, exitPrice: 99.9 }, { price: 99.9, exitPrice: -1 }]) expect(() => validateStorePricing(input)).toThrow()
+  it('rejects invalid amounts', () => {
+    for (const input of [{ price: 0 }, { price: 99.901 }, { price: -1 }, { price: 'abc' }]) expect(() => validateStorePricing(input)).toThrow()
   })
 })
 describe('unidades à venda', () => {
@@ -66,17 +62,13 @@ describe('unidades à venda', () => {
 })
 
 describe('preço por unidade no carrinho', () => {
-  it('a oferta de R$ 199,90 só vale para 1 cooler e nunca acima do preço cheio', () => {
-    expect(mainUnitPrices(1, 199.9)).toEqual([199.9])
-    expect(mainUnitPrices(2, 199.9)).toEqual([249.9, 249.9])
-    expect(mainUnitPrices(3, 199.9)).toEqual([249.9, 249.9, 249.9])
+  it('cada cooler sai pelo preço do kit, sem oferta de saída', () => {
+    expect(mainUnitPrices(1)).toEqual([249.9])
+    expect(mainUnitPrices(2)).toEqual([249.9, 249.9])
+    expect(mainUnitPrices(3)).toEqual([249.9, 249.9, 249.9])
   })
-  it('sem oferta, cada cooler sai pelo preço do kit', () => {
-    expect(mainUnitPrices(1, null)).toEqual([249.9])
-    expect(mainUnitPrices(2, null)).toEqual([249.9, 249.9])
-  })
-  it('o servidor só aceita a oferta de saída com 1 unidade', () => {
-    expect(validMainPrices(1)).toEqual([249.9, 199.9])
+  it('o servidor só aceita o preço cheio', () => {
+    expect(validMainPrices(1)).toEqual([249.9])
     expect(validMainPrices(2)).toEqual([249.9])
     expect(validMainPrices(3)).toEqual([249.9])
   })
