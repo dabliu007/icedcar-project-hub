@@ -2,8 +2,7 @@
 import { setUpsellSession } from '@/lib/tracking-session'
 
 import { useNavigate } from '@tanstack/react-router'
-import { usePricing, pixDiscount } from '@/lib/pricing'
-import { BackRedirectModal } from './back-redirect-modal'
+import { pixDiscount } from '@/lib/pricing'
 import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -43,8 +42,7 @@ import { storeWhatsappLink } from '@/lib/store-contact'
 const STEP_LABELS = ['Dados e entrega', 'Pagamento']
 
 export function CheckoutFlow() {
-  const { exitPrice: BACK_REDIRECT_PRICE } = usePricing()
-  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, applyOffer, hydrated } = useCart()
+  const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, hydrated } = useCart()
   const navigate = useNavigate()
   const [info, setInfo] = useState<CustomerInfo>(EMPTY_CUSTOMER)
   const [recoveryConsent, setRecoveryConsent] = useState(false)
@@ -74,8 +72,6 @@ export function CheckoutFlow() {
   // Quantidade de coolers no pedido: cada unidade é personalizada e tem sua própria placa.
   const coolerItems = items.filter((item) => !item.productId)
   const coolerCount = coolerItems.reduce((n, item) => n + item.quantity, 0)
-  // A oferta de saída vale para 1 cooler: enquanto ela está ativa o pedido fica travado em 1 unidade.
-  const offerActive = coolerItems.some((item) => item.price === BACK_REDIRECT_PRICE)
   const maxUnits = 10
   const atUnitLimit = items.reduce((n, item) => n + item.quantity, 0) >= maxUnits
   const addUnit = () => {
@@ -104,24 +100,6 @@ export function CheckoutFlow() {
       image: ORDER_BUMP_IMAGES[id],
     })
   }
-
-  // Back redirect: ao tentar voltar, oferece o cooler pelo preço especial (uma vez).
-  const [backOffer, setBackOffer] = useState(false)
-  const backUsedRef = useRef(false)
-  // Oferta só para pedido de 1 unidade.
-  const hasCooler = coolerCount === 1
-  useEffect(() => {
-    if (!hasCooler || backUsedRef.current) return
-    window.history.pushState({ backOffer: true }, '')
-    const onPop = () => {
-      if (backUsedRef.current) return
-      backUsedRef.current = true
-      setBackOffer(true)
-      window.history.pushState({ backOffer: true }, '')
-    }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
-  }, [hasCooler])
 
   const initiatedRef = useRef(false)
   useEffect(() => {
@@ -272,20 +250,6 @@ export function CheckoutFlow() {
           </p>
         </div>
       )}
-      {backOffer && !pixCharge && !confirmed && (
-        <BackRedirectModal
-          price={items.find((item) => !item.productId)?.price ?? BACK_REDIRECT_PRICE}
-          offerPrice={BACK_REDIRECT_PRICE}
-          onAccept={() => {
-            applyOffer(BACK_REDIRECT_PRICE)
-            setBackOffer(false)
-          }}
-          onLeave={() => {
-            setBackOffer(false)
-            window.history.go(-2)
-          }}
-        />
-      )}
       {pixNotice && pixCharge && !confirmed && (
         <PixSecurityModal onConfirm={() => setPixNotice(false)} onCancel={() => setPixNotice(false)} />
       )}
@@ -377,8 +341,8 @@ export function CheckoutFlow() {
                     cardAttempted={cardAttempted}
                     coupon={coupon}
                     mainQuantity={coolerCount}
-                    onAddUnit={!offerActive && !atUnitLimit ? addUnit : undefined}
-                    onRemoveUnit={!offerActive ? removeUnit : undefined}
+                    onAddUnit={!atUnitLimit ? addUnit : undefined}
+                    onRemoveUnit={removeUnit}
                     maxUnits={maxUnits}
                   />
                 </div>
