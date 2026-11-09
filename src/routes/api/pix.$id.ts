@@ -9,6 +9,13 @@ async function GET(_request: Request, params: { id: string }) {
   if (!/^[\w-]{6,90}$/.test(id)) return Response.json({ error: 'ID inválido' }, { status: 400 })
 
   try {
+    if (id.startsWith('unp_')) {
+      const { getUnipayTransaction, isUnipayPaid } = await import('@/lib/unipay')
+      const tx = await getUnipayTransaction(id.slice(4))
+      const { updateStorePayment } = await import('@/lib/orders.server')
+      await updateStorePayment(id, tx.status, isUnipayPaid(tx.status), tx.paidAt)
+      return Response.json({ status: tx.status, paid: isUnipayPaid(tx.status), paidAt: tx.paidAt })
+    }
     if (id.startsWith('vnp_')) {
       const { reconcileVenusPayTransaction } = await import('@/lib/venuspay.server')
       return Response.json(await reconcileVenusPayTransaction(id.slice(4)))

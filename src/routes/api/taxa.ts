@@ -46,6 +46,21 @@ async function POST(request: Request) {
   const origin = request.headers.get('origin') ?? new URL(request.url).origin
 
   const item = { title: 'Entrega Cooler Personalizado', unitPriceCents: toCents(amount), quantity: 1 }
+  // UniPay handles the fees when it is selected as the main provider.
+  try {
+    const { getGatewayPriority } = await import('@/lib/gateway-settings.server')
+    if ((await getGatewayPriority())[0] === 'unipay') {
+      const { createUnipayPix, isUnipayConfigured } = await import('@/lib/unipay')
+      const credentials = await resolveCredentials('unipay')
+      if (credentials || isUnipayConfigured()) {
+        const tx = await createUnipayPix({ customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/unipay`, externalRef: orderRef, metadata: { tipo: isNf ? 'nf' : 'taxa' } }, credentials)
+        if (tx.pixCode) {
+          await record(label, `unp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode)
+          return Response.json({ transactionId: `unp_${tx.id}`, orderRef, amount, status: tx.status, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
+        }
+      }
+    }
+  } catch { console.error('[unipay] taxa pix failed') }
   // VenusPay fees are enabled when it is selected as the main provider.
   if (process.env.VENUSPAY_SECRET_KEY) {
     try {

@@ -204,6 +204,13 @@
       "when": 1794109465248,
       "tag": "0028_restrict_catalog_photo_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1794238452834,
+      "tag": "0029_add_unipay_gateway",
+      "breakpoints": true
     }
   ]
 }
