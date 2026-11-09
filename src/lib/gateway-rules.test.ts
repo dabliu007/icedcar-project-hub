@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { GATEWAYS, validatePriority, validateCredentials } from './gateway-rules'
 it('defaults to Blackcat first with the other gateways as fallbacks', () => {
-  expect([...GATEWAYS]).toEqual(['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay'])
+  expect([...GATEWAYS]).toEqual(['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay', 'unipay'])
 })
 it('accepts selected priority and rejects duplicates, empty lists and unsupported providers', () => {
   expect(validatePriority(['umbrella', 'codefy', 'assetpay'])).toEqual(['umbrella', 'codefy', 'assetpay'])

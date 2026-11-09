@@ -145,6 +145,23 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'unipay') {
+    try {
+      const credentials = await resolveCredentials('unipay')
+      const { createUnipayPix, isUnipayConfigured } = await import('@/lib/unipay')
+      if (!credentials && !isUnipayConfigured()) continue
+      const upItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
+      if (shippingFeeCents > 0) upItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1 })
+      const tx = await createUnipayPix({ customer: { name, email, phone, cpf }, items: upItems, postbackUrl: `${origin}/api/webhooks/unipay`, externalRef: orderRef, ip,
+        metadata: Object.fromEntries(Object.entries(trackingParameters ?? {}).map(([k, v]) => [k, String(v).slice(0, 200)])) }, credentials)
+      if (tx.pixCode) {
+        const total = upItems.reduce((s, i) => s + i.unitPriceCents * i.quantity, 0) / 100
+        await persistOrder(`unp_${tx.id}`, tx.status, tx.pixCode, tx.expiresAt)
+        return Response.json({ transactionId: `unp_${tx.id}`, orderRef, status: tx.status, amount: total, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
+      }
+      console.error('[unipay] transaction without pix code', tx.id, tx.status)
+    } catch { console.error('[pix] gateway failed: unipay') }
+  }
   if (gateway === 'venuspay') {
     try {
       const credentials = await resolveCredentials('venuspay')
