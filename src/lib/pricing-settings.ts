@@ -1,5 +1,5 @@
 export type StorePricing = { price: number; compareAt: number }
-export const DEFAULT_STORE_PRICING: StorePricing = { price: 249.9, compareAt: 319.9 }
+export const DEFAULT_STORE_PRICING: StorePricing = { price: 197, compareAt: 319.9 }
 
 export function validateStorePricing(input: { price: unknown }): Pick<StorePricing, 'price'> {
   const price = Number(input?.price)
