@@ -153,6 +153,7 @@ async function POST(request: Request) {
       const upItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
       if (shippingFeeCents > 0) upItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1 })
       const tx = await createUnipayPix({ customer: { name, email, phone, cpf }, items: upItems, postbackUrl: `${origin}/api/webhooks/unipay`, externalRef: orderRef, ip,
+        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state },
         metadata: Object.fromEntries(Object.entries(trackingParameters ?? {}).map(([k, v]) => [k, String(v).slice(0, 200)])) }, credentials)
       if (tx.pixCode) {
         const total = upItems.reduce((s, i) => s + i.unitPriceCents * i.quantity, 0) / 100

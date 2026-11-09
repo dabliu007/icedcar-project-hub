@@ -63,11 +63,15 @@ export type UnipayPixInput = {
   postbackUrl: string
   externalRef: string
   ip?: string | null
+  address?: { zipCode: string; street: string; number: string; complement?: string; neighborhood: string; city: string; state: string }
   metadata?: Record<string, string>
 }
 
 export function buildUnipayBody(input: UnipayPixInput) {
   const items = input.items.map((i) => ({ title: i.title.slice(0, 200), unitPrice: i.unitPriceCents, quantity: i.quantity, tangible: true, externalRef: input.externalRef }))
+  // UniPay refuses Pix without a delivery address; fee charges use the store's fixed address.
+  const a = input.address ?? { zipCode: '74980970', street: 'Rua Principal', number: '100', complement: '', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO' }
+  const address = { street: a.street, streetNumber: a.number || 'S/N', complement: a.complement ?? '', zipCode: a.zipCode.replace(/\D/g, ''), neighborhood: a.neighborhood, city: a.city, state: a.state, country: 'BR' }
   return {
     amount: items.reduce((s, i) => s + i.unitPrice * i.quantity, 0),
     currency: 'BRL',
@@ -78,7 +82,9 @@ export function buildUnipayBody(input: UnipayPixInput) {
       phone: input.customer.phone.replace(/\D/g, ''),
       document: { number: input.customer.cpf.replace(/\D/g, ''), type: 'CPF' },
       externalRef: input.externalRef,
+      address,
     },
+    shipping: { fee: 0, address },
     items,
     pix: { expiresInDays: 1 },
     metadata: JSON.stringify({ pedido_interno: input.externalRef, ...(input.metadata ?? {}) }),
