@@ -121,3 +121,6 @@
 # Preço em R$ 267,00
 - [x] Set the cooler to R$ 267,00 (reference R$ 319,90), raise the exit offer to R$ 199,00 and show the real 17% OFF everywhere; 112 tests pass, build OK, home/model/checkout/Pix badge/coupon (R$ 240,00) verified in the preview.
 - [x] Unstick the checkout, which was frozen on "Carregando seu carrinho…": a static `@tanstack/react-start/server` import in the admin functions broke the browser bundle; now loaded inside the handler. Checkout and admin panel verified signed in.
+
+# Checkout externo (09/11/2026)
+- [x] Todos os botões de compra (home, modelos, kits, carrinho) abrem o checkout externo https://pagamento.icecar.com.br/pay/27d0811f-4bd8-47cc-b587-809cf7d5c746 na mesma aba, com UTMs e click IDs preservados; personalização continua antes do pagamento e aparece no monitor ao vivo; checkout interno permanece no projeto, sem uso pelos botões; testes do fluxo passam, build OK, navegação externa verificada na prévia.

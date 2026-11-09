@@ -4,7 +4,7 @@ import { PURCHASE_VIDEO_EVENT } from './purchase-video'
 
 describe('external checkout', () => {
   it('uses the requested payment destination', () => {
-    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/84bbebeb-c8c5-4167-8d64-3a8208ba8289')
+    expect(CHECKOUT_URL).toBe('https://pagamento.icecar.com.br/pay/27d0811f-4bd8-47cc-b587-809cf7d5c746')
     expect(getCheckoutUrl({})).toBe(CHECKOUT_URL)
   })
 

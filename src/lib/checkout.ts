@@ -1,6 +1,6 @@
 import { getTracking, UTM_KEYS, type Tracking } from './utm'
 
-export const CHECKOUT_URL = 'https://pagamento.icecar.com.br/pay/84bbebeb-c8c5-4167-8d64-3a8208ba8289'
+export const CHECKOUT_URL = 'https://pagamento.icecar.com.br/pay/27d0811f-4bd8-47cc-b587-809cf7d5c746'
 
 export function getCheckoutUrl(tracking: Tracking): string {
   const url = new URL(CHECKOUT_URL)
@@ -11,9 +11,9 @@ export function getCheckoutUrl(tracking: Tracking): string {
   return url.toString()
 }
 
-/** Internal checkout (Codefy Pix). The external link above is kept only for reference/tests. */
+/** Checkout externo (mesma aba), com UTMs e click IDs preservados na URL. */
 export function openCheckout() {
-  window.location.assign('/checkout')
+  window.location.assign(getCheckoutUrl(getTracking()))
 }
 
 export const CHECKOUT_NAVIGATE_EVENT = 'icedcar:checkout-navigate'
