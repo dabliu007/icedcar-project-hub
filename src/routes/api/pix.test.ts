@@ -100,20 +100,17 @@ it('charges the admin price with exact cents and rejects a stale price', async (
   expect(gateways.codefy).toHaveBeenCalledOnce()
 })
 
-it('charges current exit price only for one cooler and rejects arbitrary discounts', async () => {
+it('rejects the removed exit offer price and arbitrary discounts', async () => {
   pricing.read.mockResolvedValue({ price: 99.9, compareAt: 319.9 })
-  gateways.codefy.mockResolvedValue({ id: 'offer', status: 'pending', pix_code: 'offer-pix' })
   const body = await request().json()
   body.shippingId = 'gratis'
   body.items[0].price = 89.9
   const send = () => handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
-  expect(await (await send()).json()).toMatchObject({ amount: 89.9 })
-  body.items[0].quantity = 2
   expect((await send()).status).toBe(400)
   body.items[0].quantity = 1
   body.items[0].price = 1
   expect((await send()).status).toBe(400)
-  expect(gateways.codefy).toHaveBeenCalledOnce()
+  expect(gateways.codefy).not.toHaveBeenCalled()
 })
 
 it('never generates a payment when current pricing cannot be read', async () => {
