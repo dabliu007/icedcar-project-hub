@@ -35,9 +35,6 @@ export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
   default: { price: 249.9, compareAt: 319.9 },
 }
 
-/** Preço da oferta de saída (back redirect) do checkout. */
-export const BACK_REDIRECT_PRICE = 199.9
-
 export function getPricing(origin?: string): Pricing {
   return origin === 'tiktok' ? PRICING_BY_ORIGIN.tiktok : PRICING_BY_ORIGIN.default
 }
@@ -46,7 +43,6 @@ export function getPricing(origin?: string): Pricing {
 export const VALID_PRODUCT_PRICES: number[] = [
   PRICING_BY_ORIGIN.tiktok.price,
   PRICING_BY_ORIGIN.default.price,
-  BACK_REDIRECT_PRICE,
 ]
 
 /** Preços da origem padrão — usados em SEO/JSON-LD e no servidor. */
@@ -60,7 +56,6 @@ export function usePricing() {
   const price = pricing.price
   return {
     price,
-    exitPrice: pricing.exitPrice,
     compareAt: pricing.compareAt,
     discount: Math.max(0, Math.round((1 - price / pricing.compareAt) * 100)),
   }
@@ -86,13 +81,12 @@ export function kitUnitPrices(units: number, price = PRICE): number[] {
   return Array.from({ length: units }, (_, i) => (base + (i < rest ? 1 : 0)) / 100)
 }
 
-/** Preço cobrado por cooler: a oferta de saída só vale quando há exatamente 1 unidade no carrinho. */
-export function mainUnitPrices(units: number, offerPrice: number | null, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
-  if (units === 1 && offerPrice != null) return [pricing.exitPrice]
+/** Preço cobrado por cooler: sempre o preço cheio do kit. */
+export function mainUnitPrices(units: number, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
   return kitUnitPrices(units, pricing.price)
 }
 
-/** Preços aceitos para o cooler conforme a quantidade: a oferta de saída vale só para 1 unidade. */
+/** Preços aceitos para o cooler conforme a quantidade. */
 export function validMainPrices(units: number, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
-  return units === 1 ? [pricing.price, pricing.exitPrice] : [pricing.price]
+  return [pricing.price]
 }
