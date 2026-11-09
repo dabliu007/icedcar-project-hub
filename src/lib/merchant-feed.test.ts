@@ -9,10 +9,10 @@ describe('Merchant product data', () => {
   it('applies the administrator price to all 24 models', () => {
     expect(buildMerchantFeed(contents, 99.9).match(/<g:price>99.90 BRL<\/g:price>/g)).toHaveLength(24)
   })
-  it('includes all 24 existing models exactly once with the current R$ 249,90 price', () => {
+  it('includes all 24 existing models exactly once with the current R$ 197,00 price', () => {
     const feed = buildMerchantFeed(contents)
     expect(feed.match(/<item>/g)).toHaveLength(24)
-    expect(feed.match(/<g:price>249.90 BRL<\/g:price>/g)).toHaveLength(24)
+    expect(feed.match(/<g:price>197.00 BRL<\/g:price>/g)).toHaveLength(24)
     for (const car of CAR_PAGES) expect(feed.split(`<g:id>icedcar-${car.slug}</g:id>`)).toHaveLength(2)
   })
   it('uses the store domain and stable token-free photo links', () => {

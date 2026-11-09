@@ -31,8 +31,8 @@ export type Pricing = {
 
 /** Preço igual para todas as origens; referências riscadas preservadas. */
 export const PRICING_BY_ORIGIN: { tiktok: Pricing; default: Pricing } = {
-  tiktok: { price: 249.9, compareAt: 319.9 },
-  default: { price: 249.9, compareAt: 319.9 },
+  tiktok: { price: 197, compareAt: 319.9 },
+  default: { price: 197, compareAt: 319.9 },
 }
 
 export function getPricing(origin?: string): Pricing {
@@ -63,7 +63,7 @@ export function usePricing() {
 
 /** Kits de unidades do cooler: total cobrado por quantidade de unidades personalizadas. Só 1 unidade é vendida. */
 export const KITS = [
-  { units: 1, total: 249.9 },
+  { units: 1, total: 197 },
 ] as const
 
 /** Total do produto principal para N unidades; acima do maior kit, cada unidade extra sai pelo preço cheio. */
