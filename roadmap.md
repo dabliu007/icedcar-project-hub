@@ -128,3 +128,6 @@
 
 # Pós-compra direto no obrigado (10/11/2026)
 - [x] Compra confirmada leva direto ao /obrigado: etapa /nota-fiscal removida do fluxo e a página excluída; popups deixam de citar a rota; cobrança de NF segue no backend como reserva; 159 testes passam, build OK.
+
+# Filtros na tela de Pedidos (10/11/2026)
+- [x] Busca por número do pedido, nome, CPF ou e-mail; CPF via função de servidor (findOrdersByCpf) porque o CPF é guardado como hash; período com Hoje, Ontem, Anteontem, 7, 15, 30 dias e Personalizado (datas inicial/final); 165 testes passam, build OK, filtros verificados na prévia.

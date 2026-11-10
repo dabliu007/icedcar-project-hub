@@ -83,6 +83,20 @@ export const saveGatewayCredentials = createServerFn({ method: 'POST' }).middlew
     return { ok: true }
   })
 
+export const findOrdersByCpf = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { cpf: unknown }) => {
+    const digits = String(input?.cpf ?? '').replace(/\D/g, '')
+    if (digits.length !== 11) throw new Error('CPF inválido.')
+    return { cpf: digits }
+  }).handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { hashCpf } = await import('./cpf-hash.server')
+    const hash = await hashCpf(data.cpf)
+    const { data: rows, error } = await context.supabase.from('store_orders').select('id').eq('cpf_hash', hash).limit(100)
+    if (error) throw new Error('Não foi possível buscar pelo CPF.')
+    return { ids: (rows ?? []).map((r: { id: string }) => r.id) }
+  })
+
 export const getAdminData = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await assertAdmin(context)
   const [orders, sessions, receipts] = await Promise.all([
