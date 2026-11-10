@@ -6,7 +6,7 @@ import { CustomsFeePayment } from '@/components/store/customs-fee-payment'
 import { getTrackingSession } from '@/lib/tracking-session'
 import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
-import { buildTimeline } from '@/lib/delivery-timeline'
+import { buildStageTimeline, buildTimeline } from '@/lib/delivery-timeline'
 
 const title = 'Taxa alfandegária do seu pedido | IcedCar'
 const description = 'Veja a situação do envio do seu pedido IcedCar e gere o Pix da taxa alfandegária para liberar a entrega.'
@@ -30,9 +30,11 @@ function CustomsFeePage() {
     setReady(true)
     if (!current) return
     const DAY = 86400_000
-    fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cpf: current.cpf }) })
+    fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cpf: current.cpf, name: current.name }) })
       .then((r) => r.json()).catch(() => ({}))
-      .then((d: { purchaseAt?: number | null; feePaidAt?: number | null }) => {
+      .then((d: { purchaseAt?: number | null; feePaidAt?: number | null; stage?: number | null; stageAt?: number | null }) => {
+        // A stage pinned in the admin panel wins over the automatic script.
+        if (typeof d.stage === 'number') { const t = buildStageTimeline(d.stage, d.stageAt ?? Date.now()); return setTimeline({ ...t, awaitingFee: t.awaitingFee && !d.feePaidAt }) }
         // Orders not found (older purchases) keep showing the customs stage.
         const purchase = d.purchaseAt ?? Date.now() - 3 * DAY - 10 * 3600_000
         setTimeline(buildTimeline(purchase, d.feePaidAt ?? null, Date.now()))

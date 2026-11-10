@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildTimeline } from './delivery-timeline'
+import { buildStageTimeline, buildTimeline } from './delivery-timeline'
 
 // 10/11/2026 12:00 em São Paulo
 const buy = Date.UTC(2026, 10, 10, 15)
@@ -25,5 +25,15 @@ describe('rastreio fixo', () => {
     expect(fails).toHaveLength(3)
     expect(last(buildTimeline(buy, paid, at(20, 10)))).toBe('Objeto retornando para origem')
     expect(last(buildTimeline(buy, paid, at(23, 10)))).toMatch(/reembolso processado automaticamente/)
+  })
+})
+
+describe('etapa escolhida no painel', () => {
+  it('mostra as etapas até a escolhida e só pede taxa na alfândega', () => {
+    const t = buildStageTimeline(4, buy)
+    expect(t.events.map((e) => e.label).at(-1)).toBe('A caminho do destino final')
+    expect(t.events).toHaveLength(5)
+    expect(t.awaitingFee).toBe(false)
+    expect(buildStageTimeline(3, buy).awaitingFee).toBe(true)
   })
 })

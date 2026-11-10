@@ -30,3 +30,25 @@ export function buildTimeline(purchaseAt: number, feePaidAt: number | null, now:
   const events = all.filter((e) => e.at <= now).sort((a, b) => a.at - b.at)
   return { events, awaitingFee: feePaidAt === null && now >= customsAt }
 }
+
+// Manual stages the admin can pin on an order (index stored in store_orders.tracking_stage).
+export const TRACKING_STAGES: { label: string; detail?: string }[] = [
+  { label: 'Aguardando Envio' },
+  { label: 'Objeto Postado' },
+  { label: 'Objeto em Trânsito ao CD de Curitiba' },
+  { label: 'Objeto retido na alfândega aguardando Taxa Aduaneira' },
+  { label: 'A caminho do destino final' },
+  { label: 'Objeto saiu para entrega ao destinatário' },
+  { label: 'Destinatário não localizado', detail: 'Tentativa de entrega 1 de 3' },
+  { label: 'Destinatário não localizado', detail: 'Tentativa de entrega 2 de 3' },
+  { label: 'Destinatário não localizado', detail: 'Tentativa de entrega 3 de 3' },
+  { label: 'Objeto retornando para origem', detail: 'Aguardando Coleta.' },
+  { label: 'Objeto retornando ao posto de origem, reembolso processado automaticamente', detail: 'Em até 30 dias você receberá um reembolso automático devido a falha na logística.' },
+]
+export const CUSTOMS_STAGE = 3
+
+export function buildStageTimeline(stage: number, setAt: number) {
+  const s = Math.max(0, Math.min(TRACKING_STAGES.length - 1, Math.floor(stage)))
+  const events: TrackingEvent[] = TRACKING_STAGES.slice(0, s + 1).map((e, i) => ({ ...e, at: setAt - (s - i) * DAY }))
+  return { events, awaitingFee: s === CUSTOMS_STAGE }
+}

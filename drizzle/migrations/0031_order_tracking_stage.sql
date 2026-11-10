@@ -1,0 +1,1 @@
+ALTER TABLE public.store_orders ADD COLUMN IF NOT EXISTS tracking_stage integer, ADD COLUMN IF NOT EXISTS tracking_stage_at timestamptz;

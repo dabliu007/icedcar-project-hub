@@ -125,6 +125,18 @@ export const updateShipping = createServerFn({ method: 'POST' }).middleware([req
     return { ok: true }
   })
 
+export const updateTrackingStage = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((d: { id: string; stage: number | null }) => {
+    if (typeof d?.id !== 'string' || !(d.stage === null || (Number.isInteger(d.stage) && d.stage >= 0 && d.stage <= 10))) throw new Error('Dados inválidos.')
+    return { id: d.id, stage: d.stage }
+  })
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { error } = await context.supabase.from('store_orders').update({ tracking_stage: data.stage, tracking_stage_at: data.stage === null ? null : new Date().toISOString() }).eq('id', data.id)
+    if (error) throw new Error('Não foi possível salvar a etapa.')
+    return { ok: true }
+  })
+
 export const updateReceiptStatus = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string; status: string }) => {
     if (typeof d?.id !== 'string' || !(RECEIPT_STATUSES as readonly string[]).includes(d.status)) throw new Error('Dados inválidos.')

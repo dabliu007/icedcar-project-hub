@@ -184,6 +184,8 @@ export type Database = {
           status: string
           tracking: Json
           tracking_code: string
+          tracking_stage: number | null
+          tracking_stage_at: string | null
           transaction_id: string
         }
         Insert: {
@@ -212,6 +214,8 @@ export type Database = {
           status?: string
           tracking?: Json
           tracking_code?: string
+          tracking_stage?: number | null
+          tracking_stage_at?: string | null
           transaction_id: string
         }
         Update: {
@@ -240,6 +244,8 @@ export type Database = {
           status?: string
           tracking?: Json
           tracking_code?: string
+          tracking_stage?: number | null
+          tracking_stage_at?: string | null
           transaction_id?: string
         }
         Relationships: [

@@ -9,14 +9,22 @@ export const hashCpf = createServerOnlyFn(async (cpf: string) => {
   return Array.from(new Uint8Array(sig)).map((n) => n.toString(16).padStart(2, '0')).join('')
 })
 
-// Purchase date (latest product order) and first paid customs fee for this CPF.
-export async function lookupCpfTracking(cpf: string) {
+// Purchase date, admin-pinned stage (latest product order, by CPF or else by exact name) and first paid fee.
+export async function lookupCpfTracking(cpf: string, name = '') {
   const hash = await hashCpf(cpf)
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-  const [buy, fee] = await Promise.all([
-    supabaseAdmin.from('store_orders').select('created_at, paid_at').eq('cpf_hash', hash).neq('kind', 'taxa').order('created_at', { ascending: false }).limit(1).maybeSingle(),
-    supabaseAdmin.from('store_orders').select('paid_at').eq('cpf_hash', hash).eq('kind', 'taxa').eq('status', 'paid').order('paid_at', { ascending: true }).limit(1).maybeSingle(),
-  ])
+  const cols = 'created_at, paid_at, tracking_stage, tracking_stage_at'
+  let buy = await supabaseAdmin.from('store_orders').select(cols).eq('cpf_hash', hash).neq('kind', 'taxa').order('created_at', { ascending: false }).limit(1).maybeSingle()
+  const clean = name.trim().replace(/\s+/g, ' ')
+  if (!buy.data && clean.split(' ').length >= 2) {
+    buy = await supabaseAdmin.from('store_orders').select(cols).ilike('customer_name', clean.replace(/[%_]/g, '')).neq('kind', 'taxa').order('created_at', { ascending: false }).limit(1).maybeSingle()
+  }
+  const fee = await supabaseAdmin.from('store_orders').select('paid_at').eq('cpf_hash', hash).eq('kind', 'taxa').eq('status', 'paid').order('paid_at', { ascending: true }).limit(1).maybeSingle()
   const purchase = buy.data?.paid_at ?? buy.data?.created_at ?? null
-  return { purchaseAt: purchase ? Date.parse(purchase) : null, feePaidAt: fee.data?.paid_at ? Date.parse(fee.data.paid_at) : null }
+  return {
+    purchaseAt: purchase ? Date.parse(purchase) : null,
+    feePaidAt: fee.data?.paid_at ? Date.parse(fee.data.paid_at) : null,
+    stage: buy.data?.tracking_stage ?? null,
+    stageAt: buy.data?.tracking_stage_at ? Date.parse(buy.data.tracking_stage_at) : null,
+  }
 }
