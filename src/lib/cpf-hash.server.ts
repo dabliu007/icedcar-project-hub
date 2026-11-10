@@ -9,6 +9,9 @@ export const hashCpf = createServerOnlyFn(async (cpf: string) => {
   return Array.from(new Uint8Array(sig)).map((n) => n.toString(16).padStart(2, '0')).join('')
 })
 
+// Midnight 10/11/2026 in São Paulo: tracking start for fees paid before CPF matching existed.
+export const LEGACY_FEE_START = Date.parse('2026-11-10T03:00:00Z')
+
 // Purchase date, admin-pinned stage (latest product order, by CPF or else by exact name) and first paid fee.
 export async function lookupCpfTracking(cpf: string, name = '') {
   const hash = await hashCpf(cpf)
@@ -20,10 +23,16 @@ export async function lookupCpfTracking(cpf: string, name = '') {
     buy = await supabaseAdmin.from('store_orders').select(cols).ilike('customer_name', clean.replace(/[%_]/g, '')).neq('kind', 'taxa').order('created_at', { ascending: false }).limit(1).maybeSingle()
   }
   const fee = await supabaseAdmin.from('store_orders').select('paid_at').eq('cpf_hash', hash).eq('kind', 'taxa').eq('status', 'paid').order('paid_at', { ascending: true }).limit(1).maybeSingle()
+  let feePaidAt = fee.data?.paid_at ? Date.parse(fee.data.paid_at) : null
+  // Fees paid before CPFs were stored are matched by exact name; their route counts from LEGACY_FEE_START.
+  if (feePaidAt === null && clean.split(' ').length >= 2) {
+    const old = await supabaseAdmin.from('store_orders').select('paid_at').is('cpf_hash', null).ilike('customer_name', clean.replace(/[%_]/g, '')).eq('kind', 'taxa').eq('status', 'paid').limit(1).maybeSingle()
+    if (old.data) feePaidAt = LEGACY_FEE_START
+  }
   const purchase = buy.data?.paid_at ?? buy.data?.created_at ?? null
   return {
     purchaseAt: purchase ? Date.parse(purchase) : null,
-    feePaidAt: fee.data?.paid_at ? Date.parse(fee.data.paid_at) : null,
+    feePaidAt,
     stage: buy.data?.tracking_stage ?? null,
     stageAt: buy.data?.tracking_stage_at ? Date.parse(buy.data.tracking_stage_at) : null,
   }

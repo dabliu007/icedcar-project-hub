@@ -46,7 +46,7 @@ async function POST(request: Request) {
     try {
       const { hashCpf, lookupCpfTracking } = await import('@/lib/cpf-hash.server')
       feeCpfHash = await hashCpf(cpf)
-      if ((await lookupCpfTracking(cpf)).feePaidAt) return Response.json({ error: 'A taxa aduaneira deste CPF já foi paga.', alreadyPaid: true }, { status: 409 })
+      if ((await lookupCpfTracking(cpf, name)).feePaidAt) return Response.json({ error: 'A taxa aduaneira deste CPF já foi paga.', alreadyPaid: true }, { status: 409 })
     } catch { console.error('[taxa] cpf check failed') }
   }
   const amount = isNf ? NF_FEE : CUSTOMS_FEE
