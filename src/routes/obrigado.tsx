@@ -13,13 +13,17 @@ type ObrigadoSearch = {
   entrega: string | undefined
 }
 
+// The router parses search values, so "197.00" arrives as the number 197:
+// keep numbers by reading them back as text, otherwise the paid total disappears.
+const text = (v: unknown) => (typeof v === 'string' ? v : typeof v === 'number' && !Number.isNaN(v) ? String(v) : undefined)
+
 export const Route = createFileRoute('/obrigado')({
   validateSearch: (search: Record<string, unknown>): ObrigadoSearch => ({
-    pedido: typeof search.pedido === 'string' ? search.pedido : undefined,
-    nome: typeof search.nome === 'string' ? search.nome : undefined,
-    email: typeof search.email === 'string' ? search.email : undefined,
-    valor: typeof search.valor === 'string' ? search.valor : undefined,
-    entrega: typeof search.entrega === 'string' ? search.entrega : undefined,
+    pedido: text(search.pedido),
+    nome: text(search.nome),
+    email: text(search.email),
+    valor: text(search.valor),
+    entrega: text(search.entrega),
   }),
   head: () => ({
     meta: [

@@ -1,5 +1,6 @@
 'use client'
 import { setUpsellSession } from '@/lib/tracking-session'
+import { POST_PURCHASE_ROUTE } from '@/lib/post-purchase'
 
 import { useNavigate } from '@tanstack/react-router'
 import { pixDiscount } from '@/lib/pricing'
@@ -124,7 +125,7 @@ export function CheckoutFlow() {
     clear()
     setUpsellSession({ name: info.name, cpf: info.cpf })
     void navigate({
-      to: '/nota-fiscal',
+      to: POST_PURCHASE_ROUTE,
       search: {
         pedido: number,
         nome: info.name,

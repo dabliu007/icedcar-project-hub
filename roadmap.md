@@ -125,3 +125,6 @@
 # Checkout externo (09/11/2026)
 - [x] Todos os botões de compra (home, modelos, kits, carrinho) abrem o checkout externo https://pagamento.icecar.com.br/pay/27d0811f-4bd8-47cc-b587-809cf7d5c746 na mesma aba, com UTMs e click IDs preservados; personalização continua antes do pagamento e aparece no monitor ao vivo; checkout interno permanece no projeto, sem uso pelos botões; testes do fluxo passam, build OK, navegação externa verificada na prévia.
 - [x] Oferta de saída removida por completo (09/11/2026): modal de back redirect, preço de saída no carrinho/checkout/Pix e campo no painel eliminados; coluna exit_price no banco fica sem uso; 157 testes passam, build OK.
+
+# Pós-compra direto no obrigado (10/11/2026)
+- [x] Compra confirmada leva direto ao /obrigado: etapa /nota-fiscal removida do fluxo e a página excluída; popups deixam de citar a rota; cobrança de NF segue no backend como reserva; 159 testes passam, build OK.
