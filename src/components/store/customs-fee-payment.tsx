@@ -5,6 +5,7 @@ import { Loader2, Lock, PackageCheck, Truck } from 'lucide-react'
 import { CUSTOMS_FEE, NF_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
 import { PixPayment, type PixCharge } from '@/components/checkout/pix-payment'
+import { ReceiptUpload } from '@/components/store/receipt-upload'
 
 export function CustomsFeePayment({ cpf, name, kind = 'taxa', onPaid }: { cpf: string; name: string; kind?: 'taxa' | 'nf'; onPaid?: () => void }) {
   const isNf = kind === 'nf'
@@ -48,7 +49,12 @@ export function CustomsFeePayment({ cpf, name, kind = 'taxa', onPaid }: { cpf: s
   }
 
   if (charge) {
-    return <PixPayment charge={charge} onPaid={() => { setPaid(true); onPaid?.() }} />
+    return (
+      <div className="flex flex-col gap-4">
+        <PixPayment charge={charge} onPaid={() => { setPaid(true); onPaid?.() }} />
+        <ReceiptUpload orderRef={charge.orderRef} name={name} />
+      </div>
+    )
   }
 
   return (
