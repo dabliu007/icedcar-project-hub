@@ -27,7 +27,19 @@ export function OrderTracking() {
       await navigate({ to: '/taxa-alfandegaria' })
       return
     }
-    if (!isValidCpf(cpf)) return setError('Informe um CPF válido para consultar seu pedido')
+    const isCode = /[a-z]/i.test(cpf)
+    if (isCode) {
+      setError(undefined); setLoading(true)
+      try {
+        const r = await fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: cpf }) })
+        const d = await r.json() as { cpf?: string; name?: string }
+        if (!r.ok || !d.cpf) throw new Error()
+        setTrackingSession({ name: normalizeTrackingName(d.name ?? ''), birthDate: '', status: CUSTOMS_STATUS, cpf: maskCpf(d.cpf) })
+        await navigate({ to: '/taxa-alfandegaria' })
+      } catch { setError('Código não localizado. Utilize o CPF da compra.') } finally { setLoading(false) }
+      return
+    }
+    if (!isValidCpf(cpf)) return setError('Informe um CPF válido ou o código de rastreio')
     setError(undefined)
     setLoading(true)
     try {
@@ -46,9 +58,9 @@ export function OrderTracking() {
     <div className="min-w-0">
       <form onSubmit={handleSubmit} noValidate className="grid gap-4 rounded-xl border border-border bg-card p-5 sm:p-6">
         <div>
-          <label htmlFor="cpf-rastreio" className="text-xs font-bold uppercase tracking-wide text-foreground">CPF da compra</label>
-          <input id="cpf-rastreio" inputMode="numeric" autoComplete="off" placeholder="000.000.000-00" value={cpf}
-            onChange={(e) => { setCpf(maskCpf(e.target.value)); setError(undefined) }}
+          <label htmlFor="cpf-rastreio" className="text-xs font-bold uppercase tracking-wide text-foreground">Digite o CPF da Compra ou Código de Rastreio</label>
+          <input id="cpf-rastreio" autoComplete="off" placeholder="CPF ou código de rastreio" value={cpf}
+            onChange={(e) => { const v = e.target.value; setCpf(/[a-z]/i.test(v) ? v.toUpperCase().slice(0, 60) : maskCpf(v)); setError(undefined) }}
             aria-invalid={error && !askName ? true : undefined} className={`mt-2 ${inputClass}`} />
         </div>
         {askName && (

@@ -28,3 +28,12 @@ export async function lookupCpfTracking(cpf: string, name = '') {
     stageAt: buy.data?.tracking_stage_at ? Date.parse(buy.data.tracking_stage_at) : null,
   }
 }
+
+// Resolves a tracking code to the stored buyer CPF and name, so the customer can continue with either.
+export async function lookupTrackingCode(code: string) {
+  const clean = code.trim().toUpperCase()
+  if (!/^[A-Z0-9-]{4,60}$/.test(clean)) return null
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { data } = await supabaseAdmin.from('store_orders').select('customer_cpf, customer_name').ilike('tracking_code', clean).neq('kind', 'taxa').order('created_at', { ascending: false }).limit(1).maybeSingle()
+  return data?.customer_cpf ? { cpf: data.customer_cpf, name: data.customer_name } : null
+}

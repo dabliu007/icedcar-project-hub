@@ -87,6 +87,8 @@ export function CustomersView({ orders, sessions, search, openOrder, openSession
   </section>
 }
 
+export const shippedMessage = (ref: string, code: string) => `Seu pedido ${ref} da IcedCar foi enviado. Código de rastreio: ${code}\n\n\nAcesse: https://www.icecar.com.br/rastreio\n\n\nCaso o buscador não localize o código, utilize o CPF da compra.`
+
 function ShippingRow({ order, open }: { order: AdminOrder; open: (o: AdminOrder) => void }) {
   const save = useServerFn(updateShipping)
   const qc = useQueryClient()
@@ -106,7 +108,8 @@ function ShippingRow({ order, open }: { order: AdminOrder; open: (o: AdminOrder)
       <input aria-label={`Código de rastreio do pedido ${order.order_ref}`} value={code} onChange={e => setCode(e.target.value)} placeholder="Código de rastreio" maxLength={60} className="h-9 w-44 rounded-md border bg-card px-3 text-xs" />
       <select aria-label={`Status do envio do pedido ${order.order_ref}`} value={status} onChange={e => setStatus(e.target.value)} className="h-9 rounded-md border bg-card px-3 text-xs">{SHIPPING_STATUSES.map(s => <option key={s} value={s}>{SHIPPING_LABELS[s]}</option>)}</select>
       <Button size="sm" disabled={!dirty || state === 'Salvando…'} onClick={submit}>Salvar</Button>
-      {wa && order.tracking_code && <a className={buttonVariants({ size: 'sm', variant: 'outline' })} href={`${wa.split('?')[0]}?text=${encodeURIComponent(`Olá ${order.customer_name.split(' ')[0]}! Seu pedido ${order.order_ref} da IcedCar foi enviado. Código de rastreio: ${order.tracking_code}`)}`} target="_blank" rel="noreferrer"><MessageCircle />Enviar código</a>}
+      {wa && order.tracking_code && <a className={buttonVariants({ size: 'sm', variant: 'outline' })} href={`${wa.split('?')[0]}?text=${encodeURIComponent(shippedMessage(order.order_ref, order.tracking_code))}`} target="_blank" rel="noreferrer"><MessageCircle />Enviar código</a>}
+      {order.tracking_code && <Button size="sm" variant="outline" onClick={() => { void navigator.clipboard.writeText(shippedMessage(order.order_ref, order.tracking_code)); setState('Mensagem copiada') }}>Copiar mensagem</Button>}
       {state && <span className="text-[11px] text-muted-foreground">{state}</span>}
     </div>
   </div>

@@ -5,7 +5,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { STORE_INFO } from '@/lib/policies'
 
 const title = 'Rastreie seu pedido | IcedCar'
-const description = 'Consulte o status da sua entrega IcedCar usando o CPF da compra e acompanhe a situação da sua encomenda.'
+const description = 'Consulte o status da sua entrega IcedCar usando o CPF da compra ou o código de rastreio e acompanhe a situação da sua encomenda.'
 
 export const Route = createFileRoute('/rastreio')({
   head: () => ({
@@ -29,7 +29,7 @@ function TrackingPage() {
         <section className="border-b border-border pb-8 sm:pb-10">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase text-cta"><Truck className="size-4" /> Sua entrega IcedCar</p>
           <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Onde está seu IcedCar?</h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">Consulte o status da sua entrega usando o CPF da compra.</p>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">Consulte o status da sua entrega usando o CPF da compra ou o código de rastreio.</p>
         </section>
         <div className="grid min-w-0 grid-cols-1 gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,280px)] lg:gap-12 lg:pt-10">
           <section aria-label="Consultar rastreio" className="min-w-0"><OrderTracking /><p className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /> Consulta segura do seu pedido</p></section>

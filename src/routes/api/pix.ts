@@ -129,7 +129,7 @@ async function POST(request: Request) {
     } catch { /* Consent failure must never interrupt a payment; exclude it from export. */ }
     let cpf_hash: string | null = null
     try { const { hashCpf } = await import('@/lib/cpf-hash.server'); cpf_hash = await hashCpf(cpf) } catch { /* tracking match only */ }
-    await saveStoreOrder({ ...permission, cpf_hash, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    await saveStoreOrder({ ...permission, cpf_hash, customer_cpf: cpf, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
     try {
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
       if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {

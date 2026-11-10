@@ -166,6 +166,7 @@ export type Database = {
           amount: number
           cpf_hash: string | null
           created_at: string
+          customer_cpf: string | null
           customer_name: string
           email: string
           id: string
@@ -196,6 +197,7 @@ export type Database = {
           amount: number
           cpf_hash?: string | null
           created_at?: string
+          customer_cpf?: string | null
           customer_name: string
           email: string
           id?: string
@@ -226,6 +228,7 @@ export type Database = {
           amount?: number
           cpf_hash?: string | null
           created_at?: string
+          customer_cpf?: string | null
           customer_name?: string
           email?: string
           id?: string
