@@ -164,6 +164,7 @@ export type Database = {
           ad_conversion_permission: Json | null
           address: Json
           amount: number
+          cpf_hash: string | null
           created_at: string
           customer_name: string
           email: string
@@ -191,6 +192,7 @@ export type Database = {
           ad_conversion_permission?: Json | null
           address?: Json
           amount: number
+          cpf_hash?: string | null
           created_at?: string
           customer_name: string
           email: string
@@ -218,6 +220,7 @@ export type Database = {
           ad_conversion_permission?: Json | null
           address?: Json
           amount?: number
+          cpf_hash?: string | null
           created_at?: string
           customer_name?: string
           email?: string

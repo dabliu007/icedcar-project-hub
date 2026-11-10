@@ -27,6 +27,7 @@ import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
 import { Route as ApiPixCopiedRouteImport } from './routes/api/pix-copied'
+import { Route as ApiRastreioRouteImport } from './routes/api/rastreio'
 import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
 import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-capture'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
@@ -144,6 +145,11 @@ const ApiPixRoute = ApiPixRouteImport.update({
 const ApiPixCopiedRoute = ApiPixCopiedRouteImport.update({
   id: '/api/pix-copied',
   path: '/api/pix-copied',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRastreioRoute = ApiRastreioRouteImport.update({
+  id: '/api/rastreio',
+  path: '/api/rastreio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiReceiptsRoute = ApiReceiptsRouteImport.update({
@@ -324,6 +330,7 @@ export interface FileRoutesByFullPath {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/pix-copied': typeof ApiPixCopiedRoute
+  '/api/rastreio': typeof ApiRastreioRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -371,6 +378,7 @@ export interface FileRoutesByTo {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/pix-copied': typeof ApiPixCopiedRoute
+  '/api/rastreio': typeof ApiRastreioRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
   '/api/pix-copied': typeof ApiPixCopiedRoute
+  '/api/rastreio': typeof ApiRastreioRoute
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
@@ -471,6 +480,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/pix-copied'
+    | '/api/rastreio'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -518,6 +528,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/pix-copied'
+    | '/api/rastreio'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -567,6 +578,7 @@ export interface FileRouteTypes {
     | '/api/meta-capi'
     | '/api/pix'
     | '/api/pix-copied'
+    | '/api/rastreio'
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
@@ -616,6 +628,7 @@ export interface RootRouteChildren {
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
   ApiPixCopiedRoute: typeof ApiPixCopiedRoute
+  ApiRastreioRoute: typeof ApiRastreioRoute
   ApiReceiptsRoute: typeof ApiReceiptsRoute
   ApiRecoveryCaptureRoute: typeof ApiRecoveryCaptureRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
@@ -763,6 +776,13 @@ declare module '@tanstack/react-router' {
       path: '/api/pix-copied'
       fullPath: '/api/pix-copied'
       preLoaderRoute: typeof ApiPixCopiedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rastreio': {
+      id: '/api/rastreio'
+      path: '/api/rastreio'
+      fullPath: '/api/rastreio'
+      preLoaderRoute: typeof ApiRastreioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/receipts': {
@@ -1038,6 +1058,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
   ApiPixCopiedRoute: ApiPixCopiedRoute,
+  ApiRastreioRoute: ApiRastreioRoute,
   ApiReceiptsRoute: ApiReceiptsRoute,
   ApiRecoveryCaptureRoute: ApiRecoveryCaptureRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,

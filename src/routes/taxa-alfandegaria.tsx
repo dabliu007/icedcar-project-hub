@@ -6,21 +6,13 @@ import { CustomsFeePayment } from '@/components/store/customs-fee-payment'
 import { getTrackingSession } from '@/lib/tracking-session'
 import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
+import { buildTimeline } from '@/lib/delivery-timeline'
 
 const title = 'Taxa alfandegária do seu pedido | IcedCar'
 const description = 'Veja a situação do envio do seu pedido IcedCar e gere o Pix da taxa alfandegária para liberar a entrega.'
 
-const ROUTE_STEPS = [
-  'Pedido Criado',
-  'Pedido Despachado (Navegantes)',
-  'Pedido entrou no Centro de Distribuição de Joinville',
-  'Pedido saiu para o Centro de Distribuição em Curitiba',
-  'Pedido Chegou ao CD Curitiba',
-  'Pedido Retido no setor de embaraço aduaneiro',
-  'Aguardando Pagamento da Taxa',
-  'Pedido Liberado para ser entregue em até 48h úteis',
-]
-const CURRENT_STEP = 6
+type Timeline = ReturnType<typeof buildTimeline>
+const fmt = (ms: number) => new Date(ms).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 
 export const Route = createFileRoute('/taxa-alfandegaria')({
   head: () => ({
@@ -33,9 +25,21 @@ function CustomsFeePage() {
   const [session, setSession] = useState<ReturnType<typeof getTrackingSession>>(null)
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    setSession(getTrackingSession())
+    const current = getTrackingSession()
+    setSession(current)
     setReady(true)
+    if (!current) return
+    const DAY = 86400_000
+    fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cpf: current.cpf }) })
+      .then((r) => r.json()).catch(() => ({}))
+      .then((d: { purchaseAt?: number | null; feePaidAt?: number | null }) => {
+        // Orders not found (older purchases) keep showing the customs stage.
+        const purchase = d.purchaseAt ?? Date.now() - 3 * DAY - 10 * 3600_000
+        setTimeline(buildTimeline(purchase, d.feePaidAt ?? null, Date.now()))
+      })
   }, [])
+  const [timeline, setTimeline] = useState<Timeline | null>(null)
+  const latest = timeline?.events[timeline.events.length - 1]
 
   return (
     <div className="bg-background text-foreground">
@@ -55,14 +59,14 @@ function CustomsFeePage() {
         ) : (
           <div className="grid gap-5">
             <section>
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800"><AlertTriangle className="size-4 shrink-0" /> {session.status}</span>
-              <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Taxa alfandegária pendente</h1>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">Para liberar a entrega do seu pedido, é necessário o pagamento da taxa alfandegária de <strong className="text-foreground">{formatBRL(CUSTOMS_FEE)}</strong>.</p>
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800"><AlertTriangle className="size-4 shrink-0" /> {latest?.label ?? session.status}</span>
+              <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{timeline && !timeline.awaitingFee ? 'Rastreio do seu pedido' : 'Taxa alfandegária pendente'}</h1>
+              {(!timeline || timeline.awaitingFee) && <p className="mt-3 text-base leading-relaxed text-muted-foreground">Para liberar a entrega do seu pedido, é necessário o pagamento da taxa alfandegária de <strong className="text-foreground">{formatBRL(CUSTOMS_FEE)}</strong>.</p>}
             </section>
             <dl className="grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 sm:p-6">
               <div className="flex items-start gap-3"><User className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Nome</dt><dd className="mt-1 text-base font-semibold break-words">{session.name}</dd></div></div>
               <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">CPF</dt><dd className="mt-1 text-base font-semibold">{session.cpf}</dd></div></div>
-              <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Local atual da encomenda</dt><dd className="mt-1 text-base font-semibold">Alfândega de Curitiba (PR)</dd></div></div>
+              <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Local atual da encomenda</dt><dd className="mt-1 text-base font-semibold">{latest?.label ?? 'Alfândega de Curitiba (PR)'}</dd></div></div>
             </dl>
             <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 sm:p-5">
               <img src="/media/icedcar-main.webp" alt="Ice Cooler Personalizado 45L" width={80} height={80} className="size-20 shrink-0 rounded-lg object-cover" />
@@ -71,26 +75,26 @@ function CustomsFeePage() {
             <section className="rounded-xl border border-border bg-card p-5 sm:p-6">
               <h2 className="text-base font-bold">Rota da entrega</h2>
               <ol className="mt-4">
-                {ROUTE_STEPS.map((step, i) => {
-                  const done = i < CURRENT_STEP
-                  const current = i === CURRENT_STEP
-                  return (
-                    <li key={step} className="relative flex gap-3 pb-5 last:pb-0">
-                      {i < ROUTE_STEPS.length - 1 && <span aria-hidden="true" className={`absolute left-[11px] top-6 h-[calc(100%-1.25rem)] w-0.5 ${done ? 'bg-success' : 'bg-border'}`} />}
-                      <span className={`relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full ${done ? 'bg-success text-white' : current ? 'bg-amber-500 text-white' : 'border-2 border-border bg-background'}`}>
-                        {done ? <Check className="size-3.5" /> : current ? <Clock className="size-3.5" /> : null}
-                      </span>
-                      <span className={`pt-0.5 text-sm ${done ? 'font-medium' : current ? 'font-bold text-amber-700' : 'text-muted-foreground'}`}>{step}</span>
-                    </li>
-                  )
-                })}
+                {[...(timeline?.events ?? [])].reverse().map((e, i) => (
+                  <li key={e.at + e.label} className="relative flex gap-3 pb-5 last:pb-0">
+                    {i < (timeline?.events.length ?? 0) - 1 && <span aria-hidden="true" className="absolute left-[11px] top-6 h-[calc(100%-1.25rem)] w-0.5 bg-border" />}
+                    <span className={`relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full ${i === 0 ? 'bg-amber-500 text-white' : 'bg-success text-white'}`}>
+                      {i === 0 ? <Clock className="size-3.5" /> : <Check className="size-3.5" />}
+                    </span>
+                    <span className="min-w-0 pt-0.5 text-sm">
+                      <span className={i === 0 ? 'font-bold' : 'font-medium'}>{e.label}</span>
+                      {e.detail && <span className="block text-muted-foreground">{e.detail}</span>}
+                      <span className="block text-xs text-muted-foreground">{fmt(e.at)}</span>
+                    </span>
+                  </li>
+                ))}
               </ol>
             </section>
-            <div className="rounded-xl border border-car-red/30 bg-car-red/5 p-5 sm:p-6">
+            {timeline?.awaitingFee && <div className="rounded-xl border border-car-red/30 bg-car-red/5 p-5 sm:p-6">
               <p className="flex items-center gap-2 text-sm font-bold text-car-red"><PackageCheck className="size-5 shrink-0" /> Por que meu pedido está parado?</p>
               <p className="mt-3 text-sm leading-relaxed text-neutral-700">Seu produto é importado e fica armazenado no galpão do Porto de Navegantes (SC). Durante o envio, a encomenda ficou retida na alfândega de Curitiba (PR), por onde o produto é despachado. Por esse motivo, é necessário o pagamento da taxa alfandegária para a liberação e a continuidade da entrega.</p>
-            </div>
-            <CustomsFeePayment cpf={session.cpf} name={session.name} />
+            </div>}
+            {timeline?.awaitingFee && <CustomsFeePayment cpf={session.cpf} name={session.name} />}
             <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /> Pagamento seguro via Pix</p>
           </div>
         )}

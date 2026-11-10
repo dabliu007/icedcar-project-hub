@@ -127,7 +127,9 @@ async function POST(request: Request) {
       const c = await readAdConsent(request)
       if (c) permission = { ad_consent_id: c.id, ad_collection_permission: { allowed: c.allowed && body.adPermissionAllowed === true && request.headers.get('sec-gpc') !== '1', explicit: c.explicit_choice, country: c.country, notice_version: c.notice_version } }
     } catch { /* Consent failure must never interrupt a payment; exclude it from export. */ }
-    await saveStoreOrder({ ...permission, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    let cpf_hash: string | null = null
+    try { const { hashCpf } = await import('@/lib/cpf-hash.server'); cpf_hash = await hashCpf(cpf) } catch { /* tracking match only */ }
+    await saveStoreOrder({ ...permission, cpf_hash, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
     try {
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
       if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {

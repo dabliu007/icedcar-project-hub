@@ -7,10 +7,10 @@ import { createPixTransaction, extractPixCode } from '@/lib/umbrella'
 import { resolveCredentials } from '@/lib/gateway-settings.server'
 import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 
-async function record(label: string, transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string) {
+async function record(label: string, transactionId: string, orderRef: string, amount: number, name: string, email: string, phone: string, status: string, pixCode: string, feeCpfHash: string | null) {
   try {
     const { saveStoreOrder } = await import('@/lib/orders.server')
-    await saveStoreOrder({ kind: 'taxa', transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, pix_code: pixCode, items: [{ title: label, price: amount, quantity: 1 }] })
+    await saveStoreOrder({ kind: 'taxa', cpf_hash: feeCpfHash, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: status, pix_code: pixCode, items: [{ title: label, price: amount, quantity: 1 }] })
   } catch { console.error('[taxa] order persistence failed') }
 }
 
@@ -40,6 +40,15 @@ async function POST(request: Request) {
   }
 
   const isNf = body.kind === 'nf'
+  let feeCpfHash: string | null = null
+  // A CPF that already paid the customs fee is never charged again.
+  if (!isNf) {
+    try {
+      const { hashCpf, lookupCpfTracking } = await import('@/lib/cpf-hash.server')
+      feeCpfHash = await hashCpf(cpf)
+      if ((await lookupCpfTracking(cpf)).feePaidAt) return Response.json({ error: 'A taxa aduaneira deste CPF já foi paga.', alreadyPaid: true }, { status: 409 })
+    } catch { console.error('[taxa] cpf check failed') }
+  }
   const amount = isNf ? NF_FEE : CUSTOMS_FEE
   const label = isNf ? 'Taxa de emissão NF de importação' : 'Taxa alfandegária'
   const orderRef = `${isNf ? 'NF' : 'TX'}${Date.now().toString(36).toUpperCase()}`
@@ -55,7 +64,7 @@ async function POST(request: Request) {
       if (credentials || isUnipayConfigured()) {
         const tx = await createUnipayPix({ customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/unipay`, externalRef: orderRef, metadata: { tipo: isNf ? 'nf' : 'taxa' } }, credentials)
         if (tx.pixCode) {
-          await record(label, `unp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode)
+          await record(label, `unp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode, feeCpfHash)
           return Response.json({ transactionId: `unp_${tx.id}`, orderRef, amount, status: tx.status, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
         }
       }
@@ -69,7 +78,7 @@ async function POST(request: Request) {
         const { createVenusPayPix } = await import('@/lib/venuspay.server')
         const tx = await createVenusPayPix({ amount, name, email, document: cpf,
           description: 'Entrega Cooler Personalizado', metadata: { pedido_interno: orderRef, tipo: isNf ? 'nf' : 'taxa' } })
-        await record(label, `vnp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode)
+        await record(label, `vnp_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode, feeCpfHash)
         return Response.json({ transactionId: `vnp_${tx.id}`, orderRef, amount, status: tx.status,
           pixCode: tx.pixCode, qrCodeBase64: tx.qrCodeBase64, expiresAt: tx.expiresAt })
       }
@@ -87,7 +96,7 @@ async function POST(request: Request) {
         callbackUrl: `${origin}/api/webhooks/codefy`,
         customer: { name, email, phone, cpf, address: { street: 'Rua Principal', number: '100', complement: '', neighborhood: 'Centro', city: 'Aparecida de Goiânia', state: 'GO', zip: '74980970' } },
       }, credentials)
-      if (tx.pix_code) { await record(label, `cfy_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pix_code); return Response.json({ transactionId: `cfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pix_code, expiresAt: tx.expires_at ?? null }) }
+      if (tx.pix_code) { await record(label, `cfy_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pix_code, feeCpfHash); return Response.json({ transactionId: `cfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pix_code, expiresAt: tx.expires_at ?? null }) }
       console.error('[codefy] taxa transaction without pix code', tx.id, tx.status)
     }
   } catch {
@@ -103,7 +112,7 @@ async function POST(request: Request) {
         postbackUrl: `${origin}/api/webhooks/invictus`,
       })
       if (tx.pixCode) {
-        await record(label, `inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode)
+        await record(label, `inv_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode, feeCpfHash)
         return Response.json({ transactionId: `inv_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null })
       }
       console.error('[invictus] taxa transaction without pix code', tx.id, tx.status)
@@ -115,7 +124,7 @@ async function POST(request: Request) {
   if (isBlackcatConfigured()) {
     try {
       const tx = await createBlackcatPix({ amountCents: toCents(amount), customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef })
-      if (tx.pixCode) { await record(label, `bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
+      if (tx.pixCode) { await record(label, `bkc_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), tx.pixCode, feeCpfHash); return Response.json({ transactionId: `bkc_${tx.id}`, orderRef, status: tx.status, amount, pixCode: tx.pixCode, expiresAt: tx.expiresAt ?? null }) }
       console.error('[blackcat] taxa transaction without pix code', tx.id, tx.status)
     } catch {
       console.error('[blackcat] taxa pix failed')
@@ -135,7 +144,7 @@ async function POST(request: Request) {
         orderRef,
       }, credentials)
       const pixCode = extractPixCode(tx)
-      if (pixCode) { await record(label, `umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
+      if (pixCode) { await record(label, `umb_${tx.id}`, orderRef, amount, name, email, phone, String(tx.status ?? 'pending'), pixCode, feeCpfHash); return Response.json({ transactionId: `umb_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: tx.pix?.expirationDate ?? null }) }
       console.error('[umbrella] taxa transaction without pix code', tx.id, tx.status)
     }
   } catch {

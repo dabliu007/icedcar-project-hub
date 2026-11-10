@@ -47,3 +47,4 @@
 - The exit-offer price is separate cart state (offerPrice), applied only while the cart holds exactly one cooler; mainUnitPrices/validMainPrices in src/lib/pricing.ts are the single source for both the displayed unit price and the Pix endpoint's accepted prices, so a negotiated price can never leak into a multi-unit order or be silently dropped from the charge.
 - The tracking form collects name and CPF from the customer; the unused CPF-lookup route /api/cpf and lookupOrder stay on stand-by, not deleted, until that provider's plan is renewed.
 - A confirmed purchase lands on the thank-you page via POST_PURCHASE_ROUTE in src/lib/post-purchase.ts; the /nota-fiscal step is gone and NF billing stays on stand-by in /api/taxa (kind=nf).
+- Tracking is a fixed day-based script (src/lib/delivery-timeline.ts) keyed by an HMAC'd CPF on store_orders.cpf_hash; /api/taxa refuses a CPF whose fee is already paid, so no CPF pays twice and raw CPFs stay unstored.

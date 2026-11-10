@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+import { buildTimeline } from './delivery-timeline'
+
+// 10/11/2026 12:00 em São Paulo
+const buy = Date.UTC(2026, 10, 10, 15)
+const at = (day: number, hour: number) => Date.UTC(2026, 10, day, hour + 3)
+const last = (t: ReturnType<typeof buildTimeline>) => t.events[t.events.length - 1].label
+
+describe('rastreio fixo', () => {
+  it('segue os 4 primeiros dias a partir da compra', () => {
+    expect(last(buildTimeline(buy, null, at(10, 13)))).toBe('Aguardando Envio')
+    expect(last(buildTimeline(buy, null, at(11, 10)))).toBe('Objeto Postado')
+    expect(last(buildTimeline(buy, null, at(12, 10)))).toBe('Objeto em Trânsito ao CD de Curitiba')
+    const d4 = buildTimeline(buy, null, at(13, 10))
+    expect(last(d4)).toBe('Objeto retido na alfândega aguardando Taxa Aduaneira')
+    expect(d4.awaitingFee).toBe(true)
+  })
+  it('depois da taxa paga não pede de novo e segue a rota', () => {
+    const paid = at(13, 15)
+    expect(buildTimeline(buy, paid, at(13, 16)).awaitingFee).toBe(false)
+    expect(last(buildTimeline(buy, paid, at(14, 10)))).toBe('A caminho do destino final')
+    expect(last(buildTimeline(buy, paid, at(15, 10)))).toBe('Objeto saiu para entrega ao destinatário')
+    expect(last(buildTimeline(buy, paid, at(15, 20)))).toBe('Destinatário não localizado')
+    const fails = buildTimeline(buy, paid, at(19, 23)).events.filter((e) => e.label === 'Destinatário não localizado')
+    expect(fails).toHaveLength(3)
+    expect(last(buildTimeline(buy, paid, at(20, 10)))).toBe('Objeto retornando para origem')
+    expect(last(buildTimeline(buy, paid, at(23, 10)))).toMatch(/reembolso processado automaticamente/)
+  })
+})
