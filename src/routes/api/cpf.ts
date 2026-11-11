@@ -23,6 +23,13 @@ export const Route = createFileRoute('/api/cpf')({
         const cpf = digits((body as { cpf?: unknown } | null)?.cpf)
         if (!isValidCpf(cpf)) return Response.json({ error: 'Informe um CPF válido' }, { status: 400 })
 
+        // Only customers with an order on file trigger the paid CPF lookup.
+        const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+        const { hashCpf } = await import('@/lib/cpf-hash.server')
+        const { data: owned } = await supabaseAdmin.from('store_orders').select('customer_name')
+          .or(`customer_cpf.eq.${cpf},cpf_hash.eq.${await hashCpf(cpf)}`).order('created_at', { ascending: false }).limit(1).maybeSingle()
+        if (!owned) return Response.json({ error: 'CPF não encontrado' })
+
         let data: { nome?: unknown; nascimento?: unknown } = {}
         try {
           const res = await fetch(`${CPF_API_URL}?token=${encodeURIComponent(token)}&cpf=${cpf}`, {
@@ -35,13 +42,8 @@ export const Route = createFileRoute('/api/cpf')({
         if (name) return Response.json({ name, birthDate: String(data.nascimento ?? '').trim() })
 
         // Fallback: the buyer's name saved with their own order.
-        try {
-          const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-          const { data: row } = await supabaseAdmin.from('store_orders').select('customer_name')
-            .eq('customer_cpf', cpf).not('customer_name', 'is', null).order('created_at', { ascending: false }).limit(1).maybeSingle()
-          const saved = String((row as { customer_name?: string } | null)?.customer_name ?? '').trim()
-          if (saved) return Response.json({ name: saved, birthDate: '' })
-        } catch (e) { console.error('cpf fallback failed', e) }
+        const saved = String((owned as { customer_name?: string } | null)?.customer_name ?? '').trim()
+        if (saved) return Response.json({ name: saved, birthDate: '' })
         return Response.json({ error: 'CPF não encontrado' })
       },
     },

@@ -12,6 +12,11 @@ async function POST(request: Request) {
   if (!transactionId) return Response.json({ received: false }, { status: 400 })
 
   // The body is not trusted on its own: the status is re-read from Codefy with our secret key.
+  // Only look up transactions this store created and that are still unpaid.
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { data: known } = await supabaseAdmin.from('store_orders').select('id').eq('transaction_id', `cfy_${transactionId}`).neq('status', 'paid').limit(1).maybeSingle()
+  if (!known) return Response.json({ ok: true })
+
   try {
     const tx = await getCodefyTransaction(transactionId)
     const { updateStorePayment } = await import('@/lib/orders.server')

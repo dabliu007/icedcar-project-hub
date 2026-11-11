@@ -73,7 +73,7 @@ export function CustomersView({ orders, sessions, search, openOrder, openSession
   const list = all.filter(c => (filter === 'all' || (filter === 'buyers' ? c.paid > 0 : c.paid === 0)) && `${c.name} ${c.email} ${c.phone} ${c.city}`.toLowerCase().includes(search.toLowerCase()))
   function exportCsv() {
     const rows = [['Nome', 'E-mail', 'Telefone', 'Cidade', 'Pedidos', 'Pagos', 'Total pago', 'Última atividade'], ...list.map(c => [c.name, c.email, c.phone, c.city, c.orders.length, c.paid, c.spent.toFixed(2).replace('.', ','), adminDate(c.last)])]
-    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n')
+    const csv = rows.map(r => r.map(v => { const t = String(v); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"` }).join(';')).join('\n')
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'clientes-icedcar.csv'; a.click()
   }
   return <section className="admin-panel p-5">

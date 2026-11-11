@@ -8,6 +8,11 @@ async function POST(request: Request) {
   if (!transactionId) return Response.json({ ok: false }, { status: 400 })
 
   // The postback is unsigned, so the status is re-read from the gateway instead of trusting the body.
+  // Only look up transactions this store created and that are still unpaid.
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { data: known } = await supabaseAdmin.from('store_orders').select('id').eq('transaction_id', `umb_${transactionId}`).neq('status', 'paid').limit(1).maybeSingle()
+  if (!known) return Response.json({ ok: true })
+
   try {
     const tx = await getTransaction(transactionId)
     const paid = isPaidStatus(tx.status)

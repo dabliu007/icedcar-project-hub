@@ -69,6 +69,8 @@ async function recordLead(
     .upsert({ lead_id: leadId, car, color, view, plate, image_path: imagePath }, { onConflict: 'lead_id' })
 }
 
+const DAILY_GENERATION_CAP = 300
+
 export const Route = createFileRoute('/api/cooler-preview')({
   server: {
     handlers: {
@@ -118,6 +120,11 @@ export const Route = createFileRoute('/api/cooler-preview')({
             return sseResponse(stored)
           }
         }
+
+        // Spend cap: new generations are limited per day across all visitors.
+        const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
+        const { count: recent } = await client.from('cooler_preview_leads').select('id', { count: 'exact', head: true }).gte('created_at', since)
+        if ((recent ?? 0) >= DAILY_GENERATION_CAP) return new Response('Prévias esgotadas por hoje. Tente novamente amanhã.', { status: 429 })
 
         const generate = async (): Promise<string | null> => {
           const photo = await fetch(new URL('/media/cooler-reference.webp', request.url))
