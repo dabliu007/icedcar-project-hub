@@ -7,6 +7,11 @@ async function POST(request: Request) {
   const id = typeof payload?.transactionId === 'string' ? payload.transactionId : null
   if (!id) return Response.json({ ok: true })
   // Webhooks are unsigned: re-read the status from the gateway instead of trusting the body.
+  // Only look up transactions this store created and that are still unpaid.
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { data: known } = await supabaseAdmin.from('store_orders').select('id').eq('transaction_id', `bkc_${id}`).neq('status', 'paid').limit(1).maybeSingle()
+  if (!known) return Response.json({ ok: true })
+
   try {
     const tx = await getBlackcatTransaction(id)
     const paid = isBlackcatPaid(tx.status)

@@ -2,8 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { isValidCpf } from '@/lib/checkout'
 
 const CPF_API_URL = 'https://magmadatahub.com/api.php'
-// Server-only: this route never ships to the browser.
-const DEFAULT_TOKEN = '3ebd35c7cbbbe02ff07632d596468a18'
 
 const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '')
 
@@ -11,7 +9,7 @@ export const Route = createFileRoute('/api/cpf')({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const token = process.env.MAGMA_CPF_TOKEN || DEFAULT_TOKEN
+        const token = process.env.MAGMA_CPF_TOKEN ?? ''
 
         let body: unknown
         try {
@@ -32,6 +30,7 @@ export const Route = createFileRoute('/api/cpf')({
 
         let data: { nome?: unknown; nascimento?: unknown } = {}
         try {
+          if (!token) throw new Error('no token')
           const res = await fetch(`${CPF_API_URL}?token=${encodeURIComponent(token)}&cpf=${cpf}`, {
             headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; IcedCar/1.0)' },
           })
@@ -39,11 +38,11 @@ export const Route = createFileRoute('/api/cpf')({
           else console.error('cpf api status', res.status)
         } catch (e) { console.error('cpf api failed', e) }
         const name = String(data.nome ?? '').trim()
-        if (name) return Response.json({ name, birthDate: String(data.nascimento ?? '').trim() })
+        if (name) return Response.json({ name })
 
         // Fallback: the buyer's name saved with their own order.
         const saved = String((owned as { customer_name?: string } | null)?.customer_name ?? '').trim()
-        if (saved) return Response.json({ name: saved, birthDate: '' })
+        if (saved) return Response.json({ name: saved })
         return Response.json({ error: 'CPF não encontrado' })
       },
     },
