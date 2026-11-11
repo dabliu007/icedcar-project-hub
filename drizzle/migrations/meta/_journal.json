@@ -239,6 +239,13 @@
       "when": 1794392937593,
       "tag": "0033_mangofy_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1794423207706,
+      "tag": "0034_drop_exit_price_check",
+      "breakpoints": true
     }
   ]
 }
