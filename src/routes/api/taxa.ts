@@ -62,7 +62,7 @@ async function POST(request: Request) {
       const { createMangofyPix, isMangofyConfigured } = await import('@/lib/mangofy')
       const credentials = await resolveCredentials('mangofy')
       if (credentials || isMangofyConfigured()) {
-        const tx = await createMangofyPix({ customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/mangofy`, externalRef: orderRef, metadata: { tipo: isNf ? 'nf' : 'taxa' } }, credentials)
+        const tx = await createMangofyPix({ customer: { name, email, phone, cpf }, items: [item], postbackUrl: `${origin}/api/webhooks/mangofy`, externalRef: orderRef, ip: request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '127.0.0.1', metadata: { tipo: isNf ? 'nf' : 'taxa' } }, credentials)
         if (tx.pixCode) {
           await record(label, `mgf_${tx.id}`, orderRef, amount, name, email, phone, tx.status, tx.pixCode, feeCpfHash, cpf)
           return Response.json({ transactionId: `mgf_${tx.id}`, orderRef, amount, status: tx.status, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
