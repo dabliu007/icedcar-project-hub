@@ -1,0 +1,6 @@
+alter table public.store_gateway_credentials drop constraint if exists store_gateway_credentials_gateway_check;
+alter table public.store_gateway_credentials add constraint store_gateway_credentials_gateway_check check (gateway = any (array['blackcat','assetpay','codefy','umbrella','invictus','venuspay','unipay','mangofy']));
+alter table public.store_payment_credentials drop constraint if exists store_payment_credentials_gateway_check;
+alter table public.store_payment_credentials add constraint store_payment_credentials_gateway_check check (gateway = any (array['blackcat','assetpay','codefy','umbrella','invictus','venuspay','unipay','mangofy']));
+alter table public.store_gateway_settings drop constraint if exists store_gateway_settings_priority_check;
+alter table public.store_gateway_settings add constraint store_gateway_settings_priority_check check (cardinality(priority) >= 1 and cardinality(priority) <= 8 and priority <@ array['blackcat','assetpay','codefy','umbrella','invictus','venuspay','unipay','mangofy']);

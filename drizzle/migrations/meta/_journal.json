@@ -232,6 +232,13 @@
       "when": 1794349047257,
       "tag": "0032_order_customer_cpf",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1794392937593,
+      "tag": "0033_mangofy_gateway",
+      "breakpoints": true
     }
   ]
 }

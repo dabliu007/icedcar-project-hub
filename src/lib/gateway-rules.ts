@@ -1,7 +1,7 @@
-export const GATEWAYS = ['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay', 'unipay'] as const
+export const GATEWAYS = ['blackcat', 'assetpay', 'codefy', 'umbrella', 'invictus', 'venuspay', 'unipay', 'mangofy'] as const
 export type Gateway = typeof GATEWAYS[number]
-export const GATEWAY_LABELS: Record<Gateway, string> = { assetpay: 'Asset Pay', codefy: 'Codefy', umbrella: 'Umbrella', invictus: 'Invictus Pay', blackcat: 'Blackcat', venuspay: 'VenusPay', unipay: 'UniPay' }
-export const GATEWAY_PREFIX: Record<Gateway, string> = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_', invictus: 'inv_', blackcat: 'bkc_', venuspay: 'vnp_', unipay: 'unp_' }
+export const GATEWAY_LABELS: Record<Gateway, string> = { assetpay: 'Asset Pay', codefy: 'Codefy', umbrella: 'Umbrella', invictus: 'Invictus Pay', blackcat: 'Blackcat', venuspay: 'VenusPay', unipay: 'UniPay', mangofy: 'Mangofy' }
+export const GATEWAY_PREFIX: Record<Gateway, string> = { assetpay: 'asp_', codefy: 'cfy_', umbrella: 'umb_', invictus: 'inv_', blackcat: 'bkc_', venuspay: 'vnp_', unipay: 'unp_', mangofy: 'mgf_' }
 export const usesSingleKey = (gateway: Gateway) => gateway === 'umbrella' || gateway === 'invictus' || gateway === 'blackcat' || gateway === 'venuspay' || gateway === 'unipay'
 export type GatewayCredentials = { publicKey?: string; secretKey?: string; apiKey?: string }
 export function validatePriority(value: unknown): Gateway[] {

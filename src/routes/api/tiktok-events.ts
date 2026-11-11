@@ -20,7 +20,11 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
       let paid = false
       let amount = 0
       let paidAt: string | null = null
-      if (id.startsWith('unp_')) {
+      if (id.startsWith('mgf_')) {
+        const { getMangofyTransaction, isMangofyPaid } = await import('@/lib/mangofy')
+        const tx = await getMangofyTransaction(id.slice(4))
+        paid = isMangofyPaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
+      } else if (id.startsWith('unp_')) {
         const { getUnipayTransaction, isUnipayPaid } = await import('@/lib/unipay')
         const tx = await getUnipayTransaction(id.slice(4))
         paid = isUnipayPaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt

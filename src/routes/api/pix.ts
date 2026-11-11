@@ -147,6 +147,22 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'mangofy') {
+    try {
+      const credentials = await resolveCredentials('mangofy')
+      const { createMangofyPix, isMangofyConfigured } = await import('@/lib/mangofy')
+      if (!credentials && !isMangofyConfigured()) continue
+      const mgItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
+      const tx = await createMangofyPix({ customer: { name, email, phone, cpf }, items: mgItems, shippingCents: shippingFeeCents, postbackUrl: `${origin}/api/webhooks/mangofy`, externalRef: orderRef, ip,
+        metadata: Object.fromEntries(Object.entries(trackingParameters ?? {}).map(([k, v]) => [k, String(v).slice(0, 200)])) }, credentials)
+      if (tx.pixCode) {
+        const total = (mgItems.reduce((s, i) => s + i.unitPriceCents * i.quantity, 0) + shippingFeeCents) / 100
+        await persistOrder(`mgf_${tx.id}`, tx.status, tx.pixCode, tx.expiresAt)
+        return Response.json({ transactionId: `mgf_${tx.id}`, orderRef, status: tx.status, amount: total, pixCode: tx.pixCode, expiresAt: tx.expiresAt })
+      }
+      console.error('[mangofy] transaction without pix code', tx.id, tx.status)
+    } catch { console.error('[pix] gateway failed: mangofy') }
+  }
   if (gateway === 'unipay') {
     try {
       const credentials = await resolveCredentials('unipay')
