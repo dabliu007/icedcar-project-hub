@@ -36,8 +36,8 @@ export function BlackNovemberPopup() {
     setCopied(true)
   }
   return (
-    <div role="dialog" aria-modal="true" aria-label="Black November" className="fixed inset-0 z-[60] flex items-center justify-center bg-store-dark/80 p-4 backdrop-blur-sm animate-in fade-in" onClick={close}>
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-store-dark shadow-2xl ring-1 ring-cta/40 animate-in zoom-in-95" onClick={(e) => e.stopPropagation()}>
+    <div role="dialog" aria-modal="true" aria-label="Black November" className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-store-dark/80 p-4 backdrop-blur-sm animate-in fade-in" onClick={close}>
+      <div className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-store-dark shadow-2xl ring-1 ring-cta/40 animate-in zoom-in-95" onClick={(e) => e.stopPropagation()}>
         <button type="button" onClick={close} aria-label="Fechar" className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full bg-store-dark/70 text-store-on-dark">
           <X className="size-5" />
         </button>
