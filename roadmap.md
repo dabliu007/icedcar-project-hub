@@ -131,3 +131,6 @@
 
 # Filtros na tela de Pedidos (10/11/2026)
 - [x] Busca por número do pedido, nome, CPF ou e-mail; CPF via função de servidor (findOrdersByCpf) porque o CPF é guardado como hash; período com Hoje, Ontem, Anteontem, 7, 15, 30 dias e Personalizado (datas inicial/final); 165 testes passam, build OK, filtros verificados na prévia.
+
+## Segurança (11/11/2026)
+- Desconto de cartão não pode mais ser pedido direto ao servidor; preços e conteúdo de produtos seguem públicos por serem vitrine.

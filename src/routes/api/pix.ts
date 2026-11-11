@@ -93,7 +93,8 @@ async function POST(request: Request) {
 
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
   // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
-  const cardAttempted = body.cardAttempted === true
+  // Card attempts are no longer offered, so the client flag is never trusted.
+  const cardAttempted = false
   const couponFactor = 1 - couponRate(body.coupon)
   // Cada valor é descontado item a item para que a soma enviada ao gateway feche com o total.
   const unitCents = (price: number) => Math.round((cardAttempted ? Math.round(toCents(price) * (1 - CARD_PIX_DISCOUNT)) : toCents(price)) * couponFactor)
