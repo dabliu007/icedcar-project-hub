@@ -1,6 +1,6 @@
 export const STORE_INFO = {
   name: 'IcedCar',
-  email: 'atendimento@icedcar.com.br',
+  email: 'sac@icecar.com.br',
   hours: 'Segunda a sexta, das 9h às 18h (exceto feriados)',
   legalName: 'MARTINS & RODRIGUES CENTRO AUTOMOTIVO LTDA',
   cnpj: '41.720.239/0001-13',
