@@ -33,6 +33,7 @@ import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-ca
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
 import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
+import { Route as ApiTmpRonyMgfRouteImport } from './routes/api/tmp-rony-mgf'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -177,6 +178,11 @@ const ApiTaxaRoute = ApiTaxaRouteImport.update({
 const ApiTiktokEventsRoute = ApiTiktokEventsRouteImport.update({
   id: '/api/tiktok-events',
   path: '/api/tiktok-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTmpRonyMgfRoute = ApiTmpRonyMgfRouteImport.update({
+  id: '/api/tmp-rony-mgf',
+  path: '/api/tmp-rony-mgf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoolerPersonalizadoModeloRoute =
@@ -349,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
+  '/api/tmp-rony-mgf': typeof ApiTmpRonyMgfRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
@@ -399,6 +406,7 @@ export interface FileRoutesByTo {
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
+  '/api/tmp-rony-mgf': typeof ApiTmpRonyMgfRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
@@ -452,6 +460,7 @@ export interface FileRoutesById {
   '/api/store-presence': typeof ApiStorePresenceRoute
   '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
+  '/api/tmp-rony-mgf': typeof ApiTmpRonyMgfRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/_authenticated/admin/carrinhos': typeof AuthenticatedAdminCarrinhosRoute
@@ -505,6 +514,7 @@ export interface FileRouteTypes {
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
+    | '/api/tmp-rony-mgf'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/admin/carrinhos'
@@ -555,6 +565,7 @@ export interface FileRouteTypes {
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
+    | '/api/tmp-rony-mgf'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/admin/carrinhos'
@@ -607,6 +618,7 @@ export interface FileRouteTypes {
     | '/api/store-presence'
     | '/api/taxa'
     | '/api/tiktok-events'
+    | '/api/tmp-rony-mgf'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
     | '/_authenticated/admin/carrinhos'
@@ -659,6 +671,7 @@ export interface RootRouteChildren {
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
   ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
+  ApiTmpRonyMgfRoute: typeof ApiTmpRonyMgfRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
   ApiPublicAdConsentRoute: typeof ApiPublicAdConsentRoute
@@ -844,6 +857,13 @@ declare module '@tanstack/react-router' {
       path: '/api/tiktok-events'
       fullPath: '/api/tiktok-events'
       preLoaderRoute: typeof ApiTiktokEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tmp-rony-mgf': {
+      id: '/api/tmp-rony-mgf'
+      path: '/api/tmp-rony-mgf'
+      fullPath: '/api/tmp-rony-mgf'
+      preLoaderRoute: typeof ApiTmpRonyMgfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cooler-personalizado/$modelo': {
@@ -1106,6 +1126,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStorePresenceRoute: ApiStorePresenceRoute,
   ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
+  ApiTmpRonyMgfRoute: ApiTmpRonyMgfRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
   ApiPublicAdConsentRoute: ApiPublicAdConsentRoute,
