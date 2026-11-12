@@ -51,7 +51,10 @@ export const getAdminSecurityLog = createServerFn({ method: 'GET' }).middleware(
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   const { data, error } = await supabaseAdmin.from('admin_access_log').select('id,ip,user_agent,outcome,reason,city,region,country,attempts,first_seen,last_seen').order('last_seen', { ascending: false }).limit(300)
   if (error) throw new Error('Não foi possível carregar o registro de segurança.')
-  return { entries: data ?? [] }
+  // Only counts accounts — never returns e-mail or name.
+  const roles = await supabaseAdmin.from('user_roles').select('user_id').eq('role', 'admin')
+  const adminIds = roles.data?.map(r => r.user_id) ?? []
+  return { entries: data ?? [], adminAccounts: adminIds.length, unexpectedAdmins: Math.max(0, adminIds.length - 1) }
 })
 
 export const getGatewaySettings = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
