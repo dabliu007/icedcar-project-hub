@@ -43,6 +43,7 @@ import { Route as AuthenticatedAdminGatewaysRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
+import { Route as AuthenticatedAdminSegurancaRouteImport } from './routes/_authenticated/admin.seguranca'
 import { Route as AuthenticatedAdminVisitantesRouteImport } from './routes/_authenticated/admin.visitantes'
 import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiPublicAdConsentRouteImport } from './routes/api/public/ad-consent'
@@ -236,6 +237,12 @@ const AuthenticatedAdminRastreioRoute =
     path: '/rastreio',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminSegurancaRoute =
+  AuthenticatedAdminSegurancaRouteImport.update({
+    id: '/seguranca',
+    path: '/seguranca',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminVisitantesRoute =
   AuthenticatedAdminVisitantesRouteImport.update({
     id: '/visitantes',
@@ -351,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
+  '/admin/seguranca': typeof AuthenticatedAdminSegurancaRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
@@ -400,6 +408,7 @@ export interface FileRoutesByTo {
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
+  '/admin/seguranca': typeof AuthenticatedAdminSegurancaRoute
   '/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
@@ -452,6 +461,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
+  '/_authenticated/admin/seguranca': typeof AuthenticatedAdminSegurancaRoute
   '/_authenticated/admin/visitantes': typeof AuthenticatedAdminVisitantesRoute
   '/api/pix/$id': typeof ApiPixIdRoute
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/rastreio'
+    | '/admin/seguranca'
     | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/public/ad-consent'
@@ -553,6 +564,7 @@ export interface FileRouteTypes {
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/rastreio'
+    | '/admin/seguranca'
     | '/admin/visitantes'
     | '/api/pix/$id'
     | '/api/public/ad-consent'
@@ -604,6 +616,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/produtos'
     | '/_authenticated/admin/rastreio'
+    | '/_authenticated/admin/seguranca'
     | '/_authenticated/admin/visitantes'
     | '/api/pix/$id'
     | '/api/public/ad-consent'
@@ -903,6 +916,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRastreioRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/seguranca': {
+      id: '/_authenticated/admin/seguranca'
+      path: '/seguranca'
+      fullPath: '/admin/seguranca'
+      preLoaderRoute: typeof AuthenticatedAdminSegurancaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/visitantes': {
       id: '/_authenticated/admin/visitantes'
       path: '/visitantes'
@@ -1019,6 +1039,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
   AuthenticatedAdminProdutosRoute: typeof AuthenticatedAdminProdutosRoute
   AuthenticatedAdminRastreioRoute: typeof AuthenticatedAdminRastreioRoute
+  AuthenticatedAdminSegurancaRoute: typeof AuthenticatedAdminSegurancaRoute
   AuthenticatedAdminVisitantesRoute: typeof AuthenticatedAdminVisitantesRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
@@ -1031,6 +1052,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
   AuthenticatedAdminProdutosRoute: AuthenticatedAdminProdutosRoute,
   AuthenticatedAdminRastreioRoute: AuthenticatedAdminRastreioRoute,
+  AuthenticatedAdminSegurancaRoute: AuthenticatedAdminSegurancaRoute,
   AuthenticatedAdminVisitantesRoute: AuthenticatedAdminVisitantesRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }

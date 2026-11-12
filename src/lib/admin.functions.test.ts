@@ -6,18 +6,18 @@ import { getAdminData, saveGatewayPriority, saveGatewayCredentials, getGatewaySe
 it('denies authenticated accounts without an administrator role before reading orders', async () => {
   const from = vi.fn()
   const handler = getAdminData as unknown as (args: unknown) => Promise<unknown>
-  await expect(handler({ context: { userId: 'other-user', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'magokplays@gmail.com', app_metadata: { provider: 'custom:lovable' } } }, error: null }) }, rpc: vi.fn().mockResolvedValue({ data: false, error: null }), from } } })).rejects.toThrow('Acesso restrito')
+  await expect(handler({ context: { userId: 'other-user', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'owner@example.com', app_metadata: { provider: 'custom:lovable' } } }, error: null }) }, rpc: vi.fn().mockResolvedValue({ data: false, error: null }), from } } })).rejects.toThrow('Acesso restrito')
   expect(from).not.toHaveBeenCalled()
 })
 it('denies CPF order lookup before hashing or querying for unauthorized accounts', async () => {
   const from = vi.fn()
   const handler = findOrdersByCpf as unknown as (args: unknown) => Promise<unknown>
-  await expect(handler({ context: { userId: 'other-user', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'magokplays@gmail.com', app_metadata: { provider: 'custom:lovable' } } }, error: null }) }, rpc: vi.fn().mockResolvedValue({ data: false, error: null }), from } }, data: { cpf: '12345678901' } })).rejects.toThrow('Acesso restrito')
+  await expect(handler({ context: { userId: 'other-user', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'owner@example.com', app_metadata: { provider: 'custom:lovable' } } }, error: null }) }, rpc: vi.fn().mockResolvedValue({ data: false, error: null }), from } }, data: { cpf: '12345678901' } })).rejects.toThrow('Acesso restrito')
   expect(from).not.toHaveBeenCalled()
 })
 it('denies gateway reads and changes before accessing settings or credentials for unauthorized accounts', async () => {
   const from = vi.fn()
-  const context = { userId: 'other', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'magokplays@gmail.com', app_metadata: { provider: 'custom:lovable' } } } }) }, rpc: vi.fn().mockResolvedValue({ data: false }), from } }
+  const context = { userId: 'other', supabase: { auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { email: 'owner@example.com', app_metadata: { provider: 'custom:lovable' } } } }) }, rpc: vi.fn().mockResolvedValue({ data: false }), from } }
   for (const fn of [saveGatewayPriority, saveGatewayCredentials, getGatewaySettings, syncBrevoContacts, saveProductContent, prepareProductUpload]) {
     await expect((fn as unknown as (input: unknown) => Promise<unknown>)({ context, data: {} })).rejects.toThrow('Acesso restrito')
   }

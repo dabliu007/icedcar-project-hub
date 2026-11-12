@@ -7,17 +7,18 @@ import { isLive, isAbandoned } from '@/lib/admin-rules'
 import { supabase } from '@/integrations/supabase/client'
 import { Button } from '@/components/ui/button'
 import { formatBRL } from '@/components/store/cart-context'
-import { Home, ChartNoAxesCombined, Globe2, ShoppingCart, ShoppingBag, Store, Search, LogOut, Menu, X, RefreshCw, ArrowUpRight, Users, CircleDollarSign, Monitor, Smartphone, ChevronRight, Package, Clock, CheckCircle2, MapPin, FileText, Contact, Truck } from 'lucide-react'
+import { Home, ChartNoAxesCombined, Globe2, ShoppingCart, ShoppingBag, Store, Search, LogOut, Menu, X, RefreshCw, ArrowUpRight, Users, CircleDollarSign, Monitor, Smartphone, ChevronRight, Package, Clock, CheckCircle2, MapPin, FileText, Contact, Truck, ShieldAlert } from 'lucide-react'
 import { ReceiptsView, CustomersView, ShippingView } from './admin-sections'
 import { LiveMonitor } from './live-monitor'
 import { GatewaySettings } from './gateway-settings'
+import { SecurityLog } from './security-log'
 import { ProductManager } from './product-manager'
 import { WorldMap } from './world-map'
 import { DetailPanel, type AdminSession } from './detail-panel'
 import { SalesOpportunities } from './sales-opportunities'
 import { attribution, checkoutStage } from '@/lib/admin-insights'
-type View = 'home' | 'orders' | 'carts' | 'live' | 'receipts' | 'customers' | 'shipping' | 'gateways' | 'products'
-const nav = [{ id: 'home' as const, label: 'Início', icon: Home }, { id: 'products' as const, label: 'Produtos', icon: Package }, { id: 'orders' as const, label: 'Pedidos', icon: ShoppingBag }, { id: 'carts' as const, label: 'Carrinhos abandonados', icon: ShoppingCart }, { id: 'live' as const, label: 'Live View', icon: Globe2 }, { id: 'receipts' as const, label: 'Comprovantes', icon: FileText }, { id: 'customers' as const, label: 'Clientes', icon: Contact }, { id: 'shipping' as const, label: 'Rastreio', icon: Truck }, { id: 'gateways' as const, label: 'Gateways Pix', icon: CircleDollarSign }]
+type View = 'home' | 'orders' | 'carts' | 'live' | 'receipts' | 'customers' | 'shipping' | 'gateways' | 'products' | 'security' | 'security'
+const nav = [{ id: 'home' as const, label: 'Início', icon: Home }, { id: 'products' as const, label: 'Produtos', icon: Package }, { id: 'orders' as const, label: 'Pedidos', icon: ShoppingBag }, { id: 'carts' as const, label: 'Carrinhos abandonados', icon: ShoppingCart }, { id: 'live' as const, label: 'Live View', icon: Globe2 }, { id: 'receipts' as const, label: 'Comprovantes', icon: FileText }, { id: 'customers' as const, label: 'Clientes', icon: Contact }, { id: 'shipping' as const, label: 'Rastreio', icon: Truck }, { id: 'gateways' as const, label: 'Gateways Pix', icon: CircleDollarSign }, { id: 'security' as const, label: 'Segurança', icon: ShieldAlert }]
 type Data = Awaited<ReturnType<typeof getAdminData>>
 type Order = Data['orders'][number]
 const date = (value: string) => new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' })
@@ -75,8 +76,8 @@ export function AdminDashboard({ view = 'home' }: { view?: View }) {
   const visibleCarts = carts.filter(s => Date.parse(s.last_seen) >= cutoff && `${s.customer_name} ${s.email} ${s.phone}`.toLowerCase().includes(search.toLowerCase()))
   const visibleLive = live.filter(s => (liveFilter === 'all' || s.page === '/checkout' && (liveFilter === 'checkout' || s.checkout_step === 3)) && `${s.customer_name} ${s.page} ${s.email}`.toLowerCase().includes(search.toLowerCase()))
   async function logout() { await queryClient.cancelQueries(); queryClient.clear(); await supabase.auth.signOut(); await navigate({ to: '/auth', replace: true }) }
-  const title = view === 'home' ? 'Olá, Gabriel!' : nav.find(n => n.id === view)?.label
-  const paths = { home: '/admin', orders: '/admin/pedidos', carts: '/admin/carrinhos', live: '/admin/visitantes', receipts: '/admin/comprovantes', customers: '/admin/clientes', shipping: '/admin/rastreio', gateways: '/admin/gateways', products: '/admin/produtos' } as const
+  const title = view === 'home' ? 'Olá!' : nav.find(n => n.id === view)?.label
+  const paths = { home: '/admin', orders: '/admin/pedidos', carts: '/admin/carrinhos', live: '/admin/visitantes', receipts: '/admin/comprovantes', customers: '/admin/clientes', shipping: '/admin/rastreio', gateways: '/admin/gateways', products: '/admin/produtos', security: '/admin/seguranca' } as const
   return <div className="admin-theme min-h-dvh bg-background text-foreground">
     {menu && <div className="fixed inset-0 z-40 bg-foreground/20 lg:hidden" onClick={() => setMenu(false)} />}
     <aside className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col border-r bg-muted px-3 py-6 transition-transform lg:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
@@ -101,6 +102,7 @@ export function AdminDashboard({ view = 'home' }: { view?: View }) {
       {view === 'shipping' && <ShippingView orders={orders} search={search} open={setSelected} />}
       {view === 'gateways' && <GatewaySettings />}
       {view === 'products' && <ProductManager />}
+      {view === 'security' && <SecurityLog />}
       {view === 'live' && <LiveMonitor sessions={sessions} now={now} open={setSelectedSession} />}
       <footer className="mt-6 flex flex-wrap justify-between gap-2 text-[10px] text-muted-foreground"><span>IcedCar · Administração</span><span>Atualizado às {query.data && new Date(query.data.updatedAt).toLocaleTimeString('pt-BR')}</span></footer>
       </>}

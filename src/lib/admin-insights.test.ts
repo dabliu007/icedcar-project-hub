@@ -17,10 +17,10 @@ it('uses only valid Brazilian contact numbers for cart recovery', () => {
   expect(whatsappLink('abc','João')).toBeNull()
 })
 it('greets the lead by first name only in the follow-up message', () => {
-  expect(orderFollowUpMessage('Gabriel Ferreira da Silva')).toBe(
+  expect(orderFollowUpMessage('Maria Souza da Silva')).toBe(
     '*ATENDIMENTO - LARISSA*\n' +
     '\n' +
-    'Olá Gabriel, ficamos extremamente felizes com o seu pedido. 🔥\n' +
+    'Olá Maria, ficamos extremamente felizes com o seu pedido. 🔥\n' +
     '\n' +
     'Estamos aguardando o pagamento para que possamos começar a produzir o seu cooler! 🍺\n' +
     '\n' +
@@ -40,10 +40,10 @@ it('takes the first name from extra spaces or a single word', () => {
   expect(firstName('')).toBe('')
 })
 it('greets the lead by first name only in the cart recovery message', () => {
-  expect(cartRecoveryMessage('Gabriel Ferreira da Silva')).toBe(
+  expect(cartRecoveryMessage('Maria Souza da Silva')).toBe(
     '*ATENDIMENTO - LARISSA*\n' +
     '\n' +
-    'Olá Gabriel, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥\n' +
+    'Olá Maria, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥\n' +
     '\n' +
     'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳\n' +
     '\n' +
@@ -58,8 +58,8 @@ it('keeps the cart recovery message readable when the lead has no recorded name'
   expect(cartRecoveryMessage('   ')).toContain('Olá, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥')
 })
 it('builds the pre-code Pix message with the first name and the code after a blank line', () => {
-  expect(pixCodeMessage('Gabriel Ferreira', 'pix-123')).toBe(
-    'Gabriel, segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\npix-123'
+  expect(pixCodeMessage('Maria Souza', 'pix-123')).toBe(
+    'Maria, segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\npix-123'
   )
   expect(pixCodeMessage('', 'pix-123')).toBe(
     'Olá, segue o código Pix Copia e Cola do seu pedido, falta muito pouco para enviarmos ele para produção! 🔥\n\npix-123'

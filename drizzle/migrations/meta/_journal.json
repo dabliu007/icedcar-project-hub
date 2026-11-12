@@ -246,6 +246,13 @@
       "when": 1794423207706,
       "tag": "0034_drop_exit_price_check",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1794516011705,
+      "tag": "0035_admin_access_log_and_hashed_owner",
+      "breakpoints": true
     }
   ]
 }

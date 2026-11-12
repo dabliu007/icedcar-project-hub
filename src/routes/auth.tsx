@@ -5,25 +5,28 @@ import { lovable } from '@/integrations/lovable'
 import '@lovable.dev/cloud-auth-js/styles.css'
 import { Button } from '@/components/ui/button'
 import { LockKeyhole } from 'lucide-react'
-import { isAdminIdentity, isAdminAllowedHere } from '@/lib/admin-access'
+import { isAdminAllowedHere } from '@/lib/admin-access'
+import { useServerFn } from '@tanstack/react-start'
+import { checkAdminAccess } from '@/lib/admin.functions'
 const title = 'Acesso administrativo | IcedCar'
 const description = 'Acesso seguro ao painel administrativo da IcedCar.'
 export const Route = createFileRoute('/auth')({ head: () => ({ meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex,nofollow' }] }), component: AuthPage })
 function AuthPage() {
   const navigate = useNavigate()
   const [preview, setPreview] = useState(false)
+  const check = useServerFn(checkAdminAccess)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   useEffect(() => {
     void isAdminAllowedHere().then((allowedHost) => {
       setPreview(allowedHost)
       if (!allowedHost) return
-      void supabase.auth.getUser().then(({ data }) => {
-        if (data.user && isAdminIdentity(data.user.email, data.user.app_metadata.provider)) void navigate({ to: '/admin' })
+      void supabase.auth.getUser().then(async ({ data }) => {
+        if (data.user && (await check().then(r => r.ok, () => false))) void navigate({ to: '/admin' })
         else if (data.user) setMessage('Aqui você não entra, fraco.')
       })
     })
-  }, [navigate])
+  }, [navigate, check])
   async function social() {
     setBusy(true); setMessage('')
     try {

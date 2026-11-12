@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_access_log: {
+        Row: {
+          attempts: number
+          city: string
+          country: string
+          first_seen: string
+          id: string
+          ip: string
+          last_seen: string
+          outcome: string
+          reason: string
+          region: string
+          user_agent: string
+        }
+        Insert: {
+          attempts?: number
+          city?: string
+          country?: string
+          first_seen?: string
+          id?: string
+          ip: string
+          last_seen?: string
+          outcome: string
+          reason?: string
+          region?: string
+          user_agent?: string
+        }
+        Update: {
+          attempts?: number
+          city?: string
+          country?: string
+          first_seen?: string
+          id?: string
+          ip?: string
+          last_seen?: string
+          outcome?: string
+          reason?: string
+          region?: string
+          user_agent?: string
+        }
+        Relationships: []
+      }
       cooler_preview_leads: {
         Row: {
           car: string
@@ -552,6 +594,18 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      record_admin_access: {
+        Args: {
+          p_city: string
+          p_country: string
+          p_ip: string
+          p_outcome: string
+          p_reason: string
+          p_region: string
+          p_ua: string
+        }
+        Returns: undefined
       }
       record_store_ad_choice: {
         Args: {

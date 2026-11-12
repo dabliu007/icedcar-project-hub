@@ -1,6 +1,11 @@
-export const ADMIN_EMAIL = 'magokplays@gmail.com'
-export function isAdminIdentity(email: unknown, provider: unknown): boolean {
-  return typeof email === 'string' && email.toLowerCase() === ADMIN_EMAIL && provider === 'custom:lovable'
+// Only the SHA-256 of the owner's e-mail lives in the code base, so the address never leaks.
+export const ADMIN_EMAIL_HASH = '6d9c5b0053eb301a231ec05702299ce5d07ac0131886b1a26ecda51469b4e2eb'
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
+export async function isAdminIdentity(email: unknown, provider: unknown, expectedHash = ADMIN_EMAIL_HASH): Promise<boolean> {
+  return typeof email === 'string' && provider === 'custom:lovable' && (await sha256Hex(email.toLowerCase())) === expectedHash
 }
 // Host classification restricts deployment, never replaces verified identity + RLS.
 export function isAdminPreviewHost(hostname: string): boolean {

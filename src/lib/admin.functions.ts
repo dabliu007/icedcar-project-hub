@@ -21,12 +21,38 @@ async function assertAdmin(context: Ctx) {
   // Só no servidor: manter o import estático daqui quebraria o pacote do navegador.
   const { getRequest } = await import('@tanstack/react-start/server')
   const request = getRequest()
-  if (!isAdminPreviewHost(new URL(request.url).hostname) && !(await isAdminLinkKey(request.headers.get(ADMIN_KEY_HEADER)))) throw new Error('Painel disponível somente na prévia do Lovable.')
+  const deny = async (reason: string, message: string) => { await logAdminAccess(request, 'denied', reason); throw new Error(message) }
+  if (!isAdminPreviewHost(new URL(request.url).hostname) && !(await isAdminLinkKey(request.headers?.get?.(ADMIN_KEY_HEADER)))) await deny('Endereço não autorizado', 'Painel disponível somente na prévia do Lovable.')
   const { data: identity, error: identityError } = await context.supabase.auth.getUser()
-  if (identityError || !identity.user || !isAdminIdentity(identity.user.email, identity.user.app_metadata.provider)) throw new Error('Acesso restrito ao administrador.')
+  if (identityError || !identity.user || !(await isAdminIdentity(identity.user.email, identity.user.app_metadata.provider))) await deny('Conta não autorizada', 'Acesso restrito ao administrador.')
   const { data: allowed, error: roleError } = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' })
-  if (roleError || !allowed) throw new Error('Acesso restrito ao administrador.')
+  if (roleError || !allowed) await deny('Sem permissão de administrador', 'Acesso restrito ao administrador.')
+  await logAdminAccess(request, 'granted', 'Acesso liberado')
 }
+
+// Records IP, browser and approximate location only — never the account e-mail or name.
+async function logAdminAccess(request: Request, outcome: 'granted' | 'denied', reason: string) {
+  try {
+    const h = (name: string) => request.headers?.get?.(name) ?? ''
+    const cf = ((request as unknown as { cf?: Record<string, unknown> }).cf ?? {})
+    const ip = h('cf-connecting-ip') || h('x-real-ip') || h('x-forwarded-for').split(',')[0].trim() || 'desconhecido'
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    await supabaseAdmin.rpc('record_admin_access', { p_ip: ip, p_ua: h('user-agent'), p_outcome: outcome, p_reason: reason,
+      p_city: String(cf.city ?? decodeURIComponent(h('x-vercel-ip-city')) ?? ''), p_region: String(cf.region ?? ''), p_country: String(cf.country ?? h('cf-ipcountry') ?? '') })
+  } catch { /* logging never blocks the panel */ }
+}
+
+export const checkAdminAccess = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  try { await assertAdmin(context); return { ok: true } } catch { return { ok: false } }
+})
+
+export const getAdminSecurityLog = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  await assertAdmin(context)
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+  const { data, error } = await supabaseAdmin.from('admin_access_log').select('id,ip,user_agent,outcome,reason,city,region,country,attempts,first_seen,last_seen').order('last_seen', { ascending: false }).limit(300)
+  if (error) throw new Error('Não foi possível carregar o registro de segurança.')
+  return { entries: data ?? [] }
+})
 
 export const getGatewaySettings = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   await assertAdmin(context)
