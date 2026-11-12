@@ -47,3 +47,4 @@
 - The tracking form collects name and CPF from the customer; the unused CPF-lookup route /api/cpf and lookupOrder stay on stand-by, not deleted, until that provider's plan is renewed.
 - A confirmed purchase lands on the thank-you page via POST_PURCHASE_ROUTE in src/lib/post-purchase.ts; the /nota-fiscal step is gone and NF billing stays on stand-by in /api/taxa (kind=nf).
 - Tracking: day script or admin-pinned tracking_stage (delivery-timeline.ts), matched by HMAC cpf_hash else exact name; /api/taxa rejects paid CPFs.
+- Admin owner identity is stored only as a SHA-256 hash (code and DB functions); admin access attempts log IP/browser/location to admin_access_log, never e-mail or name — keeps the owner's identity from leaking.
