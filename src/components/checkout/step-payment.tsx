@@ -108,21 +108,26 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           type="button"
           onClick={() => {
             setCardNotice(true)
+            document.getElementById('card-notice')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
           }}
-          aria-expanded={cardNotice}
-          className="flex min-w-0 items-center gap-3 rounded-lg border border-border bg-card px-3 py-3.5 text-left"
+          aria-describedby="card-notice"
+          className="flex min-w-0 items-center gap-3 rounded-lg border border-dashed border-border bg-card px-3 py-3.5 text-left"
         >
           <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-input" />
-          <CreditCard className="size-6 shrink-0 text-foreground" aria-hidden="true" />
-          <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">Cartão de crédito</span>
+          <CreditCard className="size-6 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <span className="min-w-0 flex-1 text-sm font-semibold text-muted-foreground">Cartão de crédito</span>
+          <span className="shrink-0 rounded-md bg-secondary px-2 py-1 text-[10px] font-bold uppercase text-secondary-foreground">Indisponível</span>
         </button>
-      </div>
-
-      {cardNotice && (
-        <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive">
-          Opção indisponível para esta promoção. Por ser uma queima de estoque, pagamentos com cartão de crédito não são válidos: a promoção vale somente no Pix.
+        <p
+          id="card-notice"
+          className={cn(
+            'rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-medium text-destructive transition-shadow',
+            cardNotice && 'ring-2 ring-destructive/30',
+          )}
+        >
+          🔥 A promoção de queima de estoque da Black November é válida somente no Pix. Pagamentos com cartão de crédito não estão habilitados nesta oferta.
         </p>
-      )}
+      </div>
 
       {error && (
         <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm text-destructive">
