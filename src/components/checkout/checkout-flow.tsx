@@ -8,7 +8,7 @@ import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
-import { ChevronDown, Headphones, LockKeyhole, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
+import { ChevronDown, Headphones, LockKeyhole, Minus, Plus, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getTracking } from '@/lib/utm'
 import { formatBRL, useCart } from '@/components/store/cart-context'
@@ -58,7 +58,7 @@ export function CheckoutFlow() {
     return () => clearTimeout(timer)
   }, [hydrated, info.name, info.email, info.phone, items, shipping.id, recoveryConsent])
   const [step, setStep] = useState<1 | 2>(1)
-  const [summaryOpen, setSummaryOpen] = useState(false)
+  const [summaryOpen, setSummaryOpen] = useState(true)
   const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
   const [pixNotice, setPixNotice] = useState(false)
@@ -80,8 +80,17 @@ export function CheckoutFlow() {
     if (last) incrementItem(last.id)
   }
   const removeUnit = () => {
+    if (coolerCount <= 1) return
     const last = coolerItems[coolerItems.length - 1]
-    if (last) removeItem(last.id)
+    if (last) {
+      removeItem(last.id)
+      setPlates((prev) => {
+        if (!(last.id in prev)) return prev
+        const next = { ...prev }
+        delete next[last.id]
+        return next
+      })
+    }
   }
 
   const toggleBump = (id: OrderBumpId) => {
@@ -345,10 +354,43 @@ export function CheckoutFlow() {
                     onAddUnit={!atUnitLimit ? addUnit : undefined}
                     onRemoveUnit={removeUnit}
                     maxUnits={maxUnits}
+                    minUnits={1}
                   />
                 </div>
               )}
             </section>
+
+            {coolerCount > 0 && (
+              <section aria-label="Quantidade de coolers" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-sm">
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-foreground">Quantidade de coolers</p>
+                  <p className="text-xs text-muted-foreground">Cada unidade é personalizada e tem sua própria placa.</p>
+                </div>
+                <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-checkout-page p-1">
+                  <button
+                    type="button"
+                    onClick={removeUnit}
+                    disabled={coolerCount <= 1}
+                    aria-label="Remover uma unidade"
+                    className="flex size-8 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40"
+                  >
+                    <Minus className="size-4" aria-hidden="true" />
+                  </button>
+                  <span className="min-w-8 text-center text-sm font-bold text-foreground" aria-live="polite">
+                    {coolerCount}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={addUnit}
+                    disabled={atUnitLimit}
+                    aria-label="Adicionar uma unidade"
+                    className="flex size-8 items-center justify-center rounded-full bg-checkout-dark text-checkout-dark-foreground transition-opacity hover:opacity-85 disabled:opacity-40"
+                  >
+                    <Plus className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </section>
+            )}
 
             {step === 1 && (
               <>

@@ -21,6 +21,8 @@ type OrderSummaryProps = {
   onRemoveUnit?: () => void
   /** Limite de unidades no pedido. */
   maxUnits?: number
+  /** Mínimo de unidades: o botão de remover trava nesse valor. */
+  minUnits?: number
 }
 
 export function OrderSummary({
@@ -34,6 +36,7 @@ export function OrderSummary({
   onAddUnit,
   onRemoveUnit,
   maxUnits = 10,
+  minUnits = 1,
 }: OrderSummaryProps) {
   const discount = pixDiscount(subtotal, cardAttempted)
   const beforeCoupon = subtotal - discount + (shipping?.price ?? 0)
@@ -73,7 +76,7 @@ export function OrderSummary({
               <button
                 type="button"
                 onClick={onRemoveUnit}
-                disabled={!onRemoveUnit}
+                disabled={!onRemoveUnit || units <= minUnits}
                 aria-label="Remover uma unidade"
                 className="flex size-7 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40"
               >
