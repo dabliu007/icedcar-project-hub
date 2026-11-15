@@ -140,6 +140,7 @@ export function CheckoutFlow() {
         email: info.email,
         valor: (pixCharge?.amount ?? subtotal + shipping.price).toFixed(2),
         entrega: formatEta(shipping, extraDays),
+        transacao: pixCharge?.transactionId,
       },
     })
   }

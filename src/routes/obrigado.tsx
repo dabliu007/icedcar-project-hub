@@ -4,6 +4,10 @@ import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { SiteFooter } from '@/components/store/site-footer'
 import { ReceiptUpload } from '@/components/store/receipt-upload'
+import { useServerFn } from '@tanstack/react-start'
+import { useEffect, useState } from 'react'
+import { getConfirmedOrderTracking } from '@/lib/order-tracking.functions'
+import { Button } from '@/components/ui/button'
 
 type ObrigadoSearch = {
   pedido: string | undefined
@@ -11,6 +15,7 @@ type ObrigadoSearch = {
   email: string | undefined
   valor: string | undefined
   entrega: string | undefined
+  transacao: string | undefined
 }
 
 // The router parses search values, so "197.00" arrives as the number 197:
@@ -24,6 +29,7 @@ export const Route = createFileRoute('/obrigado')({
     email: text(search.email),
     valor: text(search.valor),
     entrega: text(search.entrega),
+    transacao: text(search.transacao),
   }),
   head: () => ({
     meta: [
@@ -46,7 +52,21 @@ export const Route = createFileRoute('/obrigado')({
 })
 
 function ObrigadoPage() {
-  const { pedido, nome, email, valor, entrega } = Route.useSearch()
+  const { pedido, nome, valor, transacao } = Route.useSearch()
+  const readTracking = useServerFn(getConfirmedOrderTracking)
+  const [tracking, setTracking] = useState<{ code: string; dispatchDate: string | null } | null>(null)
+  const [trackingState, setTrackingState] = useState('Verificando a confirmação do pagamento…')
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    let active = true
+    if (!pedido || !transacao) { setTrackingState('Abra esta página pelo pagamento do seu pedido para consultar o código.'); return }
+    readTracking({ data: { transactionId: transacao, orderRef: pedido } }).then(result => {
+      if (!active) return
+      setTracking(result)
+      setTrackingState(result ? '' : 'Aguardando a confirmação do pagamento. O rastreio ficará disponível após a aprovação.')
+    }).catch(() => { if (active) setTrackingState('Não foi possível consultar seu rastreio. Atualize a página para tentar novamente.') })
+    return () => { active = false }
+  }, [pedido, transacao, readTracking])
   const firstName = (nome ?? '').trim().split(/\s+/)[0]
   const amount = valor && !Number.isNaN(Number(valor)) ? Number(valor) : null
   const total = amount !== null ? new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(amount) : null
@@ -68,7 +88,7 @@ function ObrigadoPage() {
           <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-checkout-dark">
             <Check className="size-9 text-checkout-dark-foreground" aria-hidden="true" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold">Pagamento confirmado!</h1>
+          <h1 className="mt-4 text-2xl font-bold">{tracking ? 'Pagamento confirmado!' : 'Seu pedido IcedCar'}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             {firstName ? `Obrigado, ${firstName}! ` : 'Obrigado! '}
             {pedido ? (
@@ -79,17 +99,17 @@ function ObrigadoPage() {
               'Seu pedido foi registrado com sucesso.'
             )}
           </p>
-          {total && <p className="mt-3 text-sm font-semibold">Total pago: {total}</p>}
+          {total && tracking && <p className="mt-3 text-sm font-semibold">Total pago: {total}</p>}
         </section>
 
         <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-start gap-3">
             <Truck className="mt-0.5 size-6 shrink-0 text-foreground" aria-hidden="true" />
             <div>
-              <h2 className="text-sm font-bold">Prazo de entrega</h2>
+              <h2 className="text-sm font-bold">Previsão de despacho</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Seu IcedCar entra em produção assim que o pagamento é confirmado.{' '}
-                {entrega ?? 'O prazo de entrega foi informado na finalização da compra.'}
+                {tracking ? 'Seu pedido será despachado até o fim do próximo dia útil.' : 'Após a aprovação do pagamento, o envio está previsto para o próximo dia útil até o fim do dia.'}
+                {tracking?.dispatchDate && <span className="mt-2 block font-semibold text-foreground">Previsão: {tracking.dispatchDate.split('-').reverse().join('/')}, até o fim do dia.</span>}
               </p>
             </div>
           </div>
@@ -101,10 +121,15 @@ function ObrigadoPage() {
             <div>
               <h2 className="text-sm font-bold">Código de rastreio</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                Em até <span className="font-semibold text-foreground">48h</span> você receberá o código de rastreio por{' '}
-                <span className="font-semibold text-foreground">WhatsApp</span> ou <span className="font-semibold text-foreground">E-mail</span>.
+                {tracking ? 'Seu código já está disponível. Acompanhe as atualizações do trajeto no nosso site.' : trackingState}
               </p>
-              {email && <p className="mt-1 text-xs text-muted-foreground">Fique de olho em {email} e nas mensagens do WhatsApp.</p>}
+              {tracking && <>
+                <p className="mt-3 break-all font-mono text-xl font-bold" aria-label="Código de rastreio">{tracking.code}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(tracking.code); setCopied(true) } catch { setCopied(false) } }}>{copied ? 'Copiado!' : 'Copiar código'}</Button>
+                  <Link href="/rastreio" className="inline-flex items-center rounded-lg border border-border px-3 py-2 text-sm font-semibold">Acompanhar pedido</Link>
+                </div>
+              </>}
             </div>
           </div>
         </section>

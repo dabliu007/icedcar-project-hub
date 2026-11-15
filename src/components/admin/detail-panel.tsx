@@ -8,6 +8,7 @@ import type { getAdminData } from '@/lib/admin.functions'
 import { usePricing } from '@/lib/pricing'
 import { updateTrackingStage } from '@/lib/admin.functions'
 import { TRACKING_STAGES } from '@/lib/delivery-timeline'
+import { trackingWhatsAppMessage } from '@/lib/order-tracking'
 type Data = Awaited<ReturnType<typeof getAdminData>>
 export type AdminOrder = Data['orders'][number]
 export type AdminSession = Data['sessions'][number]
@@ -20,7 +21,7 @@ export function DetailPanel({ order, session, orders, close }: { order?: AdminOr
   const phone = order?.phone || session?.phone || ''
   const email = order?.email || session?.email || ''
   const contact = whatsappLink(phone, name === 'Visitante não identificado' ? '' : name)
-  const followUp = (value: string) => order ? orderFollowUpMessage(value) : cartRecoveryMessage(value, discount)
+  const followUp = (value: string) => order?.status === 'paid' && order.tracking_code ? trackingWhatsAppMessage(value, order.tracking_code) : order ? orderFollowUpMessage(value) : cartRecoveryMessage(value, discount)
   const tracking = order?.tracking || session?.tracking
   const source = attribution(tracking)
   const items = order?.items || session?.cart

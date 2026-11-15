@@ -1,8 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useEffect, useState } from 'react'
 import { getPaymentLink } from '@/lib/payment-link.functions'
 import { PixPayment, type PixCharge } from '@/components/checkout/pix-payment'
+import { POST_PURCHASE_ROUTE } from '@/lib/post-purchase'
 
 export const Route = createFileRoute('/pagar')({
   validateSearch: (s: Record<string, unknown>) => ({ pedido: typeof s.pedido === 'string' ? s.pedido : '' }),
@@ -15,6 +16,7 @@ export const Route = createFileRoute('/pagar')({
 })
 
 function PayLink() {
+  const navigate = useNavigate()
   const { pedido } = Route.useSearch()
   const read = useServerFn(getPaymentLink)
   const [charge, setCharge] = useState<PixCharge | null>(null)
@@ -30,7 +32,7 @@ function PayLink() {
   return <main className="checkout-theme min-h-dvh bg-checkout-page px-5 py-12 text-foreground"><div className="mx-auto max-w-lg">
     <img src="/brand/icedcar-logo.svg" alt="IcedCar" className="mb-8 h-10" />
     {charge
-      ? <PixPayment charge={charge} onPaid={() => { setCharge(null); setMessage('Pagamento confirmado! Nossa equipe entrará em contato pelo WhatsApp.') }} />
+      ? <PixPayment charge={charge} onPaid={() => { void navigate({ to: POST_PURCHASE_ROUTE, search: { pedido: charge.orderRef, transacao: charge.transactionId, valor: String(charge.amount), nome: undefined, email: undefined, entrega: undefined } }) }} />
       : <p role="status" className="text-sm text-muted-foreground">{message}</p>}
   </div></main>
 }
