@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Como acompanho meu pedido?',
-    a: 'Assim que o pedido é despachado, enviamos o código de rastreio no seu e-mail.',
+    a: 'Após a aprovação do pagamento, o código é gerado automaticamente e aparece na confirmação da compra. Consulte pelo código ou CPF em nossa página de rastreio. O envio está previsto para o próximo dia útil até o fim do dia.',
   },
   { q: 'Quais formas de pagamento são aceitas?', a: 'Aceitamos Pix, com aprovação imediata, e cartão de crédito à vista ou em até 3x (parcelado com juros de 10%).' },
   {

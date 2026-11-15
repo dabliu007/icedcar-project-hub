@@ -32,9 +32,9 @@ export function OrderTracking() {
       setError(undefined); setLoading(true)
       try {
         const r = await fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: cpf }) })
-        const d = await r.json() as { cpf?: string; name?: string }
-        if (!r.ok || !d.cpf) throw new Error()
-        setTrackingSession({ name: normalizeTrackingName(d.name ?? ''), birthDate: '', status: CUSTOMS_STATUS, cpf: maskCpf(d.cpf) })
+        const d = await r.json() as { cpf?: string; name?: string; trackingCode?: string }
+        if (!r.ok || !d.trackingCode) throw new Error()
+        setTrackingSession({ name: normalizeTrackingName(d.name ?? ''), birthDate: '', status: CUSTOMS_STATUS, cpf: maskCpf(d.cpf ?? ''), trackingCode: d.trackingCode })
         await navigate({ to: '/taxa-alfandegaria' })
       } catch { setError('Código não localizado. Utilize o CPF da compra.') } finally { setLoading(false) }
       return

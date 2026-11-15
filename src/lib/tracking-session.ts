@@ -2,9 +2,9 @@ import { isValidCpf } from '@/lib/checkout'
 import type { OrderLookupResult } from '@/lib/order-lookup'
 
 // Kept in memory only so the CPF never appears in the URL or browser storage.
-let current: (OrderLookupResult & { cpf: string }) | null = null
+let current: (OrderLookupResult & { cpf: string; trackingCode?: string }) | null = null
 
-export function setTrackingSession(value: OrderLookupResult & { cpf: string }) {
+export function setTrackingSession(value: OrderLookupResult & { cpf: string; trackingCode?: string }) {
   current = value
 }
 

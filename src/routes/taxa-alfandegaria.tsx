@@ -29,18 +29,29 @@ function CustomsFeePage() {
     setSession(current)
     setReady(true)
     if (!current) return
-    const DAY = 86400_000
-    fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cpf: current.cpf, name: current.name }) })
+    let active = true
+    const refresh = () => {
+    if (document.visibilityState !== 'visible') return
+    fetch('/api/rastreio', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(current.trackingCode ? { code: current.trackingCode, details: true } : { cpf: current.cpf, name: current.name }) })
       .then((r) => r.json()).catch(() => ({}))
-      .then((d: { purchaseAt?: number | null; feePaidAt?: number | null; stage?: number | null; stageAt?: number | null }) => {
+      .then((d: { purchaseAt?: number | null; feePaidAt?: number | null; stage?: number | null; stageAt?: number | null; trackingCode?: string }) => {
+        if (!active) return
+        setTrackingCode(d.trackingCode ?? current.trackingCode ?? '')
         // A stage pinned in the admin panel wins over the automatic script.
         if (typeof d.stage === 'number') { const t = buildStageTimeline(d.stage, d.stageAt ?? Date.now()); return setTimeline({ ...t, awaitingFee: t.awaitingFee && !d.feePaidAt }) }
-        // Orders not found (older purchases) keep showing the customs stage.
-        const purchase = d.purchaseAt ?? Date.now() - 3 * DAY - 10 * 3600_000
-        setTimeline(buildTimeline(purchase, d.feePaidAt ?? null, Date.now()))
+        if (!d.purchaseAt) { setTimeline(null); setLookupError('Nenhum pedido aprovado foi localizado. Confira o código ou o CPF da compra.'); return }
+        setLookupError('')
+        setTimeline(buildTimeline(d.purchaseAt, d.feePaidAt ?? null, Date.now()))
       })
+    }
+    refresh()
+    const interval = setInterval(refresh, 30_000)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { active = false; clearInterval(interval); document.removeEventListener('visibilitychange', refresh) }
   }, [])
   const [timeline, setTimeline] = useState<Timeline | null>(null)
+  const [trackingCode, setTrackingCode] = useState('')
+  const [lookupError, setLookupError] = useState('')
   const latest = timeline?.events[timeline.events.length - 1]
 
   return (
@@ -61,14 +72,16 @@ function CustomsFeePage() {
         ) : (
           <div className="grid gap-5">
             <section>
-              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800"><AlertTriangle className="size-4 shrink-0" /> {latest?.label ?? session.status}</span>
-              <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{timeline && !timeline.awaitingFee ? 'Rastreio do seu pedido' : 'Taxa alfandegária pendente'}</h1>
-              {(!timeline || timeline.awaitingFee) && <p className="mt-3 text-base leading-relaxed text-muted-foreground">Para liberar a entrega do seu pedido, é necessário o pagamento da taxa alfandegária de <strong className="text-foreground">{formatBRL(CUSTOMS_FEE)}</strong>.</p>}
+              <span className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-bold text-amber-800"><AlertTriangle className="size-4 shrink-0" /> {latest?.label ?? (lookupError ? 'Pedido não localizado' : 'Consultando pedido…')}</span>
+              <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{timeline?.awaitingFee ? 'Taxa alfandegária pendente' : 'Rastreio do seu pedido'}</h1>
+              {lookupError && <p role="alert" className="mt-3 text-sm text-destructive">{lookupError}</p>}
+              {timeline?.awaitingFee && <p className="mt-3 text-base leading-relaxed text-muted-foreground">Para liberar a entrega do seu pedido, é necessário o pagamento da taxa alfandegária de <strong className="text-foreground">{formatBRL(CUSTOMS_FEE)}</strong>.</p>}
             </section>
             <dl className="grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2 sm:p-6">
               <div className="flex items-start gap-3"><User className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Nome</dt><dd className="mt-1 text-base font-semibold break-words">{session.name}</dd></div></div>
               <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">CPF</dt><dd className="mt-1 text-base font-semibold">{session.cpf}</dd></div></div>
-              <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Local atual da encomenda</dt><dd className="mt-1 text-base font-semibold">{latest?.label ?? 'Alfândega de Curitiba (PR)'}</dd></div></div>
+              {trackingCode && <div className="sm:col-span-2"><dt className="text-xs font-medium text-muted-foreground">Código de rastreio</dt><dd className="mt-1 break-all font-mono text-lg font-bold">{trackingCode}</dd></div>}
+              <div className="flex items-start gap-3 sm:col-span-2"><MapPin className="mt-0.5 size-5 shrink-0 text-cta" /><div className="min-w-0"><dt className="text-xs font-medium text-muted-foreground">Etapa atual da encomenda</dt><dd className="mt-1 text-base font-semibold">{latest?.label ?? 'Consultando pedido…'}</dd></div></div>
             </dl>
             <div className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 sm:p-5">
               <img src="/media/icedcar-main.webp" alt="Ice Cooler Personalizado 45L" width={80} height={80} className="size-20 shrink-0 rounded-lg object-cover" />

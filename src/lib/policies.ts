@@ -300,7 +300,7 @@ export const policies: Policy[] = [
       {
         heading: 'Rastreamento',
         paragraphs: [
-          'Em até 48h após a confirmação do pagamento, enviamos o código de rastreio por WhatsApp ou e-mail. Acompanhe o pedido na página de rastreio do site e no canal da transportadora informado no envio.',
+          'O código de rastreio é gerado automaticamente após a aprovação do pagamento e fica disponível na confirmação da compra. O envio está previsto para o próximo dia útil até o fim do dia. Acompanhe as atualizações na página de rastreio do site pelo código ou CPF da compra.',
         ],
       },
       {
