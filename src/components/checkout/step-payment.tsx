@@ -9,7 +9,7 @@ import { SectionCard } from './section-card'
 import { BackButton } from './step-information'
 import { OrderBumps } from './order-bumps'
 import { CouponField } from './coupon-field'
-import { PlatePreview } from '@/components/store/plate-preview'
+import { Button } from '@/components/ui/button'
 import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
 import { usePricing } from '@/lib/pricing'
@@ -73,7 +73,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
       {plates.length > 0 && (
         <div className="rounded-lg border border-success/30 bg-success/5 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-foreground">
-            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Qual nome vai nela?</p><p className="mb-3 text-xs text-muted-foreground">🔥 Black November: você também ganha um copo personalizado com a marca do seu carro e o nome da placa.
+            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Deixe seu nome no seu IcedCar.</p><p className="mt-2 text-xs text-muted-foreground">Escolha um nome ou apelido de até 7 caracteres para cada placa, sem custo adicional.</p><p className="mt-2 mb-3 text-xs text-muted-foreground">🔥 Black November: você também ganha um copo personalizado com a marca do seu carro e o nome da placa.
           </p>
           <div className="mt-3 flex flex-col gap-4">
             {plates.map((p) => (
@@ -87,7 +87,6 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
                   placeholder="Seu nome ou apelido (até 7 letras)"
                   className="h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 />
-                <div className="mx-auto mt-2 w-full max-w-[200px]"><PlatePreview text={p.value} /></div>
               </div>
             ))}
           </div>
@@ -104,7 +103,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           </span>
           <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
         </div>
-        <button
+        <Button variant="ghost"
           type="button"
           onClick={() => {
             setCardNotice(true)
@@ -117,7 +116,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           <CreditCard className="size-6 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span className="min-w-0 flex-1 text-sm font-semibold text-muted-foreground">Cartão de crédito</span>
           <span className="shrink-0 rounded-md bg-secondary px-2 py-1 text-[10px] font-bold uppercase text-secondary-foreground">Indisponível</span>
-        </button>
+        </Button>
         <p
           id="card-notice"
           className={cn(
@@ -142,8 +141,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
       <div className="flex gap-3 rounded-lg border border-success/30 bg-success/5 p-4">
         <MessageCircle className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
         <p className="min-w-0 text-sm leading-6 text-foreground">
-          Após a sua compra você será redirecionado para o <span className="font-bold text-success">WhatsApp de Projetos</span> para fazer a
-          personalização junto com a nossa Equipe, você acompanha a montagem em tempo real através de vídeos e ligação.
+          <span className="font-bold text-success">Acompanhe a montagem pelo WhatsApp.</span> Após a confirmação do pagamento, nossa equipe combina os detalhes da personalização com você e compartilha o andamento da montagem. Seu cooler só é enviado após sua aprovação.
         </p>
       </div>
 
@@ -172,7 +170,7 @@ export function SubmitButton({
   formId?: string
 }) {
   return (
-    <button
+    <Button variant="ghost"
       type="submit"
       form={formId}
       disabled={loading}
@@ -185,6 +183,6 @@ export function SubmitButton({
       {loading ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Lock className="size-4" aria-hidden="true" />}
       {loading ? 'Gerando Pix...' : 'Efetuar pagamento'}
       
-    </button>
+    </Button>
   )
 }

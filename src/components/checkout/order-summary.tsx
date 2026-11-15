@@ -1,5 +1,5 @@
 import { Minus, Plus, Settings } from 'lucide-react'
-import Image from '@/lib/shims/image'
+import { Button } from '@/components/ui/button'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
 import { pixDiscount } from '@/lib/pricing'
@@ -62,9 +62,6 @@ export function OrderSummary({
 
       {stepper && coolers.length > 0 && (
         <div className="flex items-start gap-3">
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-            <Image src={coolers[0].image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
-          </div>
           <div className="min-w-0 flex-1">
             <p className="text-base font-bold leading-snug text-foreground">{coolers[0].title}</p>
             {descriptions.map((description) => (
@@ -73,7 +70,7 @@ export function OrderSummary({
               </p>
             ))}
             <div className="mt-2 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={onRemoveUnit}
                 disabled={!onRemoveUnit || units <= minUnits}
@@ -81,11 +78,11 @@ export function OrderSummary({
                 className="flex size-7 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40"
               >
                 <Minus className="size-3.5" aria-hidden="true" />
-              </button>
+              </Button>
               <span className="min-w-7 text-center text-sm font-bold text-foreground" aria-live="polite">
                 {units}
               </span>
-              <button
+              <Button variant="ghost"
                 type="button"
                 onClick={onAddUnit}
                 disabled={!onAddUnit || atLimit}
@@ -93,7 +90,7 @@ export function OrderSummary({
                 className="flex size-7 items-center justify-center rounded-full bg-checkout-dark text-checkout-dark-foreground transition-opacity hover:opacity-85 disabled:opacity-40"
               >
                 <Plus className="size-3.5" aria-hidden="true" />
-              </button>
+              </Button>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
               Cada unidade é personalizada e tem sua própria placa.
@@ -153,17 +150,7 @@ export function OrderSummary({
 function ItemRow({ item, compact }: { item: CartItem; compact?: boolean }) {
   return (
     <div className="flex flex-col gap-3">
-      {!compact && (
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
-          <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="400px" className="object-cover" />
-        </div>
-      )}
       <div className="flex items-start gap-3">
-        {compact && (
-          <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
-            <Image src={item.image ?? '/media/icedcar-main.webp'} alt="" fill sizes="64px" className="object-cover" />
-          </div>
-        )}
         <div className="min-w-0 flex-1">
           <p className="text-base font-bold leading-snug text-foreground">{item.title}</p>
           <p className="mt-0.5 break-words text-xs text-muted-foreground">{item.description}</p>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowRight, Loader2, LockKeyhole, Search, Star } from 'lucide-react'
+import { ArrowRight, Loader2, LockKeyhole, Search } from 'lucide-react'
 
 export function TrustStrip() {
   return (
@@ -9,15 +9,10 @@ export function TrustStrip() {
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
         <LockKeyhole className="size-3.5" aria-hidden="true" /> Compra 100% segura · Pagamento protegido até a entrega
       </p>
-      <p className="flex items-center gap-1 text-xs font-semibold text-foreground">
-        <span className="flex" aria-hidden="true">
-          {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-3 fill-checkout-star text-checkout-star" />)}
-        </span>
-        +600 clientes já receberam o seu IcedCar
-      </p>
     </div>
   )
 }
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Field } from './field'
 import { SectionCard } from './section-card'
@@ -37,15 +32,15 @@ type StepProps = {
 
 export function BackButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="h-14 w-[38%] shrink-0 rounded-lg border border-border bg-card text-base font-semibold text-foreground">
+    <Button variant="ghost" type="button" onClick={onClick} className="h-14 w-[38%] shrink-0 rounded-lg border border-border bg-card text-base font-semibold text-foreground">
       Voltar
-    </button>
+    </Button>
   )
 }
 
 export function ContinueButton({ formId, label, className }: { formId: string; label: string; className?: string }) {
   return (
-    <button
+    <Button variant="ghost"
       type="submit"
       form={formId}
       className={cn(
@@ -55,7 +50,7 @@ export function ContinueButton({ formId, label, className }: { formId: string; l
     >
       {label}
       <ArrowRight className="size-5" aria-hidden="true" />
-    </button>
+    </Button>
   )
 }
 
@@ -93,6 +88,7 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" enterKeyHint="next" placeholder="seu@email.com" className="sm:col-span-2" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
         </div>
       </SectionCard>
+      <ContinueButton formId="checkout-form-step1" label="Ir para Endereço" className="flex" />
     </form>
   )
 }
@@ -159,7 +155,7 @@ export function StepDelivery({
 
   return (
     <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
+      <SectionCard number={2} id="entrega-title" title="Endereço" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
         <fieldset disabled={locked} aria-disabled={locked} className={cn('flex min-w-0 flex-col gap-4', locked && 'pointer-events-none select-none opacity-50')}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-4">
           <div className="relative min-w-0">
@@ -177,9 +173,9 @@ export function StepDelivery({
               <br />
               <span className="text-muted-foreground">{info.district} · {info.city}/{info.state.toUpperCase()}</span>
             </p>
-            <button type="button" onClick={() => setEditAddress(true)} className="shrink-0 text-xs font-semibold text-primary underline">
+            <Button variant="ghost" type="button" onClick={() => setEditAddress(true)} className="shrink-0 text-xs font-semibold text-primary underline">
               Alterar
-            </button>
+            </Button>
           </div>
         ) : info.cep.replace(/\D/g, '').length === 8 && !loadingCep ? (
           <>

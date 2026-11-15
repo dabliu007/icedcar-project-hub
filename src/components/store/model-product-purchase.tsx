@@ -11,12 +11,6 @@ import { cn } from '@/lib/utils'
 import { formatBRL, useCart } from './cart-context'
 import { ProductColorNotice } from './product-color-notice'
 
-const COLORS = [
-  { name: 'Branco', token: 'bg-car-white' }, { name: 'Preto', token: 'bg-car-black' },
-  { name: 'Prata', token: 'bg-car-silver' }, { name: 'Cinza', token: 'bg-car-gray' },
-  { name: 'Vermelho', token: 'bg-car-red' }, { name: 'Azul', token: 'bg-car-blue' },
-  { name: 'Verde', token: 'bg-car-green' }, { name: 'Bege', token: 'bg-car-beige' },
-]
 const inputClass = 'h-11 w-full min-w-0 rounded-md border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-cta focus:outline-none focus:ring-1 focus:ring-cta'
 
 type ModelUnit = { year: string; version: string; view: string; color: string }
@@ -24,7 +18,7 @@ const emptyModelUnit = (): ModelUnit => ({ year: '', version: '', view: '', colo
 function modelUnitError(u: ModelUnit) {
   if (u.year.length !== 4) return 'Informe o ano do seu veículo com 4 números.'
   if (!u.view) return 'Escolha a parte frontal ou traseira do veículo.'
-  if (!u.color) return 'Escolha a cor do veículo.'
+  if (!u.color.trim()) return 'Digite a cor do veículo.'
   return ''
 }
 
@@ -103,13 +97,13 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
           </div>
         </div>
         <fieldset className="min-w-0"><legend className="mb-2 text-sm font-semibold">Parte do veículo <span className="text-cta">*</span></legend><div className="grid grid-cols-2 gap-2">{['Frontal', 'Traseira'].map((option) => <Button key={option} type="button" variant="outline" aria-pressed={view === option} onClick={() => { setView(option); setError('') }} className={cn('h-11 min-w-0', view === option && 'border-cta bg-cta/5 text-cta')}>{view === option && <Check className="size-4" />}{option}</Button>)}</div></fieldset>
-        <fieldset className="min-w-0"><legend className="mb-3 text-sm font-semibold">Cor do veículo <span className="text-cta">*</span>{color && <span className="ml-2 font-normal text-muted-foreground">{color}</span>}</legend><div className="grid grid-cols-4 gap-x-2 gap-y-2 sm:grid-cols-8 lg:grid-cols-8">{COLORS.map((option) => <Button key={option.name} type="button" variant="ghost" aria-label={`Cor ${option.name}`} aria-pressed={color === option.name} onClick={() => { setColor(option.name); setError('') }} className="h-16 min-w-0 flex-col gap-2 px-0 py-1 text-[10px]"><span className={cn('size-8 shrink-0 rounded-full border border-border', option.token, color === option.name && 'ring-2 ring-cta ring-offset-2 ring-offset-background')} /><span className={cn(color === option.name && 'font-bold text-cta')}>{option.name}</span></Button>)}</div></fieldset>
+        <div className="min-w-0"><label htmlFor="model-color" className="mb-2 block text-sm font-semibold">Cor do carro <span className="text-cta">*</span></label><input id="model-color" value={color} onChange={(event) => { setColor(event.target.value); setError('') }} onBlur={() => setColor(color.trim())} maxLength={60} required placeholder="Ex.: Branco pérola, cinza grafite, azul metálico" className={inputClass} /></div>
         <ProductColorNotice />
-        <p className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-foreground"><Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /><span><strong>A PLACA É BRINDE!</strong> {units.length > 1 ? `Uma placa para cada cooler — você escolhe os ${units.length} nomes no checkout, antes de pagar.` : 'Você escolhe o nome que vai nela no checkout, antes de pagar.'}</span></p>
+        <p className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-foreground"><Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /><span><strong>A PLACA É BRINDE!</strong> Uma placa personalizada para cada cooler, sem custo adicional. Escolha seu nome ou apelido na etapa de pagamento.</span></p>
         {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
         <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
         <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /><span>Compra segura · Vendido e enviado por IcedCar</span></p>
-        <p className="flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-muted-foreground"><Video className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" /><span>Após a confirmação da sua compra você acompanha o processo de montagem do seu cooler através do WhatsApp seja por envio de vídeos ou vídeo chamada. O produto só é despachado após confirmação de que ele está personalizado da forma como o cliente gostaria.</span></p>
+        <p className="flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-muted-foreground"><Video className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" /><span><strong>Acompanhe a montagem pelo WhatsApp.</strong> Após a confirmação do pagamento, nossa equipe combina os detalhes com você e compartilha o andamento da montagem. Enviamos seu cooler somente após sua aprovação.</span></p>
       </form>
     </div>
   )

@@ -17,17 +17,6 @@ import { ProductColorNotice } from './product-color-notice'
 
 import { CarPicker, type CarSelection } from './car-picker'
 
-const carColors = [
-  { name: 'Branco', hex: '#f5f5f5' },
-  { name: 'Preto', hex: '#111111' },
-  { name: 'Prata', hex: '#c0c4c8' },
-  { name: 'Cinza', hex: '#6b7076' },
-  { name: 'Vermelho', hex: '#c62828' },
-  { name: 'Azul', hex: '#1e4fa3' },
-  { name: 'Verde', hex: '#2e6b3f' },
-  { name: 'Bege', hex: '#d8c3a0' },
-] as const
-
 import { SafePurchaseNotice } from '@/components/safe-purchase-notice'
 
 
@@ -131,7 +120,7 @@ function unitError(u: Unit): string | null {
   if (!u.manual && !u.car.model) return 'Escolha o modelo do seu carro.'
   if (!u.manual && (!u.car.year || u.car.year.length !== 4)) return 'Digite o ano do seu carro (4 números).'
   if (!u.carView) return 'Escolha se deseja a parte frontal ou traseira do carro.'
-  if (!u.color) return 'Escolha a cor do seu carro.'
+  if (!u.color.trim()) return 'Digite a cor do seu carro.'
   return null
 }
 
@@ -350,43 +339,22 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={3} done={!!color}>
-                  Cor do carro{color && <span className="font-normal text-neutral-500">: {color}</span>}
+                  Cor do carro
                 </StepTitle>
               </legend>
-              <div className="flex flex-wrap gap-3">
-                {carColors.map((c) => {
-                  const selected = color === c.name
-                  return (
-                    <button
-                      key={c.name}
-                      type="button"
-                      aria-pressed={selected}
-                      aria-label={c.name}
-                      title={c.name}
-                      onClick={() => {
-                        setColor(c.name)
-                        if (error) setError(null)
-                      }}
-                      className={cn(
-                        'size-9 rounded-full border border-neutral-300 transition-transform',
-                        selected ? 'ring-2 ring-cta ring-offset-2' : 'hover:scale-105',
-                      )}
-                      style={{ backgroundColor: c.hex }}
-                    />
-                  )
-                })}
-              </div>
+              <label htmlFor="car-color" className="sr-only">Cor do carro</label>
+              <input id="car-color" value={color} onChange={(event) => { setColor(event.target.value); if (error) setError(null) }} onBlur={() => setColor(color.trim())} maxLength={60} placeholder="Ex.: Branco pérola, cinza grafite, azul metálico" className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none" />
             </fieldset></div>
 
             <div className="mt-3 px-1"><ProductColorNotice /></div>
             <ul className="mt-4 space-y-2.5 rounded-2xl bg-success/5 p-4 text-sm text-ink">
               <li className="flex items-start gap-2.5">
                 <Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-                <span><strong>Placa de brinde</strong> {units.length > 1 ? '— uma para cada cooler, ' : '— '}nome escolhido no checkout.</span>
+                <span><strong>A PLACA É BRINDE!</strong> Uma placa personalizada para cada cooler, sem custo adicional. Escolha seu nome ou apelido na etapa de pagamento.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Video className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-                <span><strong>Acompanhe a montagem</strong> pelo WhatsApp; só enviamos após sua aprovação.</span>
+                <span><strong>Acompanhe a montagem pelo WhatsApp.</strong> Após a confirmação do pagamento, nossa equipe combina os detalhes com você e compartilha o andamento da montagem. Enviamos seu cooler somente após sua aprovação.</span>
               </li>
             </ul>
           </div>

@@ -1,4 +1,5 @@
 # Google Ads HTTPS conversion source
+- [x] Ajustar cor por escrito, avisos de placa/WhatsApp e checkout em três etapas sem fotos/depoimentos; compra testada no celular, validações e retorno preservam dados, quantidade 1→2→1 verificada; sem cobrança real.
 - [x] Verify Google's HTTPS import requirements: protected CSV/TSV with username/password, scheduled imports, and multi-source website conversion beta required to supplement existing Compra without double counting across actions.
 - [x] Prepare protected paid-order CSV and regional Google advertising choices with private evidence at collection/payment and withdrawal checks; Compra existing-source confirmed by user. Browser rejection/acceptance persistence and exact-money/payment regression tests passed. Existing tags and checkout kept.
 - [x] Restrict public storage reads to catalog-attached product photos and preserve admin previews; live catalog photo 200, unattached path 404, security rescan removed storage critical finding, 13 selective tests passed.
