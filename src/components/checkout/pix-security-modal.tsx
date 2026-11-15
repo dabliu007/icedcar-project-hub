@@ -5,14 +5,14 @@ import { ShieldCheck } from 'lucide-react'
 
 const STEPS = [
   'Você efetua o pagamento do Cooler Ice Car',
-  'A MANGOFY TECNOLOGIA recebe o seu pagamento e retém o valor até o produto ser entregue.',
+  'A Intermediadora de Pagamentos recebe o seu pagamento e retém o valor até o produto ser entregue.',
   'O cliente confirma recebimento do Produto na plataforma',
-  'A MANGOFY TECNOLOGIA libera o dinheiro para o lojista.',
+  'A Intermediadora de Pagamentos libera o dinheiro para o lojista.',
 ]
 
 /**
  * Aviso exibido antes de qualquer Pix ser gerado: explica que o pagamento é
- * processado com segurança pela MANGOFY TECNOLOGIA, o fluxo de retenção até a
+ * processado com segurança pela Intermediadora de Pagamentos, o fluxo de retenção até a
  * entrega, o direito de reembolso integral e as garantias da loja.
  */
 export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
@@ -47,7 +47,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
         <div className="flex items-start gap-3 bg-checkout-dark px-5 py-4">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-checkout-star" aria-hidden="true" />
           <h2 id="pix-security-title" className="text-base font-bold uppercase leading-snug text-checkout-dark-foreground">
-            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA MANGOFY TECNOLOGIA.
+            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA INTERMEDIADORA DE PAGAMENTOS.
           </h2>
         </div>
 
