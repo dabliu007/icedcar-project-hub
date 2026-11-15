@@ -88,7 +88,6 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" enterKeyHint="next" placeholder="seu@email.com" className="sm:col-span-2" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
         </div>
       </SectionCard>
-      <ContinueButton formId="checkout-form-step1" label="Ir para Endereço" className="flex" />
     </form>
   )
 }
@@ -155,7 +154,7 @@ export function StepDelivery({
 
   return (
     <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={2} id="entrega-title" title="Endereço" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
+      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
         <fieldset disabled={locked} aria-disabled={locked} className={cn('flex min-w-0 flex-col gap-4', locked && 'pointer-events-none select-none opacity-50')}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-4">
           <div className="relative min-w-0">
