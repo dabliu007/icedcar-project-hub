@@ -230,7 +230,7 @@ export function CheckoutFlow() {
     goToStep(2)
   }
 
-  // O aviso de pagamento processado com segurança pela Intermediadora de Pagamentos abre antes de qualquer Pix ser gerado.
+  // O aviso de pagamento processado com segurança pela MANGOFY TECNOLOGIA abre antes de qualquer Pix ser gerado.
   const submitCheckout = () => {
     setPixNotice(true)
     void handlePay('pix')
