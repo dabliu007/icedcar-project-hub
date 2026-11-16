@@ -32,7 +32,7 @@ type StepProps = {
 
 export function BackButton({ onClick }: { onClick: () => void }) {
   return (
-    <Button variant="ghost" type="button" onClick={onClick} className="h-14 w-[38%] shrink-0 rounded-lg border border-border bg-card text-base font-semibold text-foreground">
+    <Button variant="ghost" type="button" onClick={onClick} className="h-14 w-auto shrink-0 rounded-lg px-5 border border-border bg-card text-base font-semibold text-foreground">
       Voltar
     </Button>
   )

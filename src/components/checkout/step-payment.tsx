@@ -147,7 +147,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
 
       <div className="flex gap-3">
         {onBack && <BackButton onClick={onBack} />}
-        <SubmitButton total={total} loading={loading} className="flex" />
+        <SubmitButton total={total} loading={loading} className="flex min-w-0 flex-1" />
       </div>
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
         <ShieldCheck className="size-3.5 shrink-0" aria-hidden="true" />

@@ -28,6 +28,7 @@ export function OrderBumps({ selected, onToggle, disabled }: {
               <span className="text-sm font-semibold text-foreground">{checked ? 'Adicionado ao pedido' : 'Sim, quero adicionar!'}</span>
             </label>
             <label htmlFor={inputId} className="flex cursor-pointer items-center gap-3 p-3">
+              <img src={ORDER_BUMP_IMAGES[product.id]} alt={product.title} width={72} height={72} loading="lazy" className="size-18 shrink-0 rounded-md bg-muted object-cover" />
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-snug text-foreground">{product.title}</p>
                 <p className="mt-2 text-lg font-bold text-primary">+ {formatBRL(product.price)}</p>
