@@ -86,6 +86,19 @@ export function mainUnitPrices(units: number, pricing: StorePricing = DEFAULT_ST
   return kitUnitPrices(units, pricing.price)
 }
 
+/** Preço especial para quem chega por link de anúncio do TikTok (ttclid ou utm_source com "tiktok"). */
+export const TIKTOK_AD_PRICE = 89.9
+
+export function isTiktokAdVisit(t: { ttclid?: unknown; utm_source?: unknown } | null | undefined): boolean {
+  if (!t) return false
+  return (typeof t.ttclid === 'string' && t.ttclid.length > 0) || (typeof t.utm_source === 'string' && /tiktok/i.test(t.utm_source))
+}
+
+/** Aplica o preço do anúncio TikTok sobre o preço global (que continua valendo para as demais origens). */
+export function pricingForVisit(pricing: StorePricing, tiktokAd: boolean): StorePricing {
+  return tiktokAd ? { ...pricing, price: TIKTOK_AD_PRICE } : pricing
+}
+
 /** Preços aceitos para o cooler conforme a quantidade. */
 export function validMainPrices(units: number, pricing: StorePricing = DEFAULT_STORE_PRICING): number[] {
   return [pricing.price]
