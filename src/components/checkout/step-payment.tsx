@@ -176,7 +176,7 @@ export function SubmitButton({
       disabled={loading}
       aria-busy={loading}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-2 text-[13px] font-bold uppercase text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
+        'h-14 w-full items-center justify-center gap-2 whitespace-normal rounded-lg bg-primary px-2 text-[13px] font-bold uppercase text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover disabled:opacity-70',
         className,
       )}
     >

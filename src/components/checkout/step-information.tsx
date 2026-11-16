@@ -196,7 +196,7 @@ export function StepDelivery({
         )}
         <div className="flex gap-3">
           {onBack && <BackButton onClick={onBack} />}
-          <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex" />
+          <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex min-w-0 flex-1" />
         </div>
         <TrustStrip />
         </fieldset>
