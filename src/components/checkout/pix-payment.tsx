@@ -203,9 +203,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
       <div className="flex gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
         <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-foreground">Pagamento protegido · MANGOFY TECNOLOGIA</p>
+          <p className="text-sm font-bold text-foreground">Pagamento protegido · INTERMEDIADORA DE PAGAMENTOS</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            A MANGOFY TECNOLOGIA é a beneficiária do Pix e a responsável por processar nossos pagamentos com segurança: seu pagamento fica retido até a entrega do produto.
+            A INTERMEDIADORA DE PAGAMENTOS é a beneficiária do Pix e a responsável por processar nossos pagamentos com segurança: seu pagamento fica retido até a entrega do produto.
           </p>
         </div>
       </div>
