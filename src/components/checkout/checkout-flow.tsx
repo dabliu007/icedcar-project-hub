@@ -28,6 +28,7 @@ import { trackGoogleAdsPurchase } from '@/components/google-ads-tag'
 import { googleAdsAllowed } from '@/lib/google-ad-consent'
 import { trackTikTok } from '@/lib/tiktok'
 import { PixPayment, type PixCharge } from './pix-payment'
+import { CheckoutTestimonials } from './checkout-testimonials'
 import { PixSecurityModal } from './pix-security-modal'
 import { SiteFooter } from '@/components/store/site-footer'
 import { ORDER_BUMPS, type OrderBumpId } from '@/lib/order-bumps'
@@ -393,6 +394,7 @@ export function CheckoutFlow() {
                     Dúvidas? Finalize com ajuda no WhatsApp
                   </a>
                 )}
+                <CheckoutTestimonials />
               </>
             )}
             {step === 2 && (
