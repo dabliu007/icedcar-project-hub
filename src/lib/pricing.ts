@@ -87,7 +87,7 @@ export function mainUnitPrices(units: number, pricing: StorePricing = DEFAULT_ST
 }
 
 /** Preço especial para quem chega por link de anúncio do TikTok (ttclid ou utm_source com "tiktok"). */
-export const TIKTOK_AD_PRICE = 129.9
+export const TIKTOK_AD_PRICE = 99.9
 
 export function isTiktokAdVisit(t: { ttclid?: unknown; utm_source?: unknown } | null | undefined): boolean {
   if (!t) return false
