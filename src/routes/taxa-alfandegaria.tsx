@@ -8,8 +8,8 @@ import { CUSTOMS_FEE } from '@/lib/order-lookup'
 import { formatBRL } from '@/components/store/cart-context'
 import { buildStageTimeline, buildTimeline } from '@/lib/delivery-timeline'
 
-const title = 'Taxa alfandegária do seu pedido | IcedCar'
-const description = 'Veja a situação do envio do seu pedido IcedCar e gere o Pix da taxa alfandegária para liberar a entrega.'
+const title = 'Rastreio do seu pedido | IcedCar'
+const description = 'Acompanhe a situação do envio do seu pedido IcedCar.'
 
 type Timeline = ReturnType<typeof buildTimeline>
 const fmt = (ms: number) => new Date(ms).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })

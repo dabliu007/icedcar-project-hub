@@ -49,7 +49,7 @@ function TrackingStagePicker({ order }: { order: AdminOrder }) {
   return <section className="border-t pt-5"><h3 className="mb-3 text-sm font-bold">Etapa do rastreio</h3>
     <select aria-label="Etapa do rastreio" value={value} onChange={e => save(e.target.value)} className="h-10 w-full rounded-md border bg-background px-3 text-sm">
       <option value="">Automático (pela data da compra)</option>
-      {TRACKING_STAGES.map((s, i) => <option key={i} value={i}>{i + 1}. {s.label}{s.detail?.startsWith('Tentativa') ? ` (${s.detail})` : ''}</option>)}
+      {TRACKING_STAGES.map((s, i) => i === 3 ? null : <option key={i} value={i}>{i + 1}. {s.label}{s.detail?.startsWith('Tentativa') ? ` (${s.detail})` : ''}</option>)}
     </select>
     <p className="mt-2 text-xs text-muted-foreground">{state === 'saving' ? 'Salvando…' : state === 'saved' ? 'Etapa salva. O cliente já vê essa etapa no rastreio.' : state === 'error' ? 'Não foi possível salvar. Tente de novo.' : 'O cliente vê essa etapa ao consultar o rastreio.'}</p>
   </section>

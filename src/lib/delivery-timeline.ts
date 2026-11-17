@@ -16,9 +16,9 @@ export function buildTimeline(purchaseAt: number, feePaidAt: number | null, now:
     { label: 'Objeto em Trânsito ao CD de Curitiba', at: localAt(purchaseAt, 2, 9) },
   ]
   const customsAt = localAt(purchaseAt, 3, 9)
-  if (feePaidAt === null || feePaidAt >= customsAt) all.push({ label: 'Objeto retido na alfândega aguardando Taxa Aduaneira', at: customsAt })
+  // Customs fee removed: orders without a paid fee move on to "A caminho do destino final" and stay there.
+  if (feePaidAt === null) all.push({ label: 'A caminho do destino final', at: customsAt })
   if (feePaidAt !== null) {
-    all.push({ label: 'Taxa Aduaneira paga', at: feePaidAt })
     all.push({ label: 'A caminho do destino final', at: localAt(feePaidAt, 1, 9) })
     for (let n = 1; n <= 3; n++) {
       all.push({ label: 'Objeto saiu para entrega ao destinatário', at: localAt(feePaidAt, 1 + n, 8) })
@@ -28,7 +28,7 @@ export function buildTimeline(purchaseAt: number, feePaidAt: number | null, now:
     all.push({ label: 'Objeto retornando ao posto de origem, reembolso processado automaticamente', detail: 'Em até 30 dias você receberá um reembolso automático devido a falha na logística.', at: localAt(feePaidAt, 10, 9) })
   }
   const events = all.filter((e) => e.at <= now).sort((a, b) => a.at - b.at)
-  return { events, awaitingFee: feePaidAt === null && now >= customsAt }
+  return { events, awaitingFee: false }
 }
 
 // Manual stages the admin can pin on an order (index stored in store_orders.tracking_stage).
@@ -49,6 +49,9 @@ export const CUSTOMS_STAGE = 3
 
 export function buildStageTimeline(stage: number, setAt: number) {
   const s = Math.max(0, Math.min(TRACKING_STAGES.length - 1, Math.floor(stage)))
-  const events: TrackingEvent[] = TRACKING_STAGES.slice(0, s + 1).map((e, i) => ({ ...e, at: setAt - (s - i) * DAY }))
-  return { events, awaitingFee: s === CUSTOMS_STAGE }
+  // The retired customs stage (3) is shown as "A caminho do destino final".
+  const shown = s === CUSTOMS_STAGE ? CUSTOMS_STAGE + 1 : s
+  const list = TRACKING_STAGES.slice(0, shown + 1).filter((_, i) => i !== CUSTOMS_STAGE)
+  const events: TrackingEvent[] = list.map((e, i) => ({ ...e, at: setAt - (list.length - 1 - i) * DAY }))
+  return { events, awaitingFee: false }
 }
