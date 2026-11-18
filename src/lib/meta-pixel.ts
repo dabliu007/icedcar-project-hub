@@ -1,8 +1,28 @@
 import { trackMappedTikTok } from './tiktok'
+import { googleAdsAllowed, initializeAdConsent } from './google-ad-consent'
 
 export const META_PIXEL_ID = '2188923898708414'
 /** Segundo pixel, com API de Conversões (CAPI) via /api/meta-capi. */
 export const META_CAPI_PIXEL_ID = '1056002727497708'
+export const META_ADDITIONAL_PIXEL_ID = '4833457390311467'
+let additionalPixelInitialized = false
+
+export async function initializeAdditionalMetaPixel() {
+  await initializeAdConsent()
+  if (!googleAdsAllowed() || !(await capiRegionAllowed()) || !googleAdsAllowed() || !window.fbq) return false
+  if (!additionalPixelInitialized) {
+    window.fbq('init', META_ADDITIONAL_PIXEL_ID, {}, { agent: 'lovable' })
+    additionalPixelInitialized = true
+  }
+  return true
+}
+
+function sendAdditionalPixel(event: string, params: PixelParams, eventId: string, custom = false) {
+  void initializeAdditionalMetaPixel().then(allowed => {
+    if (!allowed || !googleAdsAllowed()) return
+    window.fbq?.(custom ? 'trackSingleCustom' : 'trackSingle', META_ADDITIONAL_PIXEL_ID, event, params, { eventID: eventId })
+  })
+}
 
 export const CONTENT_ID = 'icedcar-personalizado'
 
@@ -78,14 +98,18 @@ export function trackEvent(event: string, params?: PixelParams, eventId?: string
   if (typeof window === 'undefined') return
   const id = eventId ?? newEventId()
   trackMappedTikTok(event, params ?? {}, id)
-  window.fbq?.('track', event, params ?? {}, { eventID: id })
+  window.fbq?.('trackSingle', META_PIXEL_ID, event, params ?? {}, { eventID: id })
+  window.fbq?.('trackSingle', META_CAPI_PIXEL_ID, event, params ?? {}, { eventID: id })
+  sendAdditionalPixel(event, params ?? {}, id)
   sendCapi(event, params ?? {}, id)
 }
 
 export function trackCustomEvent(event: string, params?: PixelParams) {
   if (typeof window === 'undefined') return
   const id = newEventId()
-  window.fbq?.('trackCustom', event, params ?? {}, { eventID: id })
+  window.fbq?.('trackSingleCustom', META_PIXEL_ID, event, params ?? {}, { eventID: id })
+  window.fbq?.('trackSingleCustom', META_CAPI_PIXEL_ID, event, params ?? {}, { eventID: id })
+  sendAdditionalPixel(event, params ?? {}, id, true)
   sendCapi(event, params ?? {}, id)
 }
 
