@@ -62,7 +62,7 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
     if (!token) return Response.json({error:'Not configured'}, {status:503})
     const response = await fetch('https://business-api.tiktok.com/open_api/v1.3/event/track/', {
       method:'POST', headers:{'Content-Type':'application/json','Access-Token':token},
-      body:JSON.stringify({event_source:'web',event_source_id:TIKTOK_PIXEL_ID,data:[{
+      body:JSON.stringify({event_source:'web',event_source_id:TIKTOK_PIXEL_ID,...(process.env.TIKTOK_TEST_EVENT_CODE ? {test_event_code:process.env.TIKTOK_TEST_EVENT_CODE} : {}),data:[{
         event:data.event,event_time:eventTime,event_id:data.event_id,
         user:{ip:request.headers.get('cf-connecting-ip') ?? undefined,user_agent:request.headers.get('user-agent') ?? ''},
         page:{url:`${page.origin}${page.pathname}`}, properties:data.properties,
