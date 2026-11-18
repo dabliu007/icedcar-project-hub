@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const TIKTOK_PIXEL_ID = 'DB9CHDBC77UDN3PL1EFG'
+export const TIKTOK_PIXEL_ID = 'DBUHK23C77U7CBT67DJ0'
 export const CONSENT_REGIONS = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'])
 export const regionPermitsTikTok = (country: string) => /^[A-Z]{2}$/.test(country) && !['XX','T1'].includes(country) && !CONSENT_REGIONS.has(country)
 export const tikTokEventSchema = z.object({
