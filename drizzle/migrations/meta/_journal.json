@@ -260,6 +260,13 @@
       "when": 1794704555222,
       "tag": "0036_automatic_paid_order_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1794980790260,
+      "tag": "0037_channel_pricing",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,6 @@
+# Preços por origem
+- [x] Quatro preços editáveis (orgânico, Google, Facebook, TikTok), preservando os valores encontrados no painel; salvamento autenticado e recarga verificados, quatro origens da home ao checkout conferidas, 41 testes passaram incluindo total Pix por origem com gateway simulado. Sem cobranças reais. Publicação pendente.
+
 # Google Ads HTTPS conversion source
 - [x] Adicionar pixel Facebook 4833457390311467, preservando os anteriores e a autorização de anúncios.
 - [x] Token seguro salvo e CAPI direcionada ao pixel Facebook 4833457390311467, com ID compartilhado entre navegador/API; publicação e recebimento na Meta precisam ser confirmados.

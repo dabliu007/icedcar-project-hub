@@ -13,7 +13,7 @@ export async function readStorePricing(): Promise<StorePricing> {
       return fetch(input, { ...init, headers })
     } },
   })
-  const { data, error } = await client.from('store_pricing_settings').select('price').eq('id', true).maybeSingle()
+  const { data, error } = await client.from('store_pricing_settings').select('price,google_price,facebook_price,tiktok_price').eq('id', true).maybeSingle()
   if (error) throw new Error('Não foi possível carregar os preços. Tente novamente.')
-  return data ? { ...validateStorePricing({ price: data.price }), compareAt: DEFAULT_STORE_PRICING.compareAt } : DEFAULT_STORE_PRICING
+  return data ? { ...validateStorePricing({ price: data.price, googlePrice: data.google_price ?? data.price, facebookPrice: data.facebook_price ?? data.price, tiktokPrice: data.tiktok_price ?? DEFAULT_STORE_PRICING.tiktokPrice }), compareAt: DEFAULT_STORE_PRICING.compareAt } : DEFAULT_STORE_PRICING
 }

@@ -3,6 +3,26 @@ const permission = vi.hoisted(() => ({ allowed:true }))
 vi.mock('./google-ad-consent', () => ({ googleAdsAllowed: () => permission.allowed }))
 
 describe('campaign capture', () => {
+  it('keeps Google pricing through checkout without retaining denied click identifiers', async () => {
+    permission.allowed = false
+    const { getTracking } = await import('./utm')
+    window.history.replaceState({}, '', '/?gclid=private-click')
+    expect(getTracking().price_origin).toBe('google')
+    window.history.replaceState({}, '', '/checkout')
+    expect(getTracking().price_origin).toBe('google')
+    expect(getTracking().gclid).toBeUndefined()
+    expect(localStorage.getItem('icedcar-utm')).not.toContain('private-click')
+  })
+  it('uses the latest campaign price even with older attribution retained', async () => {
+    const { getTracking } = await import('./utm')
+    const { priceOriginForVisit } = await import('./pricing')
+    window.history.replaceState({}, '', '/?utm_source=facebook&fbclid=old')
+    getTracking()
+    window.history.replaceState({}, '', '/?gclid=new')
+    expect(priceOriginForVisit(getTracking())).toBe('google')
+    window.history.replaceState({}, '', '/checkout')
+    expect(priceOriginForVisit(getTracking())).toBe('google')
+  })
   it('does not capture or forward Google click identifiers before permission', async () => {
     permission.allowed = false
     const { captureUtms, getTracking } = await import('./utm')

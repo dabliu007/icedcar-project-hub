@@ -1,0 +1,3 @@
+ALTER TABLE public.store_pricing_settings ADD COLUMN google_price numeric, ADD COLUMN facebook_price numeric, ADD COLUMN tiktok_price numeric;
+UPDATE public.store_pricing_settings SET google_price = price, facebook_price = price, tiktok_price = 99.90;
+ALTER TABLE public.store_pricing_settings ADD CONSTRAINT channel_prices_valid CHECK ((google_price IS NULL OR (google_price > 0 AND google_price <= 100000 AND google_price = round(google_price, 2))) AND (facebook_price IS NULL OR (facebook_price > 0 AND facebook_price <= 100000 AND facebook_price = round(facebook_price, 2))) AND (tiktok_price IS NULL OR (tiktok_price > 0 AND tiktok_price <= 100000 AND tiktok_price = round(tiktok_price, 2))));

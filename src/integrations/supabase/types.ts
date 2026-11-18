@@ -327,20 +327,29 @@ export type Database = {
       store_pricing_settings: {
         Row: {
           exit_price: number
+          facebook_price: number | null
+          google_price: number | null
           id: boolean
           price: number
+          tiktok_price: number | null
           updated_at: string
         }
         Insert: {
           exit_price?: number
+          facebook_price?: number | null
+          google_price?: number | null
           id?: boolean
           price?: number
+          tiktok_price?: number | null
           updated_at?: string
         }
         Update: {
           exit_price?: number
+          facebook_price?: number | null
+          google_price?: number | null
           id?: boolean
           price?: number
+          tiktok_price?: number | null
           updated_at?: string
         }
         Relationships: []

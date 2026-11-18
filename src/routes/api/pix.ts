@@ -4,7 +4,7 @@ import { isValidCpf } from '@/lib/checkout'
 import { SHIPPING_OPTIONS } from '@/lib/shipping'
 import { createCodefyPix, isCodefyConfigured } from '@/lib/codefy'
 import { UmbrellaError, createPixTransaction, extractPixCode } from '@/lib/umbrella'
-import { CARD_PIX_DISCOUNT, isTiktokAdVisit, kitTotal, pricingForVisit, validMainPrices } from '@/lib/pricing'
+import { CARD_PIX_DISCOUNT, priceOriginForVisit, kitTotal, pricingForVisit, validMainPrices } from '@/lib/pricing'
 import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
@@ -13,7 +13,7 @@ import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
 const TRACKING_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
   'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',
-  'landing_page', 'referrer', 'origem',
+  'landing_page', 'referrer', 'origem', 'price_origin',
 ]
 
 const MAX_TOTAL_QUANTITY = 10
@@ -32,7 +32,7 @@ async function POST(request: Request) {
   try { pricing = await readStorePricing() } catch {
     return Response.json({ error: 'Não foi possível consultar o preço. Tente novamente.' }, { status: 503 })
   }
-  pricing = pricingForVisit(pricing, isTiktokAdVisit(body.tracking && typeof body.tracking === 'object' ? body.tracking : null))
+  pricing = pricingForVisit(pricing, priceOriginForVisit(body.tracking && typeof body.tracking === 'object' ? body.tracking : null))
 
   const info = body.info ?? {}
   const rawItems: IncomingItem[] = Array.isArray(body.items) ? body.items : []

@@ -1,6 +1,7 @@
 // Captures UTMs / ad click IDs on every page and keeps them for 30 days,
 // so the visitor's origin survives navigation, reloads and coming back later.
 import { googleAdsAllowed } from './google-ad-consent'
+import { priceOriginForVisit } from './pricing'
 const KEY = 'icedcar-utm'
 const TTL = 30 * 24 * 60 * 60 * 1000
 let memory: { at: number; data: Tracking } | null = null
@@ -27,7 +28,7 @@ export const UTM_KEYS = [
   'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',
 ] as const
 
-export type Tracking = Partial<Record<(typeof UTM_KEYS)[number] | 'landing_page' | 'referrer' | 'origem', string>>
+export type Tracking = Partial<Record<(typeof UTM_KEYS)[number] | 'landing_page' | 'referrer' | 'origem' | 'price_origin', string>>
 
 function detectOrigin(t: Tracking): string {
   const s = `${t.utm_source ?? ''} ${t.utm_medium ?? ''} ${t.referrer ?? ''}`.toLowerCase()
@@ -62,17 +63,20 @@ export function captureUtms() {
   try {
     const params = new URLSearchParams(window.location.search)
     const fresh: Tracking = {}
+    const priceSignals: Tracking = {}
     for (const k of UTM_KEYS) {
       const v = params.get(k)
+      if (v) priceSignals[k] = v.slice(0, 300)
       if (v && (!googleKeys.includes(k as typeof googleKeys[number]) || googleAdsAllowed())) fresh[k] = v.slice(0, 300)
     }
     const ref = document.referrer && new URL(document.referrer).origin !== window.location.origin ? document.referrer : ''
     const saved = read()
     // Explicit campaigns replace older campaigns; click IDs alone must not erase UTMs.
-    if (Object.keys(fresh).length > 0) {
+    if (Object.keys(priceSignals).length > 0) {
       const hasCampaign = Object.keys(fresh).some((key) => key.startsWith('utm_'))
       const data: Tracking = { ...(!hasCampaign ? saved?.data : {}), ...fresh, landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
       data.origem = detectOrigin(data)
+      data.price_origin = priceOriginForVisit(priceSignals)
       memory = { at: Date.now(), data }
       localStorage.setItem(KEY, JSON.stringify(memory))
     } else if (!saved) {

@@ -5,13 +5,13 @@ import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 import { validateProductContent, type ProductContent } from './product-content'
 import { getCarPage } from './car-pages'
-import { validateStorePricing } from './pricing-settings'
+import { validateStorePricing, type PricingInput } from './pricing-settings'
 
 export const saveStorePricing = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator((input: { price: unknown }) => validateStorePricing(input))
+  .inputValidator((input: PricingInput) => validateStorePricing(input))
   .handler(async ({ context, data }) => {
     await assertAdmin(context)
-    const { error } = await context.supabase.from('store_pricing_settings').upsert({ id: true, price: data.price, updated_at: new Date().toISOString() })
+    const { error } = await context.supabase.from('store_pricing_settings').upsert({ id: true, price: data.price, ...(data.googlePrice !== undefined ? { google_price: data.googlePrice } : {}), ...(data.facebookPrice !== undefined ? { facebook_price: data.facebookPrice } : {}), ...(data.tiktokPrice !== undefined ? { tiktok_price: data.tiktokPrice } : {}), updated_at: new Date().toISOString() })
     if (error) throw new Error('Não foi possível salvar os preços.')
     return { ok: true }
   })

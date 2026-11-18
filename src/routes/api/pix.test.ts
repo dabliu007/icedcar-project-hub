@@ -118,3 +118,20 @@ it('never generates a payment when current pricing cannot be read', async () => 
   expect((await handler({ request: request() })).status).toBe(503)
   expect(gateways.codefy).not.toHaveBeenCalled()
 })
+
+for (const [origin, unit, amount] of [['google', 179.9, 207.9], ['facebook', 159.9, 187.9], ['tiktok', 99.9, 127.9], ['organic', 197, 225]] as const) {
+  it(`charges the saved ${origin} price through the gateway and saved order`, async () => {
+    pricing.read.mockResolvedValue({ price: 197, compareAt: 319.9, googlePrice: 179.9, facebookPrice: 159.9, tiktokPrice: 99.9 })
+    gateways.codefy.mockResolvedValue({ id: 'channel-test', status: 'pending', pix_code: 'channel-pix' })
+    const body = await request().json()
+    body.items[0].price = unit
+    body.tracking = { price_origin: origin }
+    const response = await handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ amount })
+    expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ amount }))
+    body.items[0].price = unit - 1
+    expect((await handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })).status).toBe(400)
+    expect(gateways.codefy).toHaveBeenCalledOnce()
+  })
+}

@@ -94,9 +94,28 @@ export function isTiktokAdVisit(t: { ttclid?: unknown; utm_source?: unknown } | 
   return (typeof t.ttclid === 'string' && t.ttclid.length > 0) || (typeof t.utm_source === 'string' && /tiktok/i.test(t.utm_source))
 }
 
-/** Aplica o preço do anúncio TikTok sobre o preço global (que continua valendo para as demais origens). */
-export function pricingForVisit(pricing: StorePricing, tiktokAd: boolean): StorePricing {
-  return tiktokAd ? { ...pricing, price: TIKTOK_AD_PRICE } : pricing
+export type PriceOrigin = 'organic' | 'google' | 'facebook' | 'tiktok'
+export function priceOriginForVisit(t: Record<string, unknown> | null | undefined): PriceOrigin {
+  if (!t) return 'organic'
+  if (['google', 'facebook', 'tiktok', 'organic'].includes(String(t.price_origin))) return t.price_origin as PriceOrigin
+  const source = typeof t.utm_source === 'string' ? t.utm_source.toLowerCase() : ''
+  const medium = typeof t.utm_medium === 'string' ? t.utm_medium.toLowerCase() : ''
+  const click = (key: string) => typeof t[key] === 'string' && String(t[key]).length > 0
+  if (click('ttclid')) return 'tiktok'
+  if (click('fbclid')) return 'facebook'
+  if (['gclid', 'gbraid', 'wbraid'].some(click)) return 'google'
+  if (/organic|organico|orgânico/.test(medium)) return 'organic'
+  if (/tiktok/.test(source)) return 'tiktok'
+  if (/^(facebook|fb|instagram|ig|meta)([._-].*)?$/.test(source)) return 'facebook'
+  if (/^(google|googleads|adwords)([._-].*)?$/.test(source)) return 'google'
+  return 'organic'
+}
+
+/** Shared by storefront and Pix validation; organic remains the public catalog price. */
+export function pricingForVisit(pricing: StorePricing, origin: PriceOrigin | boolean): StorePricing {
+  const channel = origin === true ? 'tiktok' : origin === false ? 'organic' : origin
+  const price = channel === 'google' ? pricing.googlePrice ?? pricing.price : channel === 'facebook' ? pricing.facebookPrice ?? pricing.price : channel === 'tiktok' ? pricing.tiktokPrice ?? TIKTOK_AD_PRICE : pricing.price
+  return { ...pricing, price }
 }
 
 /** Preços aceitos para o cooler conforme a quantidade. */
