@@ -13,11 +13,18 @@ export function buildTimeline(purchaseAt: number, feePaidAt: number | null, now:
   const all: TrackingEvent[] = [
     { label: 'Aguardando Envio', at: purchaseAt },
     { label: 'Objeto Postado', at: localAt(purchaseAt, 1, 9) },
-    { label: 'Objeto em Trânsito ao CD de Curitiba', at: localAt(purchaseAt, 2, 9) },
+    { label: 'Objeto em Trânsito ao CD de Curitiba', at: localAt(purchaseAt, 4, 9) },
   ]
-  const customsAt = localAt(purchaseAt, 3, 9)
-  // Customs fee removed: orders without a paid fee move on to "A caminho do destino final" and stay there.
-  if (feePaidAt === null) all.push({ label: 'A caminho do destino final', at: customsAt })
+  // Customs fee removed: orders without a paid fee follow the normal route, arriving in up to 14 days.
+  if (feePaidAt === null) {
+    all.push({ label: 'A caminho do destino final', at: localAt(purchaseAt, 9, 9) })
+    for (let n = 1; n <= 3; n++) {
+      all.push({ label: 'Objeto saiu para entrega ao destinatário', at: localAt(purchaseAt, 11 + n, 8) })
+      all.push({ label: 'Destinatário não localizado', detail: `Tentativa de entrega ${n} de 3`, at: localAt(purchaseAt, 11 + n, 20) })
+    }
+    all.push({ label: 'Objeto retornando para origem', detail: 'Aguardando Coleta.', at: localAt(purchaseAt, 17, 9) })
+    all.push({ label: 'Objeto retornando ao posto de origem, reembolso processado automaticamente', detail: 'Em até 30 dias você receberá um reembolso automático devido a falha na logística.', at: localAt(purchaseAt, 20, 9) })
+  }
   if (feePaidAt !== null) {
     all.push({ label: 'A caminho do destino final', at: localAt(feePaidAt, 1, 9) })
     for (let n = 1; n <= 3; n++) {
