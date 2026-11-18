@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 // Pixel que recebe eventos pela API de Conversões (CAPI).
-const CAPI_PIXEL_ID = '1056002727497708'
+const CAPI_PIXEL_ID = '4833457390311467'
 const ALLOWED_EVENTS = new Set([
   'PageView', 'ViewContent', 'CustomizeProduct', 'AddToCart', 'InitiateCheckout',
   'AddPaymentInfo', 'Lead', 'Purchase', 'PixGerado', 'AddShippingInfo',
@@ -68,7 +68,7 @@ export const Route = createFileRoute('/api/meta-capi')({
         const res = await fetch(`https://graph.facebook.com/v21.0/${CAPI_PIXEL_ID}/events?access_token=${encodeURIComponent(token)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ data: [event] }),
+          body: JSON.stringify({ data: [event], partner_agent: 'lovable' }),
         })
         const text = await res.text()
         if (!res.ok) {

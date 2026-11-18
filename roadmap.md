@@ -1,6 +1,6 @@
 # Google Ads HTTPS conversion source
 - [x] Adicionar pixel Facebook 4833457390311467, preservando os anteriores e a autorização de anúncios.
-- [ ] Configurar CAPI do pixel Facebook 4833457390311467; bloqueado: token não foi fornecido.
+- [x] Token seguro salvo e CAPI direcionada ao pixel Facebook 4833457390311467, com ID compartilhado entre navegador/API; publicação e recebimento na Meta precisam ser confirmados.
 - [x] Código/CPF seguem compras aprovadas; código mantém o pedido exato mesmo com novo Pix pendente. Página exibe código e atualiza automaticamente a sequência a cada 30s, preservando taxa paga e etapas manuais. Avisos/confirmacão por e-mail alinhados; 19 testes passaram e consulta real com registro temporário verificada, registros removidos. Publicação pendente.
 - [x] Rastreio único anexado por confirmação de compra; obrigado lê apenas pedido aprovado com identificador da transação, cópia e retorno preservam código. Mensagem copiada no painel autenticado, testes de dias úteis passam; registros temporários removidos, sem pagamento real. Publicação pendente. Dias úteis calculados de segunda a sexta, sem calendário de feriados informado.
 - [x] Ajustar cor por escrito, avisos de placa/WhatsApp e checkout em três etapas sem fotos/depoimentos; compra testada no celular, validações e retorno preservam dados, quantidade 1→2→1 verificada; sem cobrança real.

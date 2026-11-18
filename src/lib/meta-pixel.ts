@@ -77,7 +77,7 @@ const readCookie = (name: string) => document.cookie.match(new RegExp(`(?:^|; )$
 
 function sendCapi(event: string, params: PixelParams, eventId: string) {
   void capiRegionAllowed().then((ok) => {
-    if (!ok) return
+    if (!ok || !googleAdsAllowed()) return
     void fetch('/api/meta-capi', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
