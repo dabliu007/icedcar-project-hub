@@ -47,6 +47,13 @@ async function GET(_request: Request, params: { id: string }) {
       await updateStorePayment(id, tx.status, isInvictusPaid(tx.status), tx.paidAt)
       return Response.json({ status: tx.status, paid: isInvictusPaid(tx.status), paidAt: tx.paidAt })
     }
+    if (id.startsWith('syp_')) {
+      // SyncPay caps status lookups at 5 per transaction; the webhook updates the order, polling reads it.
+      const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+      const { data } = await supabaseAdmin.from('store_orders').select('status, provider_status, paid_at').eq('transaction_id', id).limit(1).maybeSingle()
+      if (!data) return Response.json({ error: 'Transação não encontrada' }, { status: 404 })
+      return Response.json({ status: data.provider_status ?? data.status, paid: data.status === 'paid', paidAt: data.paid_at })
+    }
     if (id.startsWith('bhv_')) {
       const { getBeehiveTransaction, isBeehivePaid } = await import('@/lib/beehive')
       const tx = await getBeehiveTransaction(id.slice(4))

@@ -150,6 +150,18 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'syncpay') {
+    try {
+      const credentials = await resolveCredentials('syncpay')
+      if (!credentials && !(process.env.SYNCPAY_CLIENT_ID && process.env.SYNCPAY_CLIENT_SECRET)) continue
+      const { createSyncPayPix } = await import('@/lib/syncpay')
+      const totalCents = itemsCents + shippingFeeCents
+      const tx = await createSyncPayPix({ amountCents: totalCents, customer: { name, email, phone, cpf }, webhookUrl: `${origin}/api/webhooks/syncpay`, description: `Pedido ${orderRef}` }, credentials)
+      const expiresAt = new Date(Date.now() + 86400000).toISOString()
+      await persistOrder(`syp_${tx.identifier}`, 'pending', tx.pixCode, expiresAt)
+      return Response.json({ transactionId: `syp_${tx.identifier}`, orderRef, status: 'pending', amount: totalCents / 100, pixCode: tx.pixCode, expiresAt })
+    } catch { console.error('[pix] gateway failed: syncpay') }
+  }
   if (gateway === 'beehive') {
     try {
       const credentials = await resolveCredentials('beehive')

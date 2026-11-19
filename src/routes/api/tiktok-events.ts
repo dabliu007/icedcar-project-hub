@@ -41,6 +41,11 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
         const { getInvictusTransaction, isInvictusPaid } = await import('@/lib/invictus')
         const tx = await getInvictusTransaction(id.slice(4))
         paid = isInvictusPaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
+      } else if (id.startsWith('syp_')) {
+        // SyncPay caps lookups per transaction; rely on the webhook-verified order instead.
+        const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+        const { data } = await supabaseAdmin.from('store_orders').select('status, amount, paid_at').eq('transaction_id', id).limit(1).maybeSingle()
+        paid = data?.status === 'paid'; amount = Number(data?.amount ?? 0); paidAt = data?.paid_at ?? null
       } else if (id.startsWith('bhv_')) {
         const { getBeehiveTransaction, isBeehivePaid } = await import('@/lib/beehive')
         const tx = await getBeehiveTransaction(id.slice(4))

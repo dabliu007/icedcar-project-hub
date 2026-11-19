@@ -55,6 +55,7 @@ import { Route as ApiWebhooksBlackcatRouteImport } from './routes/api/webhooks.b
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksInvictusRouteImport } from './routes/api/webhooks.invictus'
 import { Route as ApiWebhooksMangofyRouteImport } from './routes/api/webhooks.mangofy'
+import { Route as ApiWebhooksSyncpayRouteImport } from './routes/api/webhooks.syncpay'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 import { Route as ApiWebhooksUnipayRouteImport } from './routes/api/webhooks.unipay'
 import { Route as ApiPublicWebhooksVenuspayRouteImport } from './routes/api/public/webhooks.venuspay'
@@ -302,6 +303,11 @@ const ApiWebhooksMangofyRoute = ApiWebhooksMangofyRouteImport.update({
   path: '/api/webhooks/mangofy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebhooksSyncpayRoute = ApiWebhooksSyncpayRouteImport.update({
+  id: '/api/webhooks/syncpay',
+  path: '/api/webhooks/syncpay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksUmbrellaRoute = ApiWebhooksUmbrellaRouteImport.update({
   id: '/api/webhooks/umbrella',
   path: '/api/webhooks/umbrella',
@@ -376,6 +382,7 @@ export interface FileRoutesByFullPath {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/mangofy': typeof ApiWebhooksMangofyRoute
+  '/api/webhooks/syncpay': typeof ApiWebhooksSyncpayRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -427,6 +434,7 @@ export interface FileRoutesByTo {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/mangofy': typeof ApiWebhooksMangofyRoute
+  '/api/webhooks/syncpay': typeof ApiWebhooksSyncpayRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
   '/api/webhooks/mangofy': typeof ApiWebhooksMangofyRoute
+  '/api/webhooks/syncpay': typeof ApiWebhooksSyncpayRoute
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -535,6 +544,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/mangofy'
+    | '/api/webhooks/syncpay'
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/admin/'
@@ -586,6 +596,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/mangofy'
+    | '/api/webhooks/syncpay'
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/admin'
@@ -639,6 +650,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
     | '/api/webhooks/mangofy'
+    | '/api/webhooks/syncpay'
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/_authenticated/admin/'
@@ -682,6 +694,7 @@ export interface RootRouteChildren {
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksInvictusRoute: typeof ApiWebhooksInvictusRoute
   ApiWebhooksMangofyRoute: typeof ApiWebhooksMangofyRoute
+  ApiWebhooksSyncpayRoute: typeof ApiWebhooksSyncpayRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
   ApiWebhooksUnipayRoute: typeof ApiWebhooksUnipayRoute
   ApiPublicWebhooksVenuspayRoute: typeof ApiPublicWebhooksVenuspayRoute
@@ -1013,6 +1026,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksMangofyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/webhooks/syncpay': {
+      id: '/api/webhooks/syncpay'
+      path: '/api/webhooks/syncpay'
+      fullPath: '/api/webhooks/syncpay'
+      preLoaderRoute: typeof ApiWebhooksSyncpayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/umbrella': {
       id: '/api/webhooks/umbrella'
       path: '/api/webhooks/umbrella'
@@ -1138,6 +1158,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksInvictusRoute: ApiWebhooksInvictusRoute,
   ApiWebhooksMangofyRoute: ApiWebhooksMangofyRoute,
+  ApiWebhooksSyncpayRoute: ApiWebhooksSyncpayRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
   ApiWebhooksUnipayRoute: ApiWebhooksUnipayRoute,
   ApiPublicWebhooksVenuspayRoute: ApiPublicWebhooksVenuspayRoute,

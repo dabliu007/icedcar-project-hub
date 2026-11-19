@@ -274,6 +274,13 @@
       "when": 1795097406286,
       "tag": "0038_beehive_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1795106931025,
+      "tag": "0039_syncpay_gateway",
+      "breakpoints": true
     }
   ]
 }
