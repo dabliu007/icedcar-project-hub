@@ -22,7 +22,7 @@ async function beehiveRequest<T>(path: string, init: RequestInit = {}, credentia
   if (!secret) throw new BeehiveError('Chave da Beehive não configurada', 500)
   const response = await fetch(`${BASE_URL}${path}`, {
     ...init,
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${btoa(`${secret}:x`)}`, ...init.headers },
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Basic ${btoa(`${secret}:x`)}`, ...init.headers },
     signal: AbortSignal.timeout(15000),
   })
   const body = await response.json().catch(() => null)
