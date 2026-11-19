@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider } from "@/components/store/cart-context";
 import { MetaPixel } from "@/components/meta-pixel";
+import { OpenAiPixel } from "@/components/openai-pixel";
 import { captureUtms, updateTrackingPermission } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
@@ -188,6 +189,7 @@ function RootComponent() {
         <AdCookieNotice />
       </CartProvider></PricingProvider>
       <MetaPixel />
+      <OpenAiPixel />
       <GoogleAdsTag />
     </QueryClientProvider>
   );

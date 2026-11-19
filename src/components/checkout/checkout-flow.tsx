@@ -8,6 +8,7 @@ import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
+import { trackOpenAiOrderCreated } from '@/lib/openai-pixel'
 import { ChevronDown, Headphones, LockKeyhole, Minus, Plus, ShieldCheck, ShoppingBag, Star, Truck, BadgeCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getTracking } from '@/lib/utm'
@@ -203,6 +204,7 @@ export function CheckoutFlow() {
       if (!response.ok) throw new Error(data.error ?? 'Não foi possível gerar o Pix.')
       setPixCharge(data as PixCharge)
       trackCustomEvent('PixGerado', productParams(pixelItems(), subtotal + shipping.price))
+      trackOpenAiOrderCreated()
       window.scrollTo({ top: 0 })
     } catch (error) {
       setPayError(error instanceof Error ? error.message : 'Não foi possível gerar o Pix.')
