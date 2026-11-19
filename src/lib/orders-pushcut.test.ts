@@ -61,3 +61,22 @@ it('does not notify while the sale is still unpaid', async () => {
   await updateStorePayment('umb_test', 'pending', false)
   expect(state.fetch).not.toHaveBeenCalled()
 })
+
+it('keeps Pushcut silent for Mangofy sales', async () => {
+  state.changed = [{ amount: 197, kind: 'compra' }]
+  await updateStorePayment('mgf_test', 'paid', true)
+  expect(state.fetch).not.toHaveBeenCalled()
+})
+
+it('keeps Pushcut silent for Codefy sales', async () => {
+  state.changed = [{ amount: 197, kind: 'compra' }]
+  await updateStorePayment('cfy_test', 'paid', true)
+  expect(state.fetch).not.toHaveBeenCalled()
+})
+
+it('still notifies for every other gateway', async () => {
+  state.changed = [{ amount: 197, kind: 'compra' }]
+  await updateStorePayment('unp_test', 'paid', true)
+  expect(state.fetch).toHaveBeenCalledTimes(1)
+  expect(state.fetch.mock.calls[0][0]).toBe(PUSHCUT_URL)
+})
