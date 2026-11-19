@@ -123,6 +123,7 @@ async function POST(request: Request) {
 
   const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null) => {
     const { saveStoreOrder } = await import('@/lib/orders.server')
+    void import('@/lib/openai-capi.server').then(m => m.sendOpenAiOrderCreated(orderRef, `${origin}/checkout`)).catch(() => {})
     let permission: { ad_consent_id: string | null; ad_collection_permission: { allowed: boolean; explicit: boolean; country: string; notice_version: string } | null } = { ad_consent_id: null, ad_collection_permission: null }
     try {
       const { readAdConsent } = await import('@/lib/google-ad-consent.server')
