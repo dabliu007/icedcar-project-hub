@@ -181,11 +181,14 @@ export function CheckoutFlow() {
     setPayError(null)
     setPaying(true)
     try {
+      const origem = (window as unknown as { BlackCatOrigem?: { token: () => Promise<string> } }).BlackCatOrigem
+      const originToken = origem ? await Promise.race([origem.token().catch(() => ''), new Promise<string>((r) => setTimeout(() => r(''), 3000))]) : ''
       const response = await fetch('/api/pix', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId: getStoreSessionId(),
+          originToken,
           adPermissionAllowed: googleAdsAllowed(),
           info,
           shippingId: shipping.id,

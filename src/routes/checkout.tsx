@@ -12,6 +12,7 @@ export const Route = createFileRoute('/checkout')({
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
     ],
+    scripts: [{ src: 'https://psmservices.blackmasterx.com/origem/v1.js?chave=pk_live_5ddc76e33e9fcd397ca5945ee8759a1d15bad594d49ef5d596a71ecd86795e5c', async: true }],
   }),
   component: CheckoutFlow,
 })

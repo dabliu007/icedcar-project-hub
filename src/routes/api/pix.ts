@@ -272,7 +272,7 @@ async function POST(request: Request) {
       if (!credentials && !isBlackcatConfigured()) continue
       const bkItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
       if (shippingFeeCents > 0) bkItems.push({ title: `Frete ${shipping.name}`, unitPriceCents: shippingFeeCents, quantity: 1 })
-      const tx = await createBlackcatPix({ amountCents: itemsCents + shippingFeeCents, customer: { name, email, phone, cpf }, items: bkItems, postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef, utm: trackingParameters as Record<string, string> }, credentials)
+      const tx = await createBlackcatPix({ amountCents: itemsCents + shippingFeeCents, customer: { name, email, phone, cpf }, items: bkItems, postbackUrl: `${origin}/api/webhooks/blackcat`, externalRef: orderRef, utm: trackingParameters as Record<string, string>, originToken: typeof body.originToken === 'string' ? body.originToken.slice(0, 2000) : undefined }, credentials)
       if (tx.pixCode) {
         const total = bkItems.reduce((s, i) => s + i.unitPriceCents * i.quantity, 0) / 100
         await persistOrder(`bkc_${tx.id}`, tx.status, tx.pixCode, tx.expiresAt)

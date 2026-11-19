@@ -1,7 +1,7 @@
 import type { GatewayCredentials } from './gateway-rules'
 import { TransactionNotFoundError } from './gateway-errors'
 
-const BASE_URL = 'https://api.blackcatoficial.com/api'
+const DEFAULT_BASE_URL = 'https://api.blackcatoficial.com/api'
 
 export type BlackcatTransaction = {
   id: string
@@ -19,13 +19,14 @@ const validDate = (v: string | null) => (v && /^20\d\d-/.test(v) && !Number.isNa
 export function normalizeBlackcat(body: Raw): BlackcatTransaction {
   const tx: Raw = body?.data ?? body ?? {}
   const pd: Raw = tx.paymentData ?? {}
+  const pix: Raw = tx.pix ?? {}
   return {
     id: String(tx.transactionId ?? tx.id ?? ''),
     status: String(tx.status ?? ''),
     amount: Number(tx.amount ?? 0),
     paidAt: str(tx.paidAt),
-    pixCode: str(pd.copyPaste) ?? str(pd.qrCode),
-    expiresAt: validDate(str(pd.expiresAt)),
+    pixCode: str(pd.copyPaste) ?? str(pix.emv) ?? str(pd.qrCode),
+    expiresAt: validDate(str(pd.expiresAt) ?? str(pix.expiresAt)),
   }
 }
 
@@ -37,7 +38,7 @@ async function request(path: string, init: RequestInit, credentials?: GatewayCre
   const selected = credentials ?? await resolveCredentials('blackcat', transactionId)
   const apiKey = selected?.apiKey ?? process.env.BLACKCAT_API_KEY
   if (!apiKey) throw new Error('Blackcat não configurada')
-  const response = await fetch(`${BASE_URL}${path}`, {
+  const response = await fetch(`${(process.env.BLACKCAT_BASE_URL || DEFAULT_BASE_URL).replace(/\/+$/, '')}${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', accept: 'application/json', 'X-API-Key': apiKey },
     signal: AbortSignal.timeout(15000),
@@ -61,6 +62,7 @@ export type BlackcatPixInput = {
   postbackUrl: string
   externalRef: string
   utm?: Record<string, string>
+  originToken?: string
 }
 
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
@@ -78,6 +80,7 @@ export function createBlackcatPix(input: BlackcatPixInput, credentials?: Gateway
       customer: { name: input.customer.name, email: input.customer.email, phone: input.customer.phone, document: { number: input.customer.cpf, type: 'cpf' } },
       pix: { expiresInDays: 1 },
       externalRef: input.externalRef,
+      ...(input.originToken ? { originToken: input.originToken } : {}),
       ...(input.postbackUrl.startsWith('https://') ? { postbackUrl: input.postbackUrl } : {}),
       ...utm,
     }),
