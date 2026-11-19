@@ -1,7 +1,7 @@
 import type { GatewayCredentials } from './gateway-rules'
 import { TransactionNotFoundError } from './gateway-errors'
 
-const DEFAULT_BASE_URL = 'https://api.blackcatoficial.com/api'
+const DEFAULT_BASE_URL = 'https://app.blackcat.com.br/api'
 
 export type BlackcatTransaction = {
   id: string
