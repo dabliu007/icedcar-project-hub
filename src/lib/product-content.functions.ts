@@ -6,14 +6,17 @@ import type { ProductContent } from './product-content'
 
 // Server-side cache: signed links last 1h, so reuse a result for 10 min instead of
 // querying the database and storage on every home page visit (main cause of slow first byte).
+// Only plain data is cached — never a shared promise. On workerd a promise created by one
+// request cannot settle after that request ends, so a cross-request "inflight" promise
+// blanks the page for concurrent visitors.
 let cache: { at: number; data: ProductContent[] } | null = null
-let inflight: Promise<ProductContent[]> | null = null
 const CACHE_MS = 10 * 60_000
 
 export const getProductContent = createServerFn({ method: 'GET' }).handler(async (): Promise<ProductContent[]> => {
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.data
-  if (!inflight) inflight = loadProductContent().then(data => { cache = { at: Date.now(), data }; return data }).finally(() => { inflight = null })
-  return inflight
+  const data = await loadProductContent()
+  cache = { at: Date.now(), data }
+  return data
 })
 
 async function loadProductContent(): Promise<ProductContent[]> {
