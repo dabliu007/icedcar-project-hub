@@ -150,6 +150,23 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'beehive') {
+    try {
+      const credentials = await resolveCredentials('beehive')
+      if (!credentials && !process.env.BEEHIVE_SECRET_KEY) continue
+      const { createBeehivePix, extractBeehivePixCode } = await import('@/lib/beehive')
+      const bhItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
+      const totalCents = itemsCents + shippingFeeCents
+      const tx = await createBeehivePix({ amountCents: totalCents, customer: { name, email, phone, cpf }, items: bhItems, shippingFeeCents, postbackUrl: `${origin}/api/webhooks/beehive`, ip, orderRef, shopUrl: 'https://www.icecar.com.br' }, credentials)
+      const pixCode = extractBeehivePixCode(tx)
+      if (pixCode) {
+        const expiresAt = tx.pix?.expirationDate ?? tx.pix?.expiresAt ?? null
+        await persistOrder(`bhv_${tx.id}`, tx.status, pixCode, expiresAt)
+        return Response.json({ transactionId: `bhv_${tx.id}`, orderRef, status: tx.status, amount: totalCents / 100, pixCode, expiresAt })
+      }
+      console.error('[beehive] transaction without pix code', tx.id, tx.status)
+    } catch { console.error('[pix] gateway failed: beehive') }
+  }
   if (gateway === 'mangofy') {
     try {
       const credentials = await resolveCredentials('mangofy')

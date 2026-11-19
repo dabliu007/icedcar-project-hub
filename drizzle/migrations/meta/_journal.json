@@ -267,6 +267,13 @@
       "when": 1794980790260,
       "tag": "0037_channel_pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1795097406286,
+      "tag": "0038_beehive_gateway",
+      "breakpoints": true
     }
   ]
 }

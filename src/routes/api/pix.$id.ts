@@ -47,6 +47,13 @@ async function GET(_request: Request, params: { id: string }) {
       await updateStorePayment(id, tx.status, isInvictusPaid(tx.status), tx.paidAt)
       return Response.json({ status: tx.status, paid: isInvictusPaid(tx.status), paidAt: tx.paidAt })
     }
+    if (id.startsWith('bhv_')) {
+      const { getBeehiveTransaction, isBeehivePaid } = await import('@/lib/beehive')
+      const tx = await getBeehiveTransaction(id.slice(4))
+      const { updateStorePayment } = await import('@/lib/orders.server')
+      await updateStorePayment(id, tx.status, isBeehivePaid(tx.status), tx.paidAt)
+      return Response.json({ status: tx.status, paid: isBeehivePaid(tx.status), paidAt: tx.paidAt })
+    }
     if (id.startsWith('umb_')) {
       const tx = await getTransaction(id.slice(4))
       const { updateStorePayment } = await import('@/lib/orders.server')

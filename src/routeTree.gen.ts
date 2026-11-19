@@ -50,6 +50,7 @@ import { Route as ApiPublicAdConsentRouteImport } from './routes/api/public/ad-c
 import { Route as ApiPublicGoogleAdsPurchasesDotcsvRouteImport } from './routes/api/public/google-ads-purchases[.]csv'
 import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
+import { Route as ApiWebhooksBeehiveRouteImport } from './routes/api/webhooks.beehive'
 import { Route as ApiWebhooksBlackcatRouteImport } from './routes/api/webhooks.blackcat'
 import { Route as ApiWebhooksCodefyRouteImport } from './routes/api/webhooks.codefy'
 import { Route as ApiWebhooksInvictusRouteImport } from './routes/api/webhooks.invictus'
@@ -276,6 +277,11 @@ const ApiWebhooksAssetpayRoute = ApiWebhooksAssetpayRouteImport.update({
   path: '/api/webhooks/assetpay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWebhooksBeehiveRoute = ApiWebhooksBeehiveRouteImport.update({
+  id: '/api/webhooks/beehive',
+  path: '/api/webhooks/beehive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksBlackcatRoute = ApiWebhooksBlackcatRouteImport.update({
   id: '/api/webhooks/blackcat',
   path: '/api/webhooks/blackcat',
@@ -365,6 +371,7 @@ export interface FileRoutesByFullPath {
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
@@ -415,6 +422,7 @@ export interface FileRoutesByTo {
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
@@ -468,6 +476,7 @@ export interface FileRoutesById {
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
+  '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
   '/api/webhooks/codefy': typeof ApiWebhooksCodefyRoute
   '/api/webhooks/invictus': typeof ApiWebhooksInvictusRoute
@@ -521,6 +530,7 @@ export interface FileRouteTypes {
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
@@ -623,6 +634,7 @@ export interface FileRouteTypes {
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
     | '/api/webhooks/assetpay'
+    | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
     | '/api/webhooks/codefy'
     | '/api/webhooks/invictus'
@@ -665,6 +677,7 @@ export interface RootRouteChildren {
   ApiPublicGoogleAdsPurchasesDotcsvRoute: typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
+  ApiWebhooksBeehiveRoute: typeof ApiWebhooksBeehiveRoute
   ApiWebhooksBlackcatRoute: typeof ApiWebhooksBlackcatRoute
   ApiWebhooksCodefyRoute: typeof ApiWebhooksCodefyRoute
   ApiWebhooksInvictusRoute: typeof ApiWebhooksInvictusRoute
@@ -965,6 +978,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksAssetpayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/webhooks/beehive': {
+      id: '/api/webhooks/beehive'
+      path: '/api/webhooks/beehive'
+      fullPath: '/api/webhooks/beehive'
+      preLoaderRoute: typeof ApiWebhooksBeehiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/blackcat': {
       id: '/api/webhooks/blackcat'
       path: '/api/webhooks/blackcat'
@@ -1113,6 +1133,7 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicGoogleAdsPurchasesDotcsvRoute,
   ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
+  ApiWebhooksBeehiveRoute: ApiWebhooksBeehiveRoute,
   ApiWebhooksBlackcatRoute: ApiWebhooksBlackcatRoute,
   ApiWebhooksCodefyRoute: ApiWebhooksCodefyRoute,
   ApiWebhooksInvictusRoute: ApiWebhooksInvictusRoute,

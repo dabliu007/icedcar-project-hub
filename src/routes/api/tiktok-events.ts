@@ -41,6 +41,10 @@ export const Route = createFileRoute('/api/tiktok-events')({server:{handlers:{
         const { getInvictusTransaction, isInvictusPaid } = await import('@/lib/invictus')
         const tx = await getInvictusTransaction(id.slice(4))
         paid = isInvictusPaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
+      } else if (id.startsWith('bhv_')) {
+        const { getBeehiveTransaction, isBeehivePaid } = await import('@/lib/beehive')
+        const tx = await getBeehiveTransaction(id.slice(4))
+        paid = isBeehivePaid(tx.status); amount = tx.amount / 100; paidAt = tx.paidAt
       } else if (id.startsWith('umb_')) {
         const { getTransaction, isPaidStatus } = await import('@/lib/umbrella')
         const tx = await getTransaction(id.slice(4))
