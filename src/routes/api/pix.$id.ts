@@ -9,6 +9,11 @@ async function GET(_request: Request, params: { id: string }) {
   if (!/^[\w-]{6,90}$/.test(id)) return Response.json({ error: 'ID inválido' }, { status: 400 })
 
   try {
+    if (id.startsWith('mfy_')) {
+      const { readMasterfyPayment } = await import('@/lib/masterfy.server')
+      const { amount: _amount, ...payment } = await readMasterfyPayment(id)
+      return Response.json(payment, { headers: { 'Cache-Control': 'no-store' } })
+    }
     if (id.startsWith('mgf_')) {
       const { getMangofyTransaction, isMangofyPaid } = await import('@/lib/mangofy')
       const tx = await getMangofyTransaction(id.slice(4))

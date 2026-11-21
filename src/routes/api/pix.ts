@@ -150,6 +150,19 @@ async function POST(request: Request) {
     return Response.json({ error: 'Pagamento indisponível no momento.' }, { status: 503 })
   }
   for (const gateway of priority) {
+  if (gateway === 'masterfy') {
+    try {
+      if (!process.env.UDC_MASTERFY_API_KEY || !process.env.LOVABLE_API_KEY) continue
+      const { createMasterfyPix } = await import('@/lib/masterfy.server')
+      const tx = await createMasterfyPix({ amountCents: itemsCents + shippingFeeCents, shippingFeeCents, customer: { name, email, phone, cpf },
+        items: items.map(i => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity })),
+        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, ip, orderRef, tracking: trackingParameters })
+      const pixCode = tx.data?.copypaste
+      if (!pixCode) throw new Error('Masterfy não retornou código Pix')
+      await persistOrder(`mfy_${tx.id}`, tx.status, pixCode, null)
+      return Response.json({ transactionId: `mfy_${tx.id}`, orderRef, status: tx.status, amount, pixCode, expiresAt: null })
+    } catch { console.error('[pix] gateway failed: masterfy') }
+  }
   if (gateway === 'syncpay') {
     try {
       const credentials = await resolveCredentials('syncpay')

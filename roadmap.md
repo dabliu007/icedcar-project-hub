@@ -1,3 +1,8 @@
+# Masterfy Pix
+- [x] Integrar criação em centavos, endereço/UTMs, webhook com reconsulta e seleção no painel sem mudar a prioridade atual; tela e TikTok leem status local, sem polling proibido da Masterfy.
+- [x] Conexão real validada (200, conta ativa), 41 testes passaram e Masterfy conectada conferida no painel autenticado; checkout/Pix/cópia verificados com resposta simulada, sem cobrança real.
+- [ ] Publicar e ativar Masterfy na prioridade do painel; pagamento real e recebimento do webhook aguardam publicação e teste autorizado.
+
 # Preços por origem
 - [x] Quatro preços editáveis (orgânico, Google, Facebook, TikTok), preservando os valores encontrados no painel; salvamento autenticado e recarga verificados, quatro origens da home ao checkout conferidas, 41 testes passaram incluindo total Pix por origem com gateway simulado. Sem cobranças reais. Publicação pendente.
 
