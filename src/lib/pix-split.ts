@@ -1,14 +1,19 @@
 export const MASTERFY_PIX_LIMIT_CENTS = 25000
 export const MASTERFY_MAX_PIX_PARTS = 3
 
-/** Integer-cent division: no surcharge, rounding loss, or part above the provider limit. */
+/** Largest part first: R$ 250 up front, then the remainder in descending parts. No surcharge, rounding loss, or part above the provider limit. */
 export function masterfySplitAmounts(totalCents: number): number[] | null {
   if (!Number.isSafeInteger(totalCents) || totalCents <= 0) throw new Error('Total Pix inválido')
   const count = Math.ceil(totalCents / MASTERFY_PIX_LIMIT_CENTS)
   if (count > MASTERFY_MAX_PIX_PARTS) return null
-  const base = Math.floor(totalCents / count)
-  const remainder = totalCents % count
-  return Array.from({ length: count }, (_, i) => base + (i < remainder ? 1 : 0))
+  const parts: number[] = []
+  let remaining = totalCents
+  while (remaining > 0) {
+    const part = Math.min(remaining, MASTERFY_PIX_LIMIT_CENTS)
+    parts.push(part)
+    remaining -= part
+  }
+  return parts
 }
 
 export type PixPart = { transactionId: string; amount: number; pixCode: string; paid: boolean }
