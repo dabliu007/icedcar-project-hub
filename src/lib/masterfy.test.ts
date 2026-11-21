@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-const mocks = vi.hoisted(() => ({ row: vi.fn(), update: vi.fn(), remember: vi.fn(), resolve: vi.fn() }))
+const mocks = vi.hoisted(() => ({ row: vi.fn(), part: vi.fn(), parts: vi.fn(), rpc: vi.fn(), update: vi.fn(), remember: vi.fn(), resolve: vi.fn() }))
 vi.mock('./gateway-settings.server', () => ({ resolveCredentials: mocks.resolve, rememberCredentials: mocks.remember }))
 vi.mock('./orders.server', () => ({ updateStorePayment: mocks.update }))
-vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { from: () => ({ select: () => ({ eq: () => ({ maybeSingle: mocks.row }) }) }) } }))
+vi.mock('@/integrations/supabase/client.server', () => ({ supabaseAdmin: { rpc: mocks.rpc, from: (table: string) => ({ select: () => ({ eq: (_key: string, _id: string) => table === 'store_pix_parts' ? ({ then: (resolve: (v: unknown) => unknown) => mocks.parts().then(resolve), maybeSingle: mocks.part, order: mocks.parts }) : ({ maybeSingle: mocks.row }) }) }) } }))
 import { buildMasterfyPayment, createMasterfyPix, handleMasterfyWebhook, masterfyPaymentMatches, masterfyPaymentSchema, readMasterfyPayment, type MasterfyPixInput } from './masterfy.server'
 const input: MasterfyPixInput = {
   amountCents: 32790, shippingFeeCents: 2800, orderRef: 'ICTEST', ip: '203.0.113.1',
@@ -18,6 +18,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetcher)
   fetcher.mockResolvedValue(Response.json(payment))
   mocks.row.mockResolvedValue({ data: { amount: 327.9, order_ref: 'ICTEST', status: 'pending' }, error: null })
+  mocks.part.mockResolvedValue({ data: null, error: null })
+  mocks.rpc.mockResolvedValue({ data: 'mfy_parent', error: null })
 })
 afterEach(() => { vi.resetAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 const webhook = (body: unknown = payment, event = 'payment.paid') => handleMasterfyWebhook(new Request('https://www.icecar.com.br/api/public/webhooks/masterfy', { method: 'POST', headers: { 'X-Webhook-Event': event }, body: JSON.stringify(body) }))
@@ -77,4 +79,27 @@ it('never invents a payment timestamp or approves malformed webhook data', async
   expect((await webhook()).status).toBe(503)
   expect((await webhook({ id: '../../other' })).status).toBe(400)
   expect(mocks.update).not.toHaveBeenCalled()
+})
+
+it('does not approve an order after only one of its two Pix is paid', async () => {
+  mocks.part.mockResolvedValue({ data: { amount_cents: 19950, external_ref: 'ICTEST-P1', parent_transaction_id: 'mfy_parent' }, error: null })
+  fetcher.mockResolvedValue(Response.json({ ...payment, amount: 19950, externalRef: 'ICTEST-P1' }))
+  mocks.row.mockResolvedValue({ data: { amount: 399, pix_parts_count: 2 }, error: null })
+  mocks.parts.mockResolvedValue({ data: [{ amount_cents: 19950, provider_status: 'PAID', paid_at: payment.paidAt }, { amount_cents: 19950, provider_status: 'PENDING', paid_at: null }], error: null })
+  expect((await webhook()).status).toBe(200)
+  expect(mocks.rpc).toHaveBeenCalledWith('record_masterfy_pix_part', expect.objectContaining({ p_transaction_id: 'mfy_payment_test', p_status: 'PAID' }))
+  expect(mocks.update).not.toHaveBeenCalled()
+})
+it('confirms a single R$ 399 order only when both parts are paid, using the last payment time', async () => {
+  mocks.part.mockResolvedValue({ data: { amount_cents: 19950, external_ref: 'ICTEST-P2', parent_transaction_id: 'mfy_parent' }, error: null })
+  fetcher.mockResolvedValue(Response.json({ ...payment, amount: 19950, externalRef: 'ICTEST-P2' }))
+  mocks.row.mockResolvedValue({ data: { amount: 399, pix_parts_count: 2 }, error: null })
+  mocks.parts.mockResolvedValue({ data: [{ amount_cents: 19950, provider_status: 'PAID', paid_at: '2026-11-21T01:00:00.000Z' }, { amount_cents: 19950, provider_status: 'PAID', paid_at: payment.paidAt }], error: null })
+  expect((await webhook()).status).toBe(200)
+  expect(mocks.update).toHaveBeenCalledWith('mfy_parent', 'PAID', true, payment.paidAt)
+})
+it('rejects a forged partial-payment amount before storing any confirmation', async () => {
+  mocks.part.mockResolvedValue({ data: { amount_cents: 19950, external_ref: 'ICTEST-P1', parent_transaction_id: 'mfy_parent' }, error: null })
+  expect((await webhook()).status).toBe(409)
+  expect(mocks.rpc).not.toHaveBeenCalled(); expect(mocks.update).not.toHaveBeenCalled()
 })

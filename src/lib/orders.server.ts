@@ -5,7 +5,7 @@ import { notifyOrder } from './order-email.server'
 type OrderInsert = Database['public']['Tables']['store_orders']['Insert']
 export async function saveStoreOrder(order: OrderInsert) {
   const { data, error } = await supabaseAdmin.from('store_orders').upsert(order, { onConflict: 'transaction_id', ignoreDuplicates: true }).select('*').maybeSingle()
-  if (error) console.error('[orders] persistence failed', error.code)
+  if (error) { console.error('[orders] persistence failed', error.code); throw new Error('Não foi possível salvar o pedido.') }
   if (data && !error && data.kind !== 'taxa') await notifyOrder('order-created', data)
 }
 export async function updateStorePayment(id: string, status: string, paid: boolean, paidAt?: string | null) {

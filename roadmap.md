@@ -1,3 +1,8 @@
+# Pix dividido Masterfy
+- [x] Dividir R$ 250,01–750 em dois ou três Pix Masterfy, preservar centavos e confirmar um único pedido somente após todos pagos; acima de R$ 750 usar outro gateway. Aviso explica o limite real da plataforma.
+- [x] 55 testes passaram; banco bloqueou aprovação parcial e aceitou apenas a soma completa, sem registros restantes. Celular/computador: dois/três Pix simulados, cópia, avanço automático, recarga sem nova cobrança e obrigado após todos pagos verificados, sem erros.
+- [ ] Publicar e verificar pagamento real dividido e avisos reais da Masterfy; dependem de publicação e pagamento autorizado.
+
 # Masterfy Pix
 - [x] Integrar criação em centavos, endereço/UTMs, webhook com reconsulta e seleção no painel sem mudar a prioridade atual; tela e TikTok leem status local, sem polling proibido da Masterfy.
 - [x] Conexão real validada (200, conta ativa), 41 testes passaram e Masterfy conectada conferida no painel autenticado; checkout/Pix/cópia verificados com resposta simulada, sem cobrança real.

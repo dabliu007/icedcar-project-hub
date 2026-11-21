@@ -9,6 +9,7 @@ import { ORDER_BUMPS } from '@/lib/order-bumps'
 import { createAssetPayPix, isAssetPayConfigured } from '@/lib/assetpay'
 import { createInvictusPix, isInvictusConfigured } from '@/lib/invictus'
 import { createBlackcatPix, isBlackcatConfigured } from '@/lib/blackcat'
+import { masterfySplitAmounts } from '@/lib/pix-split'
 
 const TRACKING_KEYS = [
   'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
@@ -121,7 +122,7 @@ async function POST(request: Request) {
   )
   console.log('[tracking]', orderRef, JSON.stringify(trackingParameters))
 
-  const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null) => {
+  const persistOrder = async (transactionId: string, providerStatus: string, pixCode: string, expiresAt: string | null, partsCount = 1) => {
     const { saveStoreOrder } = await import('@/lib/orders.server')
     void import('@/lib/openai-capi.server').then(m => m.sendOpenAiOrderCreated(orderRef, `${origin}/checkout`)).catch(() => {})
     let permission: { ad_consent_id: string | null; ad_collection_permission: { allowed: boolean; explicit: boolean; country: string; notice_version: string } | null } = { ad_consent_id: null, ad_collection_permission: null }
@@ -132,7 +133,7 @@ async function POST(request: Request) {
     } catch { /* Consent failure must never interrupt a payment; exclude it from export. */ }
     let cpf_hash: string | null = null
     try { const { hashCpf } = await import('@/lib/cpf-hash.server'); cpf_hash = await hashCpf(cpf) } catch { /* tracking match only */ }
-    await saveStoreOrder({ ...permission, cpf_hash, customer_cpf: cpf, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
+    await saveStoreOrder({ ...permission, pix_parts_count: partsCount, cpf_hash, customer_cpf: cpf, transaction_id: transactionId, order_ref: orderRef, amount, customer_name: name, email, phone, provider_status: providerStatus, pix_code: pixCode, items: items.map(({ title, price, quantity }) => ({ title, price, quantity })), address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, tracking: trackingParameters, session_id: typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId) ? body.sessionId : null })
     try {
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
       if (typeof body.sessionId === 'string' && /^[0-9a-f-]{36}$/i.test(body.sessionId)) {
@@ -153,10 +154,22 @@ async function POST(request: Request) {
   if (gateway === 'masterfy') {
     try {
       if (!process.env.UDC_MASTERFY_API_KEY || !process.env.LOVABLE_API_KEY) continue
+      const splitAmounts = masterfySplitAmounts(itemsCents + shippingFeeCents)
+      if (!splitAmounts) continue // Above three parts, retain the configured full-value reserves.
       const { createMasterfyPix } = await import('@/lib/masterfy.server')
-      const tx = await createMasterfyPix({ amountCents: itemsCents + shippingFeeCents, shippingFeeCents, customer: { name, email, phone, cpf },
+      const input = { amountCents: itemsCents + shippingFeeCents, shippingFeeCents, customer: { name, email, phone, cpf },
         items: items.map(i => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity })),
-        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, ip, orderRef, tracking: trackingParameters })
+        address: { zipCode, street, number: streetNumber, complement, neighborhood, city, state }, ip, orderRef, tracking: trackingParameters }
+      if (splitAmounts.length > 1) {
+        const { createMasterfySplitPix, MasterfyPartialCreationError } = await import('@/lib/masterfy-split.server')
+        try {
+          return Response.json(await createMasterfySplitPix(input, (id, status, code, count) => persistOrder(id, status, code, null, count)))
+        } catch (error) {
+          if (error instanceof MasterfyPartialCreationError) return Response.json({ error: error.message }, { status: 503 })
+          throw error
+        }
+      }
+      const tx = await createMasterfyPix(input)
       const pixCode = tx.data?.copypaste
       if (!pixCode) throw new Error('Masterfy não retornou código Pix')
       await persistOrder(`mfy_${tx.id}`, tx.status, pixCode, null)

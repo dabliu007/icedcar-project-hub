@@ -42,6 +42,7 @@ import { Button } from '@/components/ui/button'
 import { storeWhatsappLink } from '@/lib/store-contact'
 
 const STEP_LABELS = ['Dados e entrega', 'Pagamento']
+const SPLIT_PIX_SESSION_KEY = 'icecar-split-pix-v1'
 
 export function CheckoutFlow() {
   const { items, subtotal, shipping, extraDays, setShipping, setCep, clear, addItem, removeItem, incrementItem, hydrated } = useCart()
@@ -62,6 +63,17 @@ export function CheckoutFlow() {
   const [summaryOpen, setSummaryOpen] = useState(true)
   const [confirmed, setConfirmed] = useState(false)
   const [pixCharge, setPixCharge] = useState<PixCharge | null>(null)
+  // A bank-app round trip or refresh must not create another full payment after one part is paid.
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(SPLIT_PIX_SESSION_KEY)
+      if (!raw) return
+      const saved = JSON.parse(raw) as PixCharge
+      if (saved.parts && saved.parts.length >= 2 && saved.parts.length <= 3 && typeof saved.transactionId === 'string'
+        && /^mfy_[\w-]+$/.test(saved.transactionId) && Number.isFinite(saved.amount)
+        && saved.parts.every(p => typeof p.pixCode === 'string' && typeof p.transactionId === 'string' && Number.isFinite(p.amount))) setPixCharge(saved)
+    } catch { /* Blocked storage keeps the current in-memory payment available. */ }
+  }, [])
   const [pixNotice, setPixNotice] = useState(false)
   const [paying, setPaying] = useState(false)
   const [payError, setPayError] = useState<string | null>(null)
@@ -131,6 +143,7 @@ export function CheckoutFlow() {
       if (pixCharge) trackTikTok('Purchase', productParams(pixelItems(), pixCharge.amount), `purchase-${pixCharge.transactionId}`, pixCharge.transactionId)
     }
     setConfirmed(true)
+    try { window.sessionStorage.removeItem(SPLIT_PIX_SESSION_KEY) } catch {}
     setPixCharge(null)
     clear()
     setUpsellSession({ name: info.name, cpf: info.cpf })
@@ -206,6 +219,9 @@ export function CheckoutFlow() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.error ?? 'Não foi possível gerar o Pix.')
       setPixCharge(data as PixCharge)
+      if (Array.isArray(data.parts) && data.parts.length > 1) {
+        try { window.sessionStorage.setItem(SPLIT_PIX_SESSION_KEY, JSON.stringify(data)) } catch {}
+      }
       trackCustomEvent('PixGerado', productParams(pixelItems(), subtotal + shipping.price))
       trackOpenAiOrderCreated()
       window.scrollTo({ top: 0 })

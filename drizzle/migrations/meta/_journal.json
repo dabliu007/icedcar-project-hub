@@ -288,6 +288,20 @@
       "when": 1795229084709,
       "tag": "0040_masterfy_gateway",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1795231591007,
+      "tag": "0041_masterfy_split_pix",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1795231850206,
+      "tag": "0042_split_pix_optional_payment_time",
+      "breakpoints": true
     }
   ]
 }

@@ -5,8 +5,9 @@ const gateways = vi.hoisted(() => ({ umbrella: vi.fn(), codefy: vi.fn(), assetpa
 const config = vi.hoisted(() => ({ priority: vi.fn() }))
 const pricing = vi.hoisted(() => ({ read: vi.fn() }))
 const venus = vi.hoisted(() => ({ create: vi.fn() }))
-const masterfy = vi.hoisted(() => ({ create: vi.fn() }))
+const masterfy = vi.hoisted(() => ({ create: vi.fn(), split: vi.fn() }))
 vi.mock('@/lib/masterfy.server', () => ({ createMasterfyPix: masterfy.create }))
+vi.mock('@/lib/masterfy-split.server', () => ({ createMasterfySplitPix: masterfy.split, MasterfyPartialCreationError: class extends Error {} }))
 vi.mock('@/lib/venuspay.server', () => ({ createVenusPayPix: venus.create }))
 vi.mock('@/lib/pricing-settings.server', () => ({ readStorePricing: pricing.read }))
 vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: config.priority, resolveCredentials: vi.fn().mockResolvedValue({ apiKey: 'test-only' }) }))
@@ -48,14 +49,19 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
 
 const request = () => new Request('https://www.icecar.com.br/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 249.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
 const handler = (Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }).server.handlers.POST
-it('creates a Masterfy checkout Pix with the validated cart and delivery total', async () => {
+it('splits a Masterfy checkout above R$ 250 using the validated total', async () => {
   vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
   config.priority.mockResolvedValue(['masterfy', 'codefy'])
-  masterfy.create.mockResolvedValue({ id: 'masterfy-test', status: 'PENDING', data: { copypaste: 'masterfy-test-emv' } })
+  masterfy.split.mockImplementation(async (input, persist) => {
+    await persist('mfy_masterfy-test', 'PENDING', '', 2)
+    return { transactionId: 'mfy_masterfy-test', amount: input.amountCents / 100, pixCode: 'masterfy-test-emv', expiresAt: null,
+      parts: [{ transactionId: 'mfy_masterfy-test', amount: 138.95, pixCode: 'part-one', paid: false }, { transactionId: 'mfy_part-two', amount: 138.95, pixCode: 'part-two', paid: false }] }
+  })
   const response = await handler({ request: request() })
   expect(await response.json()).toMatchObject({ transactionId: 'mfy_masterfy-test', amount: 277.9, pixCode: 'masterfy-test-emv', expiresAt: null })
-  expect(masterfy.create).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 27790, shippingFeeCents: 2800 }))
-  expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ transaction_id: 'mfy_masterfy-test', amount: 277.9 }))
+  expect(masterfy.split).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 27790, shippingFeeCents: 2800 }), expect.any(Function))
+  expect(masterfy.create).not.toHaveBeenCalled()
+  expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ transaction_id: 'mfy_masterfy-test', amount: 277.9, pix_parts_count: 2, pix_code: '' }))
   expect(gateways.codefy).not.toHaveBeenCalled()
 })
 it('uses VenusPay with the exact validated reais amount and matching prefix', async () => {
@@ -65,6 +71,25 @@ it('uses VenusPay with the exact validated reais amount and matching prefix', as
   expect(await response.json()).toMatchObject({ transactionId: 'vnp_venus-test', amount: 277.9, pixCode: 'venus-emv' })
   expect(venus.create.mock.calls[0][0].amount).toBe(277.9)
   expect(gateways.codefy).not.toHaveBeenCalled()
+})
+it('keeps totals up to R$ 250 in one Masterfy Pix', async () => {
+  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
+  config.priority.mockResolvedValue(['masterfy', 'codefy'])
+  const body = await request().json(); body.shippingId = 'gratis'
+  masterfy.create.mockResolvedValue({ id: 'single', status: 'PENDING', data: { copypaste: 'test-single' } })
+  const response = await handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  expect(await response.json()).toMatchObject({ amount: 249.9, transactionId: 'mfy_single' })
+  expect(masterfy.create).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 24990 }))
+  expect(masterfy.split).not.toHaveBeenCalled()
+})
+it('uses another gateway without creating Masterfy parts above R$ 750', async () => {
+  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
+  config.priority.mockResolvedValue(['masterfy', 'codefy'])
+  const body = await request().json(); body.items[0].quantity = 4
+  gateways.codefy.mockResolvedValue({ id: 'large', status: 'pending', pix_code: 'test-large' })
+  const response = await handler({ request: new Request('https://www.icecar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  expect(await response.json()).toMatchObject({ amount: 1027.6, transactionId: 'cfy_large' })
+  expect(masterfy.create).not.toHaveBeenCalled(); expect(masterfy.split).not.toHaveBeenCalled()
 })
 it('generates Codefy first at R$ 249,90 plus shipping without calling reserves on success', async () => {
   gateways.codefy.mockResolvedValue({ id: 'primary', status: 'pending', pix_code: 'pix-primary' })

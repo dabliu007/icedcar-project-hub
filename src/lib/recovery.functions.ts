@@ -13,8 +13,16 @@ export const getRecovery = createServerFn({ method: 'POST' })
     if (paid.error || paid.data?.length) return { available: false as const }
     if (p.pix) {
       const pix = p.pix as { transactionId: string; orderRef: string; amount: number; pixCode: string; expiresAt: string }
-      const order = await supabaseAdmin.from('store_orders').select('status').eq('transaction_id', pix.transactionId).maybeSingle()
+      const order = await supabaseAdmin.from('store_orders').select('status,pix_parts_count,amount').eq('transaction_id', pix.transactionId).maybeSingle()
       if (!order.data || order.data.status !== 'pending') return { available: false as const }
+      if (order.data.pix_parts_count > 1) {
+        const { data: parts, error } = await supabaseAdmin.from('store_pix_parts').select('transaction_id,amount_cents,pix_code,provider_status').eq('parent_transaction_id', pix.transactionId).order('part_index')
+        if (error || !parts || parts.length !== order.data.pix_parts_count || parts.reduce((n, p) => n + p.amount_cents, 0) !== Math.round(Number(order.data.amount) * 100)) return { available: false as const }
+        const first = parts[0]
+        if (!first) return { available: false as const }
+        return { available: true as const, kind: 'pix' as const, cart: null, shippingId: null, pix: { ...pix, pixCode: first.pix_code,
+          parts: parts.map(p => ({ transactionId: p.transaction_id, amount: p.amount_cents / 100, pixCode: p.pix_code, paid: p.provider_status === 'PAID' })) } }
+      }
       return { available: true as const, kind: 'pix' as const, pix, cart: null, shippingId: null }
     }
     return { available: true as const, kind: 'cart' as const, pix: null, cart: p.cart, shippingId: p.shipping_id }

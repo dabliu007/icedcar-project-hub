@@ -9,6 +9,7 @@ import { formatBRL } from '@/components/store/cart-context'
 import { formatClock, useCountdown } from './countdown'
 import { storeWhatsappLink } from '@/lib/store-contact'
 import { Button } from '@/components/ui/button'
+import type { PixPart } from '@/lib/pix-split'
 
 export type PixCharge = {
   transactionId: string
@@ -16,9 +17,10 @@ export type PixCharge = {
   amount: number
   pixCode: string
   qrCodeBase64?: string
+  parts?: PixPart[]
 }
 
-type PixStatus = { status: string; paid: boolean }
+type PixStatus = { status: string; paid: boolean; parts?: { transactionId: string; amount: number; paid: boolean }[] }
 
 const PIX_MINUTES = 15
 const terminalPixStatuses = new Set(['not_found', 'declined', 'failed', 'expired', 'refunded', 'chargeback'])
@@ -42,6 +44,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [checking, setChecking] = useState(false)
+  const [selectedPartId, setSelectedPartId] = useState<string | null>(null)
 
   const { data, mutate } = useSWR(`/api/pix/${charge.transactionId}`, fetcher, {
     // "not_found" não muda nunca: parar de perguntar em vez de rodar para sempre.
@@ -49,10 +52,21 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
     revalidateOnFocus: true,
   })
 
+  const parts = charge.parts?.map(part => ({ ...part, paid: data?.parts?.find(p => p.transactionId === part.transactionId)?.paid ?? part.paid })) ?? []
+  const split = parts.length > 1
+  const activePart = parts.find(p => p.transactionId === selectedPartId && !p.paid) ?? parts.find(p => !p.paid) ?? parts[0]
+  const activeCode = activePart?.pixCode ?? charge.pixCode
+  const activeIndex = parts.findIndex(p => p.transactionId === activePart?.transactionId)
+  const paidCount = parts.filter(p => p.paid).length
+
   useEffect(() => {
-    if (charge.qrCodeBase64?.startsWith('data:image/png;base64,')) { setQrDataUrl(charge.qrCodeBase64); return }
-    QRCode.toDataURL(charge.pixCode, { margin: 1, width: 440 }).then(setQrDataUrl).catch(() => setQrDataUrl(null))
-  }, [charge.pixCode, charge.qrCodeBase64])
+    let cancelled = false
+    setQrDataUrl(null)
+    setCopied(false)
+    if (!split && charge.qrCodeBase64?.startsWith('data:image/png;base64,')) { setQrDataUrl(charge.qrCodeBase64); return }
+    QRCode.toDataURL(activeCode, { margin: 1, width: 440 }).then(url => { if (!cancelled) setQrDataUrl(url) }).catch(() => { if (!cancelled) setQrDataUrl(null) })
+    return () => { cancelled = true }
+  }, [activeCode, charge.qrCodeBase64, split])
 
   useEffect(() => {
     if (data?.paid) onPaid()
@@ -61,7 +75,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
   const copy = async () => {
     void fetch('/api/pix-copied', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transactionId: charge.transactionId }), keepalive: true }).catch(() => {})
     try {
-      await navigator.clipboard.writeText(charge.pixCode)
+      await navigator.clipboard.writeText(activeCode)
     } catch {
       const el = document.getElementById('pix-code') as HTMLTextAreaElement | null
       el?.select()
@@ -86,6 +100,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
     <Button
       type="button"
       onClick={copy}
+      disabled={split && paidCount === parts.length}
       className={cn(
         'flex h-14 w-full items-center justify-center gap-2 rounded-xl text-base font-extrabold uppercase tracking-wide shadow-md transition-colors',
         copied ? 'bg-checkout-dark text-checkout-dark-foreground' : 'bg-primary text-primary-foreground hover:bg-checkout-accent-hover',
@@ -125,9 +140,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           </div>
         </div>
         <div className="px-4 py-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Valor a pagar</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{split ? 'Total do pedido' : 'Valor a pagar'}</p>
           <h1 id="pix-title" className="mt-1 text-4xl font-extrabold tabular-nums text-foreground">{formatBRL(charge.amount)}</h1>
-          <p className="mt-1 text-xs text-muted-foreground">Pix · aprovação na hora</p>
+          <p className="mt-1 text-xs text-muted-foreground">{split ? `${parts.length} Pix · sem acréscimo` : 'Pix · aprovação na hora'}</p>
 
           {left !== null && (
             <div className="mt-4">
@@ -143,8 +158,28 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
         </div>
       </div>
 
+      {split && (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm leading-relaxed text-foreground">
+            A plataforma limita cada cobrança Pix a R$ 250,00. Por isso, seu pagamento foi dividido em {parts.length} partes, sem alterar o total. Seu pedido será confirmado após o pagamento de todas as partes.
+          </p>
+          <div className="grid grid-cols-3 gap-2" aria-label="Partes do pagamento">
+            {parts.map((part, index) => (
+              <Button key={part.transactionId} type="button" variant={part.transactionId === activePart?.transactionId ? 'default' : 'outline'}
+                disabled={part.paid} onClick={() => setSelectedPartId(part.transactionId)} aria-pressed={part.transactionId === activePart?.transactionId}
+                className="h-auto min-w-0 flex-col gap-1 px-2 py-3 text-xs">
+                <span className="inline-flex items-center gap-1">{part.paid && <Check className="size-3" aria-hidden="true" />}Pix {index + 1}{part.paid ? ' pago' : ''}</span>
+                <span className="tabular-nums">{formatBRL(part.amount)}</span>
+              </Button>
+            ))}
+          </div>
+          <p role="status" className="text-sm font-semibold text-foreground">{paidCount} de {parts.length} pagamentos confirmados</p>
+        </div>
+      )}
+
       {/* Ação principal */}
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 shadow-sm">
+        {split && <h2 className="text-center text-lg font-extrabold text-foreground">Pix {activeIndex + 1} de {parts.length} · {formatBRL(activePart?.amount ?? 0)}</h2>}
         <div className="flex flex-col items-center gap-2">
           <div className="flex size-52 items-center justify-center rounded-lg border border-border bg-background p-2">
             {qrDataUrl ? (
@@ -161,7 +196,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           id="pix-code"
           readOnly
           rows={3}
-          value={charge.pixCode}
+          value={activeCode}
           onFocus={(e) => e.target.select()}
           className="w-full resize-none break-all rounded-lg border border-border bg-muted px-3 py-2 font-mono text-xs leading-relaxed text-muted-foreground"
         />
@@ -176,7 +211,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
             <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
           </span>
-          Aguardando pagamento…
+          {split ? paidCount === parts.length ? 'Confirmando seu pedido…' : `Aguardando Pix ${activeIndex + 1} de ${parts.length}…` : 'Aguardando pagamento…'}
         </span>
         <Button variant="outline" size="sm" type="button" onClick={checkNow} disabled={checking} className="shrink-0">
           {checking ? 'Verificando…' : 'Já paguei'}

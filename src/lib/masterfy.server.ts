@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { GatewayCredentials } from './gateway-rules'
+import { allPixPartsPaid } from './pix-split'
 
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/udc_masterfy'
 export const masterfyPaymentSchema = z.object({
@@ -27,7 +28,7 @@ export function buildMasterfyPayment(input: MasterfyPixInput) {
     payer: { name: input.customer.name, taxId: input.customer.cpf, email: input.customer.email, phone: `+${input.customer.phone.startsWith('55') && input.customer.phone.length > 11 ? '' : '55'}${input.customer.phone}` },
     items: input.items.map(i => ({ quantity: i.quantity, name: i.title.padEnd(3).slice(0, 256), price: i.unitPriceCents, type: 'PHYSICAL' })),
     delivery: { fee: input.shippingFeeCents, address: { country: 'BR', state: a.state, city: a.city, district: a.neighborhood, street: a.street, number: a.number, zipCode: a.zipCode, ...(a.complement ? { complement: a.complement } : {}) } },
-    metadata: { provider: 'icecar', orderId: input.orderRef, shopUrl: 'https://www.icecar.com.br', checkoutUrl: 'https://www.icecar.com.br/checkout' },
+    metadata: { provider: 'icecar', orderId: input.orderRef, sellerTaxId: '41720239000113', sellerEmail: 'sac@icecar.com.br', shopUrl: 'https://www.icecar.com.br', checkoutUrl: 'https://www.icecar.com.br/checkout' },
     utms: Object.fromEntries(Object.entries({ utmSource: 'utm_source', utmMedium: 'utm_medium', utmCampaign: 'utm_campaign', utmContent: 'utm_content', utmTerm: 'utm_term', src: 'src', sck: 'sck' }).filter(([, key]) => input.tracking[key]).map(([key, source]) => [key, input.tracking[source]])),
   }
 }
@@ -57,9 +58,15 @@ export function masterfyPaymentMatches(tx: MasterfyPayment, order: { amount: num
 }
 export async function readMasterfyPayment(id: string) {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-  const { data, error } = await supabaseAdmin.from('store_orders').select('status,provider_status,amount,paid_at').eq('transaction_id', id).maybeSingle()
+  const { data, error } = await supabaseAdmin.from('store_orders').select('status,provider_status,amount,paid_at,pix_parts_count').eq('transaction_id', id).maybeSingle()
   if (error || !data) throw Object.assign(new Error('Transação não encontrada'), { status: 404 })
-  return { status: data.provider_status ?? data.status, paid: data.status === 'paid', paidAt: data.paid_at, amount: Number(data.amount) }
+  const payment = { status: data.provider_status ?? data.status, paid: data.status === 'paid', paidAt: data.paid_at, amount: Number(data.amount) }
+  if (data.pix_parts_count > 1) {
+    const { data: parts, error: partsError } = await supabaseAdmin.from('store_pix_parts').select('transaction_id,amount_cents,provider_status,part_index').eq('parent_transaction_id', id).order('part_index')
+    if (partsError) throw new Error('Não foi possível consultar as partes do Pix')
+    return { ...payment, parts: (parts ?? []).map(p => ({ transactionId: p.transaction_id, amount: p.amount_cents / 100, paid: p.provider_status === 'PAID' })) }
+  }
+  return payment
 }
 export async function handleMasterfyWebhook(request: Request) {
   const parsed = masterfyPaymentSchema.safeParse(await request.json().catch(() => null))
@@ -68,9 +75,32 @@ export async function handleMasterfyWebhook(request: Request) {
   if (request.headers.get('x-webhook-event') === 'payment.created') return Response.json({ ok: true })
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
   const id = `mfy_${payload.id}`
-  const { data: order, error } = await supabaseAdmin.from('store_orders').select('amount,order_ref,status').eq('transaction_id', id).maybeSingle()
+  const { data: part, error: partError } = await supabaseAdmin.from('store_pix_parts').select('*').eq('transaction_id', id).maybeSingle()
+  if (partError) return Response.json({ ok: false }, { status: 503 })
+  if (part) {
+    try {
+      const tx = await masterfyRequest(`/v1/payment/${encodeURIComponent(payload.id)}`, {}, undefined, payload.id)
+      if (tx.id !== payload.id || tx.amount !== part.amount_cents || tx.externalRef !== part.external_ref) return Response.json({ ok: false }, { status: 409 })
+      if (tx.status === 'PAID' && !tx.paidAt) return Response.json({ ok: false }, { status: 503 })
+      const { error: recordError } = await supabaseAdmin.rpc('record_masterfy_pix_part', { p_transaction_id: id, p_status: tx.status, ...(tx.paidAt ? { p_paid_at: tx.paidAt } : {}) })
+      if (recordError) throw new Error('Falha ao confirmar parte do Pix')
+      const [{ data: order, error: orderError }, { data: parts, error: partsError }] = await Promise.all([
+        supabaseAdmin.from('store_orders').select('amount,pix_parts_count').eq('transaction_id', part.parent_transaction_id).maybeSingle(),
+        supabaseAdmin.from('store_pix_parts').select('amount_cents,provider_status,paid_at').eq('parent_transaction_id', part.parent_transaction_id),
+      ])
+      if (orderError || partsError || !order || !parts) throw new Error('Pedido incompleto')
+      if (allPixPartsPaid(parts.map(p => ({ amountCents: p.amount_cents, paid: p.provider_status === 'PAID' && Boolean(p.paid_at) })), Math.round(Number(order.amount) * 100), order.pix_parts_count)) {
+        const paidAt = parts.map(p => p.paid_at).filter((date): date is string => Boolean(date)).sort().at(-1)
+        const { updateStorePayment } = await import('./orders.server')
+        await updateStorePayment(part.parent_transaction_id, 'PAID', true, paidAt)
+      }
+      return Response.json({ ok: true })
+    } catch { return Response.json({ ok: false }, { status: 503 }) }
+  }
+  const { data: order, error } = await supabaseAdmin.from('store_orders').select('amount,order_ref,status,pix_parts_count').eq('transaction_id', id).maybeSingle()
   // Allow provider retries when its notification beats order persistence.
   if (error || !order) return Response.json({ ok: false }, { status: 503 })
+  if (order.pix_parts_count > 1) return Response.json({ ok: false }, { status: 503 }) // Part persistence may still be in flight; never reconcile the parent as a single Pix.
   if (order.status === 'paid') return Response.json({ ok: true })
   try {
     // One verification per notification, never poll the provider from the payment screen.

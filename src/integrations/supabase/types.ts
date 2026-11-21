@@ -220,6 +220,7 @@ export type Database = {
           pix_code: string | null
           pix_copied_at: string | null
           pix_copy_count: number
+          pix_parts_count: number
           provider_status: string
           session_id: string | null
           shipping_status: string
@@ -251,6 +252,7 @@ export type Database = {
           pix_code?: string | null
           pix_copied_at?: string | null
           pix_copy_count?: number
+          pix_parts_count?: number
           provider_status?: string
           session_id?: string | null
           shipping_status?: string
@@ -282,6 +284,7 @@ export type Database = {
           pix_code?: string | null
           pix_copied_at?: string | null
           pix_copy_count?: number
+          pix_parts_count?: number
           provider_status?: string
           session_id?: string | null
           shipping_status?: string
@@ -320,6 +323,42 @@ export type Database = {
           created_at?: string
           encrypted_value?: string
           gateway?: string
+          transaction_id?: string
+        }
+        Relationships: []
+      }
+      store_pix_parts: {
+        Row: {
+          amount_cents: number
+          external_ref: string
+          paid_at: string | null
+          parent_transaction_id: string
+          part_count: number
+          part_index: number
+          pix_code: string
+          provider_status: string
+          transaction_id: string
+        }
+        Insert: {
+          amount_cents: number
+          external_ref: string
+          paid_at?: string | null
+          parent_transaction_id: string
+          part_count: number
+          part_index: number
+          pix_code: string
+          provider_status?: string
+          transaction_id: string
+        }
+        Update: {
+          amount_cents?: number
+          external_ref?: string
+          paid_at?: string | null
+          parent_transaction_id?: string
+          part_count?: number
+          part_index?: number
+          pix_code?: string
+          provider_status?: string
           transaction_id?: string
         }
         Relationships: []
@@ -615,6 +654,10 @@ export type Database = {
           p_ua: string
         }
         Returns: undefined
+      }
+      record_masterfy_pix_part: {
+        Args: { p_paid_at?: string; p_status: string; p_transaction_id: string }
+        Returns: string
       }
       record_store_ad_choice: {
         Args: {
