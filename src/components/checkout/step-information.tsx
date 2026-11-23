@@ -84,7 +84,7 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
       <SectionCard number={1} id="identificacao-title" title="Seus dados" subtitle="Leva menos de 1 minuto.">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field id="name" label="Nome completo" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
-          <Field id="phone" label="WhatsApp com DDD" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
+          <Field id="phone" label="WhatsApp (só DDD e número)" prefix="+55" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" enterKeyHint="next" placeholder="seu@email.com" className="sm:col-span-2" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
         </div>
       </SectionCard>

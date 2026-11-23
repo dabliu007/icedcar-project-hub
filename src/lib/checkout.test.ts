@@ -1,6 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import { CHECKOUT_NAVIGATE_EVENT, requestCheckout, EMPTY_CUSTOMER, validateIdentification, validateDelivery, validatePayment } from './checkout'
+import { CHECKOUT_NAVIGATE_EVENT, requestCheckout, EMPTY_CUSTOMER, maskPhone, nationalPhoneDigits, validateIdentification, validateDelivery, validatePayment } from './checkout'
 import { PURCHASE_VIDEO_EVENT } from './purchase-video'
+
+describe('telefone do checkout já com +55', () => {
+  it('descarta o 55 que o cliente digita na frente', () => {
+    expect(nationalPhoneDigits('5511999999999')).toBe('11999999999')
+    expect(nationalPhoneDigits('+55 (11) 99999-9999')).toBe('11999999999')
+    expect(nationalPhoneDigits('55 11 9999-9999')).toBe('1199999999')
+    expect(maskPhone('555511999999999')).toBe('(11) 99999-9999')
+  })
+  it('preserva o DDD 55, que é um DDD de verdade', () => {
+    expect(nationalPhoneDigits('5599999999')).toBe('5599999999')
+    expect(nationalPhoneDigits('55999999999')).toBe('55999999999')
+    expect(maskPhone('(55) 99999-9999')).toBe('(55) 99999-9999')
+  })
+  it('mantém a máscara nacional sem o 55 no valor salvo', () => {
+    expect(maskPhone('11999999999')).toBe('(11) 99999-9999')
+    expect(maskPhone('')).toBe('')
+    expect(nationalPhoneDigits('(11) 99999-9999')).toBe('11999999999')
+  })
+})
 
 describe('validação independente das três etapas', () => {
   const identified = { ...EMPTY_CUSTOMER, name: 'Maria Souza', email: 'maria@example.com', phone: '(11) 99999-9999' }

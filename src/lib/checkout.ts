@@ -65,8 +65,20 @@ export type PaymentMethod = 'pix' | 'card'
 
 const onlyDigits = (value: string) => value.replace(/\D/g, '')
 
+/**
+ * O campo de telefone já mostra o +55 fixo, então o cliente digita só DDD e número.
+ * Quem mesmo assim digita o 55 (ou cola "+55 11 9...") não pode duplicar o país:
+ * um número nacional tem no máximo 11 dígitos, então o 55 da frente é descartado.
+ * O DDD 55 (Santa Maria/RS) continua intacto: com ele o número fica em 10 ou 11 dígitos.
+ */
+export function nationalPhoneDigits(value: string) {
+  let d = onlyDigits(value)
+  while (d.length > 11 && d.startsWith('55')) d = d.slice(2)
+  return d.slice(0, 11)
+}
+
 export function maskPhone(value: string) {
-  const d = onlyDigits(value).slice(0, 11)
+  const d = nationalPhoneDigits(value)
   if (d.length === 0) return ''
   if (d.length <= 2) return `(${d}`
   if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`
