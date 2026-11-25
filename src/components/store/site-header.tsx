@@ -34,7 +34,7 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
   return (
     <>
       <div className="flex items-center justify-center gap-2 bg-store-dark px-4 py-2.5 text-[11px] text-store-on-dark sm:text-xs">
-        <span><strong>QUEIMA DE ESTOQUE BLACK NOVEMBER! 🔥</strong></span>
+        <span className="text-center"><strong>BLACK FRIDAY ATÉ 28/11 🔥</strong> · Somente no Pix · Copo personalizado de brinde nesta semana</span>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">

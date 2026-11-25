@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { ShieldAlert, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 const KEY = 'fraud-warning-seen'
 const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio', '/taxa-alfandegaria']
@@ -32,9 +33,9 @@ export function FraudWarningPopup() {
   return (
     <div role="dialog" aria-modal="true" aria-label="Aviso de segurança" className="fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto bg-store-dark/80 p-4 backdrop-blur-sm animate-in fade-in" onClick={close}>
       <div className="relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl bg-store-dark shadow-2xl ring-1 ring-destructive/50 animate-in zoom-in-95" onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={close} aria-label="Fechar" className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full bg-store-dark/70 text-store-on-dark">
+        <Button variant="ghost" size="icon" type="button" onClick={close} aria-label="Fechar" className="absolute right-2 top-2 z-10 flex size-9 items-center justify-center rounded-full bg-store-dark/70 text-store-on-dark">
           <X className="size-5" />
-        </button>
+        </Button>
         <div className="flex flex-col gap-4 p-5 sm:p-7">
           <div className="flex items-center gap-3">
             <ShieldAlert className="size-9 shrink-0 text-destructive" />
@@ -60,12 +61,12 @@ export function FraudWarningPopup() {
               O Reclame Aqui da Ice Car não condiz com nossa empresa: as reclamações são referentes a golpes do produto em outro CNPJ. Qualquer dúvida, acione o nosso suporte.
             </li>
             <li>
-              Realize suas compras somente pelo site oficial <strong>www.icecar.com.br</strong>.
+              Não temos nenhum vínculo com <strong>Gelaki</strong> nem com outros sites que copiam a Ice Car. O único canal oficial válido é <strong>www.icecar.com.br</strong>.
             </li>
           </ul>
-          <button type="button" onClick={close} className="mt-1 flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
+          <Button type="button" onClick={close} className="mt-1 flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
             Entendi, estou no site oficial
-          </button>
+          </Button>
           <p className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-store-on-dark/45">
             Equipe IcedCar Brasil
           </p>

@@ -230,10 +230,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
       {mode === 'customize' && (
         <div className="mb-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
-            🔥 Black November · {discount}% OFF + copo brinde
+            🔥 Black Friday · {discount}% OFF no Pix
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <p className="mt-1 text-sm text-neutral-500">3 passos rápidos · válido enquanto durarem os estoques</p>
+          <p className="mt-1 text-sm text-neutral-500">Somente no Pix até 28/11/2026. Depois, retorna ao valor padrão. Compras nesta semana ganham um copo personalizado.</p>
         </div>
       )}
         <>

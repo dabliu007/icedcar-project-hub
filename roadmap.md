@@ -1,3 +1,6 @@
+# Black Friday e FAQ (25/11/2026)
+- [x] Atualizar referência R$ 269,90 / oferta R$ 197,00 (27% OFF), FAQ, avisos de prazo 28/11, brinde da semana e canal oficial sem vínculo com Gelaki; celular/computador e 29 testes verificados. Sem alteração automática de preço após a data; publicação não solicitada.
+
 # Pix dividido Masterfy
 - [x] Dividir R$ 250,01–750 em dois ou três Pix Masterfy, preservar centavos e confirmar um único pedido somente após todos pagos; acima de R$ 750 usar outro gateway. Aviso explica o limite real da plataforma.
 - [x] 55 testes passaram; banco bloqueou aprovação parcial e aceitou apenas a soma completa, sem registros restantes. Celular/computador: dois/três Pix simulados, cópia, avanço automático, recarga sem nova cobrança e obrigado após todos pagos verificados, sem erros.

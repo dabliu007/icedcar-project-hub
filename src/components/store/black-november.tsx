@@ -26,10 +26,10 @@ export function BlackNovemberNotice({ className }: { className?: string }) {
   return (
     <div className={cn('rounded-xl border border-store-dark bg-store-dark p-3 text-store-on-dark', className)}>
       <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide">
-        <Flame className="size-4 shrink-0 text-cta" aria-hidden="true" /> Black November · {DISCOUNT_PERCENT}% OFF
+        <Flame className="size-4 shrink-0 text-cta" aria-hidden="true" /> Black Friday · {DISCOUNT_PERCENT}% OFF
       </p>
       <p className="mt-1 text-xs leading-relaxed">
-        Em novembro todas as compras saem com {DISCOUNT_PERCENT}% de desconto e <strong>todos ganham um copo personalizado</strong> com a marca do carro escolhido e o nome da placa.
+        Promoção válida <strong>somente no Pix até 28/11/2026</strong>. Depois, retorna ao valor padrão. <strong>Compras nesta semana ganham um copo personalizado de brinde.</strong>
       </p>
       <p className="mt-1 text-[11px] opacity-75">Válido somente enquanto durarem os estoques.</p>
     </div>

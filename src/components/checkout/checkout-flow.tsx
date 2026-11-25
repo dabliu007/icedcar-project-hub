@@ -277,7 +277,7 @@ export function CheckoutFlow() {
               : 'Seu pedido está quase pronto!'}
           </p>
           <p className="text-xs opacity-80">
-            {step === 1 && !identified ? 'Preço Black November garantido enquanto durar a reserva.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {step === 1 && !identified ? 'Black Friday até 28/11/2026 · Somente no Pix.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
