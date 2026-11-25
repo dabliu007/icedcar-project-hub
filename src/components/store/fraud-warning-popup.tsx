@@ -61,7 +61,13 @@ export function FraudWarningPopup() {
               O Reclame Aqui da Ice Car não condiz com nossa empresa: as reclamações são referentes a golpes do produto em outro CNPJ. Qualquer dúvida, acione o nosso suporte.
             </li>
             <li>
-              Não temos nenhum vínculo com <strong>Gelaki</strong> nem com outros sites que copiam a Ice Car. O único canal oficial válido é <strong>www.icecar.com.br</strong>.
+              Não temos nenhum vínculo com <strong>Gelaki</strong> nem com outros sites que copiam a Ice Car. Compras
+              feitas na Gelaki são <strong>golpes</strong>: não temos responsabilidade alguma por compras realizadas
+              fora do canal oficial, que é <strong>www.icecar.com.br</strong>.
+            </li>
+            <li>
+              Todas as compras realizadas até o dia <strong>23/11/26</strong> já foram despachadas e estão em trânsito
+              para entrega no endereço final.
             </li>
           </ul>
           <Button type="button" onClick={close} className="mt-1 flex h-12 items-center justify-center rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover">
