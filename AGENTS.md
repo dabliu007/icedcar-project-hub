@@ -49,3 +49,4 @@
 - Tracking: day script or admin-pinned tracking_stage (delivery-timeline.ts), matched by HMAC cpf_hash else exact name; /api/taxa rejects paid CPFs.
 - Admin owner identity is stored only as a SHA-256 hash (code and DB functions); admin access attempts log IP/browser/location to admin_access_log, never e-mail or name — keeps the owner's identity from leaking.
 - Split Pix need all parts paid; prevents partial approval.
+- Google Ads offline conversions: server uploads each paid product order to every account in GOOGLE_ADS_TARGETS (customer:action pairs) via src/lib/google-conversions*.ts, triggered on payment and retried by a 10-min cron; consent-gated and without user identifiers because the cookie notice promises no e-mail/phone.

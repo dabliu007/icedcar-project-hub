@@ -87,6 +87,6 @@ describe('campaign capture', () => {
     captureUtms()
     expect(getTracking()).toMatchObject({ utm_source: 'facebook', utm_campaign: 'new' })
     expect(getTracking().utm_term).toBeUndefined()
-    expect(getTracking().gclid).toBeUndefined()
+    expect(getTracking().gclid).toBe('old') // owner rule: a Google click is kept until a new click id arrives
   })
 })

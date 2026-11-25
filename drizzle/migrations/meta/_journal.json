@@ -302,6 +302,13 @@
       "when": 1795231850206,
       "tag": "0042_split_pix_optional_payment_time",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1795608390121,
+      "tag": "0043_google_offline_conversions",
+      "breakpoints": true
     }
   ]
 }

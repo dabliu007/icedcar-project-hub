@@ -192,3 +192,21 @@ export const updateReceiptStatus = createServerFn({ method: 'POST' }).middleware
     if (error) throw new Error('Não foi possível atualizar o comprovante.')
     return { ok: true }
   })
+
+export const getGoogleConversions = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  await assertAdmin(context)
+  const since = new Date(Date.now() - 90 * 86400000).toISOString()
+  const { data, error } = await context.supabase.from('store_orders').select('id,order_ref,customer_name,amount,paid_at,status,tracking,google_conversion_status,google_conversion_error,google_conversion_attempts,google_conversion_sent_at').eq('kind', 'produto').in('status', ['paid', 'cancelled']).gte('paid_at', since).order('paid_at', { ascending: false }).limit(1000)
+  if (error) throw new Error('Não foi possível carregar as conversões.')
+  return { rows: (data ?? []).map(r => ({ ...r, amount: Number(r.amount), tracking: r.tracking as Record<string, string> })) }
+})
+
+export const resendGoogleConversion = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string }) => { if (!/^[0-9a-f-]{36}$/i.test(input?.id ?? '')) throw new Error('Pedido inválido'); return input })
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    await supabaseAdmin.from('store_orders').update({ google_conversion_attempts: 0, google_conversion_next_at: null } as never).eq('id', data.id).neq('google_conversion_status', 'sent')
+    const { sendGoogleConversion } = await import('./google-conversions.server')
+    return { status: await sendGoogleConversion(data.id, true) }
+  })

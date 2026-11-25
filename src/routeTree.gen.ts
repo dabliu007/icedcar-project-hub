@@ -40,6 +40,7 @@ import { Route as AuthenticatedAdminCarrinhosRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
 import { Route as AuthenticatedAdminComprovantesRouteImport } from './routes/_authenticated/admin.comprovantes'
 import { Route as AuthenticatedAdminGatewaysRouteImport } from './routes/_authenticated/admin.gateways'
+import { Route as AuthenticatedAdminGoogleConversoesRouteImport } from './routes/_authenticated/admin.google-conversoes'
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as AuthenticatedAdminRastreioRouteImport } from './routes/_authenticated/admin.rastreio'
@@ -58,6 +59,7 @@ import { Route as ApiWebhooksMangofyRouteImport } from './routes/api/webhooks.ma
 import { Route as ApiWebhooksSyncpayRouteImport } from './routes/api/webhooks.syncpay'
 import { Route as ApiWebhooksUmbrellaRouteImport } from './routes/api/webhooks.umbrella'
 import { Route as ApiWebhooksUnipayRouteImport } from './routes/api/webhooks.unipay'
+import { Route as ApiPublicCronGoogleConversionsRouteImport } from './routes/api/public/cron/google-conversions'
 import { Route as ApiPublicWebhooksMasterfyRouteImport } from './routes/api/public/webhooks/masterfy'
 import { Route as ApiPublicWebhooksVenuspayRouteImport } from './routes/api/public/webhooks.venuspay'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -222,6 +224,12 @@ const AuthenticatedAdminGatewaysRoute =
     path: '/gateways',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminGoogleConversoesRoute =
+  AuthenticatedAdminGoogleConversoesRouteImport.update({
+    id: '/google-conversoes',
+    path: '/google-conversoes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminPedidosRoute =
   AuthenticatedAdminPedidosRouteImport.update({
     id: '/pedidos',
@@ -319,6 +327,12 @@ const ApiWebhooksUnipayRoute = ApiWebhooksUnipayRouteImport.update({
   path: '/api/webhooks/unipay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronGoogleConversionsRoute =
+  ApiPublicCronGoogleConversionsRouteImport.update({
+    id: '/api/public/cron/google-conversions',
+    path: '/api/public/cron/google-conversions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicWebhooksMasterfyRoute =
   ApiPublicWebhooksMasterfyRouteImport.update({
     id: '/api/public/webhooks/masterfy',
@@ -374,6 +388,7 @@ export interface FileRoutesByFullPath {
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
+  '/admin/google-conversoes': typeof AuthenticatedAdminGoogleConversoesRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
@@ -393,6 +408,7 @@ export interface FileRoutesByFullPath {
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/google-conversions': typeof ApiPublicCronGoogleConversionsRoute
   '/api/public/webhooks/masterfy': typeof ApiPublicWebhooksMasterfyRoute
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -427,6 +443,7 @@ export interface FileRoutesByTo {
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
+  '/admin/google-conversoes': typeof AuthenticatedAdminGoogleConversoesRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
@@ -446,6 +463,7 @@ export interface FileRoutesByTo {
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/google-conversions': typeof ApiPublicCronGoogleConversionsRoute
   '/api/public/webhooks/masterfy': typeof ApiPublicWebhooksMasterfyRoute
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -483,6 +501,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/_authenticated/admin/comprovantes': typeof AuthenticatedAdminComprovantesRoute
   '/_authenticated/admin/gateways': typeof AuthenticatedAdminGatewaysRoute
+  '/_authenticated/admin/google-conversoes': typeof AuthenticatedAdminGoogleConversoesRoute
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/_authenticated/admin/rastreio': typeof AuthenticatedAdminRastreioRoute
@@ -502,6 +521,7 @@ export interface FileRoutesById {
   '/api/webhooks/umbrella': typeof ApiWebhooksUmbrellaRoute
   '/api/webhooks/unipay': typeof ApiWebhooksUnipayRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/cron/google-conversions': typeof ApiPublicCronGoogleConversionsRoute
   '/api/public/webhooks/masterfy': typeof ApiPublicWebhooksMasterfyRoute
   '/api/public/webhooks/venuspay': typeof ApiPublicWebhooksVenuspayRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -539,6 +559,7 @@ export interface FileRouteTypes {
     | '/admin/clientes'
     | '/admin/comprovantes'
     | '/admin/gateways'
+    | '/admin/google-conversoes'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/rastreio'
@@ -558,6 +579,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/admin/'
+    | '/api/public/cron/google-conversions'
     | '/api/public/webhooks/masterfy'
     | '/api/public/webhooks/venuspay'
     | '/lovable/email/transactional/preview'
@@ -592,6 +614,7 @@ export interface FileRouteTypes {
     | '/admin/clientes'
     | '/admin/comprovantes'
     | '/admin/gateways'
+    | '/admin/google-conversoes'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/rastreio'
@@ -611,6 +634,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/admin'
+    | '/api/public/cron/google-conversions'
     | '/api/public/webhooks/masterfy'
     | '/api/public/webhooks/venuspay'
     | '/lovable/email/transactional/preview'
@@ -647,6 +671,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/clientes'
     | '/_authenticated/admin/comprovantes'
     | '/_authenticated/admin/gateways'
+    | '/_authenticated/admin/google-conversoes'
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/produtos'
     | '/_authenticated/admin/rastreio'
@@ -666,6 +691,7 @@ export interface FileRouteTypes {
     | '/api/webhooks/umbrella'
     | '/api/webhooks/unipay'
     | '/_authenticated/admin/'
+    | '/api/public/cron/google-conversions'
     | '/api/public/webhooks/masterfy'
     | '/api/public/webhooks/venuspay'
     | '/lovable/email/transactional/preview'
@@ -710,6 +736,7 @@ export interface RootRouteChildren {
   ApiWebhooksSyncpayRoute: typeof ApiWebhooksSyncpayRoute
   ApiWebhooksUmbrellaRoute: typeof ApiWebhooksUmbrellaRoute
   ApiWebhooksUnipayRoute: typeof ApiWebhooksUnipayRoute
+  ApiPublicCronGoogleConversionsRoute: typeof ApiPublicCronGoogleConversionsRoute
   ApiPublicWebhooksMasterfyRoute: typeof ApiPublicWebhooksMasterfyRoute
   ApiPublicWebhooksVenuspayRoute: typeof ApiPublicWebhooksVenuspayRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -935,6 +962,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminGatewaysRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/google-conversoes': {
+      id: '/_authenticated/admin/google-conversoes'
+      path: '/google-conversoes'
+      fullPath: '/admin/google-conversoes'
+      preLoaderRoute: typeof AuthenticatedAdminGoogleConversoesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/pedidos': {
       id: '/_authenticated/admin/pedidos'
       path: '/pedidos'
@@ -1061,6 +1095,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhooksUnipayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/google-conversions': {
+      id: '/api/public/cron/google-conversions'
+      path: '/api/public/cron/google-conversions'
+      fullPath: '/api/public/cron/google-conversions'
+      preLoaderRoute: typeof ApiPublicCronGoogleConversionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/webhooks/masterfy': {
       id: '/api/public/webhooks/masterfy'
       path: '/api/public/webhooks/masterfy'
@@ -1097,6 +1138,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
   AuthenticatedAdminComprovantesRoute: typeof AuthenticatedAdminComprovantesRoute
   AuthenticatedAdminGatewaysRoute: typeof AuthenticatedAdminGatewaysRoute
+  AuthenticatedAdminGoogleConversoesRoute: typeof AuthenticatedAdminGoogleConversoesRoute
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
   AuthenticatedAdminProdutosRoute: typeof AuthenticatedAdminProdutosRoute
   AuthenticatedAdminRastreioRoute: typeof AuthenticatedAdminRastreioRoute
@@ -1110,6 +1152,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
   AuthenticatedAdminComprovantesRoute: AuthenticatedAdminComprovantesRoute,
   AuthenticatedAdminGatewaysRoute: AuthenticatedAdminGatewaysRoute,
+  AuthenticatedAdminGoogleConversoesRoute:
+    AuthenticatedAdminGoogleConversoesRoute,
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
   AuthenticatedAdminProdutosRoute: AuthenticatedAdminProdutosRoute,
   AuthenticatedAdminRastreioRoute: AuthenticatedAdminRastreioRoute,
@@ -1182,6 +1226,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWebhooksSyncpayRoute: ApiWebhooksSyncpayRoute,
   ApiWebhooksUmbrellaRoute: ApiWebhooksUmbrellaRoute,
   ApiWebhooksUnipayRoute: ApiWebhooksUnipayRoute,
+  ApiPublicCronGoogleConversionsRoute: ApiPublicCronGoogleConversionsRoute,
   ApiPublicWebhooksMasterfyRoute: ApiPublicWebhooksMasterfyRoute,
   ApiPublicWebhooksVenuspayRoute: ApiPublicWebhooksVenuspayRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,

@@ -18,6 +18,7 @@ export async function updateStorePayment(id: string, status: string, paid: boole
     // Replayed verified notifications retry a failed send; the stable API key deduplicates successful sends.
     if (result.data && !result.error && result.data.kind !== 'taxa') {
       await notifyOrder('order-confirmed', result.data)
+      try { const { sendGoogleConversion } = await import('./google-conversions.server'); await sendGoogleConversion(result.data.id) } catch { console.error('[google-conversions] immediate send failed') }
       try { const { markRecoveryPaid } = await import('./brevo.server'); await markRecoveryPaid(result.data.email) } catch { console.error('[Brevo] payment sync failed') }
     }
   }

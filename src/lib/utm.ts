@@ -1,9 +1,9 @@
-// Captures UTMs / ad click IDs on every page and keeps them for 30 days,
+// Captures UTMs / ad click IDs on every page and keeps them for 90 days (localStorage + first-party cookie),
 // so the visitor's origin survives navigation, reloads and coming back later.
 import { googleAdsAllowed } from './google-ad-consent'
 import { priceOriginForVisit } from './pricing'
 const KEY = 'icedcar-utm'
-const TTL = 30 * 24 * 60 * 60 * 1000
+const TTL = 90 * 24 * 60 * 60 * 1000
 let memory: { at: number; data: Tracking } | null = null
 let capturedUrl = ''
 const googleKeys = ['gclid', 'gbraid', 'wbraid'] as const
@@ -17,7 +17,7 @@ export function updateTrackingPermission() {
   const saved = read()
   if (saved) {
     memory = { ...saved, data: permittedTracking(saved.data) }
-    try { localStorage.setItem(KEY, JSON.stringify(memory)) } catch { /* in-memory fallback */ }
+    persist()
   }
   capturedUrl = ''
   captureUtms()
@@ -28,7 +28,7 @@ export const UTM_KEYS = [
   'src', 'sck', 'fbclid', 'gclid', 'gbraid', 'wbraid', 'ttclid', 'msclkid',
 ] as const
 
-export type Tracking = Partial<Record<(typeof UTM_KEYS)[number] | 'landing_page' | 'referrer' | 'origem' | 'price_origin', string>>
+export type Tracking = Partial<Record<(typeof UTM_KEYS)[number] | 'landing_page' | 'referrer' | 'origem' | 'price_origin' | 'click_at', string>>
 
 function detectOrigin(t: Tracking): string {
   const s = `${t.utm_source ?? ''} ${t.utm_medium ?? ''} ${t.referrer ?? ''}`.toLowerCase()
@@ -41,9 +41,22 @@ function detectOrigin(t: Tracking): string {
   return 'direto'
 }
 
+function writeCookie(value: string) {
+  try { document.cookie = `${KEY}=${encodeURIComponent(value)}; Max-Age=${TTL / 1000}; Path=/; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}` } catch { /* ignore */ }
+}
+function readCookie() {
+  try { const m = document.cookie.match(new RegExp(`(?:^|; )${KEY}=([^;]*)`)); return m ? decodeURIComponent(m[1]) : null } catch { return null }
+}
+function persist() {
+  const value = JSON.stringify(memory)
+  try { localStorage.setItem(KEY, value) } catch { /* cookie fallback */ }
+  writeCookie(value)
+}
 function read(): { at: number; data: Tracking } | null {
   try {
-    const raw = localStorage.getItem(KEY)
+    let raw: string | null = null
+    try { raw = localStorage.getItem(KEY) } catch { /* blocked */ }
+    raw = raw ?? readCookie()
     if (raw) {
       const parsed = JSON.parse(raw)
       if (typeof parsed.at === 'number' && parsed.data && typeof parsed.data === 'object' && Date.now() - parsed.at <= TTL && (!memory || parsed.at > memory.at)) {
@@ -74,16 +87,22 @@ export function captureUtms() {
     // Explicit campaigns replace older campaigns; click IDs alone must not erase UTMs.
     if (Object.keys(priceSignals).length > 0) {
       const hasCampaign = Object.keys(fresh).some((key) => key.startsWith('utm_'))
-      const data: Tracking = { ...(!hasCampaign ? saved?.data : {}), ...fresh, landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
+      const keptClicks: Tracking = {}
+      // A new campaign never erases a previous Google click unless a new click id arrives.
+      const freshClick = googleKeys.some((k) => fresh[k])
+      if (!freshClick && saved) for (const k of [...googleKeys, 'click_at'] as const) if (saved.data[k]) keptClicks[k] = saved.data[k]
+      const data: Tracking = { ...(!hasCampaign ? saved?.data : {}), ...keptClicks, ...(freshClick ? { gclid: undefined, gbraid: undefined, wbraid: undefined } : {}), ...fresh, landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
+      if (freshClick) data.click_at = new Date().toISOString()
+      for (const k of Object.keys(data) as (keyof Tracking)[]) if (!data[k]) delete data[k]
       data.origem = detectOrigin(data)
       data.price_origin = priceOriginForVisit(priceSignals)
       memory = { at: Date.now(), data }
-      localStorage.setItem(KEY, JSON.stringify(memory))
+      persist()
     } else if (!saved) {
       const data: Tracking = { landing_page: window.location.pathname, referrer: ref.slice(0, 300) }
       data.origem = detectOrigin(data)
       memory = { at: Date.now(), data }
-      localStorage.setItem(KEY, JSON.stringify(memory))
+      persist()
     }
   } catch {
     /* Attribution remains in memory when storage is blocked. */

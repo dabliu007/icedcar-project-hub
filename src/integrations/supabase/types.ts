@@ -206,11 +206,18 @@ export type Database = {
           ad_conversion_permission: Json | null
           address: Json
           amount: number
+          click_captured_at: string | null
           cpf_hash: string | null
           created_at: string
           customer_cpf: string | null
           customer_name: string
           email: string
+          google_conversion_attempts: number
+          google_conversion_error: string | null
+          google_conversion_next_at: string | null
+          google_conversion_results: Json
+          google_conversion_sent_at: string | null
+          google_conversion_status: string
           id: string
           items: Json
           kind: string
@@ -238,11 +245,18 @@ export type Database = {
           ad_conversion_permission?: Json | null
           address?: Json
           amount: number
+          click_captured_at?: string | null
           cpf_hash?: string | null
           created_at?: string
           customer_cpf?: string | null
           customer_name: string
           email: string
+          google_conversion_attempts?: number
+          google_conversion_error?: string | null
+          google_conversion_next_at?: string | null
+          google_conversion_results?: Json
+          google_conversion_sent_at?: string | null
+          google_conversion_status?: string
           id?: string
           items?: Json
           kind?: string
@@ -270,11 +284,18 @@ export type Database = {
           ad_conversion_permission?: Json | null
           address?: Json
           amount?: number
+          click_captured_at?: string | null
           cpf_hash?: string | null
           created_at?: string
           customer_cpf?: string | null
           customer_name?: string
           email?: string
+          google_conversion_attempts?: number
+          google_conversion_error?: string | null
+          google_conversion_next_at?: string | null
+          google_conversion_results?: Json
+          google_conversion_sent_at?: string | null
+          google_conversion_status?: string
           id?: string
           items?: Json
           kind?: string
