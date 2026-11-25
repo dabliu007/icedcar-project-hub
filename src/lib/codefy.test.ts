@@ -13,7 +13,7 @@ it('sends validated tracking as top-level fields without allowing payment overri
   const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ transaction: { id: 'test' } }) })
   vi.stubGlobal('fetch', fetchMock)
   await createCodefyPix({
-    amount: 97, description: 'Test', originUrl: 'https://icecar.com.br', externalId: 'test', callbackUrl: 'https://icecar.com.br/api/webhooks/codefy',
+    amount: 97, description: 'Test', originUrl: 'https://icedcar.shop', externalId: 'test', callbackUrl: 'https://icedcar.shop/api/webhooks/codefy',
     customer: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', address: { street: 'Teste', number: '1', complement: '', neighborhood: 'Centro', city: 'São Paulo', state: 'SP', zip: '01310100' } },
     trackingParameters: { utm_source: ' google ', utm_medium: 'cpc', utm_campaign: 'teste', utm_term: 'cooler', utm_content: 'anuncio', src: 'google', gclid: 'click-test', amount: '1', customer: 'invalid' },
   })

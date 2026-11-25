@@ -13,10 +13,10 @@ it('sends the server event to Facebook pixel 4833457390311467 with its browser e
   vi.stubGlobal('fetch', fetchMock)
   const { Route } = await import('./meta-capi')
   const config = Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }
-  const response = await config.server.handlers.POST({ request: new Request('https://www.icecar.com.br/api/meta-capi', {
+  const response = await config.server.handlers.POST({ request: new Request('https://icedcar.shop/api/meta-capi', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'cf-ipcountry': 'BR', 'cf-connecting-ip': '192.0.2.1', 'user-agent': 'CAPI regression test' },
-    body: JSON.stringify({ event_name: 'InitiateCheckout', event_id: 'checkout-example', event_source_url: 'https://www.icecar.com.br/checkout', custom_data: { value: 197, currency: 'BRL' } }),
+    body: JSON.stringify({ event_name: 'InitiateCheckout', event_id: 'checkout-example', event_source_url: 'https://icedcar.shop/checkout', custom_data: { value: 197, currency: 'BRL' } }),
   }) })
   expect(await response.json()).toEqual({ events_received: 1 })
   const [url, options] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]

@@ -17,5 +17,5 @@ it('mensagem usa o nome e o código do pedido sem afirmar que já foi enviado', 
   expect(message).toContain('Maria Souza, agradecemos a sua compra.')
   expect(message).toContain('Seu código de rastreio já está disponível: BR3719314001A')
   expect(message).toContain('O envio está previsto para o próximo dia útil até o fim do dia.')
-  expect(message).toContain('https://www.icecar.com.br/rastreio')
+  expect(message).toContain('https://icedcar.shop/rastreio')
 })

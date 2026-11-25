@@ -15,7 +15,7 @@ import { productContentQuery } from '@/lib/product-content.functions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { productLabel } from '@/lib/product-content'
 
-const SITE = 'https://www.icecar.com.br'
+const SITE = 'https://icedcar.shop'
 const image = `${SITE}/media/icedcar-product-share.webp`
 
 export const Route = createFileRoute('/cooler-personalizado/$modelo')({

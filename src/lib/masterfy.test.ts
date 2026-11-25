@@ -22,7 +22,7 @@ beforeEach(() => {
   mocks.rpc.mockResolvedValue({ data: 'mfy_parent', error: null })
 })
 afterEach(() => { vi.resetAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs() })
-const webhook = (body: unknown = payment, event = 'payment.paid') => handleMasterfyWebhook(new Request('https://www.icecar.com.br/api/public/webhooks/masterfy', { method: 'POST', headers: { 'X-Webhook-Event': event }, body: JSON.stringify(body) }))
+const webhook = (body: unknown = payment, event = 'payment.paid') => handleMasterfyWebhook(new Request('https://icedcar.shop/api/public/webhooks/masterfy', { method: 'POST', headers: { 'X-Webhook-Event': event }, body: JSON.stringify(body) }))
 it('sends integer cents and includes shipping once for physical products', () => {
   const body = buildMasterfyPayment(input)
   expect(body.amount).toBe(32790); expect(body.items[0]?.price).toBe(29990); expect(body.delivery.fee).toBe(2800)
@@ -32,7 +32,7 @@ it('sends integer cents and includes shipping once for physical products', () =>
 it('uses documented attribution fields without letting campaign fields overwrite payment data', () => {
   const body = buildMasterfyPayment(input)
   expect(body.utms).toEqual({ utmSource: 'google', utmCampaign: 'teste' })
-  expect(body.notificationUrl).toBe('https://www.icecar.com.br/api/public/webhooks/masterfy')
+  expect(body.notificationUrl).toBe('https://icedcar.shop/api/public/webhooks/masterfy')
   expect(body.payer.phone).toBe('+5511999999999')
 })
 it('creates through the secure connection and snapshots its connection key', async () => {

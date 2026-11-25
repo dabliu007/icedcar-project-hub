@@ -22,7 +22,7 @@ export const Route = createFileRoute('/categorias')({
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
-    links: [{ rel: 'canonical', href: 'https://www.icecar.com.br/categorias' }],
+    links: [{ rel: 'canonical', href: 'https://icedcar.shop/categorias' }],
   }),
   component: CategoriesPage,
 })

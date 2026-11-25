@@ -17,7 +17,7 @@ describe('Merchant product data', () => {
   })
   it('uses the store domain and stable token-free photo links', () => {
     const feed = buildMerchantFeed(contents)
-    expect(feed).toContain('https://www.icecar.com.br/api/public/product-image/hilux/1234-abcd.webp')
+    expect(feed).toContain('https://icedcar.shop/api/public/product-image/hilux/1234-abcd.webp')
     expect(feed).not.toContain('token=')
     expect(feed).not.toContain('supabase')
   })

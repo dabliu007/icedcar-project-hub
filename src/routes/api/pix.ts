@@ -196,7 +196,7 @@ async function POST(request: Request) {
       const { createBeehivePix, extractBeehivePixCode } = await import('@/lib/beehive')
       const bhItems = items.map((i) => ({ title: i.title, unitPriceCents: unitCents(i.price), quantity: i.quantity }))
       const totalCents = itemsCents + shippingFeeCents
-      const tx = await createBeehivePix({ amountCents: totalCents, customer: { name, email, phone, cpf }, items: bhItems, shippingFeeCents, postbackUrl: `${origin}/api/webhooks/beehive`, ip, orderRef, shopUrl: 'https://www.icecar.com.br' }, credentials)
+      const tx = await createBeehivePix({ amountCents: totalCents, customer: { name, email, phone, cpf }, items: bhItems, shippingFeeCents, postbackUrl: `${origin}/api/webhooks/beehive`, ip, orderRef, shopUrl: 'https://icedcar.shop' }, credentials)
       const pixCode = extractBeehivePixCode(tx)
       if (pixCode) {
         const expiresAt = tx.pix?.expirationDate ?? tx.pix?.expiresAt ?? null

@@ -2,7 +2,7 @@ import { CAR_PAGES } from './car-pages'
 import { PRICE } from './pricing'
 import { defaultProductTitle, type ProductContent } from './product-content'
 
-export const MERCHANT_SITE = 'https://www.icecar.com.br'
+export const MERCHANT_SITE = 'https://icedcar.shop'
 
 export function merchantImagePath(slug: string, path: string) {
   if (!CAR_PAGES.some(car => car.slug === slug) || !new RegExp(`^${slug}/[a-f0-9-]+\\.webp$`).test(path)) throw new Error('Foto inválida.')

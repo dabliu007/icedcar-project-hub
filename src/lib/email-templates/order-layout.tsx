@@ -16,7 +16,7 @@ export function OrderLayout({ name, orderRef, amount, items, title, preview, chi
     {children}
     <Section style={styles.summary}>{items?.map((item, i) => <Text key={i} style={styles.item}>{item.quantity} × {item.title}</Text>)}{typeof amount === 'number' && <Text style={styles.total}>Total do pedido: {amount.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</Text>}</Section>
     {action && <Button href={action.href} style={styles.button}>{action.label}</Button>}
-    <Hr style={styles.line} /><Text style={styles.footer}>IcedCar · Cooler personalizado<br />www.icecar.com.br</Text>
+    <Hr style={styles.line} /><Text style={styles.footer}>IcedCar · Cooler personalizado<br />icedcar.shop</Text>
   </Container></Body></Html>
 }
 export const paragraph = { fontSize: '15px', lineHeight: '24px', color: '#202528' }

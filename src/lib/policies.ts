@@ -135,14 +135,14 @@ export const policies: Policy[] = [
         heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
         paragraphs: [
           'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
-          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'Se você não comprou através do icedcar.shop, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
           'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
         ],
       },
       {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
-          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://www.icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icedcar.shop. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
           'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Devolução), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
         ],
       },
@@ -205,7 +205,7 @@ export const policies: Policy[] = [
         heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
         paragraphs: [
           'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
-          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'Se você não comprou através do icedcar.shop, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
           'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
         ],
       },
@@ -271,14 +271,14 @@ export const policies: Policy[] = [
         heading: 'Atenção: pedidos realizados antes do dia 12/10/2026 são oriundos de golpes',
         paragraphs: [
           'Nosso estoque retornou no dia 12/10/2026 e somente então foram abertas as vendas através dos canais oficiais.',
-          'Se você não comprou através do www.icecar.com.br, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
+          'Se você não comprou através do icedcar.shop, infelizmente caiu em uma fraude e não nos responsabilizamos por compras feitas em canais não oficiais.',
           'As medidas cabíveis já foram tomadas e estão sendo acompanhadas pela Polícia Civil.',
         ],
       },
       {
         heading: 'Atenção: golpistas estão copiando a IcedCar',
         paragraphs: [
-          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://www.icecar.com.br. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
+          'Estamos sendo vítimas de golpistas que copiam a marca, as fotos e os anúncios da IcedCar para aplicar golpes em consumidores. A compra segura do seu cooler personalizado acontece somente aqui, no site oficial https://icedcar.shop. Desconfie de outras lojas, anúncios e perfis que usem nosso nome, nossas fotos ou nossos vídeos — em especial os que pedem pagamento por Pix ou transferência para conta de terceiros.',
           'Se você já comprou em um desses sites falsos e não recebeu o seu pedido, aja o quanto antes: entre em contato direto com a Instituição de Pagamento por onde fez o pagamento e solicite o MED (Mecanismo Especial de Devolução), mecanismo oficial para contestar transferências via Pix em casos de golpe. Quanto mais rápido abrir o pedido, maiores as chances de recuperar o valor. Também recomendamos registrar um boletim de ocorrência. Em caso de dúvida, fale com o nosso atendimento oficial pelo e-mail ' + STORE_INFO.email + '.',
         ],
       },

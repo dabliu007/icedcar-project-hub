@@ -63,7 +63,7 @@ export function FraudWarningPopup() {
             <li>
               Não temos nenhum vínculo com <strong>Gelaki</strong> nem com outros sites que copiam a Ice Car. Compras
               feitas na Gelaki são <strong>golpes</strong>: não temos responsabilidade alguma por compras realizadas
-              fora do canal oficial, que é <strong>www.icecar.com.br</strong>.
+              fora do canal oficial, que é <strong>icedcar.shop</strong>.
             </li>
             <li>
               Todas as compras realizadas até o dia <strong>23/11/26</strong> já foram despachadas e estão em trânsito

@@ -4,7 +4,7 @@ import { ProductPurchase } from '@/components/store/product-purchase'
 import { SiteFooter } from '@/components/store/site-footer'
 import { CartDrawer } from '@/components/store/cart-drawer'
 
-const SITE = 'https://www.icecar.com.br'
+const SITE = 'https://icedcar.shop'
 const title = 'Personalize seu Cooler com seu Carro | IcedCar'
 const description = 'Escolha seu carro, a parte, e a cor e monte seu cooler IcedCar personalizado. A placa com seu nome é brinde.'
 

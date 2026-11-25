@@ -20,10 +20,10 @@ const faqs = [
   { q: 'Qual é o valor da promoção e como posso pagar?', a: 'De R$ 269,90 por R$ 197,00. Esse valor promocional da Black Friday é válido somente para pagamento no Pix. O pedido é aprovado após a confirmação do pagamento.' },
   { q: 'Até quando vale a Black Friday?', a: 'A promoção de Black Friday se encerra no dia 28/11/2026. Depois, o produto retorna ao valor padrão de R$ 269,90.' },
   { q: 'Vou ganhar um copo personalizado?', a: 'Sim! As compras feitas nesta semana ganham um copo personalizado de brinde.' },
-  { q: 'A Ice Car tem vínculo com a Gelaki ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é www.icecar.com.br.' },
+  { q: 'A Ice Car tem vínculo com a Gelaki ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.shop.' },
   {
     q: 'A compra é segura?',
-    a: 'Os pagamentos são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago. Compre somente pelo nosso site oficial: www.icecar.com.br.',
+    a: 'Os pagamentos são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago. Compre somente pelo nosso site oficial: icedcar.shop.',
   },
   {
     q: 'Posso trocar ou devolver?',

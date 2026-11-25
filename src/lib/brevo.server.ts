@@ -27,7 +27,7 @@ export async function syncRecoveryProfile(profile: Profile) {
   if (profile.synced_fingerprint === fingerprint) return { synced: true }
   try {
     const attributes = { NOME: profile.customer_name.split(' ')[0], ICEDCAR_STATE: profile.state,
-      ICEDCAR_CONSENT: profile.consent, ICEDCAR_LINK: `https://www.icecar.com.br/recuperar?token=${profile.token}` }
+      ICEDCAR_CONSENT: profile.consent, ICEDCAR_LINK: `https://icedcar.shop/recuperar?token=${profile.token}` }
     await brevoRequest('/contacts', 'POST', { email: profile.email, attributes, listIds: [LIST_ID], updateEnabled: true })
     // updateEnabled preserves provider blocklists: never send emailBlacklisted:false.
     const pix = profile.pix as { orderRef?: string; amount?: number; expiresAt?: string } | null
