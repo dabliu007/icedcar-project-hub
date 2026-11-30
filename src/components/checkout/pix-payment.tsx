@@ -161,7 +161,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
       {split && (
         <div className="flex flex-col gap-3">
           <p className="text-sm leading-relaxed text-foreground">
-            A plataforma limita cada cobrança Pix a R$ 250,00. Por isso, seu pagamento foi dividido em {parts.length} partes, sem alterar o total. Seu pedido será confirmado após o pagamento de todas as partes.
+            A plataforma limita cada cobrança Pix a R$ 200,00. Por isso, seu pagamento foi dividido em {parts.length} partes, sem alterar o total. Seu pedido será confirmado após o pagamento de todas as partes.
           </p>
           <div className="grid grid-cols-3 gap-2" aria-label="Partes do pagamento">
             {parts.map((part, index) => (

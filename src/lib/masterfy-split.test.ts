@@ -15,7 +15,7 @@ beforeEach(() => {
 afterEach(() => vi.resetAllMocks())
 it('allocates the original product and freight exactly once across R$ 399 of Pix, largest part first', () => {
   const parts = buildMasterfySplitInputs(input)
-  expect(parts.map(p => p.amountCents)).toEqual([25000, 14900])
+  expect(parts.map(p => p.amountCents)).toEqual([20000, 19900])
   expect(parts.reduce((n, p) => n + p.shippingFeeCents, 0)).toBe(2800)
   expect(parts.reduce((n, p) => n + p.items.reduce((s, item) => s + item.quantity * item.unitPriceCents, 0), 0)).toBe(37100)
   for (const part of parts) expect(part.items.reduce((n, p) => n + p.unitPriceCents * p.quantity, 0) + part.shippingFeeCents).toBe(part.amountCents)
@@ -27,11 +27,11 @@ it('saves one parent order and exposes both codes only after both charges are st
   expect(persist).toHaveBeenCalledOnce()
   expect(persist).toHaveBeenCalledWith('mfy_ICTEST-P1', 'PENDING', '', 2)
   expect(charge.amount).toBe(399)
-  expect(charge.parts.map(p => p.amount)).toEqual([250, 149])
+  expect(charge.parts.map(p => p.amount)).toEqual([200, 199])
   expect(mocks.insert).toHaveBeenCalledTimes(2)
 })
 it('prevents full-value fallback when a second charge fails after the first was created', async () => {
-  mocks.create.mockResolvedValueOnce({ id: 'first', amount: 25000, data: { copypaste: 'test-only' } }).mockRejectedValueOnce(new Error('provider unavailable'))
+  mocks.create.mockResolvedValueOnce({ id: 'first', amount: 20000, data: { copypaste: 'test-only' } }).mockRejectedValueOnce(new Error('provider unavailable'))
   await expect(createMasterfySplitPix(input, vi.fn())).rejects.toBeInstanceOf(MasterfyPartialCreationError)
   expect(mocks.create).toHaveBeenCalledTimes(2)
 })

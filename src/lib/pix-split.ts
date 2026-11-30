@@ -1,7 +1,7 @@
-export const MASTERFY_PIX_LIMIT_CENTS = 25000
+export const MASTERFY_PIX_LIMIT_CENTS = 20000
 export const MASTERFY_MAX_PIX_PARTS = 3
 
-/** Largest part first: R$ 250 up front, then the remainder in descending parts. No surcharge, rounding loss, or part above the provider limit. */
+/** Largest part first: R$ 200 up front, then the remainder in descending parts. No surcharge, rounding loss, or part above the provider limit. */
 export function masterfySplitAmounts(totalCents: number): number[] | null {
   if (!Number.isSafeInteger(totalCents) || totalCents <= 0) throw new Error('Total Pix inválido')
   const count = Math.ceil(totalCents / MASTERFY_PIX_LIMIT_CENTS)
