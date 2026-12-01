@@ -42,13 +42,13 @@ export function Faq() {
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Tire suas dúvidas</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">Perguntas frequentes</h2>
+          <h2 className="mt-3 text-balance text-2xl font-bold text-ink md:text-3xl">Perguntas frequentes</h2>
         </div>
 
-        <div className="mt-6 divide-y divide-neutral-100 overflow-hidden rounded-2xl bg-white px-4 shadow-sm ring-1 ring-black/5">
+        <div className="mt-8 divide-y divide-neutral-100 overflow-hidden rounded-2xl bg-white px-4 shadow-sm ring-1 ring-black/5">
           {items.map((item) => (
             <details key={item.q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left [&::-webkit-details-marker]:hidden">
                 <span className="text-sm font-semibold text-ink">{item.q}</span>
                 <span
                   aria-hidden="true"
@@ -57,7 +57,7 @@ export function Faq() {
                   <Plus className="size-3.5" />
                 </span>
               </summary>
-              <p className="pb-4 text-sm leading-relaxed text-neutral-600">{item.a}</p>
+              <p className="pb-5 text-sm leading-relaxed text-neutral-600">{item.a}</p>
             </details>
           ))}
         </div>

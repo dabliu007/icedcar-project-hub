@@ -14,9 +14,9 @@ export function Comparison() {
     <section className="px-5 py-12">
       <div className="mx-auto flex max-w-xl flex-col items-center text-center">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Sem comparação</p>
-        <h2 className="mt-2 text-balance text-2xl font-bold text-ink md:text-3xl">IcedCar vs. cooler comum</h2>
+        <h2 className="mt-3 text-balance text-2xl font-bold text-ink md:text-3xl">IcedCar vs. cooler comum</h2>
 
-        <div className="mt-6 w-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
+        <div className="mt-8 w-full overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5">
           <div className="grid grid-cols-[1.8fr_1fr_1fr] items-center border-b border-neutral-200">
             <span />
             <div className="flex h-12 items-center justify-center bg-ink">
@@ -41,7 +41,7 @@ export function Comparison() {
           ))}
         </div>
 
-        <div className="mt-4 flex w-full items-center gap-4 rounded-2xl bg-success/5 p-4 text-left ring-1 ring-success/20">
+        <div className="mt-5 flex w-full items-center gap-4 rounded-2xl bg-success/5 p-5 text-left ring-1 ring-success/20">
           <span className="flex size-14 shrink-0 flex-col items-center justify-center rounded-full bg-success text-white">
             <span className="text-xl font-bold leading-none">7</span>
             <span className="text-[9px] font-bold uppercase">dias</span>
@@ -73,7 +73,7 @@ export function FinalCta() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink to-transparent" />
         </div>
-        <div className="flex flex-col items-center gap-5 px-6 pb-8 text-center md:flex-row md:gap-10 md:p-10 md:text-left">
+        <div className="flex flex-col items-center gap-6 px-6 pb-10 text-center md:flex-row md:gap-12 md:p-12 md:text-left">
           <div className="relative hidden aspect-square w-72 shrink-0 overflow-hidden rounded-3xl md:block">
             <Image
               src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
@@ -83,7 +83,7 @@ export function FinalCta() {
               className="object-cover"
             />
           </div>
-          <div className="flex flex-col items-center gap-4 md:items-start">
+          <div className="flex flex-col items-center gap-5 md:items-start">
             <span className="flex items-center gap-1.5 rounded-full bg-christmas-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-christmas-gold">
               <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Oferta por tempo limitado
             </span>
@@ -93,7 +93,7 @@ export function FinalCta() {
             <p className="text-sm leading-relaxed text-white/70">Somente no Pix até <strong className="text-christmas-gold">18/12/2026</strong> · Enquanto durarem os estoques.</p>
             <a
               href="#comprar"
-              className="mt-2 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-primary-foreground shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
+              className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-primary-foreground shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
             >
               Aproveitar a oferta
             </a>

@@ -166,7 +166,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
       <div
         ref={thumbsRef}
-        className="flex gap-2 overflow-x-auto pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-3 overflow-x-auto pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => (
           <button

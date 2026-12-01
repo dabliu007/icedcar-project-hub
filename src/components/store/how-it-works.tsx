@@ -27,18 +27,18 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="passo-a-passo" className="scroll-mt-20 bg-white px-5 py-14" aria-labelledby="passo-a-passo-title">
+    <section id="passo-a-passo" className="scroll-mt-20 bg-white px-5 py-12" aria-labelledby="passo-a-passo-title">
       <div className="mx-auto max-w-5xl">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Passo a passo</p>
         <h2 id="passo-a-passo-title" className="mt-3 text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">
           Como o seu IcedCar é feito
         </h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-neutral-600">
+        <p className="mt-4 max-w-2xl leading-relaxed text-neutral-600">
           Do pedido à entrega, tudo acontece aqui dentro. É simples: você escolhe, a gente transforma o seu carro em um
           cooler e envia com frete grátis para todo o Brasil.
         </p>
 
-        <div className="mx-auto mt-8 max-w-xl sm:px-0">
+        <div className="mx-auto mt-7 max-w-xl sm:px-0">
           <Image
             src={passoAPasso.url}
             alt="Infográfico IcedCar: como é feito o seu cooler personalizado, do seu pedido até a entrega na sua casa — compra no site, confirmação do pedido, produção personalizada, controle de qualidade, embalagem segura, envio e entrega na sua casa"
@@ -49,11 +49,11 @@ export function HowItWorks() {
           />
         </div>
 
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="relative flex flex-col gap-3 rounded-2xl bg-cream p-5 ring-1 ring-black/5"
+              className="relative flex flex-col gap-4 rounded-2xl bg-cream p-6 ring-1 ring-black/5"
             >
               <span
                 aria-hidden="true"
@@ -66,13 +66,13 @@ export function HowItWorks() {
               </span>
               <div>
                 <h3 className="font-bold text-ink">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-600">{step.text}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{step.text}</p>
               </div>
             </li>
           ))}
         </ol>
 
-        <div className="mt-8">
+        <div className="mt-10">
           <a
             href="#comprar"
             className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-cta font-bold uppercase tracking-wide text-white transition-colors hover:bg-cta-hover md:mx-auto md:max-w-sm"

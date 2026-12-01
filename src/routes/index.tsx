@@ -102,11 +102,11 @@ function Page() {
     <>
       <SiteHeader />
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-4 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl px-5 pt-6 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:py-8">
           <ProductGallery />
           <div className="min-w-0">
             <HomeHero />
-            <LiquidaNatalKits className="pb-8 md:pb-2" />
+            <LiquidaNatalKits className="mt-6 pb-8 md:mt-7 md:pb-2" />
           </div>
         </section>
         <TrustMarquee />
