@@ -1,11 +1,11 @@
-import { Sparkles } from 'lucide-react'
+import { Gift } from 'lucide-react'
 import { Stars } from './stars'
 
 export function HomeHero() {
   return (
-    <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-white pt-7 pb-10 md:pt-4">
-      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand">
-        <Sparkles className="size-3.5" aria-hidden="true" /> Feito sob medida
+    <div id="comprar" className="flex min-w-0 scroll-mt-20 flex-col bg-christmas-snow/50 pt-7 pb-10 md:pt-4">
+      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-christmas-red/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-christmas-red">
+        <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Feito sob medida
       </span>
       <h1 className="mt-4 text-balance text-[2.1rem] font-extrabold leading-[1.05] text-ink sm:text-5xl">
         O cooler que tem a <span className="text-brand">cara do seu carro</span>

@@ -5,6 +5,7 @@ import Image from '@/lib/shims/image'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { usePricing } from '@/lib/pricing'
+import { ChristmasSnow } from '@/components/store/christmas-decorations'
 import videoAsset from '@/assets/hero-clip.mp4.asset.json'
 import posterAsset from '@/assets/hero-poster.webp.asset.json'
 
@@ -127,6 +128,8 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             </div>
           ))}
         </div>
+
+        <ChristmasSnow />
 
         {showDiscount && (
           <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-cta px-2.5 py-1 text-[11px] font-semibold text-white">

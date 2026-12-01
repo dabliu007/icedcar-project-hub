@@ -4,8 +4,8 @@ import { POST_PURCHASE_ROUTE } from '@/lib/post-purchase'
 
 import { useNavigate } from '@tanstack/react-router'
 import { pixDiscount } from '@/lib/pricing'
-import Image from '@/lib/shims/image'
 import Link from '@/lib/shims/link'
+import { ChristmasLogo } from '@/components/store/christmas-decorations'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { trackOpenAiOrderCreated } from '@/lib/openai-pixel'
@@ -264,7 +264,7 @@ export function CheckoutFlow() {
         <div className="mx-auto flex h-16 max-w-xl items-center justify-between gap-3 px-4">
           <span className="size-5" aria-hidden="true" />
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
-            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={120} height={40} priority />
+            <ChristmasLogo priority imageClassName="w-28" />
           </Link>
           <LockKeyhole className="size-5 shrink-0" aria-label="Conexão criptografada" />
         </div>

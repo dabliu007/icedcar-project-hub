@@ -61,7 +61,7 @@ export function Comparison() {
 export function FinalCta() {
   return (
     <section className="px-5 py-12">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink text-white">
+      <div className="christmas-candy-top relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink text-white">
         <Snowflake className="absolute right-6 top-6 z-10 size-16 text-christmas-gold/25" aria-hidden="true" />
         <div className="relative aspect-[16/10] w-full md:hidden">
           <Image
