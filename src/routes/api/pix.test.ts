@@ -50,7 +50,7 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
 const request = () => new Request('https://icedcar.shop/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 249.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
 const handler = (Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }).server.handlers.POST
 it('splits a Masterfy checkout above R$ 200 using the validated total', async () => {
-  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
+  vi.stubEnv('MASTERFY_API_KEY', 'synthetic-project-key')
   config.priority.mockResolvedValue(['masterfy', 'codefy'])
   masterfy.split.mockImplementation(async (input, persist) => {
     await persist('mfy_masterfy-test', 'PENDING', '', 2)
@@ -73,7 +73,7 @@ it('uses VenusPay with the exact validated reais amount and matching prefix', as
   expect(gateways.codefy).not.toHaveBeenCalled()
 })
 it('keeps totals up to R$ 200 in one Masterfy Pix', async () => {
-  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
+  vi.stubEnv('MASTERFY_API_KEY', 'synthetic-project-key')
   config.priority.mockResolvedValue(['masterfy', 'codefy'])
   const body = await request().json(); body.shippingId = 'gratis'; body.items[0].price = 199.9
   pricing.read.mockResolvedValue({ price: 199.9, compareAt: 269.9 })
@@ -84,7 +84,7 @@ it('keeps totals up to R$ 200 in one Masterfy Pix', async () => {
   expect(masterfy.split).not.toHaveBeenCalled()
 })
 it('uses another gateway without creating Masterfy parts above R$ 600', async () => {
-  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-key')
+  vi.stubEnv('MASTERFY_API_KEY', 'synthetic-project-key')
   config.priority.mockResolvedValue(['masterfy', 'codefy'])
   const body = await request().json(); body.items[0].quantity = 4
   gateways.codefy.mockResolvedValue({ id: 'large', status: 'pending', pix_code: 'test-large' })

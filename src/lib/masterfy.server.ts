@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { GatewayCredentials } from './gateway-rules'
 import { allPixPartsPaid } from './pix-split'
 
-const GATEWAY_URL = 'https://connector-gateway.lovable.dev/udc_masterfy'
+const GATEWAY_URL = 'https://api.masterfypagamentos.com'
 export const masterfyPaymentSchema = z.object({
   id: z.string().min(1).max(90).regex(/^[a-zA-Z0-9_-]+$/),
   amount: z.number().int().positive(), currency: z.literal('BRL'), method: z.literal('PIX'),
@@ -35,10 +35,9 @@ export function buildMasterfyPayment(input: MasterfyPixInput) {
 async function masterfyRequest(path: string, init: RequestInit, credentials?: GatewayCredentials, id?: string) {
   const { resolveCredentials, rememberCredentials } = await import('./gateway-settings.server')
   const selected = credentials ?? await resolveCredentials('masterfy', id)
-  const key = selected?.apiKey ?? process.env.UDC_MASTERFY_API_KEY
-  const auth = process.env.LOVABLE_API_KEY
-  if (!key || !auth) throw new Error('Conexão Masterfy não configurada')
-  const response = await fetch(`${GATEWAY_URL}${path}`, { ...init, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth}`, 'X-Connection-Api-Key': key }, signal: AbortSignal.timeout(15000) })
+  const key = selected?.apiKey ?? process.env.MASTERFY_API_KEY
+  if (!key) throw new Error('Chave Masterfy não configurada')
+  const response = await fetch(`${GATEWAY_URL}${path}`, { ...init, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15000) })
   if (!response.ok) {
     const errorBody = await response.text()
     console.error('[masterfy] request failed', response.status, errorBody.slice(0, 500))

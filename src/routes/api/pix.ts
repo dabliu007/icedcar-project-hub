@@ -154,7 +154,7 @@ async function POST(request: Request) {
   for (const gateway of priority) {
   if (gateway === 'masterfy') {
     try {
-      if (!process.env.UDC_MASTERFY_API_KEY || !process.env.LOVABLE_API_KEY) continue
+      if (!process.env.MASTERFY_API_KEY) continue
       const splitAmounts = masterfySplitAmounts(itemsCents + shippingFeeCents)
       if (!splitAmounts) continue // Above three parts, retain the configured full-value reserves.
       const { createMasterfyPix } = await import('@/lib/masterfy.server')

@@ -14,7 +14,7 @@ const input: MasterfyPixInput = {
 const payment = { id: 'payment_test', amount: 32790, currency: 'BRL', method: 'PIX', status: 'PAID', externalRef: 'ICTEST', paidAt: '2026-11-21T02:00:00.000Z', data: { copypaste: 'test-only-pix' } }
 const fetcher = vi.fn()
 beforeEach(() => {
-  vi.stubEnv('UDC_MASTERFY_API_KEY', 'synthetic-connection-key'); vi.stubEnv('LOVABLE_API_KEY', 'synthetic-lovable-key')
+  vi.stubEnv('MASTERFY_API_KEY', 'synthetic-project-key')
   vi.stubGlobal('fetch', fetcher)
   fetcher.mockResolvedValue(Response.json(payment))
   mocks.row.mockResolvedValue({ data: { amount: 327.9, order_ref: 'ICTEST', status: 'pending' }, error: null })
@@ -35,10 +35,11 @@ it('uses documented attribution fields without letting campaign fields overwrite
   expect(body.notificationUrl).toBe('https://icedcar.shop/api/public/webhooks/masterfy')
   expect(body.payer.phone).toBe('+5511999999999')
 })
-it('creates through the secure connection and snapshots its connection key', async () => {
+it('calls Masterfy directly with the project secret and snapshots its key', async () => {
   await createMasterfyPix(input)
-  expect(fetcher.mock.calls[0]?.[0]).toBe('https://connector-gateway.lovable.dev/udc_masterfy/v1/payment')
-  expect(mocks.remember).toHaveBeenCalledWith('masterfy', 'payment_test', { apiKey: 'synthetic-connection-key' })
+  expect(fetcher.mock.calls[0]?.[0]).toBe('https://api.masterfypagamentos.com/v1/payment')
+  expect(fetcher.mock.calls[0]?.[1]?.headers).toMatchObject({ Authorization: 'Bearer synthetic-project-key' })
+  expect(mocks.remember).toHaveBeenCalledWith('masterfy', 'payment_test', { apiKey: 'synthetic-project-key' })
 })
 it('approves only after the gateway independently confirms PAID with the original timestamp', async () => {
   expect((await webhook()).status).toBe(200)
