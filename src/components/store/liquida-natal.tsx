@@ -8,7 +8,7 @@ import { formatBRL } from './cart-context'
 export function HomeKitCard({ className }: { className?: string }) {
   const { price, compareAt, discount } = usePricing()
   return (
-    <div className={cn('christmas-candy-top relative min-w-0 overflow-hidden rounded-xl border border-christmas-gold/50 bg-background p-4 pt-5', className)}>
+    <div className={cn('christmas-candy-top relative min-w-0 overflow-hidden rounded-xl border border-christmas-gold/50 bg-card p-4 pt-5 shadow-sm', className)}>
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold text-foreground">1 Unidade</span>
         <span className="shrink-0 rounded-md bg-christmas-red/10 px-2 py-1 text-xs font-bold text-christmas-red">{discount}% OFF</span>
@@ -24,7 +24,7 @@ export function HomeKitCard({ className }: { className?: string }) {
 export function LiquidaNatalNotice({ className }: { className?: string }) {
   const { discount } = usePricing()
   return (
-    <div className={cn('christmas-candy-top relative overflow-hidden rounded-xl border border-christmas-gold/40 bg-christmas-pine p-4 pt-5 text-christmas-snow', className)}>
+    <div className={cn('christmas-candy-top relative overflow-hidden rounded-xl border border-christmas-gold/60 bg-christmas-red p-4 pt-5 text-christmas-snow shadow-lg shadow-christmas-red/15', className)}>
       <Snowflake className="absolute -right-3 -top-3 size-20 text-christmas-snow/10" aria-hidden="true" />
       <p className="relative flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">
         <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" /> Liquida Natal · {discount}% OFF

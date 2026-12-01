@@ -241,14 +241,21 @@
 }
 
 .christmas-banner { background: var(--gradient-christmas); }
-.christmas-lights { position: relative; height: 14px; overflow: hidden; background: var(--christmas-pine); }
-.christmas-lights::before { content: ''; position: absolute; inset: 2px 0 auto; height: 1px; background: var(--christmas-gold); opacity: 0.5; }
-.christmas-lights-track { display: flex; height: 100%; align-items: flex-start; justify-content: space-around; padding-inline: 8px; }
-.christmas-light { display: block; width: 6px; height: 8px; border-radius: 999px; box-shadow: 0 0 8px color-mix(in oklab, var(--christmas-gold) 65%, transparent); transform: rotate(8deg); }
-.christmas-light:nth-child(3n + 2) { margin-top: 3px; transform: rotate(-8deg); }
-.christmas-light:nth-child(4n) { width: 5px; height: 7px; }
+.christmas-hero-panel { background: var(--gradient-christmas); border: 1px solid color-mix(in oklab, var(--christmas-gold) 30%, transparent); }
+.christmas-hero-glow { background: radial-gradient(circle at 88% 8%, color-mix(in oklab, var(--christmas-gold) 22%, transparent), transparent 34%), radial-gradient(circle at 10% 100%, color-mix(in oklab, var(--christmas-green) 55%, transparent), transparent 48%); }
+.christmas-lights { position: relative; height: 20px; overflow: hidden; background: radial-gradient(circle at 8px 3px, color-mix(in oklab, var(--christmas-green) 70%, transparent) 0 4px, transparent 5px) 0 0 / 24px 16px, var(--christmas-pine); box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--christmas-gold) 25%, transparent); }
+.christmas-lights::before { content: ''; position: absolute; inset: 3px 0 auto; height: 1px; background: var(--christmas-gold); opacity: 0.65; }
+.christmas-lights-track { display: flex; height: 100%; align-items: flex-start; justify-content: space-around; padding: 3px 8px 0; }
+.christmas-light { display: block; width: 7px; height: 10px; border-radius: 999px; box-shadow: 0 0 10px color-mix(in oklab, var(--christmas-gold) 75%, transparent); transform: rotate(8deg); animation: christmas-twinkle 2.4s ease-in-out infinite; }
+.christmas-light:nth-child(3n + 2) { margin-top: 4px; transform: rotate(-8deg); animation-delay: -0.8s; }
+.christmas-light:nth-child(3n) { animation-delay: -1.6s; }
+.christmas-light:nth-child(4n) { width: 6px; height: 9px; }
 .christmas-snowflake { position: absolute; top: -24px; animation-name: christmas-snowfall; animation-timing-function: linear; animation-iteration-count: infinite; filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--christmas-pine) 35%, transparent)); }
 .christmas-candy-top::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 20; height: 6px; background: var(--gradient-candy-cane); pointer-events: none; }
+@keyframes christmas-twinkle {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.6; filter: brightness(0.8); }
+}
 @keyframes christmas-snowfall {
   0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
   12% { opacity: 0.9; }

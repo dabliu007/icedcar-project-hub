@@ -1,6 +1,7 @@
 # Liquida Natal (01/12/2026)
 - [x] Substituir Black Friday por Liquida Natal, com visual natalino, encerramento em 18/12/2026, cupom NATAL de 10% e copo personalizado de brinde mantido; home, personalização e checkout revisados no celular/computador, 37 testes passaram. Publicação pendente.
 - [x] Intensificar o Natal com neve animada sobre as fotos, gorro no logo da loja/checkout/rodapé, fundo cor de neve e faixas de bengala nos blocos da oferta; celular e computador revisados sem overflow. Publicação pendente.
+- [x] Refinar o acabamento com bloco principal verde profundo e dourado, brilho suave, pisca-pisca mais vivo e aviso da oferta em vermelho; contraste e largura revisados em 393px e 1280px. Publicação pendente.
 
 # Black Friday e FAQ (25/11/2026)
 - [x] Atualizar referência R$ 269,90 / oferta R$ 197,00 (27% OFF), FAQ, avisos de prazo 28/11, brinde da semana e canal oficial sem vínculo com Gelaki; celular/computador e 29 testes verificados. Sem alteração automática de preço após a data; publicação não solicitada.
