@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Flame } from 'lucide-react'
+import { ArrowRight, Gift, Snowflake } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
@@ -8,10 +8,10 @@ import { formatBRL } from './cart-context'
 export function HomeKitCard({ className }: { className?: string }) {
   const { price, compareAt, discount } = usePricing()
   return (
-    <div className={cn('min-w-0 rounded-xl border border-border bg-background p-4', className)}>
+    <div className={cn('min-w-0 rounded-xl border border-christmas-gold/50 bg-background p-4', className)}>
       <div className="flex items-center justify-between gap-3">
         <span className="text-sm font-semibold text-foreground">1 Unidade</span>
-        <span className="shrink-0 rounded-md bg-success/10 px-2 py-1 text-xs font-bold text-success">{discount}% OFF</span>
+        <span className="shrink-0 rounded-md bg-christmas-red/10 px-2 py-1 text-xs font-bold text-christmas-red">{discount}% OFF</span>
       </div>
       <span className="mt-1 block text-sm text-muted-foreground line-through">{formatBRL(compareAt)}</span>
       <p className="font-display text-4xl font-extrabold tracking-tight text-foreground">{formatBRL(price)}</p>
@@ -20,28 +20,29 @@ export function HomeKitCard({ className }: { className?: string }) {
   )
 }
 
-/** Aviso da campanha de novembro: desconto, copo brinde e validade por estoque. */
-export function BlackNovemberNotice({ className }: { className?: string }) {
-  const { discount: DISCOUNT_PERCENT } = usePricing()
+/** Aviso da Liquida Natal: desconto no Pix, copo de brinde e validade por estoque. */
+export function LiquidaNatalNotice({ className }: { className?: string }) {
+  const { discount } = usePricing()
   return (
-    <div className={cn('rounded-xl border border-store-dark bg-store-dark p-3 text-store-on-dark', className)}>
-      <p className="flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide">
-        <Flame className="size-4 shrink-0 text-cta" aria-hidden="true" /> Black Friday · {DISCOUNT_PERCENT}% OFF
+    <div className={cn('relative overflow-hidden rounded-xl border border-christmas-gold/40 bg-christmas-pine p-4 text-christmas-snow', className)}>
+      <Snowflake className="absolute -right-3 -top-3 size-20 text-christmas-snow/10" aria-hidden="true" />
+      <p className="relative flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide">
+        <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" /> Liquida Natal · {discount}% OFF
       </p>
-      <p className="mt-1 text-xs leading-relaxed">
-        Promoção válida <strong>somente no Pix até 28/11/2026</strong>. Depois, retorna ao valor padrão. <strong>Compras nesta semana ganham um copo personalizado de brinde.</strong>
+      <p className="relative mt-2 text-xs leading-relaxed">
+        Promoção válida <strong>somente no Pix até 18/12/2026</strong>. Depois, retorna ao valor padrão. <strong>Compras na Liquida Natal ganham um copo personalizado de brinde.</strong>
       </p>
-      <p className="mt-1 text-[11px] opacity-75">Válido somente enquanto durarem os estoques.</p>
+      <p className="relative mt-2 text-[11px] text-christmas-snow/75">Válido somente enquanto durarem os estoques.</p>
     </div>
   )
 }
 
 /** Seção da página inicial: aviso da campanha que leva à personalização. */
-export function BlackNovemberKits({ className }: { className?: string }) {
+export function LiquidaNatalKits({ className }: { className?: string }) {
   return (
     <section id="kits" className={cn('min-w-0 scroll-mt-24', className)}>
       <HomeKitCard />
-      <BlackNovemberNotice className="mt-4" />
+      <LiquidaNatalNotice className="mt-4" />
       <Link
         to="/personalizar"
         className="mt-5 flex h-14 items-center justify-center gap-2 rounded-xl bg-cta text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover"

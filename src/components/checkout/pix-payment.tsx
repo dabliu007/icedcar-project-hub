@@ -148,7 +148,7 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
             <div className="mt-4">
               <p className="flex items-center justify-center gap-1.5 text-sm font-semibold text-foreground">
                 <Clock className="size-4 text-primary" aria-hidden="true" />
-                {left > 0 ? <>Preço Black Friday garantido por <span className="tabular-nums text-primary">{formatClock(left)}</span></> : 'Pague agora para garantir seu pedido'}
+                {left > 0 ? <>Preço da Liquida Natal garantido por <span className="tabular-nums text-primary">{formatClock(left)}</span></> : 'Pague agora para garantir seu pedido'}
               </p>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
                 <div className="h-full rounded-full bg-primary transition-[width] duration-1000" style={{ width: `${Math.max(0, (left / total) * 100)}%` }} />

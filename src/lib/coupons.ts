@@ -1,5 +1,5 @@
 /** Cupons válidos no checkout. O desconto incide sobre o total (produtos + frete). */
-export const COUPONS: Record<string, number> = { NOVEMBRO: 0.1 }
+export const COUPONS: Record<string, number> = { NATAL: 0.1 }
 
 export function normalizeCoupon(code: unknown): string | null {
   if (typeof code !== 'string') return null

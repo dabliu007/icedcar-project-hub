@@ -10,7 +10,7 @@ import { ShippingCalculator } from './shipping-calculator'
 import { CUSTOM_MODEL_EXTRA_DAYS } from '@/lib/shipping'
 import { kitTotal, usePricing } from '@/lib/pricing'
 import { KitSelector, UnitTabs } from './kit-selector'
-import { BlackNovemberNotice } from './black-november'
+import { LiquidaNatalNotice } from './liquida-natal'
 import { requestCheckout } from '@/lib/checkout'
 import { ProductColorNotice } from './product-color-notice'
 
@@ -230,10 +230,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
       {mode === 'customize' && (
         <div className="mb-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
-            🔥 Black Friday · {discount}% OFF no Pix
+            🎄 Liquida Natal · {discount}% OFF no Pix
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <p className="mt-1 text-sm text-neutral-500">Somente no Pix até 28/11/2026. Depois, retorna ao valor padrão. Compras nesta semana ganham um copo personalizado.</p>
+          <p className="mt-1 text-sm text-neutral-500">Somente no Pix até 18/12/2026. Depois, retorna ao valor padrão. Compras na Liquida Natal ganham um copo personalizado.</p>
         </div>
       )}
         <>
@@ -247,7 +247,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   <h2 className="text-base font-semibold text-ink">{units.length > 1 ? `Personalize seus ${units.length} coolers` : 'Personalize o seu'}</h2>
                   <span className="text-xs text-neutral-500">3 passos rápidos</span>
                 </div>
-                <BlackNovemberNotice className="mb-4" />
+                <LiquidaNatalNotice className="mb-4" />
               </>
             )}
             <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>

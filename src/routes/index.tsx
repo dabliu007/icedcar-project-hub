@@ -13,7 +13,7 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { storePricingQuery } from '@/lib/pricing.functions'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
-import { BlackNovemberKits } from '@/components/store/black-november'
+import { LiquidaNatalKits } from '@/components/store/liquida-natal'
 import { StoreCatalog } from '@/components/store/store-catalog'
 import { productContentQuery } from '@/lib/product-content.functions'
 
@@ -106,7 +106,7 @@ function Page() {
           <ProductGallery />
           <div className="min-w-0">
             <HomeHero />
-            <BlackNovemberKits className="pb-8 md:pb-2" />
+            <LiquidaNatalKits className="pb-8 md:pb-2" />
           </div>
         </section>
         <TrustMarquee />

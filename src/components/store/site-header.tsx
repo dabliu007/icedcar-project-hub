@@ -6,6 +6,7 @@ import Image from '@/lib/shims/image'
 import { ArrowRight, Gift, Menu, PackageSearch, Search, ShoppingBag, X } from 'lucide-react'
 import { useCart } from './cart-context'
 import { Button } from '@/components/ui/button'
+import { ChristmasLights } from './christmas-lights'
 
 const navLinks = [
   { label: 'Todos os modelos', hash: 'modelos' },
@@ -33,8 +34,9 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
 
   return (
     <>
-      <div className="flex items-center justify-center gap-2 bg-store-dark px-4 py-2.5 text-[11px] text-store-on-dark sm:text-xs">
-        <span className="text-center"><strong>BLACK FRIDAY ATÉ 28/11 🔥</strong> · Somente no Pix · Copo personalizado de brinde nesta semana</span>
+      <div className="christmas-banner flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] text-christmas-snow sm:text-xs">
+        <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" />
+        <p className="text-center leading-snug"><strong>LIQUIDA NATAL ATÉ 18/12</strong> · Somente no Pix<br className="sm:hidden" /><span className="hidden sm:inline"> · </span><span className="text-christmas-snow/85">Copo personalizado de brinde · Enquanto durarem os estoques</span></p>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">
@@ -60,6 +62,7 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
           </div>
         </nav>
       </header>
+      <ChristmasLights />
 
       {menuOpen && (
         <div className="fixed inset-0 z-50 flex" role="dialog" aria-modal="true" aria-label="Menu" onKeyDown={(event) => { if (event.key === 'Escape') setMenuOpen(false) }}>

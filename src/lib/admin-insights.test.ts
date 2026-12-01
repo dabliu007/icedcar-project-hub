@@ -45,7 +45,7 @@ it('greets the lead by first name only in the cart recovery message', () => {
     '\n' +
     'Olá Maria, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥\n' +
     '\n' +
-    'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳\n' +
+    'A sua reserva ainda está ativa, mas o estoque da Liquida Natal está acabando! ⏳\n' +
     '\n' +
     'Finalize agora e garanta 22% OFF + a placa com seu nome de BRINDE. ✅\n' +
     '\n' +

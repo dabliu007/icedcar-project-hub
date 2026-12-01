@@ -47,7 +47,7 @@ export const cartRecoveryMessage = (name: string, discount = 22) => {
     '',
     `Olá${first ? ` ${first}` : ''}, notei que você deixou o seu IcedCar personalizado no carrinho. 🔥`,
     '',
-    'A sua reserva ainda está ativa, mas o estoque da Black November está acabando! ⏳',
+    'A sua reserva ainda está ativa, mas o estoque da Liquida Natal está acabando! ⏳',
     '',
     `Finalize agora e garanta ${discount}% OFF + a placa com seu nome de BRINDE. ✅`,
     '',

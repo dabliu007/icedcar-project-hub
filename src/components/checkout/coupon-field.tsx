@@ -32,7 +32,7 @@ export function CouponField({ value, onChange }: { value: string | null; onChang
           value={input}
           onChange={(e) => { setInput(e.target.value.toUpperCase()); setError(false) }}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); apply() } }}
-          placeholder="Ex.: NOVEMBRO"
+          placeholder="Ex.: NATAL"
           autoComplete="off"
           className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-base uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground focus:border-primary focus:outline-none"
         />

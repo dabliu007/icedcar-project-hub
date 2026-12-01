@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { type CarPage } from '@/lib/car-pages'
 import { kitTotal, usePricing } from '@/lib/pricing'
 import { KitSelector, UnitTabs } from './kit-selector'
-import { BlackNovemberNotice } from './black-november'
+import { LiquidaNatalNotice } from './liquida-natal'
 import { requestCheckout } from '@/lib/checkout'
 import { productParams, trackEvent } from '@/lib/meta-pixel'
 import { cn } from '@/lib/utils'
@@ -85,7 +85,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
         <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-success"><Truck className="size-4 shrink-0" /><span>Opção de frete grátis para todo o Brasil</span></p>
       </div>
       <form ref={formRef} id="model-purchase-form" onSubmit={buy} noValidate className="min-w-0 space-y-5 pt-5">
-        <BlackNovemberNotice />
+        <LiquidaNatalNotice />
         <KitSelector value={units.length} onChange={setKit} />
         <UnitTabs count={units.length} active={active} done={units.map((x) => !modelUnitError(x))} onSelect={(i) => { setActive(i); setError('') }} />
         <div>

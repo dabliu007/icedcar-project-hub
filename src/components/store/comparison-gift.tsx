@@ -1,6 +1,5 @@
 import Image from '@/lib/shims/image'
-import { Check, X } from 'lucide-react'
-import { BlockCountdown } from './countdown'
+import { Check, Gift, Snowflake, X } from 'lucide-react'
 
 const rows = [
   'Personalizado com seu carro',
@@ -63,6 +62,7 @@ export function FinalCta() {
   return (
     <section className="px-5 py-12">
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink text-white">
+        <Snowflake className="absolute right-6 top-6 z-10 size-16 text-christmas-gold/25" aria-hidden="true" />
         <div className="relative aspect-[16/10] w-full md:hidden">
           <Image
             src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
@@ -84,17 +84,16 @@ export function FinalCta() {
             />
           </div>
           <div className="flex flex-col items-center gap-4 md:items-start">
-            <span className="rounded-full bg-cta/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta">
-              Oferta por tempo limitado
+            <span className="flex items-center gap-1.5 rounded-full bg-christmas-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-christmas-gold">
+              <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Oferta por tempo limitado
             </span>
             <h2 className="text-balance text-2xl font-bold leading-tight md:text-3xl">
               Garanta o seu antes que o lote acabe
             </h2>
-            <p className="text-sm leading-relaxed text-white/70">A oferta encerra em:</p>
-            <BlockCountdown dark />
+            <p className="text-sm leading-relaxed text-white/70">Somente no Pix até <strong className="text-christmas-gold">18/12/2026</strong> · Enquanto durarem os estoques.</p>
             <a
               href="#comprar"
-              className="mt-2 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-white shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
+              className="mt-2 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-primary-foreground shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
             >
               Aproveitar a oferta
             </a>
