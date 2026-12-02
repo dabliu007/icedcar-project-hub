@@ -7,6 +7,7 @@ import { TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
 import { Reviews } from '@/components/store/reviews'
+import { RecentPurchases } from '@/components/store/recent-purchases'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
 import { SiteFooter } from '@/components/store/site-footer'
@@ -118,6 +119,7 @@ function Page() {
         <TrustMarquee />
         <HowItWorks />
         <TechSpecs />
+        <RecentPurchases />
         <Reviews />
         <StoreCatalog query="" />
         <WhoWeAre />
