@@ -1,24 +1,14 @@
 import hilux from '@/assets/recent-purchases/01-hilux.webp.asset.json'
-import sw4 from '@/assets/recent-purchases/02-hilux-sw4.webp.asset.json'
-import ram1500 from '@/assets/recent-purchases/03-ram-1500.webp.asset.json'
-import ram2500 from '@/assets/recent-purchases/04-ram-2500.webp.asset.json'
 import ram3500 from '@/assets/recent-purchases/05-ram-3500.webp.asset.json'
 import s10 from '@/assets/recent-purchases/06-s10.webp.asset.json'
-import ranger from '@/assets/recent-purchases/07-ranger.webp.asset.json'
-import f250 from '@/assets/recent-purchases/08-f250.webp.asset.json'
 import f1000 from '@/assets/recent-purchases/09-f1000.webp.asset.json'
 import f150 from '@/assets/recent-purchases/10-f150.webp.asset.json'
 import { ScrollRail } from './scroll-rail'
 
 const purchases = [
   { model: 'Toyota Hilux', image: hilux },
-  { model: 'Toyota Hilux SW4', image: sw4 },
-  { model: 'RAM 1500', image: ram1500 },
-  { model: 'RAM 2500', image: ram2500 },
   { model: 'RAM 3500', image: ram3500 },
   { model: 'Chevrolet S10', image: s10 },
-  { model: 'Ford Ranger', image: ranger },
-  { model: 'Ford F-250', image: f250 },
   { model: 'Ford F-1000', image: f1000 },
   { model: 'Ford F-150', image: f150 },
 ]

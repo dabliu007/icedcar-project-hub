@@ -4,6 +4,7 @@
 
 ## Compras Recentes (02/12/2026)
 - [x] Incluir na home as dez fotos enviadas, otimizadas em WebP, com galeria lateral no celular e grade no computador.
+- [x] Remover as fotos com erro em "BRASIL": RAM 2500, Ranger, SW4, RAM 1500 e F-250. A Amarok citada não fazia parte desta seção.
 
 - [x] Tirar "somente no Pix" e "à vista no Pix" de home, hero, cards, catálogo, personalização, página do modelo, FAQ e rodapé; a frase continua na etapa de pagamento do checkout. 242 testes passaram e o fluxo foi conferido no navegador. Publicação pendente.
 
