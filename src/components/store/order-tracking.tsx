@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { ExternalLink, Loader2, PackageCheck, Search } from 'lucide-react'
+import { Check, Clock, ExternalLink, Loader2, PackageCheck, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { isValidCpf, maskCpf } from '@/lib/checkout'
 import { SHIPPING_STATUSES } from '@/lib/admin-rules'
 import { carrierTrackingUrl, shippingLabel } from '@/lib/order-tracking'
+import { buildRecordedTimeline } from '@/lib/delivery-timeline'
 
 const inputClass =
   'h-12 w-full min-w-0 rounded-md border border-input bg-background px-3.5 text-base text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-cta focus:ring-1 focus:ring-cta aria-invalid:border-destructive aria-invalid:ring-destructive'
@@ -38,6 +39,7 @@ export function OrderTracking() {
 
   const step = order ? Math.max(0, SHIPPING_STATUSES.indexOf(order.shippingStatus as (typeof SHIPPING_STATUSES)[number])) : 0
   const url = order?.trackingCode ? carrierTrackingUrl(order.trackingCode) : null
+  const events = order ? buildRecordedTimeline(order.purchaseAt, order.shippingStatus, order.shippingUpdatedAt) : []
 
   return (
     <div className="min-w-0">
@@ -49,7 +51,7 @@ export function OrderTracking() {
             aria-invalid={error ? true : undefined} className={`mt-2 ${inputClass}`} />
         </div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <Button type="submit" size="lg" disabled={loading} className="h-12 bg-cta text-white hover:bg-cta-hover">
+        <Button type="submit" size="lg" disabled={loading} className="h-12 bg-cta text-primary-foreground hover:bg-cta-hover">
           {loading ? <Loader2 className="animate-spin" /> : <Search />} {loading ? 'Consultando…' : 'Consultar'}
         </Button>
       </form>
@@ -72,7 +74,28 @@ export function OrderTracking() {
             {SHIPPING_STATUSES.map((s, i) => (
               <li key={s} className="min-w-0">
                 <span className={`block h-1.5 rounded-full ${i <= step ? 'bg-success' : 'bg-border'}`} />
-                <span className={`mt-1.5 block truncate text-[11px] ${i <= step ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>{shippingLabel(s)}</span>
+                <span className={`mt-1.5 block break-words text-[11px] ${i <= step ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>{shippingLabel(s)}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-6 flex items-center gap-4 border-y border-border py-4">
+            <img src="/media/icedcar-main.webp" alt="Cooler personalizado IcedCar" width={80} height={80} className="size-20 shrink-0 rounded-lg object-cover" />
+            <div className="min-w-0"><p className="text-xs text-muted-foreground">Produto</p><p className="mt-1 font-bold">Cooler personalizado IcedCar</p></div>
+          </div>
+
+          <h3 className="mt-6 text-base font-bold">Rota da entrega</h3>
+          <ol className="mt-4" aria-label="Histórico do envio">
+            {events.map((event, index) => (
+              <li key={`${event.label}-${event.at}`} className="relative flex gap-3 pb-5 last:pb-0">
+                {index < events.length - 1 && <span aria-hidden="true" className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-border" />}
+                <span className={`relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full ${index === 0 ? 'bg-cta text-primary-foreground' : 'bg-success text-primary-foreground'}`}>
+                  {index === 0 ? <Clock className="size-3.5" /> : <Check className="size-3.5" />}
+                </span>
+                <div className="min-w-0 pt-0.5 text-sm">
+                  <p className={index === 0 ? 'font-bold' : 'font-medium'}>{event.label}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{event.at !== null ? fmtDate(event.at) : 'Aguardando atualização da equipe'}</p>
+                </div>
               </li>
             ))}
           </ol>

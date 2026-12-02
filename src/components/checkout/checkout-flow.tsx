@@ -13,7 +13,6 @@ import { cn } from '@/lib/utils'
 import { getTracking } from '@/lib/utm'
 import { formatBRL, useCart } from '@/components/store/cart-context'
 import {
-  validateIdentification,
   EMPTY_CUSTOMER,
   type CustomerInfo,
   type PaymentMethod,
@@ -249,7 +248,6 @@ export function CheckoutFlow() {
     window.scrollTo({ top: 0 })
   }
 
-  const identified = Object.keys(validateIdentification(info)).length === 0
   const reserveLeft = useCountdown('icecar-reserve-start', 10)
   const helpLink = storeWhatsappLink(`Olá! Estou finalizando meu pedido do IcedCar${info.name ? ` (${info.name.split(' ')[0]})` : ''} e preciso de ajuda.`)
 
@@ -286,7 +284,7 @@ export function CheckoutFlow() {
               : 'Seu pedido está quase pronto!'}
           </p>
           <p className="text-xs opacity-80">
-            {step === 1 && !identified ? 'Liquida Natal até 18/12/2026.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {info.cep.replace(/\D/g, '').length !== 8 ? 'Liquida Natal até 18/12/2026.' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
@@ -373,6 +371,7 @@ export function CheckoutFlow() {
                     maxUnits={maxUnits}
                     minUnits={1}
                   />
+                  {info.cep.replace(/\D/g, '').length === 8 && <p className="mt-3 flex items-start gap-2 border-t border-border pt-3 text-xs text-muted-foreground"><Truck className="size-4 shrink-0" aria-hidden="true" />{formatEta(shipping, extraDays)}</p>}
                 </div>
               )}
             </section>

@@ -166,3 +166,6 @@
 
 ## Segurança (11/11/2026)
 - Desconto de cartão não pode mais ser pedido direto ao servidor; preços e conteúdo de produtos seguem públicos por serem vitrine.
+
+## Rastreio e datas do frete (02/12/2026)
+- [x] Recuperar a apresentação da rota de entrega com datas reais e a previsão no resumo/obrigado; preservar Expresso +3 dias e Grátis +7 dias, sem taxas nem eventos fictícios.

@@ -52,7 +52,7 @@ export const Route = createFileRoute('/obrigado')({
 })
 
 function ObrigadoPage() {
-  const { pedido, nome, valor, transacao } = Route.useSearch()
+  const { pedido, nome, valor, transacao, entrega } = Route.useSearch()
   const readTracking = useServerFn(getConfirmedOrderTracking)
   const [tracking, setTracking] = useState<{ code: string } | null>(null)
   const [trackingState, setTrackingState] = useState('Verificando a confirmação do pagamento…')
@@ -110,6 +110,7 @@ function ObrigadoPage() {
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                 {tracking ? 'Seu IcedCar entra em produção. Nossa equipe fala com você pelo WhatsApp para confirmar os detalhes antes do envio.' : trackingState}
               </p>
+              {tracking && entrega && /^Receba (até|em) .{1,90}\d{2}\/\d{2}\/\d{4}$/.test(entrega) && <p className="mt-3 text-sm font-semibold text-foreground">Previsão de entrega: {entrega.replace(/^Receba (até|em) /, '')}</p>}
             </div>
           </div>
         </section>
