@@ -87,7 +87,7 @@ export function WhoWeAre() {
           <address className="mt-2 text-sm not-italic leading-relaxed text-white/80">
             <p>{STORE_ADDRESS_LINE}</p>
             <p className="mt-2">
-              ICE CAR LTDA · CNPJ {STORE_INFO.cnpj}
+              {STORE_INFO.legalName} · CNPJ {STORE_INFO.cnpj}
             </p>
             <p className="mt-2">Atendimento: {STORE_INFO.hours}</p>
           </address>

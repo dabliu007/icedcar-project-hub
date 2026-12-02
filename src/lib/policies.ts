@@ -2,8 +2,19 @@ export const STORE_INFO = {
   name: 'IcedCar',
   email: 'sac@icecar.com.br',
   hours: 'Segunda a sexta, das 9h às 18h (exceto feriados)',
-  legalName: 'MARTINS & RODRIGUES CENTRO AUTOMOTIVO LTDA',
-  cnpj: '41.720.239/0001-13',
+  legalName: 'Ice Car Manutencao e Instalacao de Ar Condicionado e Direcao Hidraulica LTDA',
+  tradeName: 'Ice Car',
+  cnpj: '58.286.883/0001-28',
+  cnpjDigits: '58286883000128',
+  stateRegistration: '151.761.570.112',
+  stateRegistrationUf: 'SP',
+  openedAt: '29/11/2024',
+  size: 'Empresa de Pequeno Porte',
+  legalNature: 'Sociedade Empresária Limitada',
+  capital: 'R$ 60.000,00',
+  entityType: 'Matriz',
+  status: 'Ativa',
+  statusSince: '29/11/2024',
   address: {
     street: 'Rua Brasil, 1141',
     district: 'Centro Histórico',
@@ -47,7 +58,7 @@ export const policies: Policy[] = [
       {
         heading: 'Quem é o responsável pelos seus dados',
         paragraphs: [
-          'O controlador dos dados pessoais tratados neste site é a MARTINS & RODRIGUES CENTRO AUTOMOTIVO LTDA (nome fantasia Icecar), inscrita no CNPJ 41.720.239/0001-13, com sede na Rua Brasil, 1141, Centro Histórico, Londrina - PR, CEP 86010-200.',
+          `O controlador dos dados pessoais tratados neste site é a ${STORE_INFO.legalName} (nome fantasia ${STORE_INFO.tradeName}), inscrita no CNPJ ${STORE_INFO.cnpj}, com sede na ${STORE_ADDRESS_LINE}.`,
         ],
       },
       {
