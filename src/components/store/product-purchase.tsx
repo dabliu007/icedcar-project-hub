@@ -13,6 +13,8 @@ import { KitSelector, UnitTabs } from './kit-selector'
 import { LiquidaNatalNotice } from './liquida-natal'
 import { requestCheckout } from '@/lib/checkout'
 import { ProductColorNotice } from './product-color-notice'
+import { CoolerPreview } from './cooler-preview'
+import { PlatePreview } from './plate-preview'
 
 
 import { CarPicker, type CarSelection } from './car-picker'
@@ -108,19 +110,33 @@ type Unit = {
   custom: { brand: string; model: string; year: string }
   carView: string
   color: string
+  plate: string
 }
-const emptyUnit = (manual = false): Unit => ({ car: { brand: null, model: null, year: '' }, manual, custom: { brand: '', model: '', year: '' }, carView: '', color: '' })
+const emptyUnit = (manual = false): Unit => ({ car: { brand: null, model: null, year: '' }, manual, custom: { brand: '', model: '', year: '' }, carView: '', color: '', plate: '' })
+// O ano é opcional: só ajuda a equipe a acertar a geração do modelo.
+const yearOk = (y: string) => y.length === 0 || y.length === 4
 const carModelLabel = (car: CarSelection) =>
-  car.brand && car.model && car.year.length === 4 ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name} ${car.year}${car.category ? ` (${car.category})` : ''}` : ''
-const isCustomComplete = (c: Unit['custom']) => !!(c.brand.trim() && c.model.trim() && c.year.length === 4)
+  car.brand && car.model && yearOk(car.year) ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name}${car.year ? ` ${car.year}` : ''}${car.category ? ` (${car.category})` : ''}` : ''
+const isCustomComplete = (c: Unit['custom']) => !!(c.brand.trim() && c.model.trim() && yearOk(c.year))
 const customText = (c: Unit['custom']) => [c.brand, c.model, c.year].map((v) => v.trim()).filter(Boolean).join(' ')
-function unitError(u: Unit): string | null {
-  if (u.manual && !isCustomComplete(u.custom)) return 'Preencha a marca, o modelo e o ano do seu carro.'
-  if (!u.manual && !u.car.brand) return 'Escolha a marca do seu carro.'
-  if (!u.manual && !u.car.model) return 'Escolha o modelo do seu carro.'
-  if (!u.manual && (!u.car.year || u.car.year.length !== 4)) return 'Digite o ano do seu carro (4 números).'
-  if (!u.carView) return 'Escolha se deseja a parte frontal ou traseira do carro.'
-  if (!u.color.trim()) return 'Digite a cor do seu carro.'
+const cleanPlate = (v: string) => v.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7)
+const COLORS = [
+  { name: 'Preto', hex: '#111111' },
+  { name: 'Branco', hex: '#f5f5f5' },
+  { name: 'Prata', hex: '#c0c4c8' },
+  { name: 'Cinza', hex: '#6b7075' },
+  { name: 'Vermelho', hex: '#b3121b' },
+  { name: 'Azul', hex: '#1f4fa3' },
+]
+type StepId = 'passo-carro' | 'passo-parte' | 'passo-cor'
+function unitError(u: Unit): { step: StepId; message: string } | null {
+  if (u.manual && !(u.custom.brand.trim() && u.custom.model.trim())) return { step: 'passo-carro', message: 'Preencha a marca e o modelo do seu carro.' }
+  if (u.manual && !yearOk(u.custom.year)) return { step: 'passo-carro', message: 'O ano precisa ter 4 números (ou deixe em branco).' }
+  if (!u.manual && !u.car.brand) return { step: 'passo-carro', message: 'Escolha a marca do seu carro.' }
+  if (!u.manual && !u.car.model) return { step: 'passo-carro', message: 'Escolha o modelo do seu carro.' }
+  if (!u.manual && !yearOk(u.car.year)) return { step: 'passo-carro', message: 'O ano precisa ter 4 números (ou deixe em branco).' }
+  if (!u.carView) return { step: 'passo-parte', message: 'Escolha a parte do carro: frontal ou traseira.' }
+  if (!u.color.trim()) return { step: 'passo-cor', message: 'Escolha a cor do seu carro.' }
   return null
 }
 
@@ -130,15 +146,19 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
   const [active, setActive] = useState(0)
   const u = units[active] ?? units[0]
   const patch = (p: Partial<Unit>) => setUnits((prev) => prev.map((x, i) => (i === active ? { ...x, ...p } : x)))
-  const { car, manual, custom, carView, color } = u
+  const { car, manual, custom, carView, color, plate } = u
   const setCar = (car: CarSelection) => patch({ car })
-    const setCustom = (f: (c: Unit['custom']) => Unit['custom']) => patch({ custom: f(u.custom) })
+  const setCustom = (f: (c: Unit['custom']) => Unit['custom']) => patch({ custom: f(u.custom) })
   const setCarView = (carView: string) => patch({ carView })
   const setColor = (color: string) => patch({ color })
+  const setPlate = (plate: string) => patch({ plate: cleanPlate(plate) })
   const model = carModelLabel(car)
   const customComplete = isCustomComplete(custom)
   const customLabel = customText(custom)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setErrorState] = useState<{ step: StepId | null; message: string } | null>(null)
+  const setError = (message: string | null, step: StepId | null = null) => setErrorState(message ? { step, message } : null)
+  const [otherColor, setOtherColor] = useState(false)
+  const presetColor = COLORS.some((c) => c.name === color)
 
   function setKit(n: number) {
     setUnits((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? emptyUnit(initialManual)))
@@ -167,11 +187,12 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
 
   function handleAdd() {
     for (let i = 0; i < units.length; i++) {
-      const message = unitError(units[i])
-      if (message) {
+      const problem = unitError(units[i])
+      if (problem) {
         setActive(i)
-        setError(units.length > 1 ? `Cooler ${i + 1}: ${message}` : message)
-        document.getElementById('personalizar')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        setError(units.length > 1 ? `Cooler ${i + 1}: ${problem.message}` : problem.message, problem.step)
+        // Leva o cliente direto ao passo que falta, depois que a unidade ativa for renderizada.
+        requestAnimationFrame(() => document.getElementById(problem.step)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
         return
       }
     }
@@ -187,13 +208,14 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
         description: [unit.manual ? customText(unit.custom) : carModelLabel(unit.car), unit.carView, `Cor ${unit.color}`].filter(Boolean).join(' · '),
         price: PRICE,
         customModel: unit.manual,
+        plate: unit.plate.trim().toUpperCase() || undefined,
       })
     }
     requestCheckout()
   }
 
   return (
-    <div id="comprar" className="flex scroll-mt-20 flex-col">
+    <div id="comprar" className={cn('scroll-mt-20', mode === 'customize' ? 'grid gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-8' : 'flex flex-col')}>
       {mode === 'home' && (
         <>
           <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
@@ -228,15 +250,28 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
         </>
       )}
       {mode === 'customize' && (
-        <div className="mb-5">
+        <div className="min-w-0 md:sticky md:top-28">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
             🎄 Liquida Natal · {discount}% OFF no Pix
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <p className="mt-1 text-sm text-neutral-500">Somente no Pix até 18/12/2026. Depois, retorna ao valor padrão. Compras na Liquida Natal ganham um copo personalizado.</p>
+          <p className="mt-1 text-sm text-neutral-500">Veja como fica enquanto escolhe. Preço da Liquida Natal somente no Pix até 18/12/2026, com copo personalizado de brinde.</p>
+          <div className="mt-4">
+            <CoolerPreview
+              brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
+              model={manual ? custom.model.trim() : car.model?.name ?? ''}
+              view={carView}
+              color={color}
+              plate={plate}
+              units={units.length}
+              total={kitTotal(units.length, PRICE)}
+              compareAt={COMPARE_AT}
+              discount={discount}
+            />
+          </div>
         </div>
       )}
-        <>
+        <div className="min-w-0 flex flex-col">
           <div
             id="personalizar"
             className={cn('scroll-mt-24', mode === 'home' && 'mt-6 rounded-2xl border border-neutral-200 bg-neutral-50/60 p-4')}
@@ -253,7 +288,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <div className="mb-6"><KitSelector value={units.length} onChange={setKit} compact={mode === 'customize'} /></div>
             <UnitTabs count={units.length} active={active} done={units.map((x) => !unitError(x))} onSelect={(i) => { setActive(i); setError(null) }} />
 
-            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+            <div id="passo-carro" className={cn('scroll-mt-28 rounded-2xl bg-white p-4 shadow-sm ring-1', error?.step === 'passo-carro' ? 'ring-2 ring-red-400' : 'ring-neutral-100')}><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={1} done={carDone}>{manual ? 'Informe seu carro' : 'Seu carro'}</StepTitle>
               </legend>
@@ -264,8 +299,8 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                   onChange={(next) => {
                     setCar(next)
                     if (error) setError(null)
-                    if (next.brand && next.model && next.year.length === 4) {
-                      trackCustomize(`${next.brand.name} ${next.model.name} ${next.year}`)
+                    if (next.brand && next.model) {
+                      trackCustomize(`${next.brand.name} ${next.model.name}`)
                     }
                   }}
                 />
@@ -281,7 +316,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                       <input id="custom-model" value={custom.model} onChange={(e) => setCustom((c) => ({ ...c, model: e.target.value }))} placeholder="Ex.: Compass" autoComplete="off" className={inputCls} />
                     </div>
                     <div>
-                      <label htmlFor="custom-year" className="mb-1 block text-xs text-neutral-500">Ano</label>
+                      <label htmlFor="custom-year" className="mb-1 block text-xs text-neutral-500">Ano (opcional)</label>
                       <input
                         id="custom-year"
                         value={custom.year}
@@ -311,7 +346,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               </button>
             </fieldset></div>
 
-            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+            <div id="passo-parte" className={cn('mt-3 scroll-mt-28 rounded-2xl bg-white p-4 shadow-sm ring-1', error?.step === 'passo-parte' ? 'ring-2 ring-red-400' : 'ring-neutral-100')}><fieldset className="min-w-0">
               <legend>
                 <StepTitle n={2} done={!!carView}>Parte do carro</StepTitle>
               </legend>
@@ -336,21 +371,74 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
               </div>
             </fieldset></div>
 
-            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+            <div id="passo-cor" className={cn('mt-3 scroll-mt-28 rounded-2xl bg-white p-4 shadow-sm ring-1', error?.step === 'passo-cor' ? 'ring-2 ring-red-400' : 'ring-neutral-100')}><fieldset className="min-w-0">
               <legend>
-                <StepTitle n={3} done={!!color}>
+                <StepTitle n={3} done={!!color.trim()}>
                   Cor do carro
                 </StepTitle>
               </legend>
-              <label htmlFor="car-color" className="sr-only">Cor do carro</label>
-              <input id="car-color" value={color} onChange={(event) => { setColor(event.target.value); if (error) setError(null) }} onBlur={() => setColor(color.trim())} maxLength={60} placeholder="Ex.: Branco pérola, cinza grafite, azul metálico" className="h-11 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none" />
+              <div className="grid grid-cols-4 gap-2 sm:grid-cols-7" role="radiogroup" aria-label="Cor do carro">
+                {COLORS.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    role="radio"
+                    aria-checked={color === c.name}
+                    onClick={() => { setColor(c.name); setOtherColor(false); if (error) setError(null) }}
+                    className={cn('flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-[11px] font-medium transition-colors', color === c.name ? 'border-cta bg-cta/5 text-cta' : 'border-neutral-200 text-ink hover:border-neutral-400')}
+                  >
+                    <span className="size-6 rounded-full border border-black/15" style={{ backgroundColor: c.hex }} aria-hidden="true" />
+                    {c.name}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={otherColor || (!!color && !presetColor)}
+                  onClick={() => { setOtherColor(true); if (presetColor) setColor('') }}
+                  className={cn('flex flex-col items-center gap-1 rounded-lg border px-1 py-2 text-[11px] font-medium transition-colors', otherColor || (!!color && !presetColor) ? 'border-cta bg-cta/5 text-cta' : 'border-neutral-200 text-ink hover:border-neutral-400')}
+                >
+                  <span className="size-6 rounded-full border border-black/15 bg-[conic-gradient(#b3121b,#e6b400,#1f8a3b,#1f4fa3,#7a2fa3,#b3121b)]" aria-hidden="true" />
+                  Outra
+                </button>
+              </div>
+              {(otherColor || (!!color && !presetColor)) && (
+                <>
+                  <label htmlFor="car-color" className="sr-only">Qual a cor do seu carro?</label>
+                  <input id="car-color" autoFocus value={color} onChange={(event) => { setColor(event.target.value); if (error) setError(null) }} onBlur={() => setColor(color.trim())} maxLength={60} placeholder="Ex.: Branco pérola, cinza grafite, azul metálico" className={cn(inputCls, 'mt-2')} />
+                </>
+              )}
+              <div className="mt-2"><ProductColorNotice /></div>
             </fieldset></div>
 
-            <div className="mt-3 px-1"><ProductColorNotice /></div>
+            <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100"><fieldset className="min-w-0">
+              <legend>
+                <StepTitle n={4} done={!!plate.trim()}>
+                  Nome na placa <span className="ml-1 rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase text-success">Brinde</span>
+                </StepTitle>
+              </legend>
+              <label htmlFor="plate-name" className="sr-only">Nome ou apelido na placa</label>
+              <input
+                id="plate-name"
+                value={plate}
+                onChange={(e) => setPlate(e.target.value)}
+                maxLength={7}
+                autoComplete="off"
+                autoCapitalize="characters"
+                placeholder="Seu nome ou apelido"
+                className={cn(inputCls, 'font-mono uppercase tracking-widest')}
+              />
+              <p className="mt-1.5 flex justify-between text-[11px] text-neutral-500">
+                <span>Até 7 letras ou números. Pode deixar para o pagamento.</span>
+                <span aria-live="polite">{plate.length}/7</span>
+              </p>
+              {mode === 'home' && <div className="mt-3"><PlatePreview text={plate} /></div>}
+            </fieldset></div>
+
             <ul className="mt-4 space-y-2.5 rounded-2xl bg-success/5 p-4 text-sm text-ink">
               <li className="flex items-start gap-2.5">
                 <Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
-                <span><strong>A PLACA É BRINDE!</strong> Uma placa personalizada para cada cooler, sem custo adicional. Escolha seu nome ou apelido na etapa de pagamento.</span>
+                <span><strong>A placa é brinde.</strong> Uma placa personalizada para cada cooler, sem custo adicional.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Video className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
@@ -362,9 +450,17 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
 
           {error && (
             <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
-              {error}
+              {error.message}
             </p>
           )}
+
+          <div className="mt-5 flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3">
+            <div>
+              <p className="text-xs text-neutral-500">{units.length > 1 ? `${units.length} coolers` : 'Total'} · frete grátis</p>
+              <p className="text-xl font-extrabold text-ink">{formatBRL(kitTotal(units.length, PRICE))} <span className="text-xs font-medium text-neutral-500">no Pix</span></p>
+            </div>
+            <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-bold text-success">{discount}% OFF</span>
+          </div>
 
           <button
             id="comprar-cta"
@@ -374,7 +470,14 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
           >
             Comprar agora <ArrowRight className="size-5" aria-hidden="true" />
           </button>
-        </>
+          {mode === 'customize' && (
+            <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
+              <li className="flex items-center gap-1"><ShieldCheck className="size-3.5" aria-hidden="true" /> Garantia de 2 anos</li>
+              <li className="flex items-center gap-1"><RotateCcw className="size-3.5" aria-hidden="true" /> 7 dias para troca</li>
+              <li className="flex items-center gap-1"><Truck className="size-3.5" aria-hidden="true" /> Frete grátis</li>
+            </ul>
+          )}
+        </div>
 
 
       {mode === 'home' && (

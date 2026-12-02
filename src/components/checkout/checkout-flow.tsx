@@ -164,6 +164,17 @@ export function CheckoutFlow() {
   }, [pixCharge])
 
   const [plates, setPlates] = useState<Record<string, string>>({})
+  // Placas escolhidas na personalização chegam preenchidas; o cliente ainda pode trocar aqui.
+  useEffect(() => {
+    setPlates((prev) => {
+      let changed = false
+      const next = { ...prev }
+      for (const item of items) {
+        if (!item.productId && item.plate && !(item.id in next)) { next[item.id] = item.plate; changed = true }
+      }
+      return changed ? next : prev
+    })
+  }, [items])
 
   useEffect(() => {
     if (!hydrated) return

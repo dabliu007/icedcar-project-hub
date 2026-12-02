@@ -201,7 +201,7 @@ export function CarPicker({
       {brand && model && (
         <div>
           <label htmlFor="car-year">
-            <SubLabel step="4.">Ano</SubLabel>
+            <SubLabel step="4.">Ano <span className="text-neutral-400">(opcional)</span></SubLabel>
           </label>
           <input
             id="car-year"
@@ -213,7 +213,7 @@ export function CarPicker({
               const onlyNums = e.target.value.replace(/\D/g, '').slice(0, 4)
               onChange({ category, brand, model, year: onlyNums })
             }}
-            placeholder="Digite o ano (ex.: 2022)"
+            placeholder="Ex.: 2022 (ajuda a acertar a geração)"
             autoComplete="off"
             className="h-11 w-full rounded-lg border border-neutral-200 bg-white px-3 text-base text-ink placeholder:text-neutral-400 focus:border-cta focus:outline-none sm:text-sm"
           />

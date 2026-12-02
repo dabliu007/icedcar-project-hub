@@ -17,6 +17,8 @@ export type CartItem = {
   quantity: number
   customModel?: boolean
   productId?: string
+  /** Nome da placa escolhido na personalização; o checkout já abre com ele preenchido. */
+  plate?: string
   image?: string
 }
 
