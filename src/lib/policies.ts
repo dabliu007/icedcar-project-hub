@@ -2,7 +2,7 @@ export const STORE_INFO = {
   name: 'IcedCar',
   email: 'sac@icecar.com.br',
   hours: 'Segunda a sexta, das 9h às 18h (exceto feriados)',
-  legalName: 'Ice Car Manutencao e Instalacao de Ar Condicionado e Direcao Hidraulica LTDA',
+  legalName: 'ICE CAR LTDA',
   tradeName: 'Ice Car',
   cnpj: '58.286.883/0001-28',
   cnpjDigits: '58286883000128',

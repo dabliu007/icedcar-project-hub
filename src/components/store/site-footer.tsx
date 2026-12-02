@@ -127,23 +127,12 @@ export function SiteFooter() {
         <div className="mt-8 border-t border-white/15 pt-6 text-xs text-white/60">
           <address className="not-italic leading-relaxed">
             <p className="font-semibold text-white/80">{STORE_INFO.legalName}</p>
-            <p className="mt-1">
-              CNPJ {STORE_INFO.cnpj} ({STORE_INFO.cnpjDigits}) · Inscrição Estadual {STORE_INFO.stateRegistrationUf}{' '}
-              {STORE_INFO.stateRegistration}
-            </p>
+            <p className="mt-1">CNPJ {STORE_INFO.cnpj}</p>
             <p className="mt-1">{STORE_ADDRESS_LINE}</p>
             <p className="mt-1">
               <a href={`mailto:${STORE_INFO.email}`} className="underline-offset-4 hover:text-white hover:underline">
                 {STORE_INFO.email}
               </a>
-            </p>
-            <p className="mt-2">
-              Nome fantasia: {STORE_INFO.tradeName} · Porte: {STORE_INFO.size} · Natureza jurídica:{' '}
-              {STORE_INFO.legalNature}
-            </p>
-            <p className="mt-1">
-              Capital social: {STORE_INFO.capital} · Tipo: {STORE_INFO.entityType} · Abertura: {STORE_INFO.openedAt} ·
-              Situação cadastral: {STORE_INFO.status} ({STORE_INFO.statusSince})
             </p>
           </address>
           <p className="mt-4">© 2026, IcedCar. Todos os direitos reservados.</p>

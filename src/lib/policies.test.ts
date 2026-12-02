@@ -12,18 +12,9 @@ describe('identificação fiscal da loja', () => {
     expect(STORE_INFO.stateRegistrationUf).toBe('SP')
   })
 
-  it('mantém razão social, nome fantasia e demais dados cadastrais', () => {
-    expect(STORE_INFO.legalName).toBe(
-      'Ice Car Manutencao e Instalacao de Ar Condicionado e Direcao Hidraulica LTDA',
-    )
+  it('mantém razão social e nome fantasia exibidos', () => {
+    expect(STORE_INFO.legalName).toBe('ICE CAR LTDA')
     expect(STORE_INFO.tradeName).toBe('Ice Car')
-    expect(STORE_INFO.openedAt).toBe('29/11/2024')
-    expect(STORE_INFO.size).toBe('Empresa de Pequeno Porte')
-    expect(STORE_INFO.legalNature).toBe('Sociedade Empresária Limitada')
-    expect(STORE_INFO.capital).toBe('R$ 60.000,00')
-    expect(STORE_INFO.entityType).toBe('Matriz')
-    expect(STORE_INFO.status).toBe('Ativa')
-    expect(STORE_INFO.statusSince).toBe('29/11/2024')
   })
 
   it('não expõe mais o CNPJ antigo em nenhuma política', () => {
