@@ -76,7 +76,6 @@ export function StoreCatalog({ query, initialBrand = '', showAll = false }: { qu
                 <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className="mt-1.5 block min-h-10 text-sm font-bold leading-5 hover:text-brand md:min-h-12 md:text-base">{content?.title || defaultProductTitle(car)}</Link>
                 <p className="mt-3 text-[11px] text-muted-foreground line-through">{formatBRL(compareAt)}</p>
                 <p className="mt-0.5 text-xl font-extrabold md:text-2xl">{formatBRL(price)}</p>
-                <p className="text-[10px] text-muted-foreground">à vista no Pix</p>
                 <p className="mt-3 flex items-center gap-1.5 text-[10px] font-medium text-success"><Gift className="size-3.5 shrink-0" />Placa com nome grátis</p>
                 <Link to="/cooler-personalizado/$modelo" params={{ modelo: car.slug }} className={cn(buttonVariants({ variant: 'outline' }), 'mt-4 h-10 w-full min-w-0 gap-1 border-brand/40 px-2 text-xs font-semibold text-brand hover:border-brand hover:bg-brand/5 hover:text-brand')}>Escolher modelo<ArrowRight className="size-3.5" /></Link>
               </div>

@@ -252,10 +252,10 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
       {mode === 'customize' && (
         <div className="min-w-0 md:sticky md:top-28">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
-            🎄 Liquida Natal · {discount}% OFF no Pix
+            🎄 Liquida Natal · {discount}% OFF
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <p className="mt-1 text-sm text-neutral-500">Veja como fica enquanto escolhe. Preço da Liquida Natal somente no Pix até 18/12/2026, com copo personalizado de brinde.</p>
+          <p className="mt-1 text-sm text-neutral-500">Veja como fica enquanto escolhe. Preço da Liquida Natal até 18/12/2026, com copo personalizado de brinde.</p>
           <div className="mt-4">
             <CoolerPreview
               brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
@@ -457,7 +457,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
           <div className="mt-5 flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3">
             <div>
               <p className="text-xs text-neutral-500">{units.length > 1 ? `${units.length} coolers` : 'Total'} · frete grátis</p>
-              <p className="text-xl font-extrabold text-ink">{formatBRL(kitTotal(units.length, PRICE))} <span className="text-xs font-medium text-neutral-500">no Pix</span></p>
+              <p className="text-xl font-extrabold text-ink">{formatBRL(kitTotal(units.length, PRICE))}</p>
             </div>
             <span className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-bold text-success">{discount}% OFF</span>
           </div>

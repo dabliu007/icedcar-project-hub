@@ -80,7 +80,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
     <div id="comprar" className="min-w-0 scroll-mt-40">
       <div className="border-b border-border pb-5">
         <div className="flex items-baseline gap-2"><span className="text-sm text-muted-foreground line-through">{formatBRL(COMPARE_AT)}</span><span className="text-sm font-semibold text-success">{DISCOUNT_PERCENT}% OFF</span></div>
-        <p className="mt-1 flex items-baseline gap-2"><strong className="text-[38px] font-extrabold text-foreground">{formatBRL(PRICE)}</strong><span className="text-xs text-muted-foreground">à vista no Pix</span></p>
+        <p className="mt-1 flex items-baseline gap-2"><strong className="text-[38px] font-extrabold text-foreground">{formatBRL(PRICE)}</strong></p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><BadgeCheck className="size-4 text-brand" />Vendido e personalizado pela <strong className="text-foreground">IcedCar</strong></p>
         <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-success"><Truck className="size-4 shrink-0" /><span>Opção de frete grátis para todo o Brasil</span></p>
       </div>

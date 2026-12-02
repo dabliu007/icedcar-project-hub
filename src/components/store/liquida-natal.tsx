@@ -15,12 +15,12 @@ export function HomeKitCard({ className }: { className?: string }) {
       </div>
       <span className="mt-3 block text-sm text-muted-foreground line-through">{formatBRL(compareAt)}</span>
       <p className="mt-1 font-display text-4xl font-extrabold tracking-tight text-foreground">{formatBRL(price)}</p>
-      <p className="mt-2 text-xs text-muted-foreground">à vista no Pix · Frete grátis Brasil</p>
+      <p className="mt-2 text-xs text-muted-foreground">Frete grátis Brasil</p>
     </div>
   )
 }
 
-/** Aviso da Liquida Natal: desconto no Pix, copo de brinde e validade por estoque. */
+/** Aviso da Liquida Natal: validade da campanha, copo de brinde e estoque. */
 export function LiquidaNatalNotice({ className }: { className?: string }) {
   const { discount } = usePricing()
   return (
@@ -30,7 +30,7 @@ export function LiquidaNatalNotice({ className }: { className?: string }) {
         <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" /> Liquida Natal · {discount}% OFF
       </p>
       <p className="relative mt-3 text-xs leading-relaxed">
-        Promoção válida <strong>somente no Pix até 18/12/2026</strong>. Depois, retorna ao valor padrão. <strong>Compras na Liquida Natal ganham um copo personalizado de brinde.</strong>
+        Promoção válida <strong>até 18/12/2026</strong>. Depois, retorna ao valor padrão. <strong>Compras na Liquida Natal ganham um copo personalizado de brinde.</strong>
       </p>
       <p className="relative mt-3 text-[11px] text-christmas-snow/75">Válido somente enquanto durarem os estoques.</p>
       <div className="relative mt-4 flex items-center gap-2.5 rounded-lg bg-christmas-snow/10 px-4 py-3 text-xs">

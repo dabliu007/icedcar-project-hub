@@ -28,7 +28,7 @@ export function MobileStickyCta() {
       <div className="shrink-0 leading-tight">
         <p className="text-[11px] text-neutral-400 line-through">{formatBRL(compareAt)}</p>
         <p className="text-lg font-extrabold text-ink">{formatBRL(price)}</p>
-        <p className="text-[10px] text-neutral-500">no Pix · frete grátis</p>
+        <p className="text-[10px] text-neutral-500">frete grátis</p>
       </div>
       <Link
         to="/personalizar"

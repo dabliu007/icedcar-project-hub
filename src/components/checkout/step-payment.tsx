@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button'
 import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from '@/lib/checkout'
 import type { OrderBumpId } from '@/lib/order-bumps'
 import { usePricing } from '@/lib/pricing'
+import { LIQUIDA_PIX_ONLY_NOTICE } from '@/lib/liquida-natal'
 
 type StepPaymentProps = {
   info: CustomerInfo
@@ -124,7 +125,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
             cardNotice && 'ring-2 ring-destructive/30',
           )}
         >
-          🎄 A Liquida Natal é válida somente no Pix e se encerra em 18/12/2026. Depois, retorna ao valor padrão. Pagamentos com cartão de crédito não estão habilitados nesta oferta.
+          {LIQUIDA_PIX_ONLY_NOTICE}
         </p>
       </div>
 

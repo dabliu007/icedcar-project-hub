@@ -81,7 +81,7 @@ export function CoolerPreview({ brand, model, view, color, plate, units, total, 
               <span className="text-[11px] font-bold text-success">{discount}% OFF</span>
             </div>
             <p className="text-2xl font-extrabold tracking-tight text-ink">{formatBRL(total)}</p>
-            <p className="text-[11px] text-neutral-500">no Pix{units > 1 ? ` · ${units} coolers` : ''}</p>
+            <p className="text-[11px] text-neutral-500">{units > 1 ? `${units} coolers` : 'Frete grátis Brasil'}</p>
           </div>
           <ul className="space-y-1 text-right text-[11px] font-medium text-success">
             <li className="flex items-center justify-end gap-1"><Truck className="size-3.5" aria-hidden="true" /> Frete grátis</li>

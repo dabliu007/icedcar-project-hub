@@ -61,7 +61,6 @@ export function FooterSeals() {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-white/60">Pix à vista ou cartão em até 3x</p>
         </div>
 
         <div>

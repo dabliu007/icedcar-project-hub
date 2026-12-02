@@ -36,7 +36,7 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
     <>
       <div className="christmas-banner flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] text-christmas-snow sm:text-xs">
         <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" />
-        <p className="text-center leading-snug"><strong>LIQUIDA NATAL ATÉ 18/12</strong> · Somente no Pix<br className="sm:hidden" /><span className="hidden sm:inline"> · </span><span className="text-christmas-snow/85">Copo personalizado de brinde · Enquanto durarem os estoques</span></p>
+        <p className="text-center leading-snug"><strong>LIQUIDA NATAL ATÉ 18/12</strong><br className="sm:hidden" /><span className="hidden sm:inline"> · </span><span className="text-christmas-snow/85">Copo personalizado de brinde · Enquanto durarem os estoques</span></p>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">

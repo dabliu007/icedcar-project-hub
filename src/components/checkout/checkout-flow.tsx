@@ -286,7 +286,7 @@ export function CheckoutFlow() {
               : 'Seu pedido está quase pronto!'}
           </p>
           <p className="text-xs opacity-80">
-            {step === 1 && !identified ? 'Liquida Natal até 18/12/2026 · Somente no Pix.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {step === 1 && !identified ? 'Liquida Natal até 18/12/2026.' : shipping.price === 0 ? 'Você ganhou Frete Grátis!' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}
@@ -459,7 +459,7 @@ export function CheckoutFlow() {
 }
 
 const TRUST_ITEMS = [
-  { icon: ShieldCheck, title: 'Conexão protegida', text: 'Dados transmitidos por conexão criptografada. Pagamento via Pix.' },
+  { icon: ShieldCheck, title: 'Conexão protegida', text: 'Dados transmitidos por conexão criptografada.' },
   { icon: Truck, title: 'Entrega com rastreio', text: 'Acompanhe seu pedido; opções de frete e prazos são informados na compra.' },
   { icon: BadgeCheck, title: 'Produto Original', text: 'Cooler IcedCar original, com produção própria.' },
   { icon: Headphones, title: 'Atendimento Humanizado', text: 'Nossa equipe está pronta para te atender antes, durante e depois da compra.' },

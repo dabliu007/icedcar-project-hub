@@ -34,7 +34,7 @@ export function HomeHero() {
             <span className="text-sm text-christmas-snow/55 line-through">{formatBRL(compareAt)}</span>
             <span className="rounded-md bg-christmas-gold/20 px-1.5 py-0.5 text-xs font-bold text-christmas-gold">{discount}% OFF</span>
           </div>
-          <p className="mt-1 text-xs text-christmas-snow/70">no Pix · frete grátis · placa com seu nome de brinde</p>
+          <p className="mt-1 text-xs text-christmas-snow/70">frete grátis · placa com seu nome de brinde</p>
           <Link
             id="hero-cta"
             to="/personalizar"
