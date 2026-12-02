@@ -215,7 +215,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
   }
 
   return (
-    <div id="comprar" className={cn('scroll-mt-20', mode === 'customize' ? 'grid gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-8' : 'flex flex-col')}>
+    <div id="comprar" className={cn('scroll-mt-20', mode === 'customize' ? 'flex flex-col gap-5' : 'flex flex-col')}>
       {mode === 'home' && (
         <>
           <h1 className="text-pretty text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
@@ -250,7 +250,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
         </>
       )}
       {mode === 'customize' && (
-        <div className="min-w-0 md:sticky md:top-28">
+        <div className="min-w-0">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-store-dark px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-store-on-dark">
             🎄 Liquida Natal · {discount}% OFF
           </span>
@@ -442,7 +442,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
           )}
 
           {mode === 'customize' && (
-            <div className="mt-5">
+            <div className="mx-auto mt-5 w-full max-w-2xl">
               <CoolerPreview
                 brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
                 model={manual ? custom.model.trim() : car.model?.name ?? ''}

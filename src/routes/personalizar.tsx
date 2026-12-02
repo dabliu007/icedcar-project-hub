@@ -31,7 +31,7 @@ function PersonalizarPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="bg-neutral-50"><div className="mx-auto w-full max-w-5xl px-5 py-6 md:px-6 md:py-10">
+        <section className="bg-neutral-50"><div className="mx-auto w-full max-w-7xl px-5 py-6 md:px-8 md:py-10">
           <ProductPurchase key={`${sobMedida}-${kit}`} mode="customize" initialManual={sobMedida} initialUnits={kit} /></div>
         </section>
       </main>
