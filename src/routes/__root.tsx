@@ -20,7 +20,6 @@ import { captureUtms, updateTrackingPermission } from "@/lib/utm";
 import { GoogleAdsTag } from "@/components/google-ads-tag";
 import { StorePresence } from '@/components/store/store-presence';
 import { CheckoutNavigator } from '@/components/store/checkout-navigator';
-import { FraudWarningPopup } from '@/components/store/fraud-warning-popup';
 import { supabase } from '@/integrations/supabase/client';
 import { storePricingQuery } from '@/lib/pricing.functions';
 import { PricingProvider } from '@/components/store/pricing-provider';
@@ -187,7 +186,6 @@ function RootComponent() {
         <StorePresence />
         <Outlet />
         <CheckoutNavigator />
-        <FraudWarningPopup />
         <AdCookieNotice />
       </CartProvider></PricingProvider>
       <MetaPixel />
