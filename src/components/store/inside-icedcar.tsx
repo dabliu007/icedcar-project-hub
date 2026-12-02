@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { ScrollRail } from './scroll-rail'
+import { useRef, useState } from 'react'
+import { Play } from 'lucide-react'
 import srxVideo from '@/assets/inside-icedcar/por-dentro-hilux-srx.mp4.asset.json'
 import srxPoster from '@/assets/inside-icedcar/por-dentro-hilux-srx.webp.asset.json'
 import sw4Video from '@/assets/inside-icedcar/por-dentro-hilux-sw4.mp4.asset.json'
@@ -23,40 +23,49 @@ const clips: Clip[] = [
 ]
 
 /**
- * Um clipe por cooler: o vídeo só baixa e toca quando aparece na tela, sem som,
- * e fica na foto de capa quando a pessoa prefere menos movimento.
+ * Um vídeo embaixo do outro: começa na foto de capa e só roda quando a pessoa
+ * aperta o botão de reproduzir. Os controles aparecem para pausar e avançar.
  */
-function PlayingClip({ model, view, video, poster }: Clip) {
+function PlayableClip({ model, view, video, poster }: Clip) {
   const ref = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
 
-  useEffect(() => {
+  const start = () => {
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) void el.play().catch(() => undefined)
-        else el.pause()
-      },
-      { threshold: 0.4 },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    void el
+      .play()
+      .then(() => setStarted(true))
+      .catch(() => setStarted(false))
+  }
 
   return (
-    <video
-      ref={ref}
-      src={video.url}
-      poster={poster.url}
-      aria-label={`Vídeo do cooler personalizado em formato de ${model}, parte ${view}, com a tampa abrindo`}
-      muted
-      loop
-      playsInline
-      preload="none"
-      className="aspect-square w-full bg-ink object-cover"
-    />
+    <div className="relative overflow-hidden rounded-t-2xl bg-ink">
+      <video
+        ref={ref}
+        src={video.url}
+        poster={poster.url}
+        aria-label={`Vídeo do cooler personalizado em formato de ${model}, parte ${view}, com a tampa abrindo`}
+        muted
+        playsInline
+        controls={started}
+        preload="none"
+        onPlay={() => setStarted(true)}
+        className="aspect-square w-full bg-ink object-cover"
+      />
+      {!started && (
+        <button
+          type="button"
+          onClick={start}
+          aria-label={`Reproduzir vídeo do cooler ${model}`}
+          className="absolute inset-0 grid place-items-center bg-ink/25 transition-colors hover:bg-ink/15"
+        >
+          <span className="grid size-16 place-items-center rounded-full bg-cta text-primary-foreground shadow-xl shadow-cta/30">
+            <Play className="size-7 translate-x-0.5" fill="currentColor" aria-hidden="true" />
+          </span>
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -78,20 +87,18 @@ export function InsideIcedCar() {
           </p>
         </div>
 
-        <div className="mt-7">
-          <ScrollRail label="Vídeos de coolers personalizados da IcedCar" className="md:grid md:grid-cols-3 md:overflow-visible">
-            {clips.map((clip) => (
-              <li key={clip.model} className="w-full min-w-0 shrink-0 snap-start md:w-auto">
-                <figure className="overflow-hidden rounded-2xl border border-border bg-card">
-                  <PlayingClip {...clip} />
-                  <figcaption className="px-4 py-3 text-center text-sm font-semibold text-card-foreground">
-                    {clip.model}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ScrollRail>
-        </div>
+        <ul className="mt-7 flex flex-col gap-6 px-5 md:gap-8">
+          {clips.map((clip) => (
+            <li key={clip.model} className="mx-auto w-full max-w-xl min-w-0">
+              <figure className="overflow-hidden rounded-2xl border border-border bg-card">
+                <PlayableClip {...clip} />
+                <figcaption className="px-4 py-3 text-center text-sm font-semibold text-card-foreground">
+                  {clip.model}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
