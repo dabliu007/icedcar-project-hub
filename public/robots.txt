@@ -15,4 +15,4 @@ Disallow: /checkout
 Disallow: /obrigado
 Disallow: /api/
 
-Sitemap: https://icedcar.shop/sitemap.xml
+Sitemap: https://icedcar.com.br/sitemap.xml

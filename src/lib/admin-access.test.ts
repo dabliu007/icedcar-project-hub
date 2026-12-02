@@ -9,7 +9,7 @@ it('allows only the e-mail matching the stored hash, via Lovable', async () => {
 })
 it('restricts the panel to this project preview, never the storefront', () => {
   expect(isAdminPreviewHost('id-preview--d4c1cf1b-8282-461b-ad7b-2c056b66d85d.lovable.app')).toBe(true)
-  expect(isAdminPreviewHost('icedcar.shop')).toBe(false)
+  expect(isAdminPreviewHost('icedcar.com.br')).toBe(false)
   expect(isAdminPreviewHost('icedcar-project-hub.lovable.app')).toBe(false)
   expect(isAdminPreviewHost('id-preview--other.lovable.app')).toBe(false)
 })

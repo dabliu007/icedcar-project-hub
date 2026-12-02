@@ -6,7 +6,7 @@ import { Route } from './webhooks.venuspay'
 const post = (Route as unknown as { server: { handlers: { POST: (i: { request: Request }) => Promise<Response> } } }).server.handlers.POST
 const payload = { event: 'sale.approved', timestamp: '2026-11-08T03:00:00Z', data: { transaction_id: 'f47ac10b-58cc-4372-a567-0e02b2c3d479', status: 'approved', amount: 19.9, payment_method: 'pix' } }
 afterEach(() => { vi.resetAllMocks(); vi.unstubAllEnvs() })
-const request = () => new Request('https://icedcar.shop/api/public/webhooks/venuspay', { method: 'POST', headers: { 'X-Venuspay-Signature': 'synthetic-signature' }, body: JSON.stringify(payload) })
+const request = () => new Request('https://icedcar.com.br/api/public/webhooks/venuspay', { method: 'POST', headers: { 'X-Venuspay-Signature': 'synthetic-signature' }, body: JSON.stringify(payload) })
 it('rejects an unconfigured webhook with 401 without mutating orders', async () => {
   vi.stubEnv('VENUSPAY_WEBHOOK_SECRET', '')
   expect((await post({ request: request() })).status).toBe(401)
@@ -15,7 +15,7 @@ it('rejects an unconfigured webhook with 401 without mutating orders', async () 
 })
 it('rejects a missing signature before loading payment handlers', async () => {
   vi.stubEnv('VENUSPAY_WEBHOOK_SECRET', 'synthetic-only')
-  const unsigned = new Request('https://icedcar.shop/api/public/webhooks/venuspay', { method: 'POST', body: JSON.stringify(payload) })
+  const unsigned = new Request('https://icedcar.com.br/api/public/webhooks/venuspay', { method: 'POST', body: JSON.stringify(payload) })
   expect((await post({ request: unsigned })).status).toBe(401)
   expect(helpers.verify).not.toHaveBeenCalled()
   expect(helpers.apply).not.toHaveBeenCalled()

@@ -8,7 +8,7 @@ const handler = (Route as unknown as { server: { handlers: { GET: (input: { requ
 it('keeps an unconfigured export disabled without a server failure or customer data', async () => {
   vi.stubEnv('GOOGLE_ADS_EXPORT_USER', '')
   vi.stubEnv('GOOGLE_ADS_EXPORT_PASSWORD', '')
-  const response = await handler({ request: new Request('https://icedcar.shop/api/public/google-ads-purchases.csv') })
+  const response = await handler({ request: new Request('https://icedcar.com.br/api/public/google-ads-purchases.csv') })
   expect(response.status).toBe(404)
   expect(await response.text()).toBe('Export not enabled')
   expect(response.headers.get('Cache-Control')).toContain('no-store')
@@ -16,7 +16,7 @@ it('keeps an unconfigured export disabled without a server failure or customer d
 it('requires authentication once enabled', async () => {
   vi.stubEnv('GOOGLE_ADS_EXPORT_USER', 'test-only')
   vi.stubEnv('GOOGLE_ADS_EXPORT_PASSWORD', 'test-only-password')
-  const response = await handler({ request: new Request('https://icedcar.shop/api/public/google-ads-purchases.csv') })
+  const response = await handler({ request: new Request('https://icedcar.com.br/api/public/google-ads-purchases.csv') })
   expect(response.status).toBe(401)
   expect(response.headers.get('WWW-Authenticate')).toContain('Basic')
 })

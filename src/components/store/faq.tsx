@@ -22,10 +22,10 @@ const faqs = (price: string, compareAt: string) => [
   { q: 'Qual é o valor da Liquida Natal e como posso pagar?', a: `De ${compareAt} por ${price}. Esse valor promocional da Liquida Natal é válido somente para pagamento no Pix. O pedido é aprovado após a confirmação do pagamento.` },
   { q: 'Até quando vale a Liquida Natal?', a: 'A Liquida Natal se encerra em 18/12/2026, ou antes se o estoque terminar. Depois da campanha, os preços retornam ao valor padrão.' },
   { q: 'Vou ganhar um copo personalizado?', a: 'Sim! As compras feitas durante a Liquida Natal ganham um copo personalizado de brinde.' },
-  { q: 'A Ice Car tem vínculo com a Gelaki ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.shop.' },
+  { q: 'A Ice Car tem vínculo com a Gelaki ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.com.br.' },
   {
     q: 'A compra é segura?',
-    a: 'Os pagamentos são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago. Compre somente pelo nosso site oficial: icedcar.shop.',
+    a: 'Os pagamentos são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago. Compre somente pelo nosso site oficial: icedcar.com.br.',
   },
   {
     q: 'Posso trocar ou devolver?',

@@ -10,7 +10,7 @@ const description = 'Consulte o status da sua entrega IcedCar usando o CPF da co
 export const Route = createFileRoute('/rastreio')({
   head: () => ({
     meta: [{ title }, { name: 'description', content: description }, { property: 'og:title', content: title }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }],
-    links: [{ rel: 'canonical', href: 'https://icedcar.shop/rastreio' }],
+    links: [{ rel: 'canonical', href: 'https://icedcar.com.br/rastreio' }],
   }),
   component: TrackingPage,
 })

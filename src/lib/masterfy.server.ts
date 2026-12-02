@@ -24,11 +24,11 @@ export function buildMasterfyPayment(input: MasterfyPixInput) {
   const a = input.address
   return {
     amount: input.amountCents, currency: 'BRL', method: 'PIX', description: `Pedido ${input.orderRef}`,
-    externalRef: input.orderRef, notificationUrl: 'https://icedcar.shop/api/public/webhooks/masterfy', ip: input.ip,
+    externalRef: input.orderRef, notificationUrl: 'https://icedcar.com.br/api/public/webhooks/masterfy', ip: input.ip,
     payer: { name: input.customer.name, taxId: input.customer.cpf, email: input.customer.email, phone: `+${input.customer.phone.startsWith('55') && input.customer.phone.length > 11 ? '' : '55'}${input.customer.phone}` },
     items: input.items.map(i => ({ quantity: i.quantity, name: i.title.padEnd(3).slice(0, 256), price: i.unitPriceCents, type: 'PHYSICAL' })),
     delivery: { fee: input.shippingFeeCents, address: { country: 'BR', state: a.state, city: a.city, district: a.neighborhood, street: a.street, number: a.number, zipCode: a.zipCode, ...(a.complement ? { complement: a.complement } : {}) } },
-    metadata: { provider: 'icecar', orderId: input.orderRef, sellerTaxId: '41720239000113', sellerEmail: 'sac@icecar.com.br', shopUrl: 'https://icedcar.shop', checkoutUrl: 'https://icedcar.shop/checkout' },
+    metadata: { provider: 'icecar', orderId: input.orderRef, sellerTaxId: '41720239000113', sellerEmail: 'sac@icecar.com.br', shopUrl: 'https://icedcar.com.br', checkoutUrl: 'https://icedcar.com.br/checkout' },
     utms: Object.fromEntries(Object.entries({ utmSource: 'utm_source', utmMedium: 'utm_medium', utmCampaign: 'utm_campaign', utmContent: 'utm_content', utmTerm: 'utm_term', src: 'src', sck: 'sck' }).filter(([, key]) => input.tracking[key]).map(([key, source]) => [key, input.tracking[source]])),
   }
 }

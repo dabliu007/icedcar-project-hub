@@ -18,7 +18,7 @@ import { StoreCatalog } from '@/components/store/store-catalog'
 import { productContentQuery } from '@/lib/product-content.functions'
 import { STORE_INFO } from '@/lib/policies'
 
-const SITE = 'https://icedcar.shop'
+const SITE = 'https://icedcar.com.br'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
 const description =
   'Cooler personalizado com a cara do seu carro e seu nome na placa. Cooler térmico em formato de carro, presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'

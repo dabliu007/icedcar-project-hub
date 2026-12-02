@@ -33,7 +33,7 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
   config.priority.mockResolvedValue(['assetpay', 'codefy', 'umbrella'])
   gateways.assetpay.mockResolvedValue({ id: 'asset-test', status: 'waiting_payment', pix: { qrcode: 'test-pix' } })
   const route = Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }
-  const response = await route.server.handlers.POST({ request: new Request('https://icedcar.shop/api/pix', {
+  const response = await route.server.handlers.POST({ request: new Request('https://icedcar.com.br/api/pix', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
     items: [{ title: 'IcedCar personalizado', price: 249.9, quantity: 1 }], shippingId: 'expresso',
       info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' },
@@ -47,7 +47,7 @@ it('uses Asset Pay first and keeps its provider ID for payment confirmation', as
   expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ transaction_id: 'asp_asset-test', amount: 277.9, customer_name: 'Teste Compra', email: 'teste@example.com', session_id: null }))
 })
 
-const request = () => new Request('https://icedcar.shop/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 249.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
+const request = () => new Request('https://icedcar.com.br/api/pix', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ title: 'Cooler', price: 249.9, quantity: 1 }], shippingId: 'expresso', info: { name: 'Teste Compra', email: 'teste@example.com', phone: '11999999999', cpf: '52998224725', cep: '01310100', state: 'SP' } }) })
 const handler = (Route as unknown as { server: { handlers: { POST: (input: { request: Request }) => Promise<Response> } } }).server.handlers.POST
 it('splits a Masterfy checkout above R$ 200 using the validated total', async () => {
   vi.stubEnv('MASTERFY_API_KEY', 'synthetic-project-key')
@@ -78,7 +78,7 @@ it('keeps totals up to R$ 200 in one Masterfy Pix', async () => {
   const body = await request().json(); body.shippingId = 'gratis'; body.items[0].price = 199.9
   pricing.read.mockResolvedValue({ price: 199.9, compareAt: 269.9 })
   masterfy.create.mockResolvedValue({ id: 'single', status: 'PENDING', data: { copypaste: 'test-single' } })
-  const response = await handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  const response = await handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
   expect(await response.json()).toMatchObject({ amount: 199.9, transactionId: 'mfy_single' })
   expect(masterfy.create).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 19990 }))
   expect(masterfy.split).not.toHaveBeenCalled()
@@ -88,7 +88,7 @@ it('uses another gateway without creating Masterfy parts above R$ 600', async ()
   config.priority.mockResolvedValue(['masterfy', 'codefy'])
   const body = await request().json(); body.items[0].quantity = 4
   gateways.codefy.mockResolvedValue({ id: 'large', status: 'pending', pix_code: 'test-large' })
-  const response = await handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  const response = await handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
   expect(await response.json()).toMatchObject({ amount: 1027.6, transactionId: 'cfy_large' })
   expect(masterfy.create).not.toHaveBeenCalled(); expect(masterfy.split).not.toHaveBeenCalled()
 })
@@ -131,7 +131,7 @@ it('charges the admin price with exact cents and rejects a stale price', async (
   gateways.codefy.mockResolvedValue({ id: 'new-price', status: 'pending', pix_code: 'new-pix' })
   const body = await request().json()
   body.items[0].price = 99.9
-  const response = await handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  const response = await handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
   expect(await response.json()).toMatchObject({ amount: 127.9 })
   expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ amount: 127.9 }))
   expect((await handler({ request: request() })).status).toBe(400)
@@ -144,7 +144,7 @@ it('rejects the removed exit offer price and arbitrary discounts', async () => {
   body.shippingId = 'gratis'; body.items[0].price = 199.9
   pricing.read.mockResolvedValue({ price: 199.9, compareAt: 269.9 })
   body.items[0].price = 89.9
-  const send = () => handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+  const send = () => handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
   expect((await send()).status).toBe(400)
   body.items[0].quantity = 1
   body.items[0].price = 1
@@ -165,12 +165,12 @@ for (const [origin, unit, amount] of [['google', 179.9, 207.9], ['facebook', 159
     const body = await request().json()
     body.items[0].price = unit
     body.tracking = { price_origin: origin }
-    const response = await handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
+    const response = await handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({ amount })
     expect(saveStoreOrder).toHaveBeenCalledWith(expect.objectContaining({ amount }))
     body.items[0].price = unit - 1
-    expect((await handler({ request: new Request('https://icedcar.shop/api/pix', { method: 'POST', body: JSON.stringify(body) }) })).status).toBe(400)
+    expect((await handler({ request: new Request('https://icedcar.com.br/api/pix', { method: 'POST', body: JSON.stringify(body) }) })).status).toBe(400)
     expect(gateways.codefy).toHaveBeenCalledOnce()
   })
 }

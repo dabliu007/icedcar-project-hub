@@ -16,7 +16,7 @@ Seu código de rastreio já está disponível: ${code}
 
 O envio está previsto para o próximo dia útil até o fim do dia.
 
-Seu pedido pode ser acompanhado através do rastreio em nosso site: https://icedcar.shop/rastreio
+Seu pedido pode ser acompanhado através do rastreio em nosso site: https://icedcar.com.br/rastreio
 
 Em caso de dúvidas estamos à disposição,
 Obrigada!!`
