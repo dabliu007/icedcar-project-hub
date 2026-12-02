@@ -256,19 +256,6 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
           <p className="mt-1 text-sm text-neutral-500">Veja como fica enquanto escolhe. Preço da Liquida Natal até 18/12/2026, com copo personalizado de brinde.</p>
-          <div className="mt-4">
-            <CoolerPreview
-              brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
-              model={manual ? custom.model.trim() : car.model?.name ?? ''}
-              view={carView}
-              color={color}
-              plate={plate}
-              units={units.length}
-              total={kitTotal(units.length, PRICE)}
-              compareAt={COMPARE_AT}
-              discount={discount}
-            />
-          </div>
         </div>
       )}
         <div className="min-w-0 flex flex-col">
@@ -452,6 +439,22 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700">
               {error.message}
             </p>
+          )}
+
+          {mode === 'customize' && (
+            <div className="mt-5">
+              <CoolerPreview
+                brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
+                model={manual ? custom.model.trim() : car.model?.name ?? ''}
+                view={carView}
+                color={color}
+                plate={plate}
+                units={units.length}
+                total={kitTotal(units.length, PRICE)}
+                compareAt={COMPARE_AT}
+                discount={discount}
+              />
+            </div>
           )}
 
           <div className="mt-5 flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3">
