@@ -16,11 +16,11 @@ export const STORE_INFO = {
   status: 'Ativa',
   statusSince: '29/11/2024',
   address: {
-    street: 'Rua Brasil, 1141',
-    district: 'Centro Histórico',
-    city: 'Londrina',
-    state: 'PR',
-    zip: '86010-200',
+    street: 'Alameda Sto Amaro, 399',
+    district: 'Santo Amaro',
+    city: 'São Paulo',
+    state: 'SP',
+    zip: '04745-000',
   },
   updatedAt: '17 de outubro de 2026',
 }

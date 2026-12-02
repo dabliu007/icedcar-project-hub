@@ -33,8 +33,10 @@ describe('identificação fiscal da loja', () => {
   })
 
   it('usa a mesma identificação fiscal na política de privacidade', () => {
-    const privacidade = STORE_INFO // endereço compartilhado com as políticas
-    expect(STORE_ADDRESS_LINE).toContain('Londrina')
-    expect(privacidade.cnpj).toBe('58.286.883/0001-28')
+    expect(STORE_ADDRESS_LINE).toContain('São Paulo')
+    expect(STORE_ADDRESS_LINE).toContain('Santo Amaro')
+    expect(STORE_ADDRESS_LINE).toContain('04745-000')
+    expect(STORE_ADDRESS_LINE).not.toContain('Londrina')
+    expect(STORE_INFO.cnpj).toBe('58.286.883/0001-28')
   })
 })

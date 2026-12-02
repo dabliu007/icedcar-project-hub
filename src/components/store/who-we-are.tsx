@@ -13,8 +13,8 @@ const facts = [
   },
   {
     icon: MapPin,
-    title: 'Londrina (PR)',
-    text: 'Nossa sede fica em Londrina, no Paraná. Daqui sai pedido para todo o Brasil.',
+    title: 'São Paulo (SP)',
+    text: 'Nossa sede fica em São Paulo, no bairro Santo Amaro. Daqui sai pedido para todo o Brasil.',
   },
   {
     icon: PackageCheck,
