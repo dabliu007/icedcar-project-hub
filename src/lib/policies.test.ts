@@ -17,6 +17,21 @@ describe('identificação fiscal da loja', () => {
     expect(STORE_INFO.tradeName).toBe('Ice Car')
   })
 
+  it('mantém a abertura da empresa atual em 29/11/2024', () => {
+    expect(STORE_INFO.openedAt).toBe('29/11/2024')
+    expect(STORE_INFO.openedAtIso).toBe('2024-11-29')
+  })
+
+  it('mantém a sede atual em Santo Amaro, São Paulo', () => {
+    expect(STORE_INFO.address).toEqual({
+      street: 'Alameda Sto Amaro, 399',
+      district: 'Santo Amaro',
+      city: 'São Paulo',
+      state: 'SP',
+      zip: '04745-000',
+    })
+  })
+
   it('não expõe mais o CNPJ antigo em nenhuma política', () => {
     const text = JSON.stringify(STORE_INFO)
     expect(text).not.toContain('41.720.239/0001-13')

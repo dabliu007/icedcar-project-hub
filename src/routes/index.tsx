@@ -16,6 +16,7 @@ import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
 import { LiquidaNatalKits } from '@/components/store/liquida-natal'
 import { StoreCatalog } from '@/components/store/store-catalog'
 import { productContentQuery } from '@/lib/product-content.functions'
+import { STORE_INFO } from '@/lib/policies'
 
 const SITE = 'https://icedcar.shop'
 const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
@@ -55,16 +56,18 @@ export const Route = createFileRoute('/')({
           '@graph': [
             {
               '@type': 'Organization',
-              name: 'IcedCar',
+              name: STORE_INFO.name,
+              legalName: STORE_INFO.legalName,
+              taxID: STORE_INFO.cnpj,
               url: SITE,
               logo: `${SITE}/brand/icedcar-logo.svg`,
-              foundingDate: '2021-04-27',
+              foundingDate: STORE_INFO.openedAtIso,
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'Alameda Sto Amaro, 399, Santo Amaro',
-                addressLocality: 'São Paulo',
-                addressRegion: 'SP',
-                postalCode: '04745-000',
+                streetAddress: `${STORE_INFO.address.street}, ${STORE_INFO.address.district}`,
+                addressLocality: STORE_INFO.address.city,
+                addressRegion: STORE_INFO.address.state,
+                postalCode: STORE_INFO.address.zip,
                 addressCountry: 'BR',
               },
             },

@@ -9,6 +9,7 @@ export const STORE_INFO = {
   stateRegistration: '151.761.570.112',
   stateRegistrationUf: 'SP',
   openedAt: '29/11/2024',
+  openedAtIso: '2024-11-29',
   size: 'Empresa de Pequeno Porte',
   legalNature: 'Sociedade Empresária Limitada',
   capital: 'R$ 60.000,00',

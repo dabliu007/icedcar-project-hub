@@ -1,3 +1,6 @@
+# Identificação atual da empresa (02/12/2026)
+- [x] Alinhar história e dados para o Google à empresa atual, usando os mesmos dados do rodapé e das políticas: razão social, CNPJ, São Paulo e abertura em 29/11/2024.
+
 # Liquida Natal (01/12/2026)
 - [x] Substituir Black Friday por Liquida Natal, com visual natalino, encerramento em 18/12/2026, cupom NATAL de 10% e copo personalizado de brinde mantido; home, personalização e checkout revisados no celular/computador, 37 testes passaram. Publicação pendente.
 - [x] Intensificar o Natal com neve animada sobre as fotos, gorro no logo da loja/checkout/rodapé, fundo cor de neve e faixas de bengala nos blocos da oferta; celular e computador revisados sem overflow. Publicação pendente.
