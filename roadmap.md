@@ -169,3 +169,6 @@
 
 ## Rastreio e datas do frete (02/12/2026)
 - [x] Recuperar a apresentação da rota de entrega com datas reais e a previsão no resumo/obrigado; preservar Expresso +3 dias e Grátis +7 dias, sem taxas nem eventos fictícios.
+
+## Beneficiário do Pix (02/12/2026)
+- [x] Avisos de pagamento passam a indicar "GM SOLUÇÕES DIGITAIS, intermediadora oficial da nossa plataforma de ecommerce" como beneficiária (modal antes do Pix, tela do Pix, aviso de compra segura e Política de Privacidade); 247 testes passam, build OK.

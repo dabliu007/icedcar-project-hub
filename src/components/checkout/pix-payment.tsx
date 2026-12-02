@@ -10,6 +10,7 @@ import { formatClock, useCountdown } from './countdown'
 import { storeWhatsappLink } from '@/lib/store-contact'
 import { Button } from '@/components/ui/button'
 import type { PixPart } from '@/lib/pix-split'
+import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
 
 export type PixCharge = {
   transactionId: string
@@ -238,9 +239,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
       <div className="flex gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
         <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-foreground">Pagamento protegido · INTERMEDIADORA DE PAGAMENTOS</p>
+          <p className="text-sm font-bold text-foreground">Pagamento protegido · {PAYMENT_BENEFICIARY}</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            A INTERMEDIADORA DE PAGAMENTOS é a beneficiária do Pix e a responsável por processar nossos pagamentos com segurança: seu pagamento fica retido até a entrega do produto.
+            {PAYMENT_BENEFICIARY} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do Pix: seu pagamento fica retido até a entrega do produto.
           </p>
         </div>
       </div>

@@ -2,17 +2,19 @@
 
 import { useEffect, useRef } from 'react'
 import { ShieldCheck } from 'lucide-react'
+import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
 
 const STEPS = [
   'Você efetua o pagamento do Cooler Ice Car',
-  'A INTERMEDIADORA DE PAGAMENTOS recebe o seu pagamento e retém o valor até o produto ser entregue.',
+  `A ${PAYMENT_BENEFICIARY} recebe o seu pagamento e retém o valor até o produto ser entregue.`,
   'O cliente confirma recebimento do Produto na plataforma',
-  'A INTERMEDIADORA DE PAGAMENTOS libera o dinheiro para o lojista.',
+  `A ${PAYMENT_BENEFICIARY} libera o dinheiro para o lojista.`,
 ]
 
 /**
  * Aviso exibido antes de qualquer Pix ser gerado: explica que o pagamento é
- * processado com segurança pela INTERMEDIADORA DE PAGAMENTOS, o fluxo de retenção até a
+ * processado com segurança pela GM SOLUÇÕES DIGITAIS (intermediadora oficial da nossa
+ * plataforma de ecommerce), o fluxo de retenção até a
  * entrega, o direito de reembolso integral e as garantias da loja.
  */
 export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
@@ -47,7 +49,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
         <div className="flex items-start gap-3 bg-checkout-dark px-5 py-4">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-checkout-star" aria-hidden="true" />
           <h2 id="pix-security-title" className="text-base font-bold uppercase leading-snug text-checkout-dark-foreground">
-            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA INTERMEDIADORA DE PAGAMENTOS.
+            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA {PAYMENT_BENEFICIARY.toUpperCase()}.
           </h2>
         </div>
 
@@ -67,6 +69,9 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
           </ol>
 
           <p className="mt-4 text-sm leading-relaxed text-foreground">
+            A {PAYMENT_BENEFICIARY} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do seu Pix.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-foreground">
             Caso haja algum problema no decorrer do envio, o cliente tem total autoridade para solicitar o reembolso e
             receber 100% do valor pago de forma imediata.
           </p>

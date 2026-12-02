@@ -1,3 +1,5 @@
+import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
+
 export const STORE_INFO = {
   name: 'IcedCar',
   email: 'sac@icecar.com.br',
@@ -90,7 +92,7 @@ export const policies: Policy[] = [
         heading: 'Pagamentos e segurança',
         paragraphs: [
           'Todo o site é protegido por certificado SSL, que criptografa os dados trocados entre o seu navegador e nossos servidores.',
-          'O pagamento disponível neste site é Pix, processado por intermediadores de pagamento. Cartão de crédito não está disponível e o site não coleta dados de cartão. Confira o valor e o beneficiário no aplicativo do seu banco antes de confirmar.',
+          `O pagamento disponível neste site é Pix, processado por ${PAYMENT_BENEFICIARY}, ${PAYMENT_BENEFICIARY_ROLE}. Cartão de crédito não está disponível e o site não coleta dados de cartão. Confira o valor e o beneficiário no aplicativo do seu banco antes de confirmar.`,
         ],
       },
       {

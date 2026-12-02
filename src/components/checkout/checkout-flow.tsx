@@ -259,7 +259,7 @@ export function CheckoutFlow() {
     goToStep(3)
   }
 
-  // O aviso de pagamento processado com segurança pela INTERMEDIADORA DE PAGAMENTOS abre antes de qualquer Pix ser gerado.
+  // O aviso de pagamento processado com segurança pela GM SOLUÇÕES DIGITAIS abre antes de qualquer Pix ser gerado.
   const submitCheckout = () => {
     setPixNotice(true)
     void handlePay('pix')
