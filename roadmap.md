@@ -1,3 +1,6 @@
+# Aviso de pagamento só no checkout (02/12/2026)
+- [x] Tirar "somente no Pix" e "à vista no Pix" de home, hero, cards, catálogo, personalização, página do modelo, FAQ e rodapé; a frase continua na etapa de pagamento do checkout. 242 testes passaram e o fluxo foi conferido no navegador. Publicação pendente.
+
 # Identificação atual da empresa (02/12/2026)
 - [x] Alinhar história e dados para o Google à empresa atual, usando os mesmos dados do rodapé e das políticas: razão social, CNPJ, São Paulo e abertura em 29/11/2024.
 
