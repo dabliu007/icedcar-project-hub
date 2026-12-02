@@ -47,7 +47,10 @@ export const Route = createFileRoute('/')({
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: image },
     ],
-    links: [{ rel: 'canonical', href: `${SITE}/` }],
+    links: [
+      { rel: 'canonical', href: `${SITE}/` },
+      { rel: 'preload', as: 'image', href: '/media/icedcar-main.webp', fetchPriority: 'high' },
+    ],
     scripts: [
       {
         type: 'application/ld+json',

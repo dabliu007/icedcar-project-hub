@@ -12,7 +12,7 @@ import posterAsset from '@/assets/hero-poster.webp.asset.json'
 type Slide = { type: 'video' | 'image'; src: string; poster?: string; alt: string }
 
 const images: Slide[] = [
-  // Fecha o carrossel: o vídeo do cooler toca sozinho, sem som.
+  // Fecha o carrossel: o vídeo só baixa e toca quando o slide fica na frente, sem som.
   {
     type: 'image',
     src: '/media/icedcar-main.webp',
@@ -96,6 +96,8 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                     src={img.poster}
                     alt=""
                     aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 size-full scale-125 object-cover opacity-60 blur-2xl"
                   />
                   <span className="absolute inset-0 bg-ink/40" aria-hidden="true" />
@@ -108,8 +110,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
                       muted
                       loop
                       playsInline
-                      autoPlay
-                      preload="metadata"
+                      preload="none"
                       className="absolute inset-0 size-full object-cover [mask-image:linear-gradient(to_bottom,transparent_0%,black_7%,black_93%,transparent_100%)]"
                     />
                   </div>
