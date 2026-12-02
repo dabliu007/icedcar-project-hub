@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Gift, Loader2, Sparkles, Truck } from 'lucide-react'
 import { streamImage } from '@/lib/stream-image'
-import { getLeadId } from '@/lib/lead-id'
+import { previewBaseColor, isBaseColor } from '@/lib/cooler-preview-prompt'
 import { productContentQuery } from '@/lib/product-content.functions'
-import { modelPhoto } from '@/lib/model-photo'
+import { findCarPage, modelPhoto } from '@/lib/model-photo'
 import { formatBRL } from './cart-context'
 
 type Props = {
@@ -25,7 +25,7 @@ export function CoolerPreview({ brand, model, view, color, plate, units, total, 
   const photo = modelPhoto(content, brand, model, view)
   const name = plate.trim().toUpperCase()
   const carLabel = model ? `${brand === 'Outra' ? '' : `${brand} `}${model}` : 'Escolha o seu carro'
-  const ai = useAiPreview({ brand, model, view, color, plate })
+  const ai = useAiPreview({ brand, model, view, color })
   const showAi = !!ai.image && !ai.showReal
 
   return (
@@ -93,72 +93,65 @@ export function CoolerPreview({ brand, model, view, color, plate, units, total, 
   )
 }
 
-type AiInput = { brand: string; model: string; view: string; color: string; plate: string }
+type AiInput = { brand: string; model: string; view: string; color: string }
 
-/** AI preview of the exact customization. Generated only on request; each result is kept per combination for this visit. */
-function useAiPreview({ brand, model, view, color, plate }: AiInput) {
-  const combo = [brand, model, view, color, plate].map((v) => v.trim().toLowerCase()).join('|')
-  const [images, setImages] = useState<Record<string, string>>({})
-  const [loading, setLoading] = useState<string | null>(null)
-  const [error, setError] = useState<{ combo: string; message: string } | null>(null)
+export const COLOR_NOTICE =
+  'Atenção: sua cor é personalizada e será desenvolvida pelos nossos profissionais. Esta é uma prévia padrão, na cor básica, apenas para efeitos visuais de como ficará o seu cooler.'
+
+async function fetchPreview(input: AiInput): Promise<string> {
+  let image = ''
+  await streamImage('/api/cooler-preview', input, (src, isFinal) => {
+    if (isFinal) image = src
+  })
+  return image
+}
+
+/**
+ * AI preview of the chosen catalog model, side and base color (white or black), loaded as soon as all three are picked.
+ * Each combination is generated once on the server and reused for every visitor; the plate name is shown apart.
+ */
+function useAiPreview({ brand, model, view, color }: AiInput) {
+  const page = findCarPage(brand, model)
+  const base = color.trim() ? previewBaseColor(color) : null
+  const enabled = !!page && !!view && !!base
   const [showReal, setShowReal] = useState(false)
-  const ready = !!model.trim() && !!view && !!color.trim()
-
-  async function generate() {
-    if (!ready || loading) return
-    const target = combo
-    setLoading(target)
-    setError(null)
-    setShowReal(false)
-    try {
-      await streamImage('/api/cooler-preview', { brand, model, view, color, plate: plate.trim(), leadId: getLeadId() }, (src, isFinal) => {
-        if (isFinal) setImages((prev) => ({ ...prev, [target]: src }))
-      })
-    } catch (e) {
-      const [, status, text] = (e instanceof Error ? e.message : '').match(/failed: (\d+) ([\s\S]*)/) ?? []
-      setError({ combo: target, message: status === '429' || status === '400' ? text!.trim() : 'Não conseguimos gerar a prévia agora. Tente novamente.' })
-    } finally {
-      setLoading(null)
-    }
-  }
-
+  const query = useQuery({
+    queryKey: ['cooler-preview', page?.slug, view, base],
+    queryFn: () => fetchPreview({ brand, model, view, color: base! }),
+    enabled,
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: false,
+  })
   return {
-    ready,
-    image: images[combo],
-    loading: loading === combo,
-    busy: !!loading,
-    error: error?.combo === combo ? error.message : null,
+    enabled,
+    image: enabled ? query.data || undefined : undefined,
+    loading: enabled && query.isFetching,
+    failed: enabled && query.isError,
+    notice: enabled && !isBaseColor(color),
     showReal,
     toggleReal: () => setShowReal((v) => !v),
-    generate,
   }
 }
 
 function AiPreviewControls({ ai }: { ai: ReturnType<typeof useAiPreview> }) {
-  if (ai.image) {
-    return (
-      <div className="mb-3 flex items-center justify-between gap-3 rounded-lg bg-neutral-50 px-3 py-2 text-[11px] text-neutral-500">
-        <span>A peça é feita à mão; detalhes podem variar da prévia.</span>
-        <button type="button" onClick={ai.toggleReal} className="shrink-0 font-semibold text-ink underline underline-offset-2">
-          {ai.showReal ? 'Ver prévia' : 'Ver foto real'}
-        </button>
-      </div>
-    )
-  }
+  if (!ai.enabled) return null
   return (
-    <div className="mb-3">
-      <button
-        type="button"
-        onClick={ai.generate}
-        disabled={!ai.ready || ai.busy}
-        className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-ink bg-white px-3 py-2.5 text-sm font-bold text-ink transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-400 disabled:hover:bg-white"
-      >
-        {ai.loading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Sparkles className="size-4" aria-hidden="true" />}
-        {ai.loading ? 'Gerando prévia…' : 'Ver como vai ficar o meu'}
-      </button>
-      <p className="mt-1.5 text-center text-[11px] text-neutral-500" aria-live="polite">
-        {ai.error ?? (ai.ready ? 'Prévia com IA do seu carro, cor e placa.' : 'Escolha carro, parte e cor para gerar a prévia com IA.')}
-      </p>
+    <div className="mb-3 space-y-2">
+      {ai.notice && (
+        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-snug text-amber-900" role="note">
+          {COLOR_NOTICE}
+        </p>
+      )}
+      {ai.image && (
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-neutral-50 px-3 py-2 text-[11px] text-neutral-500">
+          <span>A peça é feita à mão; detalhes podem variar da prévia.</span>
+          <button type="button" onClick={ai.toggleReal} className="shrink-0 font-semibold text-ink underline underline-offset-2">
+            {ai.showReal ? 'Ver prévia' : 'Ver foto real'}
+          </button>
+        </div>
+      )}
+      {ai.failed && <p className="text-center text-[11px] text-neutral-500">Prévia indisponível agora; mostrando a foto do produto.</p>}
     </div>
   )
 }

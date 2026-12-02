@@ -30,3 +30,16 @@ describe('prévia com IA', () => {
     expect(pickSidePhoto([], 'Traseira')).toBeNull()
   })
 })
+
+describe('cor da prévia', () => {
+  it('cores claras usam a prévia branca e as demais a preta', async () => {
+    const { previewBaseColor, isBaseColor } = await import('./cooler-preview-prompt')
+    expect(previewBaseColor('Branco')).toBe('Branco')
+    expect(previewBaseColor('Prata')).toBe('Branco')
+    expect(previewBaseColor('Preto')).toBe('Preto')
+    expect(previewBaseColor('Vermelho')).toBe('Preto')
+    expect(previewBaseColor('verde musgo')).toBe('Preto')
+    expect(isBaseColor('Preto')).toBe(true)
+    expect(isBaseColor('Prata')).toBe(false)
+  })
+})
