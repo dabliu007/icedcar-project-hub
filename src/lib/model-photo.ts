@@ -15,14 +15,21 @@ export function findCarPage(brand: string, model: string): CarPage | undefined {
   return sameBrand.find((c) => names(c).includes(m)) ?? sameBrand.find((c) => names(c).some((n) => n.startsWith(m) && n.length - m.length <= 3))
 }
 
+/** Picks the photo of the chosen side (front/rear) by its description; falls back to the first photo. */
+export function pickSidePhoto<T extends { alt: string }>(images: T[], view: string): { photo: T; sideMatch: boolean } | null {
+  if (!images.length) return null
+  const side = view === 'Frontal' ? /fronta|frente|dianteir/i : view === 'Traseira' ? /trasei|traz|tras\b/i : null
+  const match = side ? images.find((i) => side.test(i.alt)) : undefined
+  return { photo: match ?? images[0]!, sideMatch: !!match }
+}
+
 export type ModelPhoto = { src: string; alt: string; exact: boolean }
 
 /** Photo of the picked model, preferring the chosen side (front/rear) when the photo description says so. */
 export function modelPhoto(content: ProductContent[] | undefined, brand: string, model: string, view: string): ModelPhoto {
   const page = findCarPage(brand, model)
   const images = (page && content?.find((c) => c.slug === page.slug)?.images.filter((i) => i.url)) || []
-  if (!page || !images.length) return { src: FALLBACK_PHOTO, alt: 'Exemplo de cooler IcedCar', exact: false }
-  const side = view === 'Frontal' ? /fronta|frente|dianteir/i : view === 'Traseira' ? /trasei|traz|tras\b/i : null
-  const photo = (side && images.find((i) => side.test(i.alt))) || images[0]
-  return { src: photo.url!, alt: photo.alt || `Cooler ${page.brand} ${page.name}`, exact: true }
+  const picked = pickSidePhoto(images, view)
+  if (!page || !picked) return { src: FALLBACK_PHOTO, alt: 'Exemplo de cooler IcedCar', exact: false }
+  return { src: picked.photo.url!, alt: picked.photo.alt || `Cooler ${page.brand} ${page.name}`, exact: true }
 }
