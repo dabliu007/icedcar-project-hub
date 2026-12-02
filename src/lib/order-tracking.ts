@@ -1,22 +1,30 @@
-/** Own-carrier reference: BR, ten digits, A. Existing manual codes remain valid. */
-export function nextDispatchDate(paidAt: string) {
-  const timestamp = Date.parse(paidAt)
-  if (!Number.isFinite(timestamp)) return null
-  const local = new Date(timestamp - 3 * 60 * 60 * 1000)
-  local.setUTCHours(0, 0, 0, 0)
-  do { local.setUTCDate(local.getUTCDate() + 1) } while ([0, 6].includes(local.getUTCDay()))
-  return local.toISOString().slice(0, 10)
+import { SHIPPING_LABELS } from './admin-rules'
+
+/**
+ * A code the team typed in after posting the order with a real carrier.
+ * Rejects the old auto-generated store references (BR + 10 digits + A), which no carrier recognizes.
+ */
+export function isCarrierTrackingCode(code: string) {
+  const clean = code.trim().toUpperCase()
+  if (!/^[A-Z0-9-]{8,40}$/.test(clean)) return false
+  return !/^BR\d{10}A$/.test(clean)
 }
 
-export const trackingWhatsAppMessage = (name: string, code: string) => `${name.trim() || 'Olá'}, agradecemos a sua compra.
+/** Correios object codes (e.g. AB123456789BR) open straight in the Correios tracking site. */
+export function carrierTrackingUrl(code: string) {
+  return /^[A-Z]{2}\d{9}[A-Z]{2}$/.test(code) ? `https://rastreamento.correios.com.br/app/index.php?objeto=${code}` : null
+}
 
-Seu pedido em breve será colocado na transportadora e você poderá acompanhar as atualizações do trajeto em tempo real.
+export const shippingLabel = (status: string) => SHIPPING_LABELS[status] ?? 'Aguardando envio'
 
-Seu código de rastreio já está disponível: ${code}
+export const trackingWhatsAppMessage = (name: string, code: string) => {
+  const url = carrierTrackingUrl(code)
+  return `${name.trim() || 'Olá'}, agradecemos a sua compra.
 
-O envio está previsto para o próximo dia útil até o fim do dia.
+Seu pedido foi postado. Código de rastreio: ${code}
 
-Seu pedido pode ser acompanhado através do rastreio em nosso site: https://icedcar.com.br/rastreio
+${url ? `Acompanhe pelos Correios: ${url}` : 'Acompanhe pelo site da transportadora ou em https://icedcar.com.br/rastreio'}
 
 Em caso de dúvidas estamos à disposição,
 Obrigada!!`
+}

@@ -19,10 +19,8 @@ import { Route as PagarRouteImport } from './routes/pagar'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as RecuperarRouteImport } from './routes/recuperar'
-import { Route as TaxaAlfandegariaRouteImport } from './routes/taxa-alfandegaria'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
-import { Route as ApiCpfRouteImport } from './routes/api/cpf'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
 import { Route as ApiMetaCapiRouteImport } from './routes/api/meta-capi'
 import { Route as ApiPixRouteImport } from './routes/api/pix'
@@ -31,7 +29,6 @@ import { Route as ApiRastreioRouteImport } from './routes/api/rastreio'
 import { Route as ApiReceiptsRouteImport } from './routes/api/receipts'
 import { Route as ApiRecoveryCaptureRouteImport } from './routes/api/recovery-capture'
 import { Route as ApiStorePresenceRouteImport } from './routes/api/store-presence'
-import { Route as ApiTaxaRouteImport } from './routes/api/taxa'
 import { Route as ApiTiktokEventsRouteImport } from './routes/api/tiktok-events'
 import { Route as CoolerPersonalizadoModeloRouteImport } from './routes/cooler-personalizado.$modelo'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
@@ -114,11 +111,6 @@ const RecuperarRoute = RecuperarRouteImport.update({
   path: '/recuperar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TaxaAlfandegariaRoute = TaxaAlfandegariaRouteImport.update({
-  id: '/taxa-alfandegaria',
-  path: '/taxa-alfandegaria',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -127,11 +119,6 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const ApiCoolerPreviewRoute = ApiCoolerPreviewRouteImport.update({
   id: '/api/cooler-preview',
   path: '/api/cooler-preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCpfRoute = ApiCpfRouteImport.update({
-  id: '/api/cpf',
-  path: '/api/cpf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiFipeRoute = ApiFipeRouteImport.update({
@@ -172,11 +159,6 @@ const ApiRecoveryCaptureRoute = ApiRecoveryCaptureRouteImport.update({
 const ApiStorePresenceRoute = ApiStorePresenceRouteImport.update({
   id: '/api/store-presence',
   path: '/api/store-presence',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTaxaRoute = ApiTaxaRouteImport.update({
-  id: '/api/taxa',
-  path: '/api/taxa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTiktokEventsRoute = ApiTiktokEventsRouteImport.update({
@@ -368,10 +350,8 @@ export interface FileRoutesByFullPath {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
-  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
-  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -380,7 +360,6 @@ export interface FileRoutesByFullPath {
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
-  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -424,9 +403,7 @@ export interface FileRoutesByTo {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
-  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
-  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -435,7 +412,6 @@ export interface FileRoutesByTo {
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
-  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -481,10 +457,8 @@ export interface FileRoutesById {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
-  '/taxa-alfandegaria': typeof TaxaAlfandegariaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
-  '/api/cpf': typeof ApiCpfRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
   '/api/pix': typeof ApiPixRouteWithChildren
@@ -493,7 +467,6 @@ export interface FileRoutesById {
   '/api/receipts': typeof ApiReceiptsRoute
   '/api/recovery-capture': typeof ApiRecoveryCaptureRoute
   '/api/store-presence': typeof ApiStorePresenceRoute
-  '/api/taxa': typeof ApiTaxaRoute
   '/api/tiktok-events': typeof ApiTiktokEventsRoute
   '/cooler-personalizado/$modelo': typeof CoolerPersonalizadoModeloRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
@@ -539,10 +512,8 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
-    | '/taxa-alfandegaria'
     | '/admin'
     | '/api/cooler-preview'
-    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
@@ -551,7 +522,6 @@ export interface FileRouteTypes {
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
-    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -595,9 +565,7 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
-    | '/taxa-alfandegaria'
     | '/api/cooler-preview'
-    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
@@ -606,7 +574,6 @@ export interface FileRouteTypes {
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
-    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -651,10 +618,8 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
-    | '/taxa-alfandegaria'
     | '/_authenticated/admin'
     | '/api/cooler-preview'
-    | '/api/cpf'
     | '/api/fipe'
     | '/api/meta-capi'
     | '/api/pix'
@@ -663,7 +628,6 @@ export interface FileRouteTypes {
     | '/api/receipts'
     | '/api/recovery-capture'
     | '/api/store-presence'
-    | '/api/taxa'
     | '/api/tiktok-events'
     | '/cooler-personalizado/$modelo'
     | '/politicas/$slug'
@@ -709,9 +673,7 @@ export interface RootRouteChildren {
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
   RecuperarRoute: typeof RecuperarRoute
-  TaxaAlfandegariaRoute: typeof TaxaAlfandegariaRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
-  ApiCpfRoute: typeof ApiCpfRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
   ApiPixRoute: typeof ApiPixRouteWithChildren
@@ -720,7 +682,6 @@ export interface RootRouteChildren {
   ApiReceiptsRoute: typeof ApiReceiptsRoute
   ApiRecoveryCaptureRoute: typeof ApiRecoveryCaptureRoute
   ApiStorePresenceRoute: typeof ApiStorePresenceRoute
-  ApiTaxaRoute: typeof ApiTaxaRoute
   ApiTiktokEventsRoute: typeof ApiTiktokEventsRoute
   CoolerPersonalizadoModeloRoute: typeof CoolerPersonalizadoModeloRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
@@ -815,13 +776,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecuperarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/taxa-alfandegaria': {
-      id: '/taxa-alfandegaria'
-      path: '/taxa-alfandegaria'
-      fullPath: '/taxa-alfandegaria'
-      preLoaderRoute: typeof TaxaAlfandegariaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -834,13 +788,6 @@ declare module '@tanstack/react-router' {
       path: '/api/cooler-preview'
       fullPath: '/api/cooler-preview'
       preLoaderRoute: typeof ApiCoolerPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/cpf': {
-      id: '/api/cpf'
-      path: '/api/cpf'
-      fullPath: '/api/cpf'
-      preLoaderRoute: typeof ApiCpfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/fipe': {
@@ -897,13 +844,6 @@ declare module '@tanstack/react-router' {
       path: '/api/store-presence'
       fullPath: '/api/store-presence'
       preLoaderRoute: typeof ApiStorePresenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/taxa': {
-      id: '/api/taxa'
-      path: '/api/taxa'
-      fullPath: '/api/taxa'
-      preLoaderRoute: typeof ApiTaxaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/tiktok-events': {
@@ -1198,9 +1138,7 @@ const rootRouteChildren: RootRouteChildren = {
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
   RecuperarRoute: RecuperarRoute,
-  TaxaAlfandegariaRoute: TaxaAlfandegariaRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
-  ApiCpfRoute: ApiCpfRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,
   ApiPixRoute: ApiPixRouteWithChildren,
@@ -1209,7 +1147,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiReceiptsRoute: ApiReceiptsRoute,
   ApiRecoveryCaptureRoute: ApiRecoveryCaptureRoute,
   ApiStorePresenceRoute: ApiStorePresenceRoute,
-  ApiTaxaRoute: ApiTaxaRoute,
   ApiTiktokEventsRoute: ApiTiktokEventsRoute,
   CoolerPersonalizadoModeloRoute: CoolerPersonalizadoModeloRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,

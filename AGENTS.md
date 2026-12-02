@@ -27,7 +27,7 @@
 - TikTok uses a shared regional/opt-out gate and allowlisted event mapping; Purchase requires gateway confirmation, original payment time and a transaction-stable ID, preventing generated Pix codes from counting as sales.
 
 - The Pix endpoint tries the primary gateway before configured fallback gateways and retains provider-prefixed transaction IDs and matching webhooks; status lookup must use the provider that created the transaction.
-- Main-product Pix priority is persisted in admin-only settings; credentials are encrypted server-side and snapshotted per transaction so rotations do not break status/webhook verification. Customs payments bypass the priority list.
+- Main-product Pix priority is persisted in admin-only settings; credentials are encrypted server-side and snapshotted per transaction so rotations do not break status/webhook verification.
 - Google Ads accounts share one global gtag loader; configure additional accounts without replacing existing purchase conversion destinations, since conversion labels are account-specific.
 - AI preview persistence lives in Lovable Cloud: the /api/cooler-preview route stores generated previews in the private cooler-previews bucket and the cooler_preview_leads table (cache keyed by car+color+view+plate, one personalization per persistent lead id); never regenerate a preview the table already has, and keep the one-per-lead limit enforced server-side.
 - Admin reads use authenticated server functions and user_roles-backed RLS, while commerce writes stay in server-only helpers after gateway validation; this keeps customer data private and payment state authoritative.
@@ -44,9 +44,8 @@
 - Merchant Center reads the live public catalog through /api/public/merchant-feed.xml; stable photo endpoints serve only images currently attached to catalog models using anon RLS, keeping storage private and expiring signed links out of the feed.
 - Storefront purchase actions call requestCheckout after customization validation, which client-navigates to the internal /checkout via CheckoutNavigator mounted once in the root route (the external checkout URL helper stays unused); no video in the purchase flow; payment, pricing and tracking stay untouched.
 - Kit pricing lives in KITS/kitTotal in src/lib/pricing.ts; the cart keeps one line per main unit and derives unit prices from the kit, and /api/pix accepts below-list unit prices only when the main total matches the kit — so each unit keeps its own customization and plate.
-- The tracking form collects name and CPF from the customer; the unused CPF-lookup route /api/cpf and lookupOrder stay on stand-by, not deleted, until that provider's plan is renewed.
-- A confirmed purchase lands on the thank-you page via POST_PURCHASE_ROUTE in src/lib/post-purchase.ts; the /nota-fiscal step is gone and NF billing stays on stand-by in /api/taxa (kind=nf).
-- Tracking: day script or admin-pinned tracking_stage (delivery-timeline.ts), matched by HMAC cpf_hash else exact name; /api/taxa rejects paid CPFs.
+- Tracking shows only real data: the shipping_status and the carrier tracking code the team saves in the admin after posting (isCarrierTrackingCode in src/lib/order-tracking.ts). Never generate tracking codes, scripted tracking events, delivery failures, customs holds, or any post-purchase fee (customs, "taxa", import NF): the product is made and shipped within Brazil. /api/rastreio returns shipping data only, never buyer name or CPF.
+- A confirmed purchase lands on the thank-you page via POST_PURCHASE_ROUTE in src/lib/post-purchase.ts; it promises no dispatch date and shows a tracking code only once a real one exists.
 - Admin owner identity is stored only as a SHA-256 hash (code and DB functions); admin access attempts log IP/browser/location to admin_access_log, never e-mail or name — keeps the owner's identity from leaking.
 - Split Pix need all parts paid; prevents partial approval.
 - Google offline conversions: server sends paid orders to GOOGLE_ADS_TARGETS accounts, consent-gated, no user identifiers (notice promises none).

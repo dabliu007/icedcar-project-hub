@@ -54,7 +54,7 @@ export const Route = createFileRoute('/obrigado')({
 function ObrigadoPage() {
   const { pedido, nome, valor, transacao } = Route.useSearch()
   const readTracking = useServerFn(getConfirmedOrderTracking)
-  const [tracking, setTracking] = useState<{ code: string; dispatchDate: string | null } | null>(null)
+  const [tracking, setTracking] = useState<{ code: string } | null>(null)
   const [trackingState, setTrackingState] = useState('Verificando a confirmação do pagamento…')
   const [copied, setCopied] = useState(false)
   useEffect(() => {
@@ -106,10 +106,9 @@ function ObrigadoPage() {
           <div className="flex items-start gap-3">
             <Truck className="mt-0.5 size-6 shrink-0 text-foreground" aria-hidden="true" />
             <div>
-              <h2 className="text-sm font-bold">Previsão de despacho</h2>
+              <h2 className="text-sm font-bold">Produção e envio</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                {tracking ? 'Seu pedido será despachado até o fim do próximo dia útil.' : 'Após a aprovação do pagamento, o envio está previsto para o próximo dia útil até o fim do dia.'}
-                {tracking?.dispatchDate && <span className="mt-2 block font-semibold text-foreground">Previsão: {tracking.dispatchDate.split('-').reverse().join('/')}, até o fim do dia.</span>}
+                {tracking ? 'Seu IcedCar entra em produção. Nossa equipe fala com você pelo WhatsApp para confirmar os detalhes antes do envio.' : trackingState}
               </p>
             </div>
           </div>
@@ -121,9 +120,9 @@ function ObrigadoPage() {
             <div>
               <h2 className="text-sm font-bold">Código de rastreio</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                {tracking ? 'Seu código já está disponível. Acompanhe as atualizações do trajeto no nosso site.' : trackingState}
+                {tracking?.code ? 'Seu pedido já foi postado.' : 'Você recebe o código de rastreio da transportadora por e-mail e WhatsApp assim que o pedido for postado.'}
               </p>
-              {tracking && <>
+              {tracking?.code && <>
                 <p className="mt-3 break-all font-mono text-xl font-bold" aria-label="Código de rastreio">{tracking.code}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Button variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(tracking.code); setCopied(true) } catch { setCopied(false) } }}>{copied ? 'Copiado!' : 'Copiar código'}</Button>

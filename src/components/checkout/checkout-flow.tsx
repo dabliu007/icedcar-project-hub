@@ -1,5 +1,4 @@
 'use client'
-import { setUpsellSession } from '@/lib/tracking-session'
 import { POST_PURCHASE_ROUTE } from '@/lib/post-purchase'
 
 import { useNavigate } from '@tanstack/react-router'
@@ -146,7 +145,6 @@ export function CheckoutFlow() {
     try { window.sessionStorage.removeItem(SPLIT_PIX_SESSION_KEY) } catch {}
     setPixCharge(null)
     clear()
-    setUpsellSession({ name: info.name, cpf: info.cpf })
     void navigate({
       to: POST_PURCHASE_ROUTE,
       search: {

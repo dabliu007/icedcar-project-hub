@@ -4,7 +4,7 @@ import { ShieldAlert, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const KEY = 'fraud-warning-seen'
-const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio', '/taxa-alfandegaria']
+const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio']
 
 /** Aviso antifraude exibido uma vez por sessão ao abrir a loja. */
 export function FraudWarningPopup() {

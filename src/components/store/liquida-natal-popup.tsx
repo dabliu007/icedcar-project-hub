@@ -3,7 +3,7 @@ import { useRouterState, Link } from '@tanstack/react-router'
 import { Check, Copy, Gift, Snowflake, X } from 'lucide-react'
 
 const KEY = 'liquida-natal-seen'
-const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio', '/taxa-alfandegaria']
+const HIDDEN = ['/admin', '/checkout', '/obrigado', '/rastreio']
 
 /** Modal sazonal preservado para uso somente quando o dono quiser reativá-lo. */
 export function LiquidaNatalPopup() {

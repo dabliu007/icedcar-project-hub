@@ -1,21 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { nextDispatchDate, trackingWhatsAppMessage } from './order-tracking'
+import { carrierTrackingUrl, isCarrierTrackingCode, trackingWhatsAppMessage } from './order-tracking'
 
-describe('despacho no próximo dia útil em Brasília', () => {
-  it('sexta-feira passa para segunda-feira', () => expect(nextDispatchDate('2026-11-13T18:00:00Z')).toBe('2026-11-16'))
-  it('sábado e domingo passam para segunda-feira', () => {
-    expect(nextDispatchDate('2026-11-14T18:00:00Z')).toBe('2026-11-16')
-    expect(nextDispatchDate('2026-11-15T18:00:00Z')).toBe('2026-11-16')
-  })
-  it('segunda-feira passa para terça-feira', () => expect(nextDispatchDate('2026-11-16T18:00:00Z')).toBe('2026-11-17'))
-  it('usa a data de Brasília mesmo depois da meia-noite UTC', () => expect(nextDispatchDate('2026-11-14T01:00:00Z')).toBe('2026-11-16'))
-  it('não inventa data para pagamento inválido', () => expect(nextDispatchDate('invalid')).toBeNull())
+describe('código de rastreio real', () => {
+  it('aceita código dos Correios', () => expect(isCarrierTrackingCode('AB123456789BR')).toBe(true))
+  it('aceita código de outra transportadora', () => expect(isCarrierTrackingCode('JADLOG-12345678')).toBe(true))
+  it('recusa a referência gerada automaticamente pela loja', () => expect(isCarrierTrackingCode('BR3719314001A')).toBe(false))
+  it('recusa vazio', () => expect(isCarrierTrackingCode('')).toBe(false))
+  it('Correios abre o site oficial', () => expect(carrierTrackingUrl('AB123456789BR')).toContain('rastreamento.correios.com.br'))
+  it('outra transportadora não ganha link inventado', () => expect(carrierTrackingUrl('JADLOG-12345678')).toBeNull())
 })
 
-it('mensagem usa o nome e o código do pedido sem afirmar que já foi enviado', () => {
-  const message = trackingWhatsAppMessage('Maria Souza', 'BR3719314001A')
-  expect(message).toContain('Maria Souza, agradecemos a sua compra.')
-  expect(message).toContain('Seu código de rastreio já está disponível: BR3719314001A')
-  expect(message).toContain('O envio está previsto para o próximo dia útil até o fim do dia.')
-  expect(message).toContain('https://icedcar.com.br/rastreio')
+describe('mensagem de envio', () => {
+  it('leva o código e o link dos Correios', () => {
+    const message = trackingWhatsAppMessage('Maria Souza', 'AB123456789BR')
+    expect(message).toContain('Maria Souza')
+    expect(message).toContain('AB123456789BR')
+    expect(message).toContain('rastreamento.correios.com.br')
+  })
 })
