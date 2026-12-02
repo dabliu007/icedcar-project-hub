@@ -1,4 +1,7 @@
 # Aviso de pagamento só no checkout (02/12/2026)
+## Por dentro da IcedCar (02/12/2026)
+- [x] Incluir na home, antes de "Como o seu IcedCar é feito", a seção "Por dentro da IcedCar" com os três vídeos enviados (Hilux SRX, Hilux SW4 e S10), tocando sem som quando aparecem na tela; celular em carrossel com setas, computador em três colunas. 248 testes passaram e a prévia está sem erros. Publicação pendente.
+
 ## Compras Recentes (02/12/2026)
 - [x] Incluir na home as dez fotos enviadas, otimizadas em WebP, com galeria lateral no celular e grade no computador.
 

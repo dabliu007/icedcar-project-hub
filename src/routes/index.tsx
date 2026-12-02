@@ -10,6 +10,7 @@ import { Reviews } from '@/components/store/reviews'
 import { RecentPurchases } from '@/components/store/recent-purchases'
 import { WhoWeAre } from '@/components/store/who-we-are'
 import { HowItWorks } from '@/components/store/how-it-works'
+import { InsideIcedCar } from '@/components/store/inside-icedcar'
 import { SiteFooter } from '@/components/store/site-footer'
 import { storePricingQuery } from '@/lib/pricing.functions'
 import { CartDrawer } from '@/components/store/cart-drawer'
@@ -117,6 +118,7 @@ function Page() {
           </div>
         </section>
         <TrustMarquee />
+        <InsideIcedCar />
         <HowItWorks />
         <TechSpecs />
         <RecentPurchases />
