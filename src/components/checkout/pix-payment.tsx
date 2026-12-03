@@ -11,6 +11,7 @@ import { storeWhatsappLink } from '@/lib/store-contact'
 import { Button } from '@/components/ui/button'
 import type { PixPart } from '@/lib/pix-split'
 import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
+import { BANK_PAYMENT_RESTRICTION_NOTICE } from '@/lib/payment-restrictions'
 
 export type PixCharge = {
   transactionId: string
@@ -177,6 +178,11 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
           <p role="status" className="text-sm font-semibold text-foreground">{paidCount} de {parts.length} pagamentos confirmados</p>
         </div>
       )}
+
+      {/* Restrição de banco no pagamento */}
+      <p className="rounded-2xl border border-destructive/25 bg-destructive/5 px-4 py-3 text-sm font-semibold text-destructive">
+        {BANK_PAYMENT_RESTRICTION_NOTICE}
+      </p>
 
       {/* Ação principal */}
       <div className="flex flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 shadow-sm">

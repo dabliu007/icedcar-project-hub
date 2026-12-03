@@ -14,6 +14,7 @@ import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from
 import type { OrderBumpId } from '@/lib/order-bumps'
 import { usePricing } from '@/lib/pricing'
 import { LIQUIDA_PIX_ONLY_NOTICE } from '@/lib/liquida-natal'
+import { BANK_PAYMENT_RESTRICTION_NOTICE } from '@/lib/payment-restrictions'
 import { cleanPlate, PLATE_MAX_LENGTH } from '@/lib/plate'
 
 type StepPaymentProps = {
@@ -105,6 +106,9 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
           </span>
           <span className="shrink-0 rounded-md bg-checkout-dark px-2 py-1 text-[10px] font-bold uppercase text-checkout-dark-foreground">Aprovação imediata</span>
         </div>
+        <p className="rounded-lg border border-destructive/20 bg-destructive/5 px-4 py-3 text-sm font-semibold text-destructive">
+          {BANK_PAYMENT_RESTRICTION_NOTICE}
+        </p>
         <Button variant="ghost"
           type="button"
           onClick={() => {
