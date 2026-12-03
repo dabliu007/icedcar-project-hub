@@ -183,3 +183,7 @@
 
 ## Personalização (03/12/2026)
 - [x] Retirar a imagem prévia, manter apenas um resumo de total/frete grátis e permitir placas com até 15 caracteres na personalização e pagamento; verificado no celular, computador e até a etapa Pagamento, sem gerar cobrança.
+
+## Facebook Pixel e CAPI (03/12/2026)
+- [ ] Adicionar pixel 1716654070024141 sem remover anteriores, com consentimento e IDs compartilhados para deduplicação.
+- [ ] Guardar token em segredo privado a pedido do dono, validar envio e vincular Compra ao pagamento confirmado, inclusive sem retorno ao site.
