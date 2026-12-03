@@ -28,6 +28,7 @@ export type Database = {
           region: string
           user_agent: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           city?: string
@@ -67,6 +68,7 @@ export type Database = {
           plate: string
           view: string
         }
+        ComputedFields: never
         Insert: {
           car: string
           color: string
@@ -100,6 +102,7 @@ export type Database = {
           token_hash: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed?: boolean
           country?: string
@@ -129,17 +132,18 @@ export type Database = {
           country: string
           explicit_choice: boolean
           id: string
-          notice: Json
+          notice: NonNullable<Json>
           notice_version: string
           recorded_at: string
         }
+        ComputedFields: never
         Insert: {
           allowed: boolean
           consent_id: string
           country: string
           explicit_choice: boolean
           id?: string
-          notice: Json
+          notice: NonNullable<Json>
           notice_version: string
           recorded_at?: string
         }
@@ -149,7 +153,7 @@ export type Database = {
           country?: string
           explicit_choice?: boolean
           id?: string
-          notice?: Json
+          notice?: NonNullable<Json>
           notice_version?: string
           recorded_at?: string
         }
@@ -169,6 +173,7 @@ export type Database = {
           gateway: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           encrypted_value: string
           gateway: string
@@ -187,6 +192,7 @@ export type Database = {
           priority: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           priority?: string[]
@@ -199,12 +205,57 @@ export type Database = {
         }
         Relationships: []
       }
+      store_meta_deliveries: {
+        Row: {
+          attempts: number
+          error_code: string | null
+          event_id: string
+          first_attempt_at: string | null
+          lease_until: string | null
+          order_id: string
+          pixel_id: string
+          sent_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          error_code?: string | null
+          event_id: string
+          first_attempt_at?: string | null
+          lease_until?: string | null
+          order_id: string
+          pixel_id: string
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          error_code?: string | null
+          event_id?: string
+          first_attempt_at?: string | null
+          lease_until?: string | null
+          order_id?: string
+          pixel_id?: string
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_meta_deliveries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "store_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       store_orders: {
         Row: {
           ad_collection_permission: Json | null
           ad_consent_id: string | null
           ad_conversion_permission: Json | null
-          address: Json
+          address: NonNullable<Json>
           amount: number
           click_captured_at: string | null
           cpf_hash: string | null
@@ -215,12 +266,13 @@ export type Database = {
           google_conversion_attempts: number
           google_conversion_error: string | null
           google_conversion_next_at: string | null
-          google_conversion_results: Json
+          google_conversion_results: NonNullable<Json>
           google_conversion_sent_at: string | null
           google_conversion_status: string
           id: string
-          items: Json
+          items: NonNullable<Json>
           kind: string
+          meta_context: Json | null
           order_ref: string
           paid_at: string | null
           phone: string
@@ -233,17 +285,18 @@ export type Database = {
           shipping_status: string
           shipping_updated_at: string | null
           status: string
-          tracking: Json
+          tracking: NonNullable<Json>
           tracking_code: string
           tracking_stage: number | null
           tracking_stage_at: string | null
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           ad_collection_permission?: Json | null
           ad_consent_id?: string | null
           ad_conversion_permission?: Json | null
-          address?: Json
+          address?: NonNullable<Json>
           amount: number
           click_captured_at?: string | null
           cpf_hash?: string | null
@@ -254,12 +307,13 @@ export type Database = {
           google_conversion_attempts?: number
           google_conversion_error?: string | null
           google_conversion_next_at?: string | null
-          google_conversion_results?: Json
+          google_conversion_results?: NonNullable<Json>
           google_conversion_sent_at?: string | null
           google_conversion_status?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           kind?: string
+          meta_context?: Json | null
           order_ref: string
           paid_at?: string | null
           phone: string
@@ -272,7 +326,7 @@ export type Database = {
           shipping_status?: string
           shipping_updated_at?: string | null
           status?: string
-          tracking?: Json
+          tracking?: NonNullable<Json>
           tracking_code?: string
           tracking_stage?: number | null
           tracking_stage_at?: string | null
@@ -282,7 +336,7 @@ export type Database = {
           ad_collection_permission?: Json | null
           ad_consent_id?: string | null
           ad_conversion_permission?: Json | null
-          address?: Json
+          address?: NonNullable<Json>
           amount?: number
           click_captured_at?: string | null
           cpf_hash?: string | null
@@ -293,12 +347,13 @@ export type Database = {
           google_conversion_attempts?: number
           google_conversion_error?: string | null
           google_conversion_next_at?: string | null
-          google_conversion_results?: Json
+          google_conversion_results?: NonNullable<Json>
           google_conversion_sent_at?: string | null
           google_conversion_status?: string
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           kind?: string
+          meta_context?: Json | null
           order_ref?: string
           paid_at?: string | null
           phone?: string
@@ -311,7 +366,7 @@ export type Database = {
           shipping_status?: string
           shipping_updated_at?: string | null
           status?: string
-          tracking?: Json
+          tracking?: NonNullable<Json>
           tracking_code?: string
           tracking_stage?: number | null
           tracking_stage_at?: string | null
@@ -334,6 +389,7 @@ export type Database = {
           gateway: string
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           encrypted_value: string
@@ -360,6 +416,7 @@ export type Database = {
           provider_status: string
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           external_ref: string
@@ -394,6 +451,7 @@ export type Database = {
           tiktok_price: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           exit_price?: number
           facebook_price?: number | null
@@ -417,15 +475,16 @@ export type Database = {
       store_product_content: {
         Row: {
           description: string
-          images: Json
+          images: NonNullable<Json>
           slug: string
           summary: string
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           description?: string
-          images?: Json
+          images?: NonNullable<Json>
           slug: string
           summary?: string
           title?: string
@@ -433,7 +492,7 @@ export type Database = {
         }
         Update: {
           description?: string
-          images?: Json
+          images?: NonNullable<Json>
           slug?: string
           summary?: string
           title?: string
@@ -452,6 +511,7 @@ export type Database = {
           order_ref: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           contact?: string
           created_at?: string
@@ -476,7 +536,7 @@ export type Database = {
       }
       store_recovery_profiles: {
         Row: {
-          cart: Json
+          cart: NonNullable<Json>
           consent: boolean
           consent_at: string | null
           consent_version: string
@@ -495,8 +555,9 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          cart?: Json
+          cart?: NonNullable<Json>
           consent?: boolean
           consent_at?: string | null
           consent_version?: string
@@ -516,7 +577,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          cart?: Json
+          cart?: NonNullable<Json>
           consent?: boolean
           consent_at?: string | null
           consent_version?: string
@@ -539,7 +600,7 @@ export type Database = {
       }
       store_sessions: {
         Row: {
-          cart: Json
+          cart: NonNullable<Json>
           cart_total: number
           checkout_step: number
           city: string
@@ -550,15 +611,16 @@ export type Database = {
           email: string
           id: string
           is_visible: boolean
-          journey: Json
+          journey: NonNullable<Json>
           last_seen: string
           page: string
           phone: string
           presence_event_at: number
-          tracking: Json
+          tracking: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          cart?: Json
+          cart?: NonNullable<Json>
           cart_total?: number
           checkout_step?: number
           city?: string
@@ -569,15 +631,15 @@ export type Database = {
           email?: string
           id: string
           is_visible?: boolean
-          journey?: Json
+          journey?: NonNullable<Json>
           last_seen?: string
           page?: string
           phone?: string
           presence_event_at?: number
-          tracking?: Json
+          tracking?: NonNullable<Json>
         }
         Update: {
-          cart?: Json
+          cart?: NonNullable<Json>
           cart_total?: number
           checkout_step?: number
           city?: string
@@ -588,12 +650,12 @@ export type Database = {
           email?: string
           id?: string
           is_visible?: boolean
-          journey?: Json
+          journey?: NonNullable<Json>
           last_seen?: string
           page?: string
           phone?: string
           presence_event_at?: number
-          tracking?: Json
+          tracking?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -606,6 +668,7 @@ export type Database = {
           status: string
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           event: string
@@ -630,6 +693,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

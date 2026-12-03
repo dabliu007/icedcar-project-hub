@@ -1,0 +1,2 @@
+- Meta conversion rules live in meta-events.ts; server delivery uses meta-events.server.ts and a per-order/per-pixel ledger so paid webhooks, browser returns and retries share one authoritative event ID and occurrence time.
+- Capture only permitted Meta visit context at order creation; recheck collection, payment and latest consent before sending, never replay blocked or uncertain events outside the deduplication window.

@@ -1,11 +1,40 @@
 import { trackMappedTikTok } from './tiktok'
 import { googleAdsAllowed, initializeAdConsent } from './google-ad-consent'
+import { ICEDCAR_META_PIXEL_ID, metaParams, purchaseEventId } from './meta-events'
 
 export const META_PIXEL_ID = '2188923898708414'
 /** Segundo pixel, com API de Conversões (CAPI) via /api/meta-capi. */
 export const META_CAPI_PIXEL_ID = '1056002727497708'
 export const META_ADDITIONAL_PIXEL_ID = '4833457390311467'
 let additionalPixelInitialized = false
+let icedcarPixelInitialized = false
+
+export async function initializeIcedcarMetaPixel() {
+  await initializeAdConsent()
+  if (!googleAdsAllowed() || !window.fbq) return false
+  if (!icedcarPixelInitialized) {
+    window.fbq('set', 'autoConfig', false, ICEDCAR_META_PIXEL_ID)
+    window.fbq('init', ICEDCAR_META_PIXEL_ID, {}, { agent: 'lovable' })
+    icedcarPixelInitialized = true
+  }
+  return true
+}
+
+function sendIcedcarPixel(event: string, params: PixelParams, eventId: string, custom = false) {
+  if (!googleAdsAllowed()) return
+  void initializeIcedcarMetaPixel().then(async allowed => {
+    if (!allowed || !googleAdsAllowed()) return
+    const clean = metaParams(params)
+    const id = event === 'Purchase' && typeof params.order_id === 'string' ? purchaseEventId(params.order_id) : eventId
+    if (event !== 'Purchase') window.fbq?.(custom ? 'trackSingleCustom' : 'trackSingle', ICEDCAR_META_PIXEL_ID, event, clean, { eventID: id })
+    try {
+      const response = await fetch('/api/public/meta-events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ event_name: event, event_id: id, event_source_url: `${location.origin}${location.pathname}`, custom_data: clean, ...(event === 'Purchase' ? { order_ref: params.order_id } : {}) }) })
+      if (event !== 'Purchase' || !response.ok || !googleAdsAllowed()) return
+      const result = await response.json() as { verified?: boolean; event_id?: string; custom_data?: PixelParams }
+      if (result.verified && result.event_id === id && googleAdsAllowed()) window.fbq?.('trackSingle', ICEDCAR_META_PIXEL_ID, 'Purchase', result.custom_data ?? {}, { eventID: id })
+    } catch { /* The paid-order webhook owns durable Purchase delivery. */ }
+  })
+}
 
 export async function initializeAdditionalMetaPixel() {
   await initializeAdConsent()
@@ -98,40 +127,29 @@ export function trackEvent(event: string, params?: PixelParams, eventId?: string
   if (typeof window === 'undefined') return
   const id = eventId ?? newEventId()
   trackMappedTikTok(event, params ?? {}, id)
+  if (!googleAdsAllowed()) return
   window.fbq?.('trackSingle', META_PIXEL_ID, event, params ?? {}, { eventID: id })
   window.fbq?.('trackSingle', META_CAPI_PIXEL_ID, event, params ?? {}, { eventID: id })
   sendAdditionalPixel(event, params ?? {}, id)
   sendCapi(event, params ?? {}, id)
+  sendIcedcarPixel(event, params ?? {}, id)
 }
 
 export function trackCustomEvent(event: string, params?: PixelParams) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !googleAdsAllowed()) return
   const id = newEventId()
   window.fbq?.('trackSingleCustom', META_PIXEL_ID, event, params ?? {}, { eventID: id })
   window.fbq?.('trackSingleCustom', META_CAPI_PIXEL_ID, event, params ?? {}, { eventID: id })
   sendAdditionalPixel(event, params ?? {}, id, true)
   sendCapi(event, params ?? {}, id)
+  sendIcedcarPixel(event, params ?? {}, id, true)
 }
 
 type MatchingData = { email?: string; phone?: string; name?: string; cep?: string; city?: string; state?: string }
 
 /** Advanced Matching (pixel original): o Pixel faz o hash SHA-256 dos dados antes de enviar. */
 export function setUserData(data: MatchingData) {
-  if (typeof window === 'undefined' || !window.fbq) return
-  const [firstName, ...rest] = (data.name ?? '').trim().toLowerCase().split(/\s+/)
-  const digits = (value?: string) => (value ?? '').replace(/\D/g, '')
-  const phone = digits(data.phone)
-  const userData = Object.fromEntries(
-    Object.entries({
-      em: data.email?.trim().toLowerCase(),
-      ph: phone ? `55${phone}` : undefined,
-      fn: firstName,
-      ln: rest.join(' ') || undefined,
-      zp: digits(data.cep) || undefined,
-      ct: data.city?.trim().toLowerCase().replace(/\s+/g, ''),
-      st: data.state?.trim().toLowerCase(),
-      country: 'br',
-    }).filter(([, value]) => value),
-  )
-  window.fbq('init', META_PIXEL_ID, userData)
+  // No customer matching is requested for this integration; keep every instance ID-only.
+  void data
+  return
 }

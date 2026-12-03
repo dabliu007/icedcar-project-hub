@@ -134,8 +134,8 @@ export function CheckoutFlow() {
     if (method === 'pix') {
       trackEvent(
         'Purchase',
-        { ...productParams(pixelItems(), subtotal + shipping.price), order_id: number, payment_method: method },
-        number,
+        { ...productParams(pixelItems(), pixCharge?.amount ?? subtotal + shipping.price), order_id: number, payment_method: method },
+        `purchase-${number}`,
       )
       trackGoogleAdsPurchase(pixCharge?.amount ?? subtotal + shipping.price, number)
       if (pixCharge) trackTikTok('Purchase', productParams(pixelItems(), pixCharge.amount), `purchase-${pixCharge.transactionId}`, pixCharge.transactionId)

@@ -33,6 +33,17 @@ describe('Google advertising choices', () => {
     const { initializeAdConsent, googleAdsAllowed } = await import('./google-ad-consent')
     await initializeAdConsent()
     expect(googleAdsAllowed()).toBe(false)
-    expect(fetcher).toHaveBeenCalledTimes(2)
+    expect(fetcher).toHaveBeenCalledTimes(3)
+  })
+  it('preserves refusal when the advertising notice changes', async () => {
+    const fetcher = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url === '/cdn-cgi/trace') return new Response(`h=${location.host}\nloc=BR\n`)
+      return Response.json({ allowed: false, explicit: true, country: 'BR', notice_version: init?.method === 'POST' ? AD_NOTICE_VERSION : 'previous-notice' })
+    })
+    vi.stubGlobal('fetch', fetcher)
+    const { initializeAdConsent, googleAdsAllowed } = await import('./google-ad-consent')
+    await initializeAdConsent()
+    expect(googleAdsAllowed()).toBe(false)
+    expect(fetcher).toHaveBeenCalledWith('/api/public/ad-consent', expect.objectContaining({ body: expect.stringContaining('"choice":"reject"') }))
   })
 })

@@ -37,6 +37,8 @@ export function initializeAdConsent() {
       if (!response.ok) return null
       const saved = await response.json() as AdPermission
       if (adOptOut()) return await chooseAdConsent('reject')
+      // A new notice never invalidates an earlier refusal.
+      if (saved.explicit && !saved.allowed) return await chooseAdConsent('reject')
       if (saved.explicit && saved.notice_version === AD_NOTICE_VERSION) { state = { ...saved, country }; changed(); return state }
       // Unknown trace means deny even when a server-side country was available.
       if (regionNeedsAdChoice(country)) {

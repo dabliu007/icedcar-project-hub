@@ -17,6 +17,7 @@ export async function updateStorePayment(id: string, status: string, paid: boole
     const result = await supabaseAdmin.from('store_orders').select('*').eq('transaction_id', id).eq('status', 'paid').maybeSingle()
     // Replayed verified notifications retry a failed send; the stable API key deduplicates successful sends.
     if (result.data && !result.error && result.data.kind !== 'taxa') {
+      try { const { sendMetaPurchase } = await import('./meta-events.server'); await sendMetaPurchase(result.data.order_ref) } catch { console.error('[meta] confirmed purchase delivery unavailable') }
       await notifyOrder('order-confirmed', result.data)
       try { const { sendGoogleConversion } = await import('./google-conversions.server'); await sendGoogleConversion(result.data.id) } catch { console.error('[google-conversions] immediate send failed') }
       try { const { markRecoveryPaid } = await import('./brevo.server'); await markRecoveryPaid(result.data.email) } catch { console.error('[Brevo] payment sync failed') }

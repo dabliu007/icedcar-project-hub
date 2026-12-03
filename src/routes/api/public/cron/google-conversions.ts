@@ -5,5 +5,8 @@ export const Route = createFileRoute('/api/public/cron/google-conversions')({ se
   const denied = await authenticateCronRequest(request)
   if (denied) return denied
   const { processGoogleConversions } = await import('@/lib/google-conversions.server')
-  return Response.json(await processGoogleConversions())
+  const google = await processGoogleConversions()
+  const { processMetaPurchases } = await import('@/lib/meta-events.server')
+  const meta = await processMetaPurchases()
+  return Response.json({ ...google, meta })
 } } } })

@@ -47,6 +47,7 @@ import { Route as ApiPixIdRouteImport } from './routes/api/pix.$id'
 import { Route as ApiPublicAdConsentRouteImport } from './routes/api/public/ad-consent'
 import { Route as ApiPublicGoogleAdsPurchasesDotcsvRouteImport } from './routes/api/public/google-ads-purchases[.]csv'
 import { Route as ApiPublicMerchantFeedDotxmlRouteImport } from './routes/api/public/merchant-feed[.]xml'
+import { Route as ApiPublicMetaEventsRouteImport } from './routes/api/public/meta-events'
 import { Route as ApiWebhooksAssetpayRouteImport } from './routes/api/webhooks.assetpay'
 import { Route as ApiWebhooksBeehiveRouteImport } from './routes/api/webhooks.beehive'
 import { Route as ApiWebhooksBlackcatRouteImport } from './routes/api/webhooks.blackcat'
@@ -264,6 +265,11 @@ const ApiPublicMerchantFeedDotxmlRoute =
     path: '/api/public/merchant-feed.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicMetaEventsRoute = ApiPublicMetaEventsRouteImport.update({
+  id: '/api/public/meta-events',
+  path: '/api/public/meta-events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWebhooksAssetpayRoute = ApiWebhooksAssetpayRouteImport.update({
   id: '/api/webhooks/assetpay',
   path: '/api/webhooks/assetpay',
@@ -377,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
+  '/api/public/meta-events': typeof ApiPublicMetaEventsRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -429,6 +436,7 @@ export interface FileRoutesByTo {
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
+  '/api/public/meta-events': typeof ApiPublicMetaEventsRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -484,6 +492,7 @@ export interface FileRoutesById {
   '/api/public/ad-consent': typeof ApiPublicAdConsentRoute
   '/api/public/google-ads-purchases.csv': typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   '/api/public/merchant-feed.xml': typeof ApiPublicMerchantFeedDotxmlRoute
+  '/api/public/meta-events': typeof ApiPublicMetaEventsRoute
   '/api/webhooks/assetpay': typeof ApiWebhooksAssetpayRoute
   '/api/webhooks/beehive': typeof ApiWebhooksBeehiveRoute
   '/api/webhooks/blackcat': typeof ApiWebhooksBlackcatRoute
@@ -539,6 +548,7 @@ export interface FileRouteTypes {
     | '/api/public/ad-consent'
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
+    | '/api/public/meta-events'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
@@ -591,6 +601,7 @@ export interface FileRouteTypes {
     | '/api/public/ad-consent'
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
+    | '/api/public/meta-events'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
@@ -645,6 +656,7 @@ export interface FileRouteTypes {
     | '/api/public/ad-consent'
     | '/api/public/google-ads-purchases.csv'
     | '/api/public/merchant-feed.xml'
+    | '/api/public/meta-events'
     | '/api/webhooks/assetpay'
     | '/api/webhooks/beehive'
     | '/api/webhooks/blackcat'
@@ -688,6 +700,7 @@ export interface RootRouteChildren {
   ApiPublicAdConsentRoute: typeof ApiPublicAdConsentRoute
   ApiPublicGoogleAdsPurchasesDotcsvRoute: typeof ApiPublicGoogleAdsPurchasesDotcsvRoute
   ApiPublicMerchantFeedDotxmlRoute: typeof ApiPublicMerchantFeedDotxmlRoute
+  ApiPublicMetaEventsRoute: typeof ApiPublicMetaEventsRoute
   ApiWebhooksAssetpayRoute: typeof ApiWebhooksAssetpayRoute
   ApiWebhooksBeehiveRoute: typeof ApiWebhooksBeehiveRoute
   ApiWebhooksBlackcatRoute: typeof ApiWebhooksBlackcatRoute
@@ -972,6 +985,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMerchantFeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/meta-events': {
+      id: '/api/public/meta-events'
+      path: '/api/public/meta-events'
+      fullPath: '/api/public/meta-events'
+      preLoaderRoute: typeof ApiPublicMetaEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/webhooks/assetpay': {
       id: '/api/webhooks/assetpay'
       path: '/api/webhooks/assetpay'
@@ -1154,6 +1174,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicGoogleAdsPurchasesDotcsvRoute:
     ApiPublicGoogleAdsPurchasesDotcsvRoute,
   ApiPublicMerchantFeedDotxmlRoute: ApiPublicMerchantFeedDotxmlRoute,
+  ApiPublicMetaEventsRoute: ApiPublicMetaEventsRoute,
   ApiWebhooksAssetpayRoute: ApiWebhooksAssetpayRoute,
   ApiWebhooksBeehiveRoute: ApiWebhooksBeehiveRoute,
   ApiWebhooksBlackcatRoute: ApiWebhooksBlackcatRoute,

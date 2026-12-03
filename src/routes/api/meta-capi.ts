@@ -1,4 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { validAdPermission } from '@/lib/google-ad-consent-shared'
+import { confirmedMetaPurchase, metaParams } from '@/lib/meta-events'
 
 // Pixel que recebe eventos pela API de Conversões (CAPI).
 const CAPI_PIXEL_ID = '4833457390311467'
@@ -28,6 +30,13 @@ export const Route = createFileRoute('/api/meta-capi')({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const origin = new URL(request.url).origin
+        if (request.headers.get('origin') !== origin) return Response.json({ skipped: true })
+        if (request.headers.get('sec-gpc') === '1') return Response.json({ skipped: true })
+        const { readAdConsent } = await import('@/lib/google-ad-consent.server')
+        let consent: Awaited<ReturnType<typeof readAdConsent>>
+        try { consent = await readAdConsent(request) } catch { return Response.json({ skipped: true }) }
+        if (!consent || !validAdPermission({ ...consent, explicit: consent.explicit_choice })) return Response.json({ skipped: true })
         const token = process.env.META_CAPI_TOKEN
         if (!token) return Response.json({ error: 'not configured' }, { status: 500 })
 
@@ -44,7 +53,8 @@ export const Route = createFileRoute('/api/meta-capi')({
         const eventId = String(body.event_id ?? '').slice(0, 100)
         if (!ALLOWED_EVENTS.has(eventName) || !eventId) return Response.json({ error: 'invalid event' }, { status: 400 })
 
-        const sourceUrl = typeof body.event_source_url === 'string' ? body.event_source_url.split('?')[0].slice(0, 500) : undefined
+        let sourceUrl: string
+        try { const page = new URL(String(body.event_source_url)); if (page.origin !== origin) return Response.json({ skipped: true }); sourceUrl = `${page.origin}${page.pathname}` } catch { return Response.json({ skipped: true }) }
         const userData: Record<string, string> = {
           client_user_agent: request.headers.get('user-agent') ?? '',
         }
@@ -55,6 +65,16 @@ export const Route = createFileRoute('/api/meta-capi')({
         // Sem IP e sem cookie do Facebook a Meta recusa o evento; não há o que enviar.
         if (!userData.client_ip_address || !userData.client_user_agent) return Response.json({ skipped: true })
 
+        let confirmed: ReturnType<typeof confirmedMetaPurchase> = null
+        if (eventName === 'Purchase') {
+          const params = body.custom_data as Record<string, unknown> | undefined
+          if (typeof params?.order_id !== 'string') return Response.json({ skipped: true })
+          const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+          const { data: order } = await supabaseAdmin.from('store_orders').select('order_ref,status,kind,paid_at,amount,ad_consent_id,ad_collection_permission,ad_conversion_permission').eq('order_ref', params.order_id).eq('ad_consent_id', consent.id).maybeSingle()
+          if (!order || !validAdPermission(order.ad_collection_permission) || !validAdPermission(order.ad_conversion_permission)) return Response.json({ skipped: true })
+          confirmed = confirmedMetaPurchase({ ...order, amount: Number(order.amount) })
+          if (!confirmed) return Response.json({ skipped: true })
+        }
         const event = {
           event_name: eventName,
           event_time: Math.floor(Date.now() / 1000),
@@ -62,21 +82,22 @@ export const Route = createFileRoute('/api/meta-capi')({
           action_source: 'website',
           event_source_url: sourceUrl,
           user_data: userData,
-          custom_data: cleanParams(body.custom_data),
+          custom_data: metaParams(body.custom_data),
+          ...(confirmed ?? {}),
         }
 
-        const res = await fetch(`https://graph.facebook.com/v21.0/${CAPI_PIXEL_ID}/events?access_token=${encodeURIComponent(token)}`, {
+        const res = await fetch(`https://graph.facebook.com/v21.0/${CAPI_PIXEL_ID}/events`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: JSON.stringify({ data: [event], partner_agent: 'lovable' }),
         })
-        const text = await res.text()
+        const result = await res.json().catch(() => null) as { events_received?: number; error?: { code?: number } } | null
         if (!res.ok) {
-          console.error(`Meta CAPI failed [${res.status}]: ${text}`)
+          console.error(`Meta CAPI failed [${res.status}], code ${result?.error?.code ?? 'unknown'}`)
           // Falha da Meta não deve quebrar a navegação do cliente: registra e responde sem erro.
-          return Response.json({ ok: false, error: `Meta CAPI ${res.status}`, details: text })
+          return Response.json({ ok: false, status: res.status, code: result?.error?.code ?? null })
         }
-        return new Response(text, { headers: { 'Content-Type': 'application/json' } })
+        return Response.json({ events_received: result?.events_received ?? 0 })
       },
     },
   },
