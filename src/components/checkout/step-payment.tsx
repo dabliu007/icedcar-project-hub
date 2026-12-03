@@ -14,6 +14,7 @@ import { maskCpf, validatePayment, type CustomerErrors, type CustomerInfo } from
 import type { OrderBumpId } from '@/lib/order-bumps'
 import { usePricing } from '@/lib/pricing'
 import { LIQUIDA_PIX_ONLY_NOTICE } from '@/lib/liquida-natal'
+import { cleanPlate, PLATE_MAX_LENGTH } from '@/lib/plate'
 
 type StepPaymentProps = {
   info: CustomerInfo
@@ -74,7 +75,7 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
       {plates.length > 0 && (
         <div className="rounded-lg border border-success/30 bg-success/5 p-4">
           <p className="flex items-center gap-2 text-sm font-bold text-foreground">
-            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Deixe seu nome no seu IcedCar.</p><p className="mt-2 text-xs text-muted-foreground">Escolha um nome ou apelido de até 7 caracteres para cada placa, sem custo adicional.</p><p className="mt-2 mb-3 text-xs text-muted-foreground">🎄 Liquida Natal: compras durante a campanha ganham um copo personalizado de brinde com a marca do seu carro e o nome da placa.
+            <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A PLACA É BRINDE! Deixe seu nome no seu IcedCar.</p><p className="mt-2 text-xs text-muted-foreground">Escolha um nome ou apelido de até {PLATE_MAX_LENGTH} caracteres para cada placa, sem custo adicional.</p><p className="mt-2 mb-3 text-xs text-muted-foreground">🎄 Liquida Natal: compras durante a campanha ganham um copo personalizado de brinde com a marca do seu carro e o nome da placa.
           </p>
           <div className="mt-3 flex flex-col gap-4">
             {plates.map((p) => (
@@ -83,9 +84,9 @@ export function StepPayment({ info, onChange, total, onCardAttempted, onSubmit, 
                 <input
                   id={`plate-${p.id}`}
                   value={p.value}
-                  maxLength={7}
-                  onChange={(e) => onPlateChange(p.id, e.target.value.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7))}
-                  placeholder="Seu nome ou apelido (até 7 letras)"
+                  maxLength={PLATE_MAX_LENGTH}
+                  onChange={(e) => onPlateChange(p.id, cleanPlate(e.target.value))}
+                  placeholder={`Seu nome ou apelido (até ${PLATE_MAX_LENGTH} caracteres)`}
                   className="h-11 w-full min-w-0 rounded-lg border border-input bg-card px-3 text-base uppercase text-foreground placeholder:normal-case placeholder:text-muted-foreground focus:border-primary focus:outline-none"
                 />
               </div>

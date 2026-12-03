@@ -13,7 +13,7 @@ import { KitSelector, UnitTabs } from './kit-selector'
 import { LiquidaNatalNotice } from './liquida-natal'
 import { requestCheckout } from '@/lib/checkout'
 import { ProductColorNotice } from './product-color-notice'
-import { CoolerPreview } from './cooler-preview'
+import { cleanPlate, PLATE_MAX_LENGTH } from '@/lib/plate'
 import { PlatePreview } from './plate-preview'
 
 
@@ -119,7 +119,6 @@ const carModelLabel = (car: CarSelection) =>
   car.brand && car.model && yearOk(car.year) ? `${car.brand.name === 'Outra' ? '' : car.brand.name + ' '}${car.model.name}${car.year ? ` ${car.year}` : ''}${car.category ? ` (${car.category})` : ''}` : ''
 const isCustomComplete = (c: Unit['custom']) => !!(c.brand.trim() && c.model.trim() && yearOk(c.year))
 const customText = (c: Unit['custom']) => [c.brand, c.model, c.year].map((v) => v.trim()).filter(Boolean).join(' ')
-const cleanPlate = (v: string) => v.replace(/[^a-zA-Z0-9À-ú ]/g, '').slice(0, 7)
 const COLORS = [
   { name: 'Preto', hex: '#111111' },
   { name: 'Branco', hex: '#f5f5f5' },
@@ -255,7 +254,7 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             🎄 Liquida Natal · {discount}% OFF
           </span>
           <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink">Personalize seu IcedCar</h1>
-          <p className="mt-1 text-sm text-neutral-500">Veja como fica enquanto escolhe. Preço da Liquida Natal até 18/12/2026, com copo personalizado de brinde.</p>
+          <p className="mt-1 text-sm text-neutral-500">Preço da Liquida Natal até 18/12/2026, com copo personalizado de brinde.</p>
         </div>
       )}
         <div className="min-w-0 flex flex-col">
@@ -409,15 +408,15 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
                 id="plate-name"
                 value={plate}
                 onChange={(e) => setPlate(e.target.value)}
-                maxLength={7}
+                maxLength={PLATE_MAX_LENGTH}
                 autoComplete="off"
                 autoCapitalize="characters"
                 placeholder="Seu nome ou apelido"
                 className={cn(inputCls, 'font-mono uppercase tracking-widest')}
               />
               <p className="mt-1.5 flex justify-between text-[11px] text-neutral-500">
-                <span>Até 7 letras ou números. Pode deixar para o pagamento.</span>
-                <span aria-live="polite">{plate.length}/7</span>
+                <span>Até {PLATE_MAX_LENGTH} caracteres. Pode deixar para o pagamento.</span>
+                <span aria-live="polite">{plate.length}/{PLATE_MAX_LENGTH}</span>
               </p>
               {mode === 'home' && <div className="mt-3"><PlatePreview text={plate} /></div>}
             </fieldset></div>
@@ -441,22 +440,6 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             </p>
           )}
 
-          {mode === 'customize' && (
-            <div className="mx-auto mt-5 w-full max-w-2xl">
-              <CoolerPreview
-                brand={manual ? custom.brand.trim() : car.brand?.name ?? ''}
-                model={manual ? custom.model.trim() : car.model?.name ?? ''}
-                view={carView}
-                color={color}
-                plate={plate}
-                units={units.length}
-                total={kitTotal(units.length, PRICE)}
-                compareAt={COMPARE_AT}
-                discount={discount}
-              />
-            </div>
-          )}
-
           <div className="mt-5 flex items-center justify-between rounded-xl border border-neutral-200 bg-white px-4 py-3">
             <div>
               <p className="text-xs text-neutral-500">{units.length > 1 ? `${units.length} coolers` : 'Total'} · frete grátis</p>
@@ -477,7 +460,6 @@ export function ProductPurchase({ mode = 'home', initialManual = false, initialU
             <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
               <li className="flex items-center gap-1"><ShieldCheck className="size-3.5" aria-hidden="true" /> Garantia de 2 anos</li>
               <li className="flex items-center gap-1"><RotateCcw className="size-3.5" aria-hidden="true" /> 7 dias para troca</li>
-              <li className="flex items-center gap-1"><Truck className="size-3.5" aria-hidden="true" /> Frete grátis</li>
             </ul>
           )}
         </div>

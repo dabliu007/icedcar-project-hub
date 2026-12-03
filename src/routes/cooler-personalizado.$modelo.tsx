@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils'
 import { productContentQuery } from '@/lib/product-content.functions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { productLabel } from '@/lib/product-content'
+import { PLATE_MAX_LENGTH } from '@/lib/plate'
 
 const SITE = 'https://icedcar.com.br'
 const image = `${SITE}/media/icedcar-product-share.webp`
@@ -104,7 +105,7 @@ function CarPageView() {
           <section id="caracteristicas" className="scroll-mt-44 border-b border-border py-9">
             <h2 className="text-2xl font-bold">Cada detalhe do seu IcedCar</h2>
             <dl className="mt-5 grid overflow-hidden rounded-md border border-border text-sm md:grid-cols-2">
-              {[['Marca', 'IcedCar'], ['Modelo da arte', label], ['Capacidade', '45 litros · até 60 latas'], ['Conservação térmica', 'Até 12 horas'], ['Dimensões', '65 × 40 × 38 cm'], ['Personalização', 'Ano, versão, cor e placa'], ['Vista do veículo', 'Frontal ou traseira'], ['Nome na placa', 'Até 7 caracteres']].map(([name, value], index) => <div key={name} className={`grid grid-cols-2 gap-3 p-4 ${index % 2 === 0 ? 'bg-store-soft' : 'bg-background'}`}><dt className="text-muted-foreground">{name}</dt><dd className="font-medium">{value}</dd></div>)}
+              {[['Marca', 'IcedCar'], ['Modelo da arte', label], ['Capacidade', '45 litros · até 60 latas'], ['Conservação térmica', 'Até 12 horas'], ['Dimensões', '65 × 40 × 38 cm'], ['Personalização', 'Ano, versão, cor e placa'], ['Vista do veículo', 'Frontal ou traseira'], ['Nome na placa', `Até ${PLATE_MAX_LENGTH} caracteres`]].map(([name, value], index) => <div key={name} className={`grid grid-cols-2 gap-3 p-4 ${index % 2 === 0 ? 'bg-store-soft' : 'bg-background'}`}><dt className="text-muted-foreground">{name}</dt><dd className="font-medium">{value}</dd></div>)}
             </dl>
           </section>
           <section id="personalizacao" className="scroll-mt-44 border-b border-border py-9">

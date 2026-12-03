@@ -180,3 +180,6 @@
 
 ## Beneficiário do Pix (02/12/2026)
 - [x] Avisos de pagamento passam a indicar "GM SOLUÇÕES DIGITAIS, intermediadora oficial da nossa plataforma de ecommerce" como beneficiária (modal antes do Pix, tela do Pix, aviso de compra segura e Política de Privacidade); 247 testes passam, build OK.
+
+## Personalização (03/12/2026)
+- [x] Retirar a imagem prévia, manter apenas um resumo de total/frete grátis e permitir placas com até 15 caracteres na personalização e pagamento; verificado no celular, computador e até a etapa Pagamento, sem gerar cobrança.
