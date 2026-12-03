@@ -19,3 +19,7 @@ export const RECEIPT_STATUSES = ['novo', 'conferido', 'recusado'] as const
 export function isRecoverable(s: { customer_name?: string | null; phone?: string | null; email?: string | null }) {
   return Boolean(s.customer_name?.trim() && s.phone?.replace(/\D/g, '').length && s.email?.includes('@'))
 }
+/** A saved carrier code means the order was posted: earlier stages move to "enviado"; later ones stay. */
+export function shippingStatusWithCode(code: string, status: string) {
+  return code.trim() && (status === 'aguardando' || status === 'producao') ? 'enviado' : status
+}

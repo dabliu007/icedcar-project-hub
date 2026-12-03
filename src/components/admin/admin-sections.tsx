@@ -5,7 +5,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { formatBRL } from '@/components/store/cart-context'
 import { FileText, ExternalLink, MessageCircle, Truck, Users, Download } from 'lucide-react'
 import { syncBrevoContacts, updateReceiptStatus, updateShipping, type getAdminData } from '@/lib/admin.functions'
-import { SHIPPING_LABELS, SHIPPING_STATUSES } from '@/lib/admin-rules'
+import { SHIPPING_LABELS, SHIPPING_STATUSES, shippingStatusWithCode } from '@/lib/admin-rules'
 import { whatsappLink } from '@/lib/admin-insights'
 import { adminDate, type AdminOrder, type AdminSession } from './detail-panel'
 import { trackingWhatsAppMessage } from '@/lib/order-tracking'
@@ -106,7 +106,7 @@ function ShippingRow({ order, open }: { order: AdminOrder; open: (o: AdminOrder)
   return <div className="flex flex-wrap items-end justify-between gap-4 py-4">
     <button onClick={() => open(order)} className="min-w-0 flex-1 text-left"><p className="text-sm font-semibold">{order.order_ref} · {order.customer_name}</p><p className="mt-1 text-xs text-muted-foreground">{addr?.city ? `${addr.city}${addr.state ? `/${addr.state}` : ''}` : 'Endereço no pedido'} · Pago em {order.paid_at ? adminDate(order.paid_at) : '—'}</p>{order.shipping_updated_at && <p className="mt-1 text-[11px] text-muted-foreground">Atualizado em {adminDate(order.shipping_updated_at)}</p>}</button>
     <div className="flex flex-wrap items-center gap-2">
-      <input aria-label={`Código de rastreio do pedido ${order.order_ref}`} value={code} onChange={e => setCode(e.target.value)} placeholder="Código de rastreio" maxLength={60} className="h-9 w-44 rounded-md border bg-card px-3 text-xs" />
+      <input aria-label={`Código de rastreio do pedido ${order.order_ref}`} value={code} onChange={e => { setCode(e.target.value); setStatus(prev => shippingStatusWithCode(e.target.value, prev)) }} onKeyDown={e => { if (e.key === 'Enter' && dirty) void submit() }} placeholder="Colar código da transportadora" maxLength={60} className="h-9 w-44 rounded-md border bg-card px-3 text-xs" />
       <select aria-label={`Status do envio do pedido ${order.order_ref}`} value={status} onChange={e => setStatus(e.target.value)} className="h-9 rounded-md border bg-card px-3 text-xs">{SHIPPING_STATUSES.map(s => <option key={s} value={s}>{SHIPPING_LABELS[s]}</option>)}</select>
       <Button size="sm" disabled={!dirty || state === 'Salvando…'} onClick={submit}>Salvar</Button>
       {wa && order.tracking_code && <a className={buttonVariants({ size: 'sm', variant: 'outline' })} href={`${wa.split('?')[0]}?text=${encodeURIComponent(shippedMessage(order.customer_name, order.tracking_code))}`} target="_blank" rel="noreferrer"><MessageCircle />Enviar código</a>}

@@ -3,6 +3,7 @@ import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 export const faqs = (price: string, compareAt: string) => [
+  { q: 'O que é o cooler em formato de carro da IcedCar?', a: 'É um cooler térmico em formato de carro, feito com a cara do seu veículo (marca, modelo e cor) e com o seu nome na placa. Um cooler carro personalizado que mantém bebidas geladas e vira presente perfeito para quem ama carros.' },
   {
     q: 'Qual o prazo de entrega?',
     a: 'Frete Grátis em cerca de 7 dias úteis ou Expresso (R$ 28,00) em até 3 dias úteis. Calcule pelo seu CEP na página do produto.',
@@ -17,12 +18,12 @@ export const faqs = (price: string, compareAt: string) => [
   },
   {
     q: 'Como acompanho meu pedido?',
-    a: 'Após a aprovação do pagamento, o código é gerado automaticamente e aparece na confirmação da compra. Consulte pelo código ou CPF em nossa página de rastreio. O envio está previsto para o próximo dia útil até o fim do dia.',
+    a: 'Assim que o seu pedido é postado, enviamos o código de rastreio da transportadora e o pedido passa a aparecer como Enviado. Você pode consultar a qualquer momento pelo CPF ou pelo código em nossa página de rastreio.',
   },
   { q: 'Qual é o valor da Liquida Natal?', a: `De ${compareAt} por ${price}. O valor promocional vale durante a Liquida Natal. O pedido é aprovado após a confirmação do pagamento.` },
   { q: 'Até quando vale a Liquida Natal?', a: 'A Liquida Natal se encerra em 18/12/2026, ou antes se o estoque terminar. Depois da campanha, os preços retornam ao valor padrão.' },
   { q: 'Vou ganhar um copo personalizado?', a: 'Sim! As compras feitas durante a Liquida Natal ganham um copo personalizado de brinde.' },
-  { q: 'A Ice Car tem vínculo com a Gelaki ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.com.br.' },
+  { q: 'A IcedCar tem vínculo com a Gelaki, Carbox ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki, a Carbox nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.com.br.' },
   {
     q: 'A compra é segura?',
     a: 'Os pagamentos são processados em ambiente criptografado, e a confirmação é verificada antes de marcar o pedido como pago. Compre somente pelo nosso site oficial: icedcar.com.br.',

@@ -26,3 +26,15 @@ it('hides abandoned carts missing name, phone or e-mail', () => {
   expect(isAbandoned({ ...s, phone: '' }, new Set(), 60_000)).toBe(false)
   expect(isAbandoned({ ...s, email: '' }, new Set(), 60_000)).toBe(false)
 })
+
+import { shippingStatusWithCode } from './admin-rules'
+describe('código de rastreio marca o pedido como enviado', () => {
+  it('aguardando ou em produção com código vira enviado', () => {
+    expect(shippingStatusWithCode('AB123456789BR', 'aguardando')).toBe('enviado')
+    expect(shippingStatusWithCode('AB123456789BR', 'producao')).toBe('enviado')
+  })
+  it('sem código ou etapa posterior fica como está', () => {
+    expect(shippingStatusWithCode('', 'aguardando')).toBe('aguardando')
+    expect(shippingStatusWithCode('AB123456789BR', 'entregue')).toBe('entregue')
+  })
+})

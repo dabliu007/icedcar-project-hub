@@ -49,3 +49,4 @@
 - Admin owner identity is stored only as a SHA-256 hash (code and DB functions); admin access attempts log IP/browser/location to admin_access_log, never e-mail or name — keeps the owner's identity from leaking.
 - Split Pix need all parts paid; prevents partial approval.
 - Google offline conversions: server sends paid orders to GOOGLE_ADS_TARGETS accounts, consent-gated, no user identifiers (notice promises none).
+- Saving a carrier tracking code promotes aguardando/producao to enviado (shippingStatusWithCode in admin-rules.ts), so customers see the order as shipped.

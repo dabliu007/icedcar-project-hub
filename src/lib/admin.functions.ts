@@ -1,7 +1,8 @@
+import { isCarrierTrackingCode } from './order-tracking'
 import { createServerFn } from '@tanstack/react-start'
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
 import { isAdminIdentity, isAdminPreviewHost, isAdminLinkKey, ADMIN_KEY_HEADER } from './admin-access'
-import { SHIPPING_STATUSES, RECEIPT_STATUSES } from './admin-rules'
+import { SHIPPING_STATUSES, RECEIPT_STATUSES, shippingStatusWithCode } from './admin-rules'
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 import { validateProductContent, type ProductContent } from './product-content'
 import { getCarPage } from './car-pages'
@@ -155,7 +156,9 @@ export const updateShipping = createServerFn({ method: 'POST' }).middleware([req
   .inputValidator((d: { id: string; tracking_code: string; shipping_status: string }) => {
     if (typeof d?.id !== 'string' || typeof d.tracking_code !== 'string' || d.tracking_code.length > 60) throw new Error('Dados inválidos.')
     if (!(SHIPPING_STATUSES as readonly string[]).includes(d.shipping_status)) throw new Error('Status inválido.')
-    return { id: d.id, tracking_code: d.tracking_code.trim(), shipping_status: d.shipping_status }
+    const code = d.tracking_code.trim().toUpperCase()
+    if (code && !isCarrierTrackingCode(code)) throw new Error('Código de rastreio inválido.')
+    return { id: d.id, tracking_code: code, shipping_status: shippingStatusWithCode(code, d.shipping_status) }
   })
   .handler(async ({ context, data }) => {
     await assertAdmin(context)

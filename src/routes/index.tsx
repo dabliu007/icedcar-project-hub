@@ -21,9 +21,9 @@ import { productContentQuery } from '@/lib/product-content.functions'
 import { STORE_INFO } from '@/lib/policies'
 
 const SITE = 'https://icedcar.com.br'
-const title = 'Cooler Personalizado com seu Carro e Nome na Placa | IcedCar'
+const title = 'Cooler em Formato de Carro Personalizado com seu Nome | IcedCar'
 const description =
-  'Cooler personalizado com a cara do seu carro e seu nome na placa. Cooler térmico em formato de carro, presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'
+  'Cooler em formato de carro personalizado com a cara do seu carro e seu nome na placa. Cooler carro térmico, original da IcedCar, presente perfeito para quem ama carros. Frete grátis para todo o Brasil e pagamento seguro via Pix.'
 const image = `${SITE}/media/icedcar-main.webp`
 
 export const Route = createFileRoute('/')({
@@ -35,7 +35,7 @@ export const Route = createFileRoute('/')({
     meta: [
       { title },
       { name: 'description', content: description },
-      { name: 'keywords', content: 'cooler personalizado, cooler com carro, cooler com nome na placa, cooler caminhonete, cooler RAM, cooler Hilux, presente para quem ama carros, presente criativo, cooler térmico personalizado, IcedCar, Ice Car' },
+      { name: 'keywords', content: 'cooler em formato de carro, cooler formato de carro, cooler carro, cooler de carro personalizado, caixa térmica carro, cooler personalizado, cooler com carro, cooler com nome na placa, cooler caminhonete, cooler RAM, cooler Hilux, presente para quem ama carros, presente criativo, cooler térmico personalizado, IcedCar, Ice Car' },
       { name: 'robots', content: 'index, follow, max-image-preview:large' },
       { property: 'og:title', content: title },
       { property: 'og:description', content: description },
