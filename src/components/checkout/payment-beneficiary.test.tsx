@@ -11,18 +11,16 @@ afterEach(cleanup);
 const noop = () => {};
 
 describe("Beneficiário do Pix", () => {
-  it("é a MANGOFY TECNOLOGIA, intermediadora oficial da plataforma", () => {
-    expect(PAYMENT_BENEFICIARY).toBe("MANGOFY TECNOLOGIA");
+  it("é a PAGAR ME, intermediadora oficial da plataforma", () => {
+    expect(PAYMENT_BENEFICIARY).toBe("PAGAR ME");
     expect(PAYMENT_BENEFICIARY_ROLE).toBe("intermediadora oficial da nossa plataforma de ecommerce");
-    expect(PAYMENT_BENEFICIARY_NOTICE).toBe(
-      "MANGOFY TECNOLOGIA, intermediadora oficial da nossa plataforma de ecommerce",
-    );
+    expect(PAYMENT_BENEFICIARY_NOTICE).toBe("PAGAR ME, intermediadora oficial da nossa plataforma de ecommerce");
   });
 
   it("aparece com o papel da intermediadora no aviso que abre antes do Pix", () => {
     const { container } = render(<PixSecurityModal onConfirm={noop} onCancel={noop} />);
 
-    expect(container.textContent).toContain("MANGOFY TECNOLOGIA");
+    expect(container.textContent).toContain("PAGAR ME");
     expect(container.textContent).toContain("intermediadora oficial da nossa plataforma de ecommerce");
   });
 
@@ -34,14 +32,14 @@ describe("Beneficiário do Pix", () => {
       />,
     );
 
-    expect(container.textContent).toContain("MANGOFY TECNOLOGIA");
+    expect(container.textContent).toContain("PAGAR ME");
     expect(container.textContent).toContain("intermediadora oficial da nossa plataforma de ecommerce");
   });
 
   it("aparece no aviso de compra segura da loja", () => {
     const { container } = render(<SafePurchaseNotice />);
 
-    expect(container.textContent).toContain("MANGOFY TECNOLOGIA");
+    expect(container.textContent).toContain("PAGAR ME");
     expect(container.textContent).toContain("intermediadora oficial da nossa plataforma de ecommerce");
   });
 });
