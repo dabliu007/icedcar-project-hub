@@ -1,6 +1,6 @@
 // Beneficiário exibido ao cliente nos avisos de pagamento (checkout, políticas e rodapé).
 // Fonte única: nunca escrever o nome à mão em um componente.
-export const PAYMENT_BENEFICIARY = "MANGOFY TECNOLOGIA";
+export const PAYMENT_BENEFICIARY = "PAGAR ME";
 
 export const PAYMENT_BENEFICIARY_ROLE = "intermediadora oficial da nossa plataforma de ecommerce";
 
