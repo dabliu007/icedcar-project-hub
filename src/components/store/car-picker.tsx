@@ -27,11 +27,20 @@ function normalize(s: string) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 }
 
-export function CarPicker({ value, onChange }: { value: CarSelection; onChange: (next: CarSelection) => void }) {
+/** Recupera um carro do cat\u00e1logo pelo r\u00f3tulo "Marca Modelo" (ex.: vindo da busca r\u00e1pida da home). */
+export function findCarByLabel(label: string | undefined, year = ''): CarSelection | null {
+  if (!label) return null
+  const wanted = normalize(label).trim()
+  const car = cars.find((c) => normalize(c.label) === wanted)
+  if (!car) return null
+  return { category: car.category, brand: { code: car.brand, name: car.brand }, model: { code: car.model, name: car.model }, year: /^\d{4}$/.test(year) ? year : '' }
+}
+
+export function CarPicker({ value, onChange, hideYear = false, label = 'Marca ou modelo', initialQuery = '' }: { value: CarSelection; onChange: (next: CarSelection) => void; hideYear?: boolean; label?: string; initialQuery?: string }) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
-  const [query, setQuery] = useState(value.brand && value.model ? `${value.brand.name} ${value.model.name}` : '')
-  const [open, setOpen] = useState(false)
+  const [query, setQuery] = useState(value.brand && value.model ? `${value.brand.name} ${value.model.name}` : initialQuery)
+  const [open, setOpen] = useState(!!initialQuery && !value.model)
   const [active, setActive] = useState(-1)
   const filtered = useMemo(() => {
     const terms = normalize(query).trim().split(/\s+/).filter(Boolean)
@@ -56,7 +65,7 @@ export function CarPicker({ value, onChange }: { value: CarSelection; onChange: 
   return (
     <div className="flex min-w-0 flex-col gap-3">
       <div onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-        <label htmlFor={`${id}-search`} className="mb-1 block text-xs font-medium text-muted-foreground">Marca ou modelo</label>
+        <label htmlFor={`${id}-search`} className="mb-1 block text-xs font-medium text-muted-foreground">{label}</label>
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input
@@ -126,7 +135,7 @@ export function CarPicker({ value, onChange }: { value: CarSelection; onChange: 
           <p className="mt-2 flex items-center gap-1.5 text-xs text-primary"><Check className="size-3.5 shrink-0" />{value.category} · {value.brand.name} {value.model.name}</p>
         )}
       </div>
-      {value.brand && value.model && (
+      {!hideYear && value.brand && value.model && (
         <div>
           <label htmlFor={`${id}-year`} className="mb-1 block text-xs font-medium text-muted-foreground">Ano (opcional)</label>
           <Input id={`${id}-year`} inputMode="numeric" maxLength={4} value={value.year} onChange={(event) => onChange({ ...value, year: event.target.value.replace(/\D/g, '').slice(0, 4) })} placeholder="Ex.: 2022" autoComplete="off" className="h-11 bg-background text-base" />

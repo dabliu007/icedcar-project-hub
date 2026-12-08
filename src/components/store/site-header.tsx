@@ -7,6 +7,7 @@ import { ChristmasLogo } from './christmas-decorations'
 import { useCart } from './cart-context'
 import { Button } from '@/components/ui/button'
 import { ChristmasLights } from './christmas-lights'
+import { CampaignCountdownText } from './campaign-countdown'
 
 const navLinks = [
   { label: 'Todos os modelos', hash: 'modelos' },
@@ -26,7 +27,7 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
     event.preventDefault()
     setMenuOpen(false)
     if (personalizeSearch) {
-      void navigate({ to: '/personalizar' })
+      void navigate({ to: '/personalizar', search: query.trim() ? { carro: query.trim() } : {} })
       return
     }
     void navigate({ to: '/categorias', search: { q: query.trim() }, hash: 'modelos' })
@@ -36,13 +37,13 @@ export function SiteHeader({ compact = false, personalizeSearch = false }: { com
     <>
       <div className="christmas-banner flex items-center justify-center gap-2 px-4 py-2.5 text-[11px] text-christmas-snow sm:text-xs">
         <Gift className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" />
-        <p className="text-center leading-snug"><strong>LIQUIDA NATAL ATÉ 18/12</strong><br className="sm:hidden" /><span className="hidden sm:inline"> · </span><span className="text-christmas-snow/85">Copo personalizado de brinde · Enquanto durarem os estoques</span></p>
+        <p className="text-center leading-snug"><strong>LIQUIDA NATAL<span className="hidden sm:inline"> · FRETE GRÁTIS + COPO DE BRINDE</span></strong><span className="text-christmas-snow/85"><CampaignCountdownText prefix=" · termina em " className="font-bold text-christmas-gold" /></span></p>
       </div>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 md:grid-cols-[180px_minmax(0,1fr)_auto] md:gap-10 md:px-8 md:py-5">
           <Button variant="ghost" size="icon" aria-label="Abrir menu" onClick={() => setMenuOpen(true)} className="md:hidden"><Menu className="size-5" /></Button>
           <Link to="/" search={{ q: '' }} aria-label="IcedCar - Início" className="w-fit justify-self-center md:justify-self-start">
-            <ChristmasLogo priority imageClassName="w-32 md:w-40" />
+            <ChristmasLogo priority imageClassName="w-28 md:w-40" />
           </Link>
           <form onSubmit={search} role="search" className={`${compact ? 'hidden md:flex' : 'flex'} col-span-3 row-start-2 h-11 min-w-0 items-center rounded-md border border-border bg-store-soft focus-within:border-brand md:col-span-1 md:col-start-2 md:row-start-1`}>
             <Search className="ml-4 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

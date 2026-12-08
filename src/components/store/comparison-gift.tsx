@@ -1,4 +1,6 @@
 import Image from '@/lib/shims/image'
+import { Link } from '@tanstack/react-router'
+import { CampaignCountdownBlocks } from './campaign-countdown'
 import { Check, Gift, Snowflake, X } from 'lucide-react'
 
 const rows = [
@@ -88,15 +90,16 @@ export function FinalCta() {
               <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Oferta por tempo limitado
             </span>
             <h2 className="text-balance text-2xl font-bold leading-tight md:text-3xl">
-              Garanta o seu antes que o lote acabe
+              Garanta o seu com preço de Natal
             </h2>
             <p className="text-sm leading-relaxed text-white/70">Válida até <strong className="text-christmas-gold">18/12/2026</strong> · Enquanto durarem os estoques.</p>
-            <a
-              href="#comprar"
+            <CampaignCountdownBlocks dark />
+            <Link
+              to="/personalizar"
               className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-primary-foreground shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
             >
-              Aproveitar a oferta
-            </a>
+              Personalizar o meu agora
+            </Link>
           </div>
         </div>
       </div>

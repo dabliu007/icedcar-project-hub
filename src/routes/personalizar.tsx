@@ -8,8 +8,15 @@ const SITE = 'https://icedcar.com.br'
 const title = 'Personalize seu Cooler com seu Carro | IcedCar'
 const description = 'Escolha seu carro, a parte, e a cor e monte seu cooler IcedCar personalizado. A placa com seu nome é brinde.'
 
+type PersonalizarSearch = { sobMedida?: boolean; kit?: number; carro?: string }
+
 export const Route = createFileRoute('/personalizar')({
-  validateSearch: (search: Record<string, unknown>): { sobMedida?: boolean; kit?: number } => ({ sobMedida: search.sobMedida === true || search.sobMedida === 'true', kit: Number(search.kit) === 1 ? 1 : undefined }),
+  validateSearch: (search: Record<string, unknown>): PersonalizarSearch => ({
+    sobMedida: search.sobMedida === true || search.sobMedida === 'true',
+    kit: Number(search.kit) === 1 ? 1 : undefined,
+    // Carro escolhido na busca rápida da home; só é usado se existir no catálogo.
+    carro: typeof search.carro === 'string' && search.carro.length <= 60 ? search.carro : undefined,
+  }),
   head: () => ({
     meta: [
       { title },
@@ -26,13 +33,15 @@ export const Route = createFileRoute('/personalizar')({
 })
 
 function PersonalizarPage() {
-  const { sobMedida, kit } = Route.useSearch()
+  const { sobMedida, kit, carro } = Route.useSearch()
   return (
     <>
-      <SiteHeader />
+      <SiteHeader compact />
       <main>
-        <section className="bg-neutral-50"><div className="mx-auto w-full max-w-7xl px-5 py-6 md:px-8 md:py-10">
-          <ProductPurchase key={`${sobMedida}-${kit}`} mode="customize" initialManual={sobMedida} initialUnits={kit} /></div>
+        <section className="bg-neutral-50">
+          <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 md:px-8 md:py-10">
+            <ProductPurchase key={`${sobMedida}-${kit}-${carro ?? ''}`} mode="customize" initialManual={sobMedida} initialUnits={kit} initialCar={carro} />
+          </div>
         </section>
       </main>
       <SiteFooter />

@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/store/site-header'
 import { ProductGallery } from '@/components/store/product-gallery'
-import { HomeHero } from '@/components/store/home-hero'
-import { TrustMarquee } from '@/components/store/benefits'
+import { HomeHeadline, HomeHero } from '@/components/store/home-hero'
+import { GuaranteeSection, TrustMarquee } from '@/components/store/benefits'
 import { TechSpecs } from '@/components/store/story-sections'
 import { Comparison, FinalCta } from '@/components/store/comparison-gift'
 import { Faq } from '@/components/store/faq'
@@ -15,7 +15,6 @@ import { SiteFooter } from '@/components/store/site-footer'
 import { storePricingQuery } from '@/lib/pricing.functions'
 import { CartDrawer } from '@/components/store/cart-drawer'
 import { MobileStickyCta } from "@/components/store/mobile-sticky-cta"
-import { LiquidaNatalKits } from '@/components/store/liquida-natal'
 import { StoreCatalog } from '@/components/store/store-catalog'
 import { productContentQuery } from '@/lib/product-content.functions'
 import { STORE_INFO } from '@/lib/policies'
@@ -108,24 +107,27 @@ export const Route = createFileRoute('/')({
 function Page() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader compact personalizeSearch />
       <main>
-        <section className="mx-auto max-w-7xl px-5 pt-6 md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:py-8">
+        <section className="mx-auto max-w-7xl px-4 pt-4 pb-8 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:pt-8 md:pb-12">
+          <HomeHeadline className="mb-4 md:hidden" />
           <ProductGallery />
-          <div className="min-w-0">
+          <div className="mt-6 min-w-0 md:mt-0">
+            <HomeHeadline className="mb-5 hidden md:block" />
             <HomeHero />
-            <LiquidaNatalKits className="mt-6 pb-8 md:mt-7 md:pb-2" />
           </div>
         </section>
         <TrustMarquee />
-        <InsideIcedCar />
-        <HowItWorks />
-        <TechSpecs />
+        {/* Prova social primeiro: quem já comprou convence mais do que qualquer texto. */}
         <RecentPurchases />
         <Reviews />
+        <HowItWorks />
+        <InsideIcedCar />
+        <TechSpecs />
+        <Comparison />
+        <GuaranteeSection />
         <StoreCatalog query="" />
         <WhoWeAre />
-        <Comparison />
         <Faq />
         <FinalCta />
       </main>

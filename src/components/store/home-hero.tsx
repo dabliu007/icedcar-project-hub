@@ -1,49 +1,94 @@
-import { Link } from '@tanstack/react-router'
-import { ArrowRight, Gift, Snowflake, TreePine } from 'lucide-react'
+'use client'
+
+import { useState } from 'react'
+import { Link, useNavigate } from '@tanstack/react-router'
+import { ArrowRight, Gift, RotateCcw, ShieldCheck, Truck, Timer } from 'lucide-react'
 import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 import { Stars } from './stars'
+import { CarPicker, type CarSelection } from './car-picker'
+import { CampaignCountdownText } from './campaign-countdown'
 
+const EMPTY_CAR: CarSelection = { brand: null, model: null, year: '' }
+
+/** Título curto da home, logo acima da galeria no celular: o visitante entende o produto antes de rolar. */
+export function HomeHeadline({ className = '' }: { className?: string }) {
+  return (
+    <div className={className}>
+      <h1 className="text-balance text-[1.7rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
+        O cooler com a <span className="text-cta">cara do seu carro</span> e o seu nome na placa
+      </h1>
+      <a href="#avaliacoes" className="mt-2.5 flex w-fit items-center gap-2 text-sm">
+        <Stars className="size-4" />
+        <span className="font-bold text-ink">4,9</span>
+        <span className="text-neutral-500 underline-offset-2 hover:underline">661 avaliações</span>
+      </a>
+    </div>
+  )
+}
+
+/**
+ * Bloco de compra da home: preço, prazo real da campanha e a primeira escolha (o carro) já aqui.
+ * Escolher o carro leva à personalização com o modelo preenchido, encurtando o caminho até o checkout.
+ */
 export function HomeHero() {
   const { price, compareAt, discount } = usePricing()
-  return (
-    <div id="comprar" className="christmas-hero-panel relative isolate flex min-w-0 scroll-mt-20 flex-col overflow-hidden rounded-[26px] px-5 pt-7 pb-7 text-christmas-snow shadow-xl shadow-christmas-pine/15 md:px-8 md:pt-11 md:pb-12">
-      <div className="christmas-hero-glow absolute inset-0" aria-hidden="true" />
-      <TreePine className="absolute -right-7 -bottom-9 size-44 -rotate-6 text-christmas-snow/5" aria-hidden="true" />
-      <Snowflake className="absolute top-5 right-5 size-16 text-christmas-gold/15" aria-hidden="true" />
-      <div className="relative z-10">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-christmas-gold/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-christmas-gold ring-1 ring-christmas-gold/25">
-          <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Feito sob medida
-        </span>
-        <h1 className="mt-4 text-balance text-[2.1rem] font-extrabold leading-[1.05] text-christmas-snow sm:text-5xl md:mt-5">
-          O cooler que tem a <span className="text-christmas-gold">cara do seu carro</span>
-        </h1>
-        <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-christmas-snow/75 md:mt-5">
-          A traseira ou a frente do seu carro estampada no cooler, com o seu nome na placa. Um presente que ninguém esquece.
-        </p>
-        <a href="#avaliacoes" className="mt-5 flex w-fit items-center gap-2 text-sm md:mt-7">
-          <Stars className="size-4" />
-          <span className="font-bold text-christmas-snow">4,9</span>
-          <span className="text-christmas-snow/60">· 661 avaliações</span>
-        </a>
+  const [car, setCar] = useState<CarSelection>(EMPTY_CAR)
+  const navigate = useNavigate()
+  const label = car.brand && car.model ? `${car.brand.name} ${car.model.name}` : ''
 
-        {/* No celular, preço e botão logo abaixo da foto: o resumo completo vem mais abaixo. */}
-        <div className="mt-6 md:hidden">
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold tracking-tight text-christmas-snow">{formatBRL(price)}</span>
-            <span className="text-sm text-christmas-snow/55 line-through">{formatBRL(compareAt)}</span>
-            <span className="rounded-md bg-christmas-gold/20 px-1.5 py-0.5 text-xs font-bold text-christmas-gold">{discount}% OFF</span>
-          </div>
-          <p className="mt-1 text-xs text-christmas-snow/70">frete grátis · placa com seu nome de brinde</p>
-          <Link
-            id="hero-cta"
-            to="/personalizar"
-            className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-cta py-3.5 text-base font-bold uppercase tracking-wide text-primary-foreground hover:bg-cta-hover"
-          >
-            Personalizar o meu <ArrowRight className="size-5" aria-hidden="true" />
-          </Link>
-        </div>
+  function start() {
+    void navigate({ to: '/personalizar', search: label ? { carro: label } : {} })
+  }
+
+  return (
+    <div id="comprar" className="min-w-0 scroll-mt-24">
+      <div className="rounded-xl bg-christmas-red px-4 py-2.5 text-christmas-snow">
+        <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-wide">
+          <span className="flex items-center gap-1.5"><Gift className="size-4 text-christmas-gold" aria-hidden="true" /> Liquida Natal · {discount}% OFF</span>
+          <span className="flex items-center gap-1.5 normal-case tracking-normal"><Timer className="size-3.5" aria-hidden="true" /><CampaignCountdownText prefix="termina em " className="font-bold" /></span>
+        </p>
       </div>
+
+      <div className="mt-4 flex flex-wrap items-end gap-x-3 gap-y-1">
+        <span className="text-4xl font-extrabold tracking-tight text-ink">{formatBRL(price)}</span>
+        <span className="pb-1 text-base text-neutral-400 line-through">{formatBRL(compareAt)}</span>
+        <span className="mb-1.5 rounded-md bg-success/10 px-2 py-0.5 text-xs font-bold text-success">economize {formatBRL(compareAt - price)}</span>
+      </div>
+      <p className="mt-1 text-sm text-neutral-600">
+        <strong className="text-ink">Frete grátis</strong> para todo o Brasil · placa com seu nome e <strong className="text-ink">copo personalizado de brinde</strong>
+      </p>
+
+      <div className="mt-5 rounded-2xl border-2 border-ink/90 bg-white p-4 shadow-[0_6px_0_0_var(--color-ink)]">
+        <p className="text-base font-extrabold text-ink">Qual é o seu carro?</p>
+        <p className="mb-3 text-xs text-neutral-500">Comece por aqui — leva menos de 1 minuto.</p>
+        <CarPicker value={car} onChange={setCar} hideYear label="Busque marca ou modelo" />
+        <button
+          id="hero-cta"
+          type="button"
+          onClick={start}
+          className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition hover:bg-cta-hover active:scale-[0.99]"
+        >
+          {label ? `Personalizar meu ${car.model?.name}` : 'Personalizar o meu'} <ArrowRight className="size-5" aria-hidden="true" />
+        </button>
+        <Link to="/personalizar" search={{ sobMedida: true }} className="mt-2.5 block text-center text-xs font-medium text-neutral-500 underline underline-offset-2 hover:text-ink">
+          Não achou seu carro? Fazemos sob medida
+        </Link>
+      </div>
+
+      <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs text-neutral-700">
+        {[
+          { icon: Truck, t: 'Frete grátis Brasil' },
+          { icon: ShieldCheck, t: 'Garantia de 2 anos' },
+          { icon: RotateCcw, t: '7 dias para troca' },
+          { icon: Gift, t: 'Placa com seu nome' },
+        ].map(({ icon: Icon, t }) => (
+          <li key={t} className="flex items-center gap-2 font-medium">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success/10 text-success"><Icon className="size-3.5" aria-hidden="true" /></span>
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

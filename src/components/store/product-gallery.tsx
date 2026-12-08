@@ -86,7 +86,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
               aria-roledescription="slide"
               aria-label={`${i + 1} de ${images.length}`}
               className={cn(
-                'relative aspect-[4/5] w-full shrink-0 snap-center snap-always',
+                'relative aspect-square w-full shrink-0 snap-center snap-always md:aspect-[4/5]',
                 img.type === 'video' && 'flex items-center justify-center overflow-hidden bg-ink',
               )}
             >

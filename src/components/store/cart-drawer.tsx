@@ -1,7 +1,7 @@
 'use client'
 
 import Image from '@/lib/shims/image'
-import { Plus, ShoppingBag, X } from 'lucide-react'
+import { Lock, Plus, RotateCcw, ShieldCheck, ShoppingBag, X } from 'lucide-react'
 import { useNavigate, useRouterState } from '@tanstack/react-router'
 import { formatBRL, useCart } from './cart-context'
 import { requestCheckout } from '@/lib/checkout'
@@ -94,30 +94,28 @@ export function CartDrawer() {
                 <span className="text-sm text-neutral-600">Subtotal</span>
                 <span className="text-lg font-semibold text-ink">{formatBRL(subtotal)}</span>
               </div>
-              <p className="mt-0.5 text-xs text-neutral-500">Frete grátis em cerca de 7 dias úteis. Expresso no checkout.</p>
-              <button
-                type="button"
-                onClick={addAnother}
-                className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 border-cta text-[15px] font-semibold text-cta"
-              >
-                <Plus className="size-4" /> Adicionar mais uma unidade
-              </button>
+              <p className="mt-0.5 text-xs font-semibold text-success">Frete grátis em cerca de 7 dias úteis · Expresso no checkout</p>
               <button
                 type="button"
                 onClick={() => {
                   setOpen(false)
                   requestCheckout()
                 }}
-                className="mt-2 flex h-13 w-full items-center justify-center rounded-lg bg-cta text-[15px] font-semibold text-white transition-colors hover:bg-cta-hover"
+                className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover"
               >
-                Finalizar compra
+                <Lock className="size-4" aria-hidden="true" /> Finalizar compra
               </button>
+              <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-neutral-500">
+                <li className="flex items-center gap-1"><Lock className="size-3.5" aria-hidden="true" /> Compra segura</li>
+                <li className="flex items-center gap-1"><ShieldCheck className="size-3.5" aria-hidden="true" /> Garantia de 2 anos</li>
+                <li className="flex items-center gap-1"><RotateCcw className="size-3.5" aria-hidden="true" /> 7 dias para troca</li>
+              </ul>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
-                className="mt-1 w-full py-2.5 text-sm text-neutral-600 hover:text-ink"
+                onClick={addAnother}
+                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 text-sm font-semibold text-ink hover:border-ink"
               >
-                Continuar comprando
+                <Plus className="size-4" /> Adicionar outro cooler (outro carro ou presente)
               </button>
             </div>
           </>

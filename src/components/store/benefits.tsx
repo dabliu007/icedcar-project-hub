@@ -1,12 +1,25 @@
-import { ShieldCheck, Truck, Undo2 } from 'lucide-react'
+import { Gift, Lock, RotateCcw, ShieldCheck, Truck, Undo2 } from 'lucide-react'
 
+const trustItems = [
+  { icon: Truck, t: 'Frete grátis para todo o Brasil' },
+  { icon: ShieldCheck, t: 'Garantia de 2 anos' },
+  { icon: RotateCcw, t: '7 dias para troca' },
+  { icon: Gift, t: 'Placa com seu nome de brinde' },
+  { icon: Lock, t: 'Compra 100% segura' },
+]
+
+/** Faixa de garantias logo abaixo da dobra: responde às objeções antes que o visitante pergunte. */
 export function TrustMarquee() {
   return (
-    <div className="bg-ink px-5 py-3.5">
-      <p className="mx-auto flex max-w-6xl items-center justify-center gap-2 text-center text-xs font-bold uppercase tracking-wider text-white sm:text-sm">
-        <Truck className="size-4 shrink-0 text-cta" aria-hidden="true" />
-        Frete grátis para todo o Brasil
-      </p>
+    <div className="border-y border-white/10 bg-ink px-5 py-3.5">
+      <ul className="mx-auto flex max-w-6xl snap-x gap-6 overflow-x-auto text-xs font-bold uppercase tracking-wide text-white [scrollbar-width:none] md:justify-between md:overflow-visible [&::-webkit-scrollbar]:hidden">
+        {trustItems.map(({ icon: Icon, t }) => (
+          <li key={t} className="flex shrink-0 snap-start items-center gap-2">
+            <Icon className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" />
+            {t}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
