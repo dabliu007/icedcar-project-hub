@@ -6,11 +6,12 @@ const config = vi.hoisted(() => ({ priority: vi.fn() }))
 const pricing = vi.hoisted(() => ({ read: vi.fn() }))
 const venus = vi.hoisted(() => ({ create: vi.fn() }))
 const masterfy = vi.hoisted(() => ({ create: vi.fn(), split: vi.fn() }))
+const credentials = vi.hoisted(() => ({ resolve: vi.fn() }))
 vi.mock('@/lib/masterfy.server', () => ({ createMasterfyPix: masterfy.create }))
 vi.mock('@/lib/masterfy-split.server', () => ({ createMasterfySplitPix: masterfy.split, MasterfyPartialCreationError: class extends Error {} }))
 vi.mock('@/lib/venuspay.server', () => ({ createVenusPayPix: venus.create }))
 vi.mock('@/lib/pricing-settings.server', () => ({ readStorePricing: pricing.read }))
-vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: config.priority, resolveCredentials: vi.fn().mockResolvedValue({ apiKey: 'test-only' }) }))
+vi.mock('@/lib/gateway-settings.server', () => ({ getGatewayPriority: config.priority, resolveCredentials: credentials.resolve }))
 vi.mock('@/lib/umbrella', () => ({
   createPixTransaction: gateways.umbrella,
   extractPixCode: (tx: { pix?: { qrcode?: string } }) => tx.pix?.qrcode,
@@ -27,6 +28,8 @@ afterEach(() => { vi.resetAllMocks(); vi.unstubAllEnvs() })
 beforeEach(() => {
   config.priority.mockResolvedValue(['codefy', 'assetpay', 'umbrella'])
   pricing.read.mockResolvedValue({ price: 249.9, compareAt: 319.9 })
+  // resetAllMocks apaga a implementação a cada teste: as credenciais simuladas precisam voltar aqui.
+  credentials.resolve.mockResolvedValue({ apiKey: 'test-only' })
 })
 
 it('uses Asset Pay first and keeps its provider ID for payment confirmation', async () => {

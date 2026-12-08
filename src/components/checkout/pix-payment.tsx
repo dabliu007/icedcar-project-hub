@@ -190,7 +190,6 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
         <div className="flex flex-col items-center gap-2">
           <div className="flex size-52 items-center justify-center rounded-lg border border-border bg-background p-2">
             {qrDataUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={qrDataUrl} alt="QR Code Pix para pagamento" className="size-full" />
             ) : (
               <Loader2 className="size-6 animate-spin text-muted-foreground" aria-hidden="true" />

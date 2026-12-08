@@ -44,12 +44,24 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/** Domínios da loja publicada: só neles a página não pode ser exibida dentro de outro site (o editor do Lovable continua funcionando). */
+const STORE_HOSTS = new Set(["icedcar.com.br", "www.icedcar.com.br"]);
+
+function withSecurityHeaders(request: Request, response: Response): Response {
+  if (!STORE_HOSTS.has(new URL(request.url).hostname)) return response;
+  const headers = new Headers(response.headers);
+  if (!headers.has("x-frame-options")) headers.set("X-Frame-Options", "SAMEORIGIN");
+  if (!headers.has("content-security-policy")) headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withSecurityHeaders(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

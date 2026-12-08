@@ -3,6 +3,8 @@ import { usePricing } from '@/lib/pricing'
 import { formatBRL } from './cart-context'
 
 export const faqs = (price: string, compareAt: string) => [
+  { q: 'Quais modelos de cooler carro vocês fazem?', a: 'Fazemos cooler em formato de caminhonete, SUV, sedã e hatch: Hilux, SW4, RAM 1500, 2500 e 3500, S10, Ranger, F-250, F-1000, F-150, Amarok, Toro, Saveiro, Civic, Golf, Corolla, BMW, Mercedes, Audi e muitos outros. Se o seu carro não estiver na lista, produzimos sob medida.' },
+  { q: 'Qual o tamanho e a capacidade do cooler?', a: 'O cooler personalizado tem 45 litros, mede 65 × 40 × 38 cm e cabe até 60 latas. Mantém as bebidas geladas por até 12 horas.' },
   { q: 'O que é o cooler em formato de carro da IcedCar?', a: 'É um cooler térmico em formato de carro, feito com a cara do seu veículo (marca, modelo e cor) e com o seu nome na placa. Um cooler carro personalizado que mantém bebidas geladas e vira presente perfeito para quem ama carros.' },
   {
     q: 'Qual o prazo de entrega?',

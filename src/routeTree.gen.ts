@@ -19,6 +19,7 @@ import { Route as PagarRouteImport } from './routes/pagar'
 import { Route as PersonalizarRouteImport } from './routes/personalizar'
 import { Route as RastreioRouteImport } from './routes/rastreio'
 import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ApiCoolerPreviewRouteImport } from './routes/api/cooler-preview'
 import { Route as ApiFipeRouteImport } from './routes/api/fipe'
@@ -110,6 +111,11 @@ const RastreioRoute = RastreioRouteImport.update({
 const RecuperarRoute = RecuperarRouteImport.update({
   id: '/recuperar',
   path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -356,6 +362,7 @@ export interface FileRoutesByFullPath {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
@@ -410,6 +417,7 @@ export interface FileRoutesByTo {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
   '/api/meta-capi': typeof ApiMetaCapiRoute
@@ -465,6 +473,7 @@ export interface FileRoutesById {
   '/personalizar': typeof PersonalizarRoute
   '/rastreio': typeof RastreioRoute
   '/recuperar': typeof RecuperarRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/api/cooler-preview': typeof ApiCoolerPreviewRoute
   '/api/fipe': typeof ApiFipeRoute
@@ -521,6 +530,7 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
+    | '/sitemap.xml'
     | '/admin'
     | '/api/cooler-preview'
     | '/api/fipe'
@@ -575,6 +585,7 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
+    | '/sitemap.xml'
     | '/api/cooler-preview'
     | '/api/fipe'
     | '/api/meta-capi'
@@ -629,6 +640,7 @@ export interface FileRouteTypes {
     | '/personalizar'
     | '/rastreio'
     | '/recuperar'
+    | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/api/cooler-preview'
     | '/api/fipe'
@@ -685,6 +697,7 @@ export interface RootRouteChildren {
   PersonalizarRoute: typeof PersonalizarRoute
   RastreioRoute: typeof RastreioRoute
   RecuperarRoute: typeof RecuperarRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiCoolerPreviewRoute: typeof ApiCoolerPreviewRoute
   ApiFipeRoute: typeof ApiFipeRoute
   ApiMetaCapiRoute: typeof ApiMetaCapiRoute
@@ -787,6 +800,13 @@ declare module '@tanstack/react-router' {
       path: '/recuperar'
       fullPath: '/recuperar'
       preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -1158,6 +1178,7 @@ const rootRouteChildren: RootRouteChildren = {
   PersonalizarRoute: PersonalizarRoute,
   RastreioRoute: RastreioRoute,
   RecuperarRoute: RecuperarRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiCoolerPreviewRoute: ApiCoolerPreviewRoute,
   ApiFipeRoute: ApiFipeRoute,
   ApiMetaCapiRoute: ApiMetaCapiRoute,

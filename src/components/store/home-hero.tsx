@@ -16,7 +16,7 @@ export function HomeHeadline({ className = '' }: { className?: string }) {
   return (
     <div className={className}>
       <h1 className="text-balance text-[1.7rem] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-[2.6rem]">
-        O cooler com a <span className="text-cta">cara do seu carro</span> e o seu nome na placa
+        Cooler em formato de carro <span className="text-cta">com a cara do seu carro</span> e o seu nome na placa
       </h1>
       <a href="#avaliacoes" className="mt-2.5 flex w-fit items-center gap-2 text-sm">
         <Stars className="size-4" />

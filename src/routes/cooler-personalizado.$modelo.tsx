@@ -15,6 +15,7 @@ import { productContentQuery } from '@/lib/product-content.functions'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { productLabel } from '@/lib/product-content'
 import { PLATE_MAX_LENGTH } from '@/lib/plate'
+import { aggregateRating, productOffer } from '@/lib/seo'
 
 const SITE = 'https://icedcar.com.br'
 const image = `${SITE}/media/icedcar-product-share.webp`
@@ -32,8 +33,8 @@ export const Route = createFileRoute('/cooler-personalizado/$modelo')({
     const label = productLabel(car)
     const PRICE = loaderData.pricing.price
     const url = `${SITE}/cooler-personalizado/${car.slug}`
-    const title = loaderData?.content?.title ? `${loaderData.content.title} | IcedCar` : `Cooler Personalizado ${label} 45L com Nome na Placa | IcedCar`
-    const description = loaderData?.content?.summary || `Compre seu cooler personalizado ${label} por R$ ${PRICE.toFixed(2).replace('.', ',')}. Escolha ano, parte frontal ou traseira, cor e nome na placa. 45 litros, até 60 latas e opção de frete grátis.`
+    const title = `Cooler ${label} em Formato de Carro Personalizado | IcedCar`
+    const description = loaderData?.content?.summary || `Cooler personalizado ${label} em formato de carro, com a frente ou a traseira do seu veículo e seu nome na placa. 45 litros, até 60 latas, frete grátis para todo o Brasil e garantia de 2 anos.`
     const productImage = loaderData?.content?.images[0]?.url || image
     return {
       meta: [
@@ -47,8 +48,8 @@ export const Route = createFileRoute('/cooler-personalizado/$modelo')({
       scripts: [{
         type: 'application/ld+json',
         children: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-          { '@type': 'Product', name: loaderData?.content?.title || `Cooler IcedCar personalizado ${label} 45L`, description, image: [productImage], sku: `icedcar-${car.slug}`, brand: { '@type': 'Brand', name: 'IcedCar' }, offers: { '@type': 'Offer', url, priceCurrency: 'BRL', price: PRICE.toFixed(2), availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'IcedCar' } } },
-          { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'IcedCar', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: `Cooler personalizado ${label}`, item: url }] },
+          { '@type': 'Product', name: loaderData?.content?.title || `Cooler IcedCar personalizado ${label} 45L`, description, image: [productImage], sku: `icedcar-${car.slug}`, brand: { '@type': 'Brand', name: 'IcedCar' }, category: 'Coolers e caixas térmicas', aggregateRating: aggregateRating(), offers: productOffer(PRICE, url) },
+          { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'IcedCar', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'Coolers por modelo', item: `${SITE}/categorias` }, { '@type': 'ListItem', position: 3, name: `Cooler personalizado ${label}`, item: url }] },
         ] }),
       }],
     }

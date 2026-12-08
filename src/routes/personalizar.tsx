@@ -12,7 +12,8 @@ type PersonalizarSearch = { sobMedida?: boolean; kit?: number; carro?: string }
 
 export const Route = createFileRoute('/personalizar')({
   validateSearch: (search: Record<string, unknown>): PersonalizarSearch => ({
-    sobMedida: search.sobMedida === true || search.sobMedida === 'true',
+    // Só entra na URL quando verdadeiro: evita redirecionar /personalizar para ?sobMedida=false.
+    sobMedida: search.sobMedida === true || search.sobMedida === 'true' ? true : undefined,
     kit: Number(search.kit) === 1 ? 1 : undefined,
     // Carro escolhido na busca rápida da home; só é usado se existir no catálogo.
     carro: typeof search.carro === 'string' && search.carro.length <= 60 ? search.carro : undefined,

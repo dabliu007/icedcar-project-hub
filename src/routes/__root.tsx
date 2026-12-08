@@ -126,12 +126,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           'window.pixelId="6ad12e069cd6b4c48d96a855";(function(){var s=document.createElement("script");s.src="https://cdn.utmify.com.br/scripts/pixel/pixel.js";s.async=true;s.defer=true;document.head.appendChild(s);})();',
       },
       {
-        src: "https://cdn.utmify.com.br/scripts/utms/latest.js",
-        async: true,
-        defer: true,
-        "data-utmify-prevent-xcod-sck": "",
-        "data-utmify-prevent-subids": "",
-      } as any,
+        // O script de UTMs da UTMify reescreve todos os links da página. Ele só é carregado quando o
+        // visitante chega de campanha (UTM ou click ID): quem vem do Google orgânico, inclusive o robô
+        // do Google, vê links limpos, sem centenas de URLs duplicadas com ?utm_source=organic.
+        children:
+          '(function(){try{if(!/[?&](utm_[a-z]+|gclid|gbraid|wbraid|fbclid|ttclid|src|sck|xcod)=/i.test(location.search))return;var s=document.createElement("script");s.src="https://cdn.utmify.com.br/scripts/utms/latest.js";s.async=true;s.defer=true;s.setAttribute("data-utmify-prevent-xcod-sck","");s.setAttribute("data-utmify-prevent-subids","");document.head.appendChild(s);}catch(_){/* ignore */}})();',
+      },
     ],
   }),
   shellComponent: RootShell,

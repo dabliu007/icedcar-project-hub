@@ -94,6 +94,17 @@ async function POST(request: Request) {
     return Response.json({ error: 'Dados do cliente inválidos' }, { status: 400 })
   }
 
+  // Limite contra robôs: muitas cobranças Pix com o mesmo CPF em pouco tempo. Folgado para quem
+  // tenta pagar de novo; se a consulta falhar, o pagamento segue (nunca bloqueia uma venda real).
+  try {
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    const since = new Date(Date.now() - PIX_WINDOW_MS).toISOString()
+    const { count, error } = await supabaseAdmin.from('store_orders').select('id', { count: 'exact', head: true }).eq('customer_cpf', cpf).gte('created_at', since)
+    if (!error && (count ?? 0) >= PIX_MAX_PER_CPF) {
+      return Response.json({ error: 'Muitas tentativas de pagamento. Aguarde alguns minutos ou use o Pix já gerado.' }, { status: 429 })
+    }
+  } catch { /* consulta indisponível: segue sem limite */ }
+
   const fullItemsCents = items.reduce((sum, i) => sum + toCents(i.price) * i.quantity, 0)
   // Desconto de 5% apenas quando o cliente tentou pagar no cartão; Pix direto = valor cheio.
   // Card attempts are no longer offered, so the client flag is never trusted.
@@ -428,6 +439,10 @@ async function POST(request: Request) {
     { status: 502 },
   )
 }
+
+/** No máximo 8 cobranças Pix por CPF a cada 30 minutos. */
+const PIX_MAX_PER_CPF = 8
+const PIX_WINDOW_MS = 30 * 60 * 1000
 
 export const Route = createFileRoute('/api/pix')({
   server: { handlers: { POST: ({ request }) => POST(request) } },

@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import Image from '@/lib/shims/image'
 import { ArrowRight, Box, CarFront, Maximize, ShieldCheck, Snowflake, Wine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -45,7 +46,8 @@ export function TechSpecs() {
               Seu modelo de carro, na versão frontal ou traseira, com seu nome na placa.
             </p>
             <Button
-              render={<a href="#comprar" />}
+              nativeButton={false}
+              render={<Link to="/personalizar" />}
               className="mt-6 h-14 w-full gap-2 bg-cta px-4 font-bold text-primary-foreground hover:bg-cta-hover"
             >
               Quero o meu IcedCar
