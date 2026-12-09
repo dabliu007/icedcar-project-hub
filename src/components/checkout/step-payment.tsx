@@ -121,7 +121,7 @@ export function StepPayment({ info, onChange, total, onSubmit, loading, error, o
               cardNotice && 'ring-2 ring-amber-400/60',
             )}
           >
-            {LIQUIDA_PIX_ONLY_NOTICE}
+            {LIQUIDA_PIX_ONLY_NOTICE.replace(/^🎄\s*/u, '').replace('A Liquida Natal é válida', 'Esta oferta é válida')}
           </p>
           <p className="rounded-lg border border-destructive/20 bg-destructive/5 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-destructive">
             {BANK_PAYMENT_RESTRICTION_NOTICE}
@@ -134,7 +134,7 @@ export function StepPayment({ info, onChange, total, onSubmit, loading, error, o
               <Gift className="size-5 shrink-0 text-success" aria-hidden="true" /> A placa com seu nome é brinde!
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Confira o nome ou apelido de até {PLATE_MAX_LENGTH} caracteres, sem custo. 🎄 Na Liquida Natal você ainda ganha um copo personalizado com a marca do seu carro e o nome da placa.
+              Confira o nome ou apelido de até {PLATE_MAX_LENGTH} caracteres, sem custo. Nesta oferta você ainda ganha um copo personalizado com a marca do seu carro e o nome da placa.
             </p>
             <div className="mt-3 flex flex-col gap-3">
               {plates.map((p) => (

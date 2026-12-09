@@ -4,7 +4,7 @@ import { POST_PURCHASE_ROUTE } from '@/lib/post-purchase'
 import { useNavigate } from '@tanstack/react-router'
 import { pixDiscount } from '@/lib/pricing'
 import Link from '@/lib/shims/link'
-import { ChristmasLogo } from '@/components/store/christmas-decorations'
+import Image from '@/lib/shims/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { productParams, setUserData, trackCustomEvent, trackEvent } from '@/lib/meta-pixel'
 import { trackOpenAiOrderCreated } from '@/lib/openai-pixel'
@@ -299,7 +299,7 @@ export function CheckoutFlow() {
       <header className="sticky top-0 z-30 border-b border-border bg-checkout-header">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
           <Link href="/" aria-label="IcedCar - voltar para a loja" className="shrink-0">
-            <ChristmasLogo priority imageClassName="w-28" />
+            <Image src="/brand/icedcar-logo.svg" alt="IcedCar" width={150} height={50} priority className="w-28" />
           </Link>
           <p className="flex items-center gap-2 text-right">
             <LockKeyhole className="size-5 shrink-0 text-success" aria-hidden="true" />
@@ -318,7 +318,7 @@ export function CheckoutFlow() {
               : 'Seu pedido está quase pronto!'}
           </p>
           <p className="text-xs opacity-80">
-            {!cepReady ? 'Liquida Natal até 18/12/2026.' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
+            {!cepReady ? 'Oferta com desconto válida até 18/12/2026.' : `Frete ${shipping.name}: ${formatEta(shipping, extraDays)}`}
           </p>
         </div>
       )}

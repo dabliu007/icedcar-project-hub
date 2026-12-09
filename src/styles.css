@@ -305,3 +305,13 @@
     display: none;
   }
 }
+
+/* Checkout: clima de conversão (sem tema natalino). Verde nos botões, tinta neutra e âmbar nas estrelas. */
+.checkout-theme {
+  --checkout-accent: oklch(0.6 0.16 149);
+  --checkout-accent-hover: oklch(0.53 0.15 149);
+  --christmas-green: oklch(0.56 0.15 150);
+  --checkout-dark: oklch(0.21 0.01 260);
+  --checkout-star: oklch(0.78 0.16 75);
+  --checkout-page: #f4f5f7;
+}
