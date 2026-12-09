@@ -23,7 +23,6 @@ import { COMPARE_AT, PRICE } from '@/lib/pricing'
 import { formatBRL } from '@/components/store/cart-context'
 import { SeoGuide } from '@/components/store/seo-guide'
 import { CinematicShowcase, FrontOrRear, LifestyleMoments } from '@/components/store/showcase'
-import { Frost } from '@/components/store/motion'
 
 const SITE = 'https://icedcar.com.br'
 const title = 'Cooler em Formato de Carro Personalizado com seu Nome | IcedCar'
@@ -116,9 +115,7 @@ function Page() {
     <>
       <SiteHeader compact personalizeSearch />
       <main>
-        <section className="ic-showroom relative overflow-clip">
-          <div aria-hidden="true" className="ic-grid-lines absolute inset-0" />
-          <Frost count={16} />
+        <section className="ic-hero-light relative overflow-clip">
           <div className="relative mx-auto max-w-7xl px-4 pt-5 pb-10 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:gap-12 md:px-6 md:pt-10 md:pb-16">
             <HomeHeadline className="mb-5 md:hidden" />
             <ProductGallery />

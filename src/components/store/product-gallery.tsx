@@ -70,7 +70,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
 
   return (
     <div className="md:sticky md:top-24">
-      <div className="ic-ring-glow relative overflow-hidden rounded-[28px] bg-graphite-2 ring-1 ring-white/10">
+      <div className="relative overflow-hidden rounded-[28px] bg-neutral-100 shadow-[0_24px_60px_-30px_rgba(15,20,35,0.35)] ring-1 ring-black/5">
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -130,7 +130,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
         </div>
 
         {showDiscount && (
-          <span className="ic-cta pointer-events-none absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-bold">
+          <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[image:var(--gradient-cta)] px-3 py-1 text-[11px] font-bold text-white shadow-md">
             {'Até ' + discount + '% OFF'}
           </span>
         )}
@@ -175,7 +175,7 @@ export function ProductGallery({ showDiscount = true }: { showDiscount?: boolean
             onClick={() => goTo(i)}
             className={cn(
               'relative aspect-[4/5] w-14 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition md:w-16',
-              active === i ? 'ring-cta ring-offset-graphite' : 'opacity-50 ring-transparent ring-offset-graphite hover:opacity-100',
+              active === i ? 'ring-cta' : 'opacity-55 ring-transparent hover:opacity-100',
             )}
           >
             {img.type === 'video' ? (
