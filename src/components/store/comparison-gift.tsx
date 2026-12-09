@@ -1,7 +1,8 @@
 import Image from '@/lib/shims/image'
 import { Link } from '@tanstack/react-router'
 import { CampaignCountdownBlocks } from './campaign-countdown'
-import { Check, Gift, Snowflake, X } from 'lucide-react'
+import { Check, Gift, X } from 'lucide-react'
+import { Frost } from './motion'
 
 const rows = [
   'Personalizado com seu carro',
@@ -63,8 +64,8 @@ export function Comparison() {
 export function FinalCta() {
   return (
     <section className="px-5 py-12">
-      <div className="christmas-candy-top relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-ink text-white">
-        <Snowflake className="absolute right-6 top-6 z-10 size-16 text-christmas-gold/25" aria-hidden="true" />
+      <div className="ic-showroom ic-ring-glow relative mx-auto max-w-5xl overflow-hidden rounded-3xl text-white">
+        <Frost count={12} />
         <div className="relative aspect-[16/10] w-full md:hidden">
           <Image
             src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
@@ -86,17 +87,17 @@ export function FinalCta() {
             />
           </div>
           <div className="flex flex-col items-center gap-5 md:items-start">
-            <span className="flex items-center gap-1.5 rounded-full bg-christmas-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-christmas-gold">
-              <Gift className="size-3.5" aria-hidden="true" /> Liquida Natal · Oferta por tempo limitado
+            <span className="flex items-center gap-1.5 rounded-full bg-cta/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta">
+              <Gift className="size-3.5" aria-hidden="true" /> Oferta especial · tempo limitado
             </span>
             <h2 className="text-balance text-2xl font-bold leading-tight md:text-3xl">
-              Garanta o seu com preço de Natal
+              Garanta o seu com o preço da oferta
             </h2>
-            <p className="text-sm leading-relaxed text-white/70">Válida até <strong className="text-christmas-gold">18/12/2026</strong> · Enquanto durarem os estoques.</p>
+            <p className="text-sm leading-relaxed text-white/70">Válida até <strong className="text-white">18/12/2026</strong> · Enquanto durarem os estoques.</p>
             <CampaignCountdownBlocks dark />
             <Link
               to="/personalizar"
-              className="mt-4 flex h-14 w-full items-center justify-center rounded-2xl bg-cta px-8 font-bold uppercase tracking-wide text-primary-foreground shadow-xl shadow-cta/30 transition-colors hover:bg-cta-hover md:w-auto"
+              className="ic-cta mt-4 flex h-14 w-full items-center justify-center rounded-2xl px-8 font-bold uppercase tracking-wide text-primary-foreground md:w-auto"
             >
               Personalizar o meu agora
             </Link>

@@ -85,7 +85,7 @@ export function StoreCatalog({ query, initialBrand = '', showAll = false }: { qu
         {!query && !brand && category === 'todos' && !expanded && models.length > visible.length && <div className="mt-7 text-center"><Button variant="outline" onClick={() => setExpanded(true)} className="h-11 gap-3 bg-background px-6">Ver todos os {CAR_PAGES.length} modelos<ChevronDown className="size-4" /></Button></div>}
         <div className="mt-8 grid min-w-0 gap-5 border-t border-border pt-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div className="flex min-w-0 items-start gap-3"><CarFront className="mt-1 size-7 shrink-0 text-brand" /><div className="min-w-0"><p className="mb-1 text-[10px] font-bold uppercase text-brand">Personalização sob medida</p><h3 className="font-sans text-lg font-bold">Ainda não temos seu modelo? Nós criamos.</h3><p className="mt-2 max-w-xl text-xs leading-5 text-muted-foreground">Solicite seu veículo e começamos a personalização após a confirmação da compra. A montagem é acompanhada com nossa equipe pelo WhatsApp.</p></div></div>
-          <Link to="/personalizar" search={{ sobMedida: true }} className={cn(buttonVariants(), 'h-12 gap-3 bg-cta px-5 text-primary-foreground hover:bg-cta-hover')}>Solicitar meu modelo<ArrowRight className="size-4" /></Link>
+          <Link to="/personalizar" search={{ sobMedida: true }} className={cn(buttonVariants(), 'h-12 gap-3 ic-cta px-5 text-primary-foreground')}>Solicitar meu modelo<ArrowRight className="size-4" /></Link>
         </div>
       </div>
     </section>

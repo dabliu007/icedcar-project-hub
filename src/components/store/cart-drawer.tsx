@@ -101,7 +101,7 @@ export function CartDrawer() {
                   setOpen(false)
                   requestCheckout()
                 }}
-                className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover"
+                className="mt-4 flex h-14 w-full items-center justify-center gap-2 rounded-xl ic-cta text-base font-extrabold uppercase tracking-wide text-white"
               >
                 <Lock className="size-4" aria-hidden="true" /> Finalizar compra
               </button>

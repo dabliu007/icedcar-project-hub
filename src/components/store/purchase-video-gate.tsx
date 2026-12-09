@@ -185,7 +185,7 @@ export function PurchaseVideoGate() {
           disabled={!canContinue}
           className={cn(
             'mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-lg text-[15px] font-bold',
-            canContinue ? 'bg-cta text-white hover:bg-cta-hover' : 'cursor-not-allowed bg-muted text-muted-foreground',
+            canContinue ? 'ic-cta text-white' : 'cursor-not-allowed bg-muted text-muted-foreground',
           )}
         >
           {!canContinue && <LockKeyhole className="size-4" aria-hidden="true" />}

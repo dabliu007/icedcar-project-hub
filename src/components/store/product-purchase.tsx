@@ -220,9 +220,10 @@ export function ProductPurchase({
   return (
     <div id="comprar" className="scroll-mt-20">
       {/* Cabeçalho da página: oferta real com prazo de verdade. */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-christmas-red px-4 py-2.5 text-xs font-bold text-christmas-snow md:mb-6">
-        <span className="flex items-center gap-1.5 uppercase tracking-wide"><Gift className="size-4 text-christmas-gold" aria-hidden="true" />Liquida Natal · {discount}% OFF + copo de brinde</span>
-        <span className="flex items-center gap-1.5"><Timer className="size-3.5" aria-hidden="true" /><CampaignCountdownText prefix="termina em " /></span>
+      <div className="relative mb-4 flex flex-wrap items-center justify-between gap-2 overflow-hidden rounded-xl bg-graphite px-4 py-2.5 text-xs font-bold text-white md:mb-6">
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cta to-transparent" />
+        <span className="flex items-center gap-1.5 uppercase tracking-wide"><Gift className="size-4 text-cta" aria-hidden="true" />Oferta especial · {discount}% OFF + copo de brinde</span>
+        <span className="flex items-center gap-1.5 text-white/80"><Timer className="size-3.5 text-cta" aria-hidden="true" /><CampaignCountdownText prefix="termina em " className="text-white" /></span>
       </div>
 
       <div className="grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start md:gap-10">
@@ -479,7 +480,7 @@ export function ProductPurchase({
             id="comprar-cta"
             type="button"
             onClick={handleAdd}
-            className="mt-4 hidden h-14 w-full items-center justify-center gap-2 rounded-xl bg-cta text-base font-extrabold uppercase tracking-wide text-white shadow-lg shadow-cta/25 transition-colors hover:bg-cta-hover active:scale-[0.99] md:flex"
+            className="mt-4 hidden h-14 w-full items-center justify-center gap-2 rounded-xl ic-cta text-base font-extrabold uppercase tracking-wide text-white active:scale-[0.99] md:flex"
           >
             Comprar agora <ArrowRight className="size-5" aria-hidden="true" />
           </button>
@@ -528,7 +529,7 @@ export function ProductPurchase({
             onClick={handleAdd}
             className={cn(
               'flex h-13 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold uppercase tracking-wide text-white transition-colors active:scale-[0.99]',
-              ready ? 'bg-cta shadow-lg shadow-cta/30' : 'bg-cta/90',
+              ready ? 'ic-cta' : 'ic-cta opacity-90',
             )}
           >
             {ready ? 'Comprar agora' : `Continuar · ${doneCount}/3`} <ArrowRight className="size-4" aria-hidden="true" />

@@ -1,6 +1,7 @@
 import Image from '@/lib/shims/image'
 import { ArrowRight, Car, PenLine, PackageCheck, Truck } from 'lucide-react'
 import passoAPasso from '@/assets/passo-a-passo.webp.asset.json'
+import { Reveal } from './motion'
 
 const steps = [
   {
@@ -27,7 +28,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="passo-a-passo" className="scroll-mt-20 bg-white px-5 py-12" aria-labelledby="passo-a-passo-title">
+    <section id="passo-a-passo" className="scroll-mt-20 bg-store-soft px-5 py-16 md:py-20" aria-labelledby="passo-a-passo-title">
       <div className="mx-auto max-w-5xl">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cta">Passo a passo</p>
         <h2 id="passo-a-passo-title" className="mt-3 text-balance text-2xl font-bold leading-tight text-ink md:text-3xl">
@@ -51,31 +52,34 @@ export function HowItWorks() {
 
         <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li
+            <Reveal
+              as="li"
               key={step.title}
-              className="relative flex flex-col gap-4 rounded-2xl bg-cream p-6 ring-1 ring-black/5"
+              delay={index * 100}
+              className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl bg-white p-6 ring-1 ring-black/5 transition-shadow hover:shadow-[0_24px_50px_-28px_rgba(15,20,35,0.45)]"
             >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[image:var(--gradient-cta)] transition-transform duration-500 group-hover:scale-x-100" />
               <span
                 aria-hidden="true"
                 className="absolute right-4 top-4 text-3xl font-black leading-none text-cta/15"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="flex size-11 items-center justify-center rounded-xl bg-cta/10">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-graphite">
                 <step.icon className="size-6 text-cta" aria-hidden="true" />
               </span>
               <div>
                 <h3 className="font-bold text-ink">{step.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{step.text}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
 
         <div className="mt-10">
           <a
             href="#comprar"
-            className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-cta font-bold uppercase tracking-wide text-white transition-colors hover:bg-cta-hover md:mx-auto md:max-w-sm"
+            className="flex h-14 items-center justify-center gap-2 rounded-2xl ic-cta font-bold uppercase tracking-wide text-white md:mx-auto md:max-w-sm"
           >
             Quero personalizar o meu
             <ArrowRight className="size-5" aria-hidden="true" />

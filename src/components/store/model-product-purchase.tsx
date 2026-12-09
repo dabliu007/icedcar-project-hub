@@ -78,9 +78,10 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
 
   return (
     <div id="comprar" className="min-w-0 scroll-mt-40">
-      <div className="border-b border-border pb-5">
+      <div className="relative overflow-hidden rounded-2xl bg-store-soft p-5 ring-1 ring-black/5">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[image:var(--gradient-cta)]" />
         <div className="flex items-baseline gap-2"><span className="text-sm text-muted-foreground line-through">{formatBRL(COMPARE_AT)}</span><span className="text-sm font-semibold text-success">{DISCOUNT_PERCENT}% OFF</span></div>
-        <p className="mt-1 flex items-baseline gap-2"><strong className="text-[38px] font-extrabold text-foreground">{formatBRL(PRICE)}</strong></p>
+        <p className="mt-1 flex items-baseline gap-2"><strong className="font-display text-[42px] font-extrabold tracking-tight text-foreground">{formatBRL(PRICE)}</strong></p>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><BadgeCheck className="size-4 text-brand" />Vendido e personalizado pela <strong className="text-foreground">IcedCar</strong></p>
         <p className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 text-sm font-semibold text-success"><Truck className="size-4 shrink-0" /><span>Opção de frete grátis para todo o Brasil</span></p>
       </div>
@@ -101,7 +102,7 @@ export function ModelProductPurchase({ car }: { car: CarPage }) {
         <ProductColorNotice />
         <p className="flex items-start gap-2 rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-foreground"><Gift className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" /><span><strong>A PLACA É BRINDE!</strong> Uma placa personalizada para cada cooler, sem custo adicional. Escolha seu nome ou apelido na etapa de pagamento.</span></p>
         {error && <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
-        <Button type="submit" disabled={adding} className="h-12 w-full gap-2 bg-cta text-base font-bold text-primary-foreground hover:bg-cta-hover"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
+        <Button type="submit" disabled={adding} className="ic-cta h-14 w-full gap-2 rounded-xl text-base font-extrabold uppercase tracking-wide"><ShoppingBag className="size-5" />{adding ? 'Adicionando…' : 'Comprar agora'}<ArrowRight className="size-4" /></Button>
         <p className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-1.5 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0" /><span>Compra segura · Vendido e enviado por IcedCar</span></p>
         <p className="flex items-start gap-2 border-t border-border pt-4 text-xs leading-5 text-muted-foreground"><Video className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden="true" /><span><strong>Acompanhe a montagem pelo WhatsApp.</strong> Após a confirmação do pagamento, nossa equipe combina os detalhes com você e compartilha o andamento da montagem. Enviamos seu cooler somente após sua aprovação.</span></p>
       </form>

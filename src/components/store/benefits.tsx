@@ -8,26 +8,33 @@ const trustItems = [
   { icon: Lock, t: 'Compra 100% segura' },
 ]
 
-/** Faixa de garantias logo abaixo da dobra: responde às objeções antes que o visitante pergunte. */
+/** Faixa de garantias logo abaixo da dobra, rolando sem parar: responde às objeções antes que o visitante pergunte. */
 export function TrustMarquee() {
+  const items = [...trustItems, ...trustItems, ...trustItems, ...trustItems]
   return (
-    <div className="border-y border-white/10 bg-ink px-5 py-3.5">
-      <ul className="mx-auto flex max-w-6xl snap-x gap-6 overflow-x-auto text-xs font-bold uppercase tracking-wide text-white [scrollbar-width:none] md:justify-between md:overflow-visible [&::-webkit-scrollbar]:hidden">
-        {trustItems.map(({ icon: Icon, t }) => (
-          <li key={t} className="flex shrink-0 snap-start items-center gap-2">
-            <Icon className="size-4 shrink-0 text-christmas-gold" aria-hidden="true" />
-            {t}
-          </li>
-        ))}
+    <div className="relative overflow-hidden border-y border-white/10 bg-graphite py-3.5 text-white">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-graphite to-transparent" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-graphite to-transparent" />
+      <ul className="sr-only">
+        {trustItems.map(({ t }) => <li key={t}>{t}</li>)}
       </ul>
+      <div aria-hidden="true" className="ic-marquee gap-10 pr-10 text-xs font-bold uppercase tracking-[0.14em]">
+        {items.map(({ icon: Icon, t }, i) => (
+          <span key={`${t}-${i}`} className="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
+            <Icon className="size-4 shrink-0 text-cta" aria-hidden="true" />
+            {t}
+            <span className="ml-8 size-1 rounded-full bg-white/25" />
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
 
 export function GuaranteeSection() {
   return (
-    <section className="border-y border-black/5 bg-cream px-5 py-14">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-3xl border border-success/20 bg-white p-6 text-center shadow-sm md:flex-row md:text-left">
+    <section className="bg-store-soft px-5 py-14">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-3xl border border-black/5 bg-white p-6 shadow-[0_20px_50px_-30px_rgba(15,20,35,0.4)] text-center shadow-sm md:flex-row md:text-left">
         <span className="flex size-20 shrink-0 flex-col items-center justify-center rounded-full bg-success text-white shadow-lg shadow-success/30">
           <span className="text-2xl font-bold leading-none">7</span>
           <span className="text-[10px] font-bold uppercase">dias</span>

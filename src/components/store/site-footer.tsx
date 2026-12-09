@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { ChristmasLogo } from '@/components/store/christmas-decorations'
+import { BrandLogo } from '@/components/store/brand-logo'
 import { FooterSeals } from '@/components/store/footer-seals'
 import { STORE_ADDRESS_LINE, STORE_INFO } from '@/lib/policies'
 import { CAR_PAGES } from '@/lib/car-pages'
@@ -37,7 +37,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-5xl px-6 pt-12 pb-8">
-        <ChristmasLogo white imageClassName="w-28" />
+        <BrandLogo white imageClassName="w-28" />
 
         <div className="mt-6 md:flex md:items-end md:justify-between md:gap-10">
           <div>

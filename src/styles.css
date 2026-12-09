@@ -30,6 +30,11 @@
   --color-car-beige: #d8c3a0;
   --color-tracking-accent: var(--tracking-accent);
   --color-cream: var(--christmas-snow);
+  --color-ice: var(--ic-ice);
+  --color-ice-deep: var(--ic-ice-deep);
+  --color-graphite: var(--ic-graphite);
+  --color-graphite-2: var(--ic-graphite-2);
+  --color-orange-soft: var(--ic-orange-soft);
   --color-store-dark: var(--store-dark);
   --color-store-on-dark: var(--store-on-dark);
   --color-store-soft: var(--store-soft);
@@ -92,22 +97,36 @@
 }
 
 :root {
-  --christmas-red: oklch(0.48 0.19 27);
-  --christmas-red-hover: oklch(0.4 0.16 27);
-  --christmas-green: oklch(0.43 0.12 155);
-  --christmas-pine: oklch(0.25 0.055 158);
-  --christmas-gold: oklch(0.79 0.14 85);
-  --christmas-snow: oklch(0.97 0.015 90);
-  --christmas-ink: oklch(0.22 0.03 158);
-  --gradient-christmas: linear-gradient(100deg, var(--christmas-pine), var(--christmas-green) 55%, var(--christmas-pine));
-  --gradient-candy-cane: repeating-linear-gradient(135deg, var(--christmas-red) 0 14px, var(--christmas-snow) 14px 28px, var(--christmas-gold) 28px 32px);
-  --store-dark: var(--christmas-pine);
-  --store-on-dark: var(--christmas-snow);
-  --store-soft: var(--christmas-snow);
-  --store-overlay: color-mix(in oklab, var(--christmas-pine) 72%, transparent);
-  --store-hero-shade: linear-gradient(90deg, color-mix(in oklab, var(--christmas-pine) 88%, transparent) 0%, color-mix(in oklab, var(--christmas-pine) 76%, transparent) 30%, transparent 60%);
-  --store-hero-shade-mobile: linear-gradient(0deg, color-mix(in oklab, var(--christmas-pine) 94%, transparent) 0%, color-mix(in oklab, var(--christmas-pine) 58%, transparent) 26%, transparent 55%);
-  --tracking-accent: var(--christmas-gold);
+  /* Identidade IcedCar: grafite automotivo, laranja do logo e azul-gelo. */
+  --ic-orange: oklch(0.65 0.2 39);
+  --ic-orange-hover: oklch(0.6 0.19 40);
+  --ic-orange-soft: oklch(0.95 0.035 50);
+  --ic-graphite: oklch(0.17 0.012 260);
+  --ic-graphite-2: oklch(0.22 0.014 260);
+  --ic-ink: oklch(0.19 0.014 260);
+  --ic-ice: oklch(0.84 0.09 222);
+  --ic-ice-deep: oklch(0.62 0.13 235);
+  --ic-amber: oklch(0.8 0.15 75);
+  --ic-green: oklch(0.6 0.15 150);
+  --ic-paper: oklch(0.985 0.003 250);
+  /* Nomes antigos mantidos como apelidos: o resto da loja herda a nova paleta sem tema natalino. */
+  --christmas-red: var(--ic-orange);
+  --christmas-red-hover: var(--ic-orange-hover);
+  --christmas-green: var(--ic-green);
+  --christmas-pine: var(--ic-graphite);
+  --christmas-gold: var(--ic-amber);
+  --christmas-snow: var(--ic-paper);
+  --christmas-ink: var(--ic-ink);
+  --gradient-christmas: linear-gradient(100deg, var(--ic-graphite), var(--ic-graphite-2) 55%, var(--ic-graphite));
+  --gradient-candy-cane: linear-gradient(90deg, var(--ic-orange), var(--ic-amber));
+  --gradient-cta: linear-gradient(135deg, oklch(0.72 0.19 52), var(--ic-orange) 45%, oklch(0.6 0.21 33));
+  --store-dark: var(--ic-graphite);
+  --store-on-dark: var(--ic-paper);
+  --store-soft: oklch(0.965 0.004 250);
+  --store-overlay: color-mix(in oklab, var(--ic-graphite) 72%, transparent);
+  --store-hero-shade: linear-gradient(90deg, color-mix(in oklab, var(--ic-graphite) 88%, transparent) 0%, color-mix(in oklab, var(--ic-graphite) 76%, transparent) 30%, transparent 60%);
+  --store-hero-shade-mobile: linear-gradient(0deg, color-mix(in oklab, var(--ic-graphite) 94%, transparent) 0%, color-mix(in oklab, var(--ic-graphite) 58%, transparent) 26%, transparent 55%);
+  --tracking-accent: var(--ic-orange);
   --checkout-header: #ffffff;
   --checkout-page: #f6f6f6;
   --checkout-sidebar: #ffffff;
@@ -311,7 +330,108 @@
   --checkout-accent: oklch(0.6 0.16 149);
   --checkout-accent-hover: oklch(0.53 0.15 149);
   --christmas-green: oklch(0.56 0.15 150);
-  --checkout-dark: oklch(0.21 0.01 260);
+  --checkout-dark: var(--ic-graphite);
   --checkout-star: oklch(0.78 0.16 75);
   --checkout-page: #f4f5f7;
+}
+
+/* ───────────── Premium IcedCar: motion e superfícies ───────────── */
+.ic-showroom {
+  background:
+    radial-gradient(60% 50% at 85% 0%, color-mix(in oklab, var(--ic-orange) 26%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, color-mix(in oklab, var(--ic-ice-deep) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--ic-graphite) 0%, oklch(0.14 0.012 260) 100%);
+  color: var(--ic-paper);
+}
+.ic-grid-lines {
+  background-image:
+    linear-gradient(color-mix(in oklab, white 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, white 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, black, transparent);
+}
+.ic-glass {
+  background: color-mix(in oklab, var(--ic-graphite) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+.ic-text-gradient {
+  background: linear-gradient(100deg, oklch(0.8 0.15 60), var(--ic-orange) 40%, oklch(0.88 0.07 220));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ic-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--gradient-cta);
+  color: white;
+  box-shadow: 0 10px 30px -8px color-mix(in oklab, var(--ic-orange) 65%, transparent), inset 0 1px 0 color-mix(in oklab, white 30%, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.ic-cta:hover { filter: brightness(1.06); box-shadow: 0 14px 36px -8px color-mix(in oklab, var(--ic-orange) 75%, transparent), inset 0 1px 0 color-mix(in oklab, white 30%, transparent); }
+.ic-cta:active { transform: scale(0.985); }
+.ic-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, color-mix(in oklab, white 38%, transparent), transparent);
+  transform: skewX(-20deg);
+  animation: ic-shine 3.6s ease-in-out infinite;
+}
+@keyframes ic-shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+.ic-ring-glow { box-shadow: 0 0 0 1px color-mix(in oklab, white 10%, transparent), 0 30px 80px -30px color-mix(in oklab, var(--ic-orange) 45%, transparent); }
+
+/* Revelação ao rolar: o conteúdo já vem no HTML (SEO e sem JS). Só o que está abaixo da tela é escondido e entra animado. */
+.ic-reveal { transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--ic-delay, 0ms); }
+.ic-reveal[data-hidden] { opacity: 0; transform: translate3d(0, 28px, 0); }
+.ic-reveal-scale[data-hidden] { opacity: 0; transform: scale(0.94); }
+
+/* Partículas de gelo leves (puro CSS, sem canvas). */
+.ic-frost { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ic-frost span {
+  position: absolute;
+  bottom: -10px;
+  width: var(--s, 4px);
+  height: var(--s, 4px);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--ic-ice) 85%, white);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--ic-ice) 90%, transparent);
+  opacity: 0;
+  animation: ic-float var(--d, 9s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes ic-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.5; }
+  100% { transform: translate3d(var(--x, 20px), -110vh, 0); opacity: 0; }
+}
+
+/* Cartão com inclinação 3D que segue o dedo/mouse. */
+.ic-tilt { transform-style: preserve-3d; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
+.ic-tilt-shine { background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), color-mix(in oklab, white 30%, transparent), transparent 45%); mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.3s; }
+.ic-tilt:hover .ic-tilt-shine { opacity: 1; }
+
+.ic-marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.ic-marquee:hover { animation-play-state: paused; }
+
+.ic-float-slow { animation: ic-bob 6s ease-in-out infinite; }
+@keyframes ic-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.ic-pulse-dot { position: relative; }
+.ic-pulse-dot::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ic-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes ic-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-cta::after, .ic-frost span, .ic-marquee, .ic-float-slow, .ic-pulse-dot::before { animation: none; }
+  .ic-frost { display: none; }
+  .ic-reveal, .ic-reveal-scale { opacity: 1 !important; transform: none !important; transition: none; }
+  .ic-tilt { transform: none !important; }
 }

@@ -22,9 +22,9 @@ export const faqs = (price: string, compareAt: string) => [
     q: 'Como acompanho meu pedido?',
     a: 'Assim que o seu pedido é postado, enviamos o código de rastreio da transportadora e o pedido passa a aparecer como Enviado. Você pode consultar a qualquer momento pelo CPF ou pelo código em nossa página de rastreio.',
   },
-  { q: 'Qual é o valor da Liquida Natal?', a: `De ${compareAt} por ${price}. O valor promocional vale durante a Liquida Natal. O pedido é aprovado após a confirmação do pagamento.` },
-  { q: 'Até quando vale a Liquida Natal?', a: 'A Liquida Natal se encerra em 18/12/2026, ou antes se o estoque terminar. Depois da campanha, os preços retornam ao valor padrão.' },
-  { q: 'Vou ganhar um copo personalizado?', a: 'Sim! As compras feitas durante a Liquida Natal ganham um copo personalizado de brinde.' },
+  { q: 'Qual é o valor da oferta?', a: `De ${compareAt} por ${price}. O valor promocional vale durante a oferta especial. O pedido é aprovado após a confirmação do pagamento.` },
+  { q: 'Até quando vale a oferta?', a: 'A oferta especial se encerra em 18/12/2026, ou antes se o estoque terminar. Depois da campanha, os preços retornam ao valor padrão.' },
+  { q: 'Vou ganhar um copo personalizado?', a: 'Sim! As compras feitas durante a oferta especial ganham um copo personalizado de brinde.' },
   { q: 'A IcedCar tem vínculo com a Gelaki, Carbox ou outros sites?', a: 'Não temos nenhum vínculo com a Gelaki, a Carbox nem com outros sites que copiam a Ice Car. O único canal oficial válido para compras é icedcar.com.br.' },
   {
     q: 'A compra é segura?',

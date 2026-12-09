@@ -39,7 +39,7 @@ function PersonalizarPage() {
     <>
       <SiteHeader compact />
       <main>
-        <section className="bg-neutral-50">
+        <section className="bg-store-soft">
           <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 md:px-8 md:py-10">
             <ProductPurchase key={`${sobMedida}-${kit}-${carro ?? ''}`} mode="customize" initialManual={sobMedida} initialUnits={kit} initialCar={carro} />
           </div>

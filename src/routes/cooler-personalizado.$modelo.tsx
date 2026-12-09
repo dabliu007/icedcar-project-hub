@@ -75,14 +75,14 @@ function CarPageView() {
           <section className="grid min-w-0 grid-cols-1 gap-x-12 gap-y-4 pb-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <div className="min-w-0 lg:col-start-2 lg:row-start-1">
               <p className="text-[10px] font-semibold uppercase text-brand">Original IcedCar · Coleção {car.brand}</p>
-              <h1 className="mt-2 text-[25px] font-bold leading-tight lg:text-3xl">{content?.title || `Cooler personalizado ${label} 45L`}</h1>
+              <h1 className="mt-2 text-[27px] font-extrabold leading-tight tracking-tight lg:text-4xl">{content?.title || `Cooler personalizado ${label} 45L`}</h1>
               <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{content?.summary || 'Seu carro. Seu nome na placa. Seu próximo rolê.'}</p>
               <div className="mt-3 flex items-center gap-2 text-xs"><Stars className="size-3.5" /><span className="font-semibold">4,9</span><Link to="/" hash="avaliacoes" className="text-muted-foreground underline underline-offset-2">Avaliações da IcedCar</Link></div>
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <ModelProductGallery key={car.slug} images={photos} />
-              <div className="mt-5 grid grid-cols-3 divide-x divide-border border-y border-border py-4">
-                {[{ icon: Snowflake, title: 'Até 12 horas', text: 'de conservação' }, { icon: Package, title: '45 litros', text: 'até 60 latas' }, { icon: Gift, title: 'Placa de brinde', text: 'com seu nome' }].map(({ icon: Icon, title, text }) => <div key={title} className="flex min-w-0 flex-col items-center gap-1 text-center"><Icon className="mb-1 size-5 text-brand" /><strong className="text-[11px]">{title}</strong><span className="text-[10px] text-muted-foreground">{text}</span></div>)}
+              <div className="mt-5 grid grid-cols-3 gap-2">
+                {[{ icon: Snowflake, title: 'Até 12 horas', text: 'de conservação' }, { icon: Package, title: '45 litros', text: 'até 60 latas' }, { icon: Gift, title: 'Placa de brinde', text: 'com seu nome' }].map(({ icon: Icon, title, text }) => <div key={title} className="flex min-w-0 flex-col items-center gap-1 rounded-2xl bg-graphite px-2 py-4 text-center text-white"><Icon className="mb-1 size-5 text-ice" /><strong className="text-[11px]">{title}</strong><span className="text-[10px] text-white/60">{text}</span></div>)}
               </div>
             </div>
             <div className="min-w-0 lg:col-start-2 lg:row-start-2">

@@ -48,7 +48,7 @@ export function TechSpecs() {
             <Button
               nativeButton={false}
               render={<Link to="/personalizar" />}
-              className="mt-6 h-14 w-full gap-2 bg-cta px-4 font-bold text-primary-foreground hover:bg-cta-hover"
+              className="mt-6 h-14 w-full gap-2 ic-cta px-4 font-bold text-primary-foreground"
             >
               Quero o meu IcedCar
               <ArrowRight className="size-5" aria-hidden="true" />
