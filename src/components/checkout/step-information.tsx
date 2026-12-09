@@ -7,7 +7,7 @@ export function TrustStrip() {
   return (
     <div className="flex flex-col items-center gap-1 text-center">
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
-        <LockKeyhole className="size-3.5" aria-hidden="true" /> Compra 100% segura · Pagamento protegido até a entrega
+        <LockKeyhole className="size-3.5" aria-hidden="true" /> Ambiente 100% seguro · Seus dados estão protegidos
       </p>
     </div>
   )
@@ -44,7 +44,7 @@ export function ContinueButton({ formId, label, className }: { formId: string; l
       type="submit"
       form={formId}
       className={cn(
-        'h-14 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-base font-bold text-primary-foreground shadow-sm transition-colors hover:bg-checkout-accent-hover',
+        'h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-extrabold uppercase tracking-wide text-primary-foreground shadow-lg shadow-primary/20 transition hover:bg-checkout-accent-hover hover:text-primary-foreground active:scale-[0.99]',
         className,
       )}
     >
@@ -81,12 +81,14 @@ export function StepIdentification({ info, onChange, onValid }: StepProps & { on
 
   return (
     <form id="checkout-form-step1" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={1} id="identificacao-title" title="Seus dados" subtitle="Leva menos de 1 minuto.">
+      <SectionCard number={1} id="identificacao-title" title="Identificação" subtitle="Usamos seu e-mail e WhatsApp para enviar o andamento do pedido.">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field id="name" label="Nome completo" autoComplete="name" autoCapitalize="words" enterKeyHint="next" placeholder="Ex.: João Silva" value={info.name} onChange={(e) => update('name', e.target.value)} error={errors.name} />
           <Field id="phone" label="WhatsApp (só DDD e número)" prefix="+55" type="tel" autoComplete="tel-national" inputMode="tel" enterKeyHint="next" placeholder="(00) 00000-0000" value={info.phone} onChange={(e) => update('phone', maskPhone(e.target.value))} error={errors.phone} />
           <Field id="email" label="E-mail" type="email" autoComplete="email" inputMode="email" autoCapitalize="none" enterKeyHint="next" placeholder="seu@email.com" className="sm:col-span-2" value={info.email} onChange={(e) => update('email', e.target.value)} error={errors.email} />
         </div>
+        <ContinueButton formId="checkout-form-step1" label="Continuar" />
+        <TrustStrip />
       </SectionCard>
     </form>
   )
@@ -154,7 +156,7 @@ export function StepDelivery({
 
   return (
     <form id="checkout-form-step2" onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
-      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Informe o endereço de entrega.'}>
+      <SectionCard number={2} id="entrega-title" title="Entrega" subtitle={locked ? 'Preencha seus dados de identificação acima para liberar a entrega.' : 'Digite o CEP: o endereço é preenchido sozinho.'}>
         <fieldset disabled={locked} aria-disabled={locked} className={cn('flex min-w-0 flex-col gap-4', locked && 'pointer-events-none select-none opacity-50')}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-4">
           <div className="relative min-w-0">
@@ -196,7 +198,7 @@ export function StepDelivery({
         )}
         <div className="flex gap-3">
           {onBack && <BackButton onClick={onBack} />}
-          <ContinueButton formId="checkout-form-step2" label="Ir para Pagamento" className="flex min-w-0 flex-1" />
+          <ContinueButton formId="checkout-form-step2" label="Continuar para o pagamento" className="flex min-w-0 flex-1" />
         </div>
         <TrustStrip />
         </fieldset>

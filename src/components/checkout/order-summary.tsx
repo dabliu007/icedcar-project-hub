@@ -1,9 +1,10 @@
-import { Minus, Plus, Settings } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Minus, Plus } from 'lucide-react'
 import { formatBRL, type CartItem } from '@/components/store/cart-context'
 import type { ShippingOption } from '@/lib/shipping'
-import { pixDiscount } from '@/lib/pricing'
+import { pixDiscount, usePricing } from '@/lib/pricing'
 import { couponDiscount } from '@/lib/coupons'
+
+const COOLER_IMAGE = '/media/icedcar-main.webp'
 
 type OrderSummaryProps = {
   items: CartItem[]
@@ -11,7 +12,6 @@ type OrderSummaryProps = {
   shipping: ShippingOption | null
   /** 5% de desconto no Pix só depois de o cliente tentar pagar no cartão. */
   cardAttempted?: boolean
-  compact?: boolean
   coupon?: string | null
   /** Unidades do cooler no pedido. */
   mainQuantity?: number
@@ -23,6 +23,10 @@ type OrderSummaryProps = {
   maxUnits?: number
   /** Mínimo de unidades: o botão de remover trava nesse valor. */
   minUnits?: number
+  /** Campo de cupom, mostrado entre os itens e os totais. */
+  couponSlot?: React.ReactNode
+  /** Mantido por compatibilidade: o resumo sempre usa o layout de lista. */
+  compact?: boolean
 }
 
 export function OrderSummary({
@@ -30,14 +34,15 @@ export function OrderSummary({
   subtotal,
   shipping,
   cardAttempted,
-  compact,
   coupon,
   mainQuantity,
   onAddUnit,
   onRemoveUnit,
   maxUnits = 10,
   minUnits = 1,
+  couponSlot,
 }: OrderSummaryProps) {
+  const { compareAt } = usePricing()
   const discount = pixDiscount(subtotal, cardAttempted)
   const beforeCoupon = subtotal - discount + (shipping?.price ?? 0)
   const couponOff = couponDiscount(beforeCoupon, coupon)
@@ -46,64 +51,67 @@ export function OrderSummary({
   const coolers = items.filter((item) => !item.productId)
   const extras = items.filter((item) => item.productId)
   const units = mainQuantity ?? coolers.reduce((n, item) => n + item.quantity, 0)
-  const coolerTotal = coolers.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const atLimit = items.reduce((n, item) => n + item.quantity, 0) >= maxUnits
-  const descriptions = Array.from(new Set(coolers.map((item) => item.description).filter(Boolean)))
-  const stepper = compact && Boolean(onAddUnit || onRemoveUnit)
+  // Economia real: preço de referência da vitrine menos o preço cobrado, mais os descontos aplicados.
+  const listSavings = coolers.reduce((sum, item) => sum + Math.max(0, compareAt - item.price) * item.quantity, 0)
+  const savings = listSavings + discount + couponOff
 
   return (
     <div className="flex flex-col gap-4">
-      {!compact && (
-        <div>
-          <h2 className="text-xl font-bold text-foreground">Resumo do pedido</h2>
-          <p className="text-xs text-muted-foreground">Confira os detalhes do seu cooler personalizado.</p>
-        </div>
-      )}
-
-      {stepper && coolers.length > 0 && (
-        <div className="flex items-start gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="text-base font-bold leading-snug text-foreground">{coolers[0].title}</p>
-            {descriptions.map((description) => (
-              <p key={description} className="mt-0.5 break-words text-xs text-muted-foreground">
-                {description}
-              </p>
-            ))}
-            <div className="mt-2 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
-              <Button variant="ghost"
-                type="button"
-                onClick={onRemoveUnit}
-                disabled={!onRemoveUnit || units <= minUnits}
-                aria-label="Remover uma unidade"
-                className="flex size-7 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-muted disabled:opacity-40"
-              >
-                <Minus className="size-3.5" aria-hidden="true" />
-              </Button>
-              <span className="min-w-7 text-center text-sm font-bold text-foreground" aria-live="polite">
-                {units}
-              </span>
-              <Button variant="ghost"
-                type="button"
-                onClick={onAddUnit}
-                disabled={!onAddUnit || atLimit}
-                aria-label="Adicionar uma unidade"
-                className="flex size-7 items-center justify-center rounded-full bg-checkout-dark text-checkout-dark-foreground transition-opacity hover:opacity-85 disabled:opacity-40"
-              >
-                <Plus className="size-3.5" aria-hidden="true" />
-              </Button>
+      <ul className="flex flex-col gap-4">
+        {coolers.map((item, index) => (
+          <li key={item.id} className="flex items-start gap-3">
+            <Thumb src={item.image ?? COOLER_IMAGE} quantity={item.quantity} />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold leading-snug text-foreground">{item.title}</p>
+              <p className="mt-0.5 break-words text-xs leading-snug text-muted-foreground">{item.description}</p>
+              {index === coolers.length - 1 && (onAddUnit || onRemoveUnit) && (
+                <div className="mt-2 inline-flex items-center gap-1 rounded-full border border-border bg-card p-0.5">
+                  <button
+                    type="button"
+                    onClick={onRemoveUnit}
+                    disabled={!onRemoveUnit || units <= minUnits}
+                    aria-label="Remover uma unidade"
+                    className="flex size-7 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted disabled:opacity-30"
+                  >
+                    <Minus className="size-3.5" aria-hidden="true" />
+                  </button>
+                  <span className="min-w-6 text-center text-sm font-bold text-foreground" aria-live="polite" aria-label={`${units} unidades`}>
+                    {units}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={onAddUnit}
+                    disabled={!onAddUnit || atLimit}
+                    aria-label="Adicionar uma unidade"
+                    className="flex size-7 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted disabled:opacity-30"
+                  >
+                    <Plus className="size-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </div>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
-              Cada unidade é personalizada e tem sua própria placa.
-            </p>
-          </div>
-          <p className="shrink-0 text-base font-bold text-foreground">{formatBRL(coolerTotal)}</p>
-        </div>
-      )}
+            <div className="shrink-0 text-right">
+              {compareAt > item.price && <p className="text-[11px] text-muted-foreground line-through">{formatBRL(compareAt * item.quantity)}</p>}
+              <p className="text-sm font-bold text-foreground">{formatBRL(item.price * item.quantity)}</p>
+            </div>
+          </li>
+        ))}
+        {extras.map((item) => (
+          <li key={item.id} className="flex items-start gap-3">
+            <Thumb src={item.image ?? COOLER_IMAGE} quantity={item.quantity} />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold leading-snug text-foreground">{item.title}</p>
+              <p className="mt-0.5 text-xs text-success">Adicionado ao pedido</p>
+            </div>
+            <p className="shrink-0 text-sm font-bold text-foreground">{formatBRL(item.price * item.quantity)}</p>
+          </li>
+        ))}
+      </ul>
 
-      {!stepper && coolers.map((item) => <ItemRow key={item.id} item={item} compact={compact} />)}
-      {extras.map((item) => <ItemRow key={item.id} item={item} compact={compact} />)}
+      {couponSlot && <div className="border-t border-border pt-4">{couponSlot}</div>}
 
-      <dl className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
+      <dl className="flex flex-col gap-2 border-t border-border pt-4 text-sm">
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Subtotal</dt>
           <dd className="text-foreground">{formatBRL(subtotal)}</dd>
@@ -116,8 +124,8 @@ export function OrderSummary({
         )}
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Frete{shipping && ` (${shipping.name})`}</dt>
-          <dd className={shipping?.price === 0 ? 'font-medium text-success' : 'text-foreground'}>
-            {!shipping ? 'Calculado na entrega' : shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)}
+          <dd className={shipping?.price === 0 ? 'font-semibold text-success' : 'text-foreground'}>
+            {!shipping ? 'Informe o CEP' : shipping.price === 0 ? 'Grátis' : formatBRL(shipping.price)}
           </dd>
         </div>
         {couponOff > 0 && (
@@ -126,40 +134,28 @@ export function OrderSummary({
             <dd className="font-medium text-success">-{formatBRL(couponOff)}</dd>
           </div>
         )}
-        <div className="mt-2 flex items-baseline justify-between border-t border-border pt-3">
-          <dt className="text-base font-bold text-foreground">Total do pedido</dt>
-          <dd className="text-2xl font-bold text-foreground">{formatBRL(total)}</dd>
+        <div className="mt-1 flex items-baseline justify-between border-t border-border pt-3">
+          <dt className="text-base font-extrabold text-foreground">Total</dt>
+          <dd className="text-2xl font-extrabold tracking-tight text-foreground">{formatBRL(total)}</dd>
         </div>
       </dl>
 
-      {!compact && (
-        <div className="flex gap-3 rounded-lg bg-muted p-4">
-          <Settings className="mt-0.5 size-5 shrink-0 text-foreground" aria-hidden="true" />
-          <div>
-            <p className="text-sm font-semibold text-foreground">Produção personalizada</p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Seu cooler será produzido especialmente com o nome escolhido na placa.
-            </p>
-          </div>
-        </div>
+      {savings > 0 && (
+        <p className="rounded-lg bg-success/10 px-3 py-2 text-center text-sm font-bold text-success">
+          Você está economizando {formatBRL(savings)} nesta compra
+        </p>
       )}
     </div>
   )
 }
 
-function ItemRow({ item, compact }: { item: CartItem; compact?: boolean }) {
+function Thumb({ src, quantity }: { src: string; quantity: number }) {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-start gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-base font-bold leading-snug text-foreground">{item.title}</p>
-          <p className="mt-0.5 break-words text-xs text-muted-foreground">{item.description}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            Quantidade: {item.quantity} unidade{item.quantity > 1 ? 's' : ''}
-          </p>
-        </div>
-        <p className="shrink-0 text-base font-bold text-foreground">{formatBRL(item.price * item.quantity)}</p>
-      </div>
-    </div>
+    <span className="relative shrink-0">
+      <img src={src} alt="" width={64} height={64} loading="lazy" className="size-16 rounded-lg border border-border bg-muted object-cover" />
+      <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full bg-checkout-dark text-[11px] font-bold text-checkout-dark-foreground">
+        {quantity}
+      </span>
+    </span>
   )
 }

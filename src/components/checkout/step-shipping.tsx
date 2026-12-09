@@ -23,17 +23,20 @@ export function StepShipping({ selectedId, extraDays, onSelect }: StepShippingPr
           <label
             key={option.id}
             className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-lg border px-4 py-3.5 transition-colors',
-              checked ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted',
+              'flex cursor-pointer items-center gap-3 rounded-xl border-2 px-4 py-3.5 transition-colors',
+              checked ? 'border-success bg-success/[0.04]' : 'border-border hover:bg-muted',
             )}
           >
-            <input type="radio" name="shipping" value={option.id} checked={checked} onChange={() => onSelect(option.id)} className="size-5 shrink-0 accent-primary" />
+            <input type="radio" name="shipping" value={option.id} checked={checked} onChange={() => onSelect(option.id)} className="size-5 shrink-0 accent-success" />
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-foreground">{option.name}</span>
                 <span className="inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                   {option.carrier}
                 </span>
+                {option.highlight && (
+                  <span className="rounded bg-checkout-dark px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-checkout-dark-foreground">{option.highlight}</span>
+                )}
               </span>
               <span className="block text-xs text-muted-foreground">{formatEta(option, extraDays)}</span>
             </span>
