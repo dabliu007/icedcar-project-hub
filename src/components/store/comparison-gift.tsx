@@ -2,7 +2,7 @@ import Image from '@/lib/shims/image'
 import { Link } from '@tanstack/react-router'
 import { CampaignCountdownBlocks } from './campaign-countdown'
 import { Check, Gift, X } from 'lucide-react'
-import { Frost } from './motion'
+import { Frost, LazyLoopVideo } from './motion'
 
 const rows = [
   'Personalizado com seu carro',
@@ -66,25 +66,13 @@ export function FinalCta() {
     <section className="px-5 py-12">
       <div className="ic-showroom ic-ring-glow relative mx-auto max-w-5xl overflow-hidden rounded-3xl text-white">
         <Frost count={12} />
-        <div className="relative aspect-[16/10] w-full md:hidden">
-          <Image
-            src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
-            alt="IcedCar no churrasco"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink to-transparent" />
+        <div className="relative aspect-[8/7] w-full md:hidden">
+          <LazyLoopVideo src="/media/showcase/ram-branca.mp4" poster="/media/showcase/ram-branca.webp" label="Cooler IcedCar RAM 3500 branco com a tampa aberta" className="absolute inset-0 size-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-graphite to-transparent" />
         </div>
         <div className="flex flex-col items-center gap-6 px-6 pb-10 text-center md:flex-row md:gap-12 md:p-12 md:text-left">
-          <div className="relative hidden aspect-square w-72 shrink-0 overflow-hidden rounded-3xl md:block">
-            <Image
-              src="/media/bbf5eedb-01a4-4d16-9f6e-0eb5f99d8a8d.webp"
-              alt="IcedCar no churrasco"
-              fill
-              sizes="288px"
-              className="object-cover"
-            />
+          <div className="relative hidden aspect-[8/7] w-80 shrink-0 overflow-hidden rounded-3xl ring-1 ring-white/10 md:block">
+            <LazyLoopVideo src="/media/showcase/ram-branca.mp4" poster="/media/showcase/ram-branca.webp" label="Cooler IcedCar RAM 3500 branco com a tampa aberta" className="absolute inset-0 size-full object-cover" />
           </div>
           <div className="flex flex-col items-center gap-5 md:items-start">
             <span className="flex items-center gap-1.5 rounded-full bg-cta/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cta">

@@ -5,7 +5,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowRight, Beer, Car, Clock, ShieldCheck, Snowflake } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_PAGES } from '@/lib/car-pages'
-import { SHOWCASE, SHOWCASE_READY, SHOWCASE_VIDEO_READY, showcaseSrc } from '@/lib/showcase-media'
+import { SHOWCASE } from '@/lib/showcase-media'
 import { CountUp, Frost, LazyLoopVideo, Reveal, Tilt } from './motion'
 
 const stats = [
@@ -17,8 +17,7 @@ const stats = [
 
 /** Cena de cinema em tela cheia: o produto no estúdio escuro, névoa gelada e os números que vendem. */
 export function CinematicShowcase() {
-  const wide = showcaseSrc(SHOWCASE.studioWide)
-  const tall = showcaseSrc(SHOWCASE.studioTall)
+  const { desktop, mobile, alt } = SHOWCASE.showroom
 
   return (
     <section aria-labelledby="showcase-title" className="ic-showroom relative overflow-hidden">
@@ -48,14 +47,9 @@ export function CinematicShowcase() {
         <Reveal scale delay={120} className="relative min-w-0">
           <div aria-hidden="true" className="absolute -inset-10 rounded-full bg-cta/20 blur-3xl" />
           <div className="ic-ring-glow relative overflow-hidden rounded-[28px] ring-1 ring-white/10">
-            {SHOWCASE_VIDEO_READY ? (
-              <LazyLoopVideo src={SHOWCASE.heroVideo.src} poster={wide} label={SHOWCASE.studioWide.alt} className="aspect-[4/5] w-full object-cover md:aspect-[16/10]" />
-            ) : (
-              <picture>
-                <source media="(min-width: 768px)" srcSet={wide} />
-                <img src={tall} alt={SHOWCASE.studioTall.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover md:aspect-[16/10]" />
-              </picture>
-            )}
+            {/* Só o vídeo visível baixa: vertical no celular, horizontal no computador. */}
+            <LazyLoopVideo src={mobile.src} poster={mobile.poster} label={alt} className="aspect-[4/5] w-full object-cover md:hidden" />
+            <LazyLoopVideo src={desktop.src} poster={desktop.poster} label={alt} className="hidden aspect-[4/3] w-full object-cover md:block" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/70 via-transparent to-transparent" />
             <Frost count={14} />
             <span className="ic-glass absolute bottom-4 left-4 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-white/15">
@@ -83,7 +77,8 @@ export function FrontOrRear() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 md:items-center md:gap-16">
         <Reveal scale className="order-2 md:order-1">
           <Tilt className="mx-auto max-w-md overflow-hidden rounded-[28px] bg-graphite shadow-[0_40px_80px_-30px_rgba(15,20,35,0.55)]">
-            <img src={showcaseSrc(SHOWCASE.frontRear)} alt={SHOWCASE.frontRear.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+            <LazyLoopVideo key={side} src={SHOWCASE[side].src} poster={SHOWCASE[side].poster} label={SHOWCASE[side].alt} className="aspect-square w-full object-cover animate-in fade-in duration-500" />
+            <span className="ic-glass absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white ring-1 ring-white/15">Versão {active.label.toLowerCase()}</span>
           </Tilt>
         </Reveal>
 
@@ -129,12 +124,12 @@ export function FrontOrRear() {
   )
 }
 
-const moments = [
+type Moment = { key: string; tag: string; title: string; media: { src: string; alt: string; poster?: string } }
+const moments: Moment[] = [
   { key: 'churrasco', tag: 'Churrasco', title: 'O centro da resenha', media: SHOWCASE.churrasco },
-  SHOWCASE_READY
-    ? { key: 'praia', tag: 'Praia', title: 'Gelada até o pôr do sol', media: SHOWCASE.praia }
-    : { key: 'praia', tag: 'Com a galera', title: 'Todo mundo em volta dele', media: SHOWCASE.praia },
-  { key: 'gelo', tag: 'Por dentro', title: 'Até 60 latas no gelo', media: SHOWCASE.gelo },
+  { key: 'praia', tag: 'Praia', title: 'Gelada até o pôr do sol', media: SHOWCASE.praia },
+  { key: 'virtus', tag: 'Seu nome', title: 'A placa é sua: escreva o que quiser', media: SHOWCASE.virtus },
+  { key: 'mini', tag: 'Qualquer carro', title: 'Do sedã ao Mini, a cara do seu', media: SHOWCASE.mini },
 ]
 
 /** Onde o IcedCar vai: carrossel lateral no celular, três colunas no computador. */
@@ -150,14 +145,18 @@ export function LifestyleMoments() {
             </Reveal>
           </div>
           <Reveal as="p" delay={120} className="max-w-sm text-sm text-white/60">
-            Churrasco, praia, estrada ou garagem: onde ele chega, vira assunto.
+            Churrasco, praia, piscina ou garagem: onde ele chega, vira assunto.
           </Reveal>
         </div>
       </div>
-      <div className="no-scrollbar mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:mx-auto md:grid md:max-w-7xl md:grid-cols-3 md:overflow-visible md:px-8">
+      <div className="no-scrollbar mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 md:mx-auto md:grid md:max-w-7xl md:grid-cols-4 md:overflow-visible md:px-8">
         {moments.map((m, i) => (
           <Reveal key={m.key} delay={i * 110} className="group relative aspect-[4/5] w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl ring-1 ring-white/10 md:w-auto">
-            <img src={showcaseSrc(m.media)} alt={m.media.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 motion-reduce:transform-none" />
+            {m.media.poster ? (
+              <LazyLoopVideo src={m.media.src} poster={m.media.poster} label={m.media.alt} className="absolute inset-0 size-full object-cover" />
+            ) : (
+              <img src={m.media.src} alt={m.media.alt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 motion-reduce:transform-none" />
+            )}
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5">
               <span className="ic-glass rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ring-1 ring-white/15">{m.tag}</span>

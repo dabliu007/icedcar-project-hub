@@ -2,8 +2,7 @@
 - [x] Trocar o tema natalino por identidade premium automotiva (grafite, laranja do logo e azul-gelo) em toda a loja; cabeçalho escuro, faixa de oferta neutra com o prazo real (18/12) e sem neve, gorro ou pisca-pisca.
 - [x] Home: hero escuro estilo showroom com partículas de gelo, botão de compra com brilho animado, faixa de garantias rolando, seções novas "Gelada do primeiro ao último gole" (números animados), "Frente ou traseira" (cartão com inclinação 3D) e "Pra todo rolê"; entradas suaves ao rolar, desligadas para quem prefere menos movimento.
 - [x] Página do modelo, /personalizar e checkout com o mesmo visual; pagamento, preços, cupons e rastreamento intocados. 276 testes, typecheck e build passaram; celular (393px) e computador (1440px) conferidos sem rolagem lateral.
-- [ ] Colocar as imagens e o vídeo gerados no Higgsfield em public/media/showcase e ligar SHOWCASE_READY / SHOWCASE_VIDEO_READY em src/lib/showcase-media.ts (aguardando liberar o download).
-- [ ] Modelo 3D interativo do cooler (Higgsfield, 30 créditos) aguardando aprovação.
+- [x] Vitrine com fotos e vídeos reais enviados pelo dono (imagens geradas descartadas por mostrarem carro em tamanho real): RAM preta no showroom/Hilux na área gourmet, troca frente (SW4) × traseira (Hilux) em vídeo, churrasco, praia, Virtus e Mini; vídeos comprimidos (≤ 0,8 MB), sem som, só baixam ao aparecer na tela.
 
 # Aviso de pagamento só no checkout (02/12/2026)
 ## Por dentro da IcedCar (02/12/2026)
