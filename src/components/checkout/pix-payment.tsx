@@ -10,7 +10,7 @@ import { formatClock, useCountdown } from './countdown'
 import { storeWhatsappLink } from '@/lib/store-contact'
 import { Button } from '@/components/ui/button'
 import type { PixPart } from '@/lib/pix-split'
-import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
+import { usePaymentBeneficiary, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
 import { BANK_PAYMENT_RESTRICTION_NOTICE } from '@/lib/payment-restrictions'
 
 export type PixCharge = {
@@ -43,6 +43,7 @@ const fetcher = async (url: string): Promise<PixStatus> => {
 }
 
 export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () => void }) {
+  const beneficiary = usePaymentBeneficiary()
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [checking, setChecking] = useState(false)
@@ -244,9 +245,9 @@ export function PixPayment({ charge, onPaid }: { charge: PixCharge; onPaid: () =
       <div className="flex gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm">
         <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-foreground">Pagamento protegido · {PAYMENT_BENEFICIARY}</p>
+          <p className="text-sm font-bold text-foreground">Pagamento protegido · {beneficiary}</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            {PAYMENT_BENEFICIARY} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do Pix: seu pagamento fica retido até a entrega do produto.
+            {beneficiary} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do Pix: seu pagamento fica retido até a entrega do produto.
           </p>
         </div>
       </div>

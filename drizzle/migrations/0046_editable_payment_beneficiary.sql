@@ -1,0 +1,1 @@
+ALTER TABLE public.store_pricing_settings ADD COLUMN payment_beneficiary text NOT NULL DEFAULT 'PAGAR ME' CHECK (char_length(btrim(payment_beneficiary)) BETWEEN 2 AND 120 AND payment_beneficiary !~ '[[:cntrl:]]');

@@ -2,14 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { ShieldCheck } from 'lucide-react'
-import { PAYMENT_BENEFICIARY, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
-
-const STEPS = [
-  'Você efetua o pagamento do Cooler Ice Car',
-  `A ${PAYMENT_BENEFICIARY} recebe o seu pagamento e retém o valor até o produto ser entregue.`,
-  'O cliente confirma recebimento do Produto na plataforma',
-  `A ${PAYMENT_BENEFICIARY} libera o dinheiro para o lojista.`,
-]
+import { usePaymentBeneficiary, PAYMENT_BENEFICIARY_ROLE } from '@/lib/payment-beneficiary'
 
 /**
  * Aviso exibido antes de qualquer Pix ser gerado: explica que o pagamento é
@@ -18,6 +11,14 @@ const STEPS = [
  * entrega, o direito de reembolso integral e as garantias da loja.
  */
 export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
+  const beneficiary = usePaymentBeneficiary()
+  const steps = [
+  'Você efetua o pagamento do Cooler Ice Car',
+  `A ${beneficiary} recebe o seu pagamento e retém o valor até o produto ser entregue.`,
+  'O cliente confirma recebimento do Produto na plataforma',
+  `A ${beneficiary} libera o dinheiro para o lojista.`,
+]
+
   const confirmRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -49,13 +50,13 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
         <div className="flex items-start gap-3 bg-checkout-dark px-5 py-4">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-checkout-star" aria-hidden="true" />
           <h2 id="pix-security-title" className="text-base font-bold uppercase leading-snug text-checkout-dark-foreground">
-            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA {PAYMENT_BENEFICIARY.toUpperCase()}.
+            Atenção: SEU PAGAMENTO É PROCESSADO COM SEGURANÇA PELA {beneficiary.toUpperCase()}.
           </h2>
         </div>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
           <ol className="flex flex-col gap-3">
-            {STEPS.map((text, index) => (
+            {steps.map((text, index) => (
               <li key={text} className="flex gap-3">
                 <span
                   aria-hidden="true"
@@ -69,7 +70,7 @@ export function PixSecurityModal({ onConfirm, onCancel }: { onConfirm: () => voi
           </ol>
 
           <p className="mt-4 text-sm leading-relaxed text-foreground">
-            A {PAYMENT_BENEFICIARY} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do seu Pix.
+            A {beneficiary} é a {PAYMENT_BENEFICIARY_ROLE} e a beneficiária do seu Pix.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-foreground">
             Caso haja algum problema no decorrer do envio, o cliente tem total autoridade para solicitar o reembolso e

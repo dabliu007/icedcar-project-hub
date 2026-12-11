@@ -342,6 +342,10 @@ export const policies: Policy[] = [
   },
 ]
 
-export function getPolicy(slug: string) {
-  return policies.find((p) => p.slug === slug)
+export function getPolicy(slug: string, beneficiary = PAYMENT_BENEFICIARY) {
+  const policy = policies.find((p) => p.slug === slug)
+  if (!policy) return undefined
+  return { ...policy, sections: policy.sections.map(section => ({ ...section,
+    ...(section.paragraphs ? { paragraphs: section.paragraphs.map(text => text.replace(`processado por ${PAYMENT_BENEFICIARY},`, `processado por ${beneficiary},`)) } : {}),
+  })) }
 }

@@ -6,6 +6,7 @@ import { SHIPPING_STATUSES, RECEIPT_STATUSES, shippingStatusWithCode } from './a
 import { GATEWAYS, validatePriority, validateCredentials, type Gateway, type GatewayCredentials } from './gateway-rules'
 import { validateProductContent, type ProductContent } from './product-content'
 import { getCarPage } from './car-pages'
+import { validatePaymentBeneficiary } from './payment-beneficiary'
 import { validateStorePricing, type PricingInput } from './pricing-settings'
 
 export const saveStorePricing = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
@@ -15,6 +16,17 @@ export const saveStorePricing = createServerFn({ method: 'POST' }).middleware([r
     const { error } = await context.supabase.from('store_pricing_settings').upsert({ id: true, price: data.price, ...(data.googlePrice !== undefined ? { google_price: data.googlePrice } : {}), ...(data.facebookPrice !== undefined ? { facebook_price: data.facebookPrice } : {}), ...(data.tiktokPrice !== undefined ? { tiktok_price: data.tiktokPrice } : {}), updated_at: new Date().toISOString() })
     if (error) throw new Error('Não foi possível salvar os preços.')
     return { ok: true }
+  })
+
+export const savePaymentBeneficiary = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { name: unknown }) => ({ name: validatePaymentBeneficiary(input?.name) }))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { data: saved, error } = await context.supabase.from('store_pricing_settings')
+      .update({ payment_beneficiary: data.name, updated_at: new Date().toISOString() }).eq('id', true)
+      .select('payment_beneficiary').single()
+    if (error || !saved) throw new Error('Não foi possível salvar o beneficiário. Tente novamente.')
+    return { name: saved.payment_beneficiary }
   })
 
 type Ctx = { supabase: any; userId: string }

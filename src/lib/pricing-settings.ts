@@ -1,4 +1,4 @@
-export type StorePricing = { price: number; compareAt: number; googlePrice?: number; facebookPrice?: number; tiktokPrice?: number }
+export type StorePricing = { paymentBeneficiary?: string; price: number; compareAt: number; googlePrice?: number; facebookPrice?: number; tiktokPrice?: number }
 export const DEFAULT_STORE_PRICING: StorePricing = { price: 197, compareAt: 269.9, googlePrice: 197, facebookPrice: 197, tiktokPrice: 99.9 }
 
 export type PricingInput = { price: unknown; googlePrice?: unknown; facebookPrice?: unknown; tiktokPrice?: unknown }

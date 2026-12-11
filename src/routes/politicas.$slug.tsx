@@ -3,6 +3,7 @@ import { PolicyHeader } from '@/components/policies/policy-header'
 import { PolicyNav } from '@/components/policies/policy-nav'
 import { PolicyContent } from '@/components/policies/policy-content'
 import { SiteFooter } from '@/components/store/site-footer'
+import { usePaymentBeneficiary } from '@/lib/payment-beneficiary'
 import { getPolicy } from '@/lib/policies'
 
 export const Route = createFileRoute('/politicas/$slug')({
@@ -33,7 +34,9 @@ export const Route = createFileRoute('/politicas/$slug')({
 
 function PolicyPage() {
   const { slug } = Route.useLoaderData()
-  const policy = getPolicy(slug)!
+  const beneficiary = usePaymentBeneficiary()
+  const policy = getPolicy(slug, beneficiary)
+  if (!policy) return null
   return (
     <>
       <PolicyHeader />

@@ -1,3 +1,6 @@
+# Beneficiário editável (11/12/2026)
+- [x] Campo protegido em Gateways; nome persistido nos avisos e privacidade. Salvamento do nome atual, recarga e celular conferidos no painel autenticado; 11 testes passaram, sem mudar cobranças. Publicação pendente.
+
 # Redesign premium de alta conversão (08/12/2026)
 - [x] Trocar o tema natalino por identidade premium automotiva (grafite, laranja do logo e azul-gelo) em toda a loja; cabeçalho escuro, faixa de oferta neutra com o prazo real (18/12) e sem neve, gorro ou pisca-pisca.
 - [x] Home: hero claro (o dono preferiu manter leve; fundo escuro descartado), botão de compra com brilho animado, faixa de garantias rolando, seções novas "Gelada do primeiro ao último gole" (números animados), "Frente ou traseira" (cartão com inclinação 3D) e "Pra todo rolê"; entradas suaves ao rolar, desligadas para quem prefere menos movimento.

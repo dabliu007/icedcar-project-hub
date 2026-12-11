@@ -447,6 +447,7 @@ export type Database = {
           facebook_price: number | null
           google_price: number | null
           id: boolean
+          payment_beneficiary: string
           price: number
           tiktok_price: number | null
           updated_at: string
@@ -457,6 +458,7 @@ export type Database = {
           facebook_price?: number | null
           google_price?: number | null
           id?: boolean
+          payment_beneficiary?: string
           price?: number
           tiktok_price?: number | null
           updated_at?: string
@@ -466,6 +468,7 @@ export type Database = {
           facebook_price?: number | null
           google_price?: number | null
           id?: boolean
+          payment_beneficiary?: string
           price?: number
           tiktok_price?: number | null
           updated_at?: string

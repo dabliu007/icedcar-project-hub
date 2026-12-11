@@ -1,3 +1,4 @@
+import { PAYMENT_BENEFICIARY } from './payment-beneficiary'
 import { createClient } from '@supabase/supabase-js'
 import { DEFAULT_STORE_PRICING, validateStorePricing, type StorePricing } from './pricing-settings'
 
@@ -13,7 +14,7 @@ export async function readStorePricing(): Promise<StorePricing> {
       return fetch(input, { ...init, headers })
     } },
   })
-  const { data, error } = await client.from('store_pricing_settings').select('price,google_price,facebook_price,tiktok_price').eq('id', true).maybeSingle()
+  const { data, error } = await client.from('store_pricing_settings').select('price,google_price,facebook_price,tiktok_price,payment_beneficiary').eq('id', true).maybeSingle()
   if (error) throw new Error('Não foi possível carregar os preços. Tente novamente.')
-  return data ? { ...validateStorePricing({ price: data.price, googlePrice: data.google_price ?? data.price, facebookPrice: data.facebook_price ?? data.price, tiktokPrice: data.tiktok_price ?? DEFAULT_STORE_PRICING.tiktokPrice }), compareAt: DEFAULT_STORE_PRICING.compareAt } : DEFAULT_STORE_PRICING
+  return data ? { paymentBeneficiary: data.payment_beneficiary || PAYMENT_BENEFICIARY, ...validateStorePricing({ price: data.price, googlePrice: data.google_price ?? data.price, facebookPrice: data.facebook_price ?? data.price, tiktokPrice: data.tiktok_price ?? DEFAULT_STORE_PRICING.tiktokPrice }), compareAt: DEFAULT_STORE_PRICING.compareAt } : DEFAULT_STORE_PRICING
 }

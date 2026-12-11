@@ -1,3 +1,4 @@
+import { BeneficiarySettings } from './beneficiary-settings'
 import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useServerFn } from '@tanstack/react-start'
@@ -11,7 +12,7 @@ export function GatewaySettings() {
   const query = useQuery({ queryKey: ['gateway-settings'], queryFn: () => load(), retry: false })
   if (query.isPending) return <p role="status">Carregando gateways…</p>
   if (query.isError) return <p role="alert">{query.error.message}</p>
-  return <GatewayEditor key={query.data.updatedAt ?? 'default'} settings={query.data} />
+  return <><BeneficiarySettings /><GatewayEditor key={query.data.updatedAt ?? 'default'} settings={query.data} /></>
 }
 function GatewayEditor({ settings }: { settings: Awaited<ReturnType<typeof getGatewaySettings>> }) {
   const [priority, setPriority] = useState<Gateway[]>(settings.priority)
