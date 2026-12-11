@@ -714,6 +714,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_visit_flow: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       apply_venuspay_event: {
         Args: {
           p_amount: number

@@ -1,3 +1,6 @@
+# Fluxo de visitas (11/12/2026)
+- [ ] Mostrar visitas, personalização, checkout, pedidos gerados e pagamentos no início e em Visitantes, com período e contagens sem limite do lote antigo; verificar painel autenticado e testes.
+
 # Beneficiário editável (11/12/2026)
 - [x] Campo protegido em Gateways; nome persistido nos avisos e privacidade. Salvamento do nome atual, recarga e celular conferidos no painel autenticado; 11 testes passaram, sem mudar cobranças. Publicação pendente.
 

@@ -1,3 +1,4 @@
 - Meta conversion rules live in meta-events.ts; server delivery uses meta-events.server.ts and a per-order/per-pixel ledger so paid webhooks, browser returns and retries share one authoritative event ID and occurrence time.
 - Capture only permitted Meta visit context at order creation; recheck collection, payment and latest consent before sending, never replay blocked or uncertain events outside the deduplication window.
 - Payment beneficiary display is persisted in store_pricing_settings and read through the shared pricing provider; verified admin saves change notices only, never gateway requests or existing Pix.
+- Admin visit flow uses an authenticated, identity-verified server function and an RLS-preserving database aggregate rather than capped dashboard batches; count visits once per observed stage and product payments by paid_at, exposing unlinked order totals separately.

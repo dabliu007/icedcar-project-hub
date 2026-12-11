@@ -8,6 +8,16 @@ import { validateProductContent, type ProductContent } from './product-content'
 import { getCarPage } from './car-pages'
 import { validatePaymentBeneficiary } from './payment-beneficiary'
 import { validateStorePricing, type PricingInput } from './pricing-settings'
+import { validateFlowPeriod, readVisitFlow } from './admin-visit-flow'
+
+export const getAdminVisitFlow = createServerFn({ method: 'GET' }).middleware([requireSupabaseAuth])
+  .inputValidator((input: { from: string; to: string }) => validateFlowPeriod(input))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context)
+    const { data: counts, error } = await context.supabase.rpc('admin_visit_flow', { p_from: data.from, p_to: data.to })
+    if (error) throw new Error('Não foi possível carregar o fluxo de visitas.')
+    return readVisitFlow(counts)
+  })
 
 export const saveStorePricing = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
   .inputValidator((input: PricingInput) => validateStorePricing(input))
